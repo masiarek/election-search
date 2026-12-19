@@ -1,6 +1,6 @@
 // Small simulations in the browser. Every count runs the Rust library compiled to
 // WebAssembly; this file only reads the form, adds up chunk totals and draws them.
-import { METHODS, cliArgs, engine, methodsUsed, simulate, wilson } from "./engine.mjs";
+import { METHODS, cliArgs, engine, methodsUsed, simulate, simulateParallel, wilson } from "./engine.mjs";
 
 const el = id => document.getElementById(id);
 const form = el("sim-form"), status = el("sim-status");
@@ -34,7 +34,7 @@ const PROMPT = {
   upward: "Can moving the RCV-IRV winner up on some ballots make that candidate lose? The other candidates keep their relative order.",
   downward: "Can moving a losing candidate down on some ballots make them win RCV-IRV? The other candidates keep their relative order.",
 };
-let call, token = 0, runs = [], setupKey = "", displayedPlan;
+let call, pool = null, token = 0, runs = [], setupKey = "", displayedPlan;
 const exactCache = new Map();
 
 for (const select of [input.a, input.b]) select.innerHTML = METHODS.map((m, i) => `<option value="${i}">${m}</option>`).join("");
@@ -91,7 +91,7 @@ function exactRate(plan) {
   return plan.no_tiebreaks ? t.different_plain / t.both_plain : t.different / t.both_decided;
 }
 
-function answer(total, exact) {
+function answer(total, exact, timing = "") {
   const p = total.plan, ci = wilson(total.hits, total.eligible);
   const left = Object.entries(total.reasons).map(([why, n]) => num(n) + " " + esc(why)).join(" · ");
   const share = total.eligible ? pct(total.hits / total.eligible) : "No eligible elections";
@@ -103,7 +103,8 @@ function answer(total, exact) {
     (p.model === "stars" && methodsUsed(p).some(i => i === 1 || i === 4) ?
       "<p>RCV-IRV needs distinct scores on every ballot. Plurality needs one clear favorite per ballot. Try distinct scores to keep more elections.</p>" : "") +
     (exact === null ? "" : `<p>The exact rate for this model is <b>${pct(exact)}</b>. ` +
-      (!ci ? "" : exact >= ci[0] && exact <= ci[1] ? "It lies inside the interval." : "It lies outside the interval.") + "</p>");
+      (!ci ? "" : exact >= ci[0] && exact <= ci[1] ? "It lies inside the interval." : "It lies outside the interval.") + "</p>") +
+    (timing ? `<p class="key">${timing}</p>` : "");
 }
 
 function chart(points, trials, exact) {
@@ -224,14 +225,20 @@ async function run(plan) {
   const chunk = Math.max(1, Math.min(Math.ceil(plan.trials / 100), Math.floor(12000 / plan.voters)));
   let total;
   try {
-    const exact = exactRate(plan);
+    const exact = exactRate(plan), began = performance.now();
+    const timing = () => {
+      const ms = performance.now() - began;
+      return "Counted in " + (ms < 1000 ? Math.max(1, Math.round(ms)) + " ms " : (ms / 1000).toFixed(1) + " s ") +
+        (pool ? `on ${pool.length} parallel threads.` : "on one thread.");
+    };
     let nextPaint = 0;
-    for (total of simulate(call, plan, chunk)) {
+    for await (total of pool ? simulateParallel(pool, plan, chunk) : simulate(call, plan, chunk)) {
+      if (mine !== token) return;
       if (!points.length || total.done - points.at(-1)[0] >= plan.trials / 100 || total.done === plan.trials)
         points.push([total.done, total.hits, total.eligible]);
       if (performance.now() >= nextPaint || total.done === plan.trials) {
         nextPaint = performance.now() + 50;
-        answer(total, exact);
+        answer(total, exact, total.done === plan.trials ? timing() : "");
         chart(points, plan.trials, exact);
         await new Promise(r => setTimeout(r, 0));
         if (mine !== token) return;
@@ -262,6 +269,41 @@ function shareUrl(plan) {
   window.history.replaceState(null, "", "?" + q + "#simulator");
 }
 
+/**
+ * Start one Web Worker per core (at most 8), each running its own copy of the module.
+ * Resolves to their call functions, or null if workers are unavailable: then the page
+ * counts on its main thread, with the same results.
+ */
+function workers(module) {
+  const size = Math.min(navigator.hardwareConcurrency || 1, 8);
+  if (typeof Worker === "undefined" || size < 2) return Promise.resolve(null);
+  const one = () => new Promise((ready, fail) => {
+    const w = new Worker(new URL("worker.js", import.meta.url), { type: "module" });
+    const waiting = new Map();
+    let id = 0;
+    w.onmessage = ({ data }) => {
+      if (data.ready) {
+        ready(request => new Promise((ok, no) => {
+          waiting.set(++id, [ok, no]);
+          w.postMessage({ id, request });
+        }));
+        return;
+      }
+      const [ok, no] = waiting.get(data.id);
+      waiting.delete(data.id);
+      if (data.error) no(new Error(data.error));
+      else ok(data.reply);
+    };
+    w.onerror = e => {
+      e.preventDefault();
+      fail(new Error(e.message));
+    };
+    w.postMessage({ module });
+  });
+  const late = new Promise(done => setTimeout(done, 5000, null));
+  return Promise.race([Promise.all(Array.from({ length: size }, one)), late]).catch(() => null);
+}
+
 function start() {
   clearRun();
   sync();
@@ -285,7 +327,9 @@ el("sim-examples").onclick = e => {
 
 try {
   const bytes = await (await fetch(new URL("simulator.wasm", import.meta.url))).arrayBuffer();
-  call = await engine(bytes);
+  const module = await WebAssembly.compile(bytes);
+  call = await engine(module);
+  pool = await workers(module);
   const q = new URLSearchParams(location.search);
   for (const f of fields) {
     const v = q.get(f);
