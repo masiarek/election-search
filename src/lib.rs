@@ -23,6 +23,22 @@ pub struct Profile {
     pub candidates: usize,
     pub kind: Kind,
     pub rows: Vec<Vec<usize>>,
+    /// Score rows only: each voter's own strict ranking, best ID first, one per row.
+    /// RCV-IRV, Ranked Robin, Plurality and the Condorcet and majority checks use it.
+    /// It may order equal scores but never contradict them. Spatial voters fill it in.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rankings: Option<Vec<Vec<usize>>>,
+}
+
+/// Every ID from 0 to n − 1 exactly once.
+fn complete(order: &[usize], n: usize) -> bool {
+    let mut seen = 0u32;
+    order.len() == n
+        && order.iter().all(|&c| {
+            let fresh = c < n && seen & (1 << c) == 0;
+            seen |= 1 << c.min(31);
+            fresh
+        })
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
@@ -221,12 +237,17 @@ fn star(profile: &Profile, out: &mut Count) -> Result<(), String> {
 }
 
 /// Count all compatible methods. Never fill in missing scores or break equal scores by name.
+/// A score profile with `rankings` gives STAR and Approval the stars and the rest the rankings.
 pub fn count(profile: &Profile, cutoff: usize) -> Result<Count, String> {
     let n = profile.candidates;
     if !(2..=26).contains(&n) || !(1..=1_000_000).contains(&profile.rows.len()) || cutoff > 5 {
         return Err(
             "expected 2–26 candidates, 1–1,000,000 rows and an Approval cutoff of 0–5".into(),
         );
+    }
+    let given = profile.rankings.as_deref();
+    if given.is_some_and(|r| profile.kind != Kind::Scores || r.len() != profile.rows.len()) {
+        return Err("rankings need score rows, one ranking per row".into());
     }
     let mut out = Count {
         decisions: std::array::from_fn(|_| Decision::missing("incompatible ballots")),
@@ -269,6 +290,16 @@ pub fn count(profile: &Profile, cutoff: usize) -> Result<Count, String> {
                     seen[s] = true;
                     approvals[c] += usize::from(s >= cutoff);
                 }
+                if let Some(order) = given.map(|r| &r[i]) {
+                    if !complete(order, n) || order.windows(2).any(|w| row[w[0]] < row[w[1]]) {
+                        return Err(format!(
+                            "ranking in row {} must list every ID once and agree with its stars",
+                            i + 1
+                        ));
+                    }
+                    first[order[0]] += 1;
+                    continue;
+                }
                 let top = leaders(row);
                 if top.len() == 1 {
                     first[top[0]] += 1;
@@ -282,12 +313,8 @@ pub fn count(profile: &Profile, cutoff: usize) -> Result<Count, String> {
                 }
             }
             Kind::Rankings => {
-                let mut seen = 0u32;
-                for &c in row {
-                    if c >= n || seen & (1 << c) != 0 {
-                        return Err(invalid());
-                    }
-                    seen |= 1 << c;
+                if !complete(row, n) {
+                    return Err(invalid());
                 }
                 first[row[0]] += 1;
             }
@@ -309,9 +336,15 @@ pub fn count(profile: &Profile, cutoff: usize) -> Result<Count, String> {
         }
         out.first = first;
     }
-    if profile.kind == Kind::Rankings {
+    // Voters' own rankings replace the score-based head-to-head table from STAR.
+    let own = if profile.kind == Kind::Rankings {
+        Some(&profile.rows[..])
+    } else {
+        given
+    };
+    if let Some(orders) = own {
         out.pairs = vec![vec![0; n]; n];
-        for row in &profile.rows {
+        for row in orders {
             for (i, &a) in row.iter().enumerate() {
                 for &b in &row[i + 1..] {
                     out.pairs[a][b] += 1;
@@ -321,12 +354,7 @@ pub fn count(profile: &Profile, cutoff: usize) -> Result<Count, String> {
     }
     if !out.pairs.is_empty() {
         robin(&mut out);
-        if strict {
-            let orders = if profile.kind == Kind::Rankings {
-                &profile.rows
-            } else {
-                &ranks
-            };
+        if let Some(orders) = own.or(strict.then_some(&ranks[..])) {
             (out.decisions[1], out.rounds) = runoff(orders, n);
         } else {
             out.decisions[1] = Decision::missing("equal scores prevent a strict ranking");

@@ -35,6 +35,9 @@ cargo run --release -- count reference/ann.json --cutoff 4
 cargo run --release -- exact --voters 9 --examples 2
 cargo run --release -- simulate --model rankings --candidates 5 --voters 31
 
+# Voters on a left–right line. Does RCV-IRV miss the Condorcet winner in a crowded field?
+cargo run --release -- simulate --model spatial --candidates 10 --voters 101 --event condorcet-miss --method rcv-irv
+
 # STAR versus instant runoff. Strict stars give an unambiguous order.
 cargo run --release -- simulate --method star --against rcv-irv --candidates 4
 
@@ -62,12 +65,15 @@ The command-line program and library share [the same counting functions](src/lib
 | approvals | `[1,0,1]` | Approve A and C. |
 | choices | `[2]` | Choose C alone. |
 
+A scores profile may also hold `rankings`: one strict ranking per row, best ID first, such as `[2,0,1]` beside `[4,0,5]`. A ranking may order equal stars but never contradict them. STAR and Approval then read the stars. RCV-IRV, Ranked Robin, Plurality and the Condorcet and majority checks read the rankings. The `spatial` model fills in both.
+
 ## Read the evidence
 
 | Report | Question |
 | --- | --- |
 | [Start here](LEARN.md) | What can a simulation teach, and what can’t it? |
-| [Run a simulation](SIMULATE.md) | Six experiments to try in the browser |
+| [Run a simulation](SIMULATE.md) | Seven experiments to try in the browser |
+| [Voters on a line](SPATIAL.md) | Which methods miss the Condorcet winner as the field grows? |
 | [Ranked comparison](RANKED.md) | How do tiebreaks affect the disagreement rate? |
 | [Scores and ranks](SCORES.md) | Can identical orders yield different STAR results? |
 | [Criteria](CRITERIA.md) and [examples](EXAMPLES.md) | Which cases demonstrate a failure? Which act as controls? |
@@ -80,6 +86,6 @@ The command-line program and library share [the same counting functions](src/lib
 
 ## Scope
 
-The default is to stop on unresolved ties. Numerical tiebreaks are recorded. `--no-tiebreaks` filters decided event counts. A tied score row prevents a strict RCV-IRV comparison. Independent whole-star draws in `stars` permit ties. The `strict-stars` model samples without replacement within each ballot and allows up to six names. Uniform complete `rankings` support up to 26. Exact enumeration and the two monotonicity searches cover three complete ranks. Generated simulation runs use one fixed field size at a time. The browser simulator accepts smaller plans than the command line. Version 1 derives each stream from the seed plus the trial number. For independent batches of the same size, separate seeds by at least the trial count to avoid overlapping streams. Preference profiles are synthetic. No personal voter data or operational use.
+The default is to stop on unresolved ties. Numerical tiebreaks are recorded. `--no-tiebreaks` filters decided event counts. A tied score row prevents a strict RCV-IRV comparison. Independent whole-star draws in `stars` permit ties. The `strict-stars` model samples without replacement within each ballot and allows up to six names. Uniform complete `rankings` support up to 26. The `spatial` model places voters and candidates on a line and gives each voter 0–5 stars and a strict ranking by distance, for up to 26 names. [Voters on a line](SPATIAL.md) states its exact rules. Exact enumeration and the two monotonicity searches cover three complete ranks. Generated simulation runs use one fixed field size at a time. The browser simulator accepts smaller plans than the command line. Version 1 derives each stream from the seed plus the trial number. For independent batches of the same size, separate seeds by at least the trial count to avoid overlapping streams. Preference profiles are synthetic. No personal voter data or operational use.
 
 This prototype is available from GitHub. Release defaults, crate licensing and the remaining [specification](FSD.md) are open for review. The separate [STAR Voting Library simulation requirements](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/06_Other/simulations/SIMULATOR_REQUIREMENTS.md) informed the design.

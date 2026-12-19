@@ -22,9 +22,9 @@
 <nav class="major" aria-label="Main"><a href="learn.html">Start here</a><a href="simulate.html">Simulate</a>
 <a href="pilot.html">Compare</a><a href="fsd.html">Requirements</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></nav>
 <button class="search" hidden id="search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg>Search <kbd>/</kbd></button>
-<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Start</h2><a href="learn.html" aria-current="page">Start here</a><a href="simulate.html">Run a simulation</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
+<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Start</h2><a href="learn.html" aria-current="page">Start here</a><a href="simulate.html">Run a simulation</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="spatial.html">Voters on a line</a><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
 </div></header>
-<main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Start</h2><a href="learn.html" aria-current="page">Start here</a><a href="simulate.html">Run a simulation</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
+<main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Start</h2><a href="learn.html" aria-current="page">Start here</a><a href="simulate.html">Run a simulation</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="spatial.html">Voters on a line</a><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
         <div class="meta"><span class="kicker">Start &nbsp; / &nbsp; Election Search</span>
         <button type="button" data-print hidden>Print page</button></div><h1 id="start-here-what-can-a-simulation-teach">Start here: what can a simulation teach?</h1>
 <p><strong>No installation and no maths background needed.</strong> This page explains what Election Search is for, the science behind its numbers and the questions worth asking next. You can <a href="simulate.html">run a simulation in your browser</a> while you read.</p>
@@ -118,6 +118,7 @@
 <h3 id="a-model-is-an-assumption">A model is an assumption</h3>
 <p>Our standard voters are deliberately simple. Picture six cards marked 0 to 5 stars. Each voter shuffles the cards and deals one to each candidate. Every voter does this independently, and every way of dealing is equally likely. Researchers call the ranking version of this model <strong><a href="https://en.wikipedia.org/wiki/Impartial_culture">impartial culture</a></strong>.</p>
 <p>Real voters are not like that. They belong to parties, share views and cluster around popular candidates. Studies that fit models to real ballots usually find surprising outcomes such as voting cycles much rarer than impartial culture predicts. So read our rates as a <strong>stress test</strong> of the rules, not as a forecast for any city or country. <a href="https://masiarek.github.io/star-voting-library/07_Concepts/topics/election_simulation_models.html">Compare other voter models</a>.</p>
+<p>Election Search also has a <strong>spatial model</strong> for comparison. Voters and candidates stand on a left–right line, and each voter prefers nearer candidates. <a href="spatial.html">Voters on a line</a> uses it to answer the lead research question below.</p>
 <h3 id="one-example-is-not-a-frequency">One example is not a frequency</h3>
 <p>Finding one election where the star leader loses proves that it <strong>can</strong> happen. It says nothing about how <strong>often</strong>. A frequency needs three things: a model to draw voters from, many independent draws, and a clear count of which elections qualify.</p>
 <h3 id="watch-the-denominator">Watch the denominator</h3>
@@ -337,7 +338,7 @@
 <tr>
 <td>Accuracy</td>
 <td>How often does each method elect the <a href="https://en.wikipedia.org/wiki/Condorcet_winner_criterion">Condorcet winner</a>, the candidate who beats every rival one-on-one?</td>
-<td>Measured: <code>--event condorcet-miss</code></td>
+<td>Measured: <code>--event condorcet-miss</code>, also for <a href="spatial.html">voters on a line</a></td>
 </tr>
 <tr>
 <td>Honesty</td>
@@ -361,9 +362,10 @@
 </tr>
 </tbody>
 </table></div>
-<p>With 17 voters, three candidates and 10,000 uniform elections, the methods missed an existing Condorcet winner this often: STAR <strong>0.91%</strong>, RCV-IRV <strong>2.75%</strong>, Ranked Robin <strong>0%</strong> (it always elects one by design), Plurality <strong>12.95%</strong> and Approval <strong>22.50%</strong>. Approval’s rate depends heavily on the 3-star cutoff and on uniform voters. The denominators differ because each method leaves out its own unresolved ties.</p>
+<p>With 17 voters, three candidates and 10,000 uniform elections, the methods missed an existing Condorcet winner this often: STAR <strong>0.91%</strong>, RCV-IRV <strong>2.75%</strong>, Ranked Robin <strong>0%</strong> (it always elects one by design), Plurality <strong>12.95%</strong> and Approval <strong>22.50%</strong>. Approval’s rate depends heavily on the 3-star cutoff and on uniform voters. The denominators differ because each method leaves out its own unresolved ties. Voters on a line change the picture: with 101 voters and three candidates, RCV-IRV misses <strong>33.90%</strong> (33,463 of 98,703) and STAR <strong>4.02%</strong> (3,986 of 99,196). <a href="spatial.html#why-the-methods-miss">See why</a>.</p>
 <h2 id="research-questions-worth-asking">Research questions worth asking</h2>
-<p><strong>Lead question.</strong> <em>Under a one-dimensional spatial voter model rather than the uniform one, how often does each method fail to elect the Condorcet winner, and how does that failure rate grow as the field goes from 3 to 10 or more candidates?</em> In a <a href="https://en.wikipedia.org/wiki/Spatial_model_of_voting">spatial model</a> voters and candidates sit on a left–right line and voters prefer nearby candidates. The hypothesis is that RCV-IRV’s rate rises sharply through <a href="https://en.wikipedia.org/wiki/Center_squeeze">center squeeze</a>, where a broadly liked middle candidate is eliminated early, while STAR and Ranked Robin stay close to zero. Answering it needs a new voter model and million-election runs in Rust.</p>
+<p><strong>Lead question.</strong> <em>Under a one-dimensional spatial voter model rather than the uniform one, how often does each method fail to elect the Condorcet winner, and how does that failure rate grow as the field goes from 3 to 10 or more candidates?</em> In a <a href="https://en.wikipedia.org/wiki/Spatial_model_of_voting">spatial model</a> voters and candidates sit on a left–right line and voters prefer nearby candidates. The hypothesis is that RCV-IRV’s rate rises sharply through <a href="https://en.wikipedia.org/wiki/Center_squeeze">center squeeze</a>, where a broadly liked middle candidate is eliminated early, while STAR and Ranked Robin stay close to zero.</p>
+<p><strong>Answered in <a href="spatial.html">Voters on a line</a>.</strong> With 101 voters and 100,000 elections at each size, RCV-IRV’s rate rises from 33.90% with three candidates to 69.40% with ten. Ranked Robin never misses. STAR does not stay near zero: it misses 4.02% with three candidates and 32.30% with ten. Most of STAR’s misses are lost runoffs, and in those runoffs about 60% of ballots give both finalists equal stars. Every rate on that page shows its count, interval and exclusions.</p>
 <p>Other questions, STAR first:</p>
 <ol>
 <li><strong>When does STAR’s runoff overturn the star leader, and who is better off?</strong> Under uniform voters it happens in about 17.6% of three-candidate elections. Does the rate fall under realistic voters? When it happens, how much average satisfaction is gained or lost? This needs voter satisfaction modeled separately from the ballots, as in the <a href="vse.html">VSE comparison</a>.</li>
@@ -389,7 +391,7 @@
 </tr>
 <tr>
 <td>Size</td>
-<td>3–6 candidates, up to 1,001 voters and 10,000 elections</td>
+<td>3–10 candidates (6 with distinct scores), up to 1,001 voters and 10,000 elections</td>
 <td>Up to 26 candidates (6 with distinct scores), 100,000 voters and 10,000,000 elections</td>
 </tr>
 <tr>
@@ -461,6 +463,18 @@
 <tr>
 <td>Condorcet cycle</td>
 <td>A beats B, B beats C and C beats A.</td>
+</tr>
+<tr>
+<td>Spatial model</td>
+<td>Voters and candidates stand on a line, and voters prefer nearer candidates.</td>
+</tr>
+<tr>
+<td>Median voter</td>
+<td>The voter with as many voters to their left as to their right.</td>
+</tr>
+<tr>
+<td>Center squeeze</td>
+<td>A broadly liked middle candidate is eliminated early for lack of first choices.</td>
 </tr>
 <tr>
 <td>Spoiler</td>

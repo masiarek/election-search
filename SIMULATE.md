@@ -6,7 +6,7 @@ The simulator runs on the [project website](https://masiarek.github.io/election-
 
 <!-- simulator -->
 
-## Six experiments to try
+## Seven experiments to try
 
 Each link sets up the simulator and runs it. Predict the answer before you look.
 
@@ -35,6 +35,10 @@ Each link sets up the simulator and runs it. Predict the answer before you look.
 [Set up experiment 6](SIMULATE.md?event=removal&a=0&model=strict-stars&candidates=4&voters=17&trials=1000&seed=42#simulator). Remove one losing candidate and recount. Does the STAR winner change? It does in 15.3% of eligible elections, against 18.6% for RCV-IRV and 21.9% for Plurality. Approval never changes, because removing a candidate leaves everyone else’s approvals as they were.
 
 Then [try ties](SIMULATE.md?event=tie&a=0&model=stars&candidates=3&voters=17&trials=10000&seed=42#simulator) with **0–5 stars, equal scores allowed**. STAR needs a tiebreak in 18.5% of elections with 17 voters. Change **Voters** to 18. Is an even number worse? Here it barely matters: 17.9%, with overlapping intervals. One reason is that a ballot with equal scores for both finalists gives no runoff preference, so even 17 voters can split evenly.
+
+### 7. Voters on a line
+
+[Set up experiment 7](SIMULATE.md?event=condorcet-miss&a=1&model=spatial&candidates=3&voters=101&trials=1000&seed=42#simulator). Now voters and candidates stand on a left–right line, and each voter prefers nearer candidates. With an odd number of voters a Condorcet winner always exists. RCV-IRV misses it in **371 of 989** elections (37.5%). Change **Candidates** to 10. The rate rises to 66.5%, but only 170 elections are eligible: in 830 a tie for last place stopped the count. Switch **Method** to STAR (3.0% with three candidates, 31.1% with ten) and to Ranked Robin, which never misses. Open an example to see each voter’s stars beside their ranking. [Read the full study](SPATIAL.md).
 
 ## Scale it up in Rust
 

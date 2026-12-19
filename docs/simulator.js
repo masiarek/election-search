@@ -47,7 +47,10 @@ function sync() {
   if (input.a.value === input.b.value) input.b.value = [...input.b.options].find(o => !o.disabled && o.value !== input.a.value).value;
   el("sim-a-label").hidden = ["reversal", "upward", "downward"].includes(event);
   el("sim-b-label").hidden = event !== "different";
-  for (const o of input.candidates.options) o.disabled = event === "upward" || event === "downward" ? o.value !== "3" : false;
+  // Six distinct scores fit at most six candidates.
+  const most = event === "upward" || event === "downward" ? 3 : input.model.value === "strict-stars" ? 6 : 10;
+  for (const o of input.candidates.options) o.disabled = Number(o.value) > most;
+  if (Number(input.candidates.value) > most) input.candidates.value = String(most);
 }
 
 function readPlan() {
@@ -62,10 +65,11 @@ function readPlan() {
   };
 }
 
-/** The exact RCV-IRV / Ranked Robin rate, when this plan matches the exact model. */
+/** The exact RCV-IRV / Ranked Robin rate, when this plan matches the exact model (uniform rankings). */
 function exactRate(plan) {
   const pair = [...plan.pair].sort().join();
-  if (plan.event !== "different" || pair !== "1,2" || plan.candidates !== 3 || plan.model === "stars" || plan.voters > 24) return null;
+  const uniform = plan.model === "rankings" || plan.model === "strict-stars";
+  if (plan.event !== "different" || pair !== "1,2" || plan.candidates !== 3 || !uniform || plan.voters > 24) return null;
   if (!exactCache.has(plan.voters)) exactCache.set(plan.voters, call({ op: "exact", voters: plan.voters }));
   const t = exactCache.get(plan.voters);
   return plan.no_tiebreaks ? t.different_plain / t.both_plain : t.different / t.both_decided;
@@ -118,13 +122,19 @@ function showHistory() {
 function election(plan, trial) {
   const { profile: p, result: r } = call({ op: "election", plan, trial });
   const n = p.candidates, names = [...Array(n).keys()].map(letter);
+  // Spatial voters also carry their own ranking, which orders any equal stars.
+  const order = i => p.rankings ? p.rankings[i] : null;
   const groups = new Map();
-  for (const row of p.rows) groups.set(JSON.stringify(row), (groups.get(JSON.stringify(row)) || 0) + 1);
-  const ballots = [...groups].sort((a, b) => b[1] - a[1]).map(([row, k]) => {
-    const v = JSON.parse(row);
-    return `<tr><td>${k}</td>` + (p.kind === "rankings" ? `<td>${v.map(letter).join(" > ")}</td>` : v.map(s => `<td>${s}</td>`).join("")) + "</tr>";
+  p.rows.forEach((row, i) => {
+    const key = JSON.stringify([row, order(i)]);
+    groups.set(key, (groups.get(key) || 0) + 1);
+  });
+  const ballots = [...groups].sort((a, b) => b[1] - a[1]).map(([key, k]) => {
+    const [v, o] = JSON.parse(key);
+    return `<tr><td>${k}</td>` + (p.kind === "rankings" ? `<td>${v.map(letter).join(" > ")}</td>` : v.map(s => `<td>${s}</td>`).join("")) +
+      (o ? `<td>${o.map(letter).join(" > ")}</td>` : "") + "</tr>";
   }).join("");
-  const head = p.kind === "rankings" ? "<th>Ranking</th>" : names.map(c => `<th>${c}</th>`).join("");
+  const head = p.kind === "rankings" ? "<th>Ranking</th>" : names.map(c => `<th>${c}</th>`).join("") + (p.rankings ? "<th>Ranking</th>" : "");
   const list = (values, f = x => x) => values.map((v, i) => v === null ? null : letter(i) + " " + f(v)).filter(Boolean).join(", ");
   const how = [
     r.stars.length ? `Stars ${list(r.stars)}.` + (r.finalists ? ` Finalists ${letter(r.finalists[0])} and ${letter(r.finalists[1])}.` +

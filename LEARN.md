@@ -48,6 +48,8 @@ Our standard voters are deliberately simple. Picture six cards marked 0 to 5 sta
 
 Real voters are not like that. They belong to parties, share views and cluster around popular candidates. Studies that fit models to real ballots usually find surprising outcomes such as voting cycles much rarer than impartial culture predicts. So read our rates as a **stress test** of the rules, not as a forecast for any city or country. [Compare other voter models](https://masiarek.github.io/star-voting-library/07_Concepts/topics/election_simulation_models.html).
 
+Election Search also has a **spatial model** for comparison. Voters and candidates stand on a left–right line, and each voter prefers nearer candidates. [Voters on a line](SPATIAL.md) uses it to answer the lead research question below.
+
 ### One example is not a frequency
 
 Finding one election where the star leader loses proves that it **can** happen. It says nothing about how **often**. A frequency needs three things: a model to draw voters from, many independent draws, and a clear count of which elections qualify.
@@ -137,17 +139,19 @@ The [Equal Vote Coalition](https://www.starvoting.org/), which promotes STAR, ju
 
 | Goal | A question a simulation can answer | Status here |
 | --- | --- | --- |
-| Accuracy | How often does each method elect the [Condorcet winner](https://en.wikipedia.org/wiki/Condorcet_winner_criterion), the candidate who beats every rival one-on-one? | Measured: `--event condorcet-miss` |
+| Accuracy | How often does each method elect the [Condorcet winner](https://en.wikipedia.org/wiki/Condorcet_winner_criterion), the candidate who beats every rival one-on-one? | Measured: `--event condorcet-miss`, also for [voters on a line](SPATIAL.md) |
 | Honesty | How often can one voter gain by exaggerating, and how often does it backfire? | First experiment in [Strategy](STRATEGY.md) |
 | Spoilers | How often does removing a losing candidate change the winner? | Measured: `--event removal` |
 | Equality, in part | Does ranking a candidate higher ever make them lose? | Measured for RCV-IRV: [Monotonicity](MONOTONICITY.md) |
 | Expressiveness and simplicity | How do real voters use the ballot? Is the count easy to audit? | Needs real voters and election offices, not simulation |
 
-With 17 voters, three candidates and 10,000 uniform elections, the methods missed an existing Condorcet winner this often: STAR **0.91%**, RCV-IRV **2.75%**, Ranked Robin **0%** (it always elects one by design), Plurality **12.95%** and Approval **22.50%**. Approval’s rate depends heavily on the 3-star cutoff and on uniform voters. The denominators differ because each method leaves out its own unresolved ties.
+With 17 voters, three candidates and 10,000 uniform elections, the methods missed an existing Condorcet winner this often: STAR **0.91%**, RCV-IRV **2.75%**, Ranked Robin **0%** (it always elects one by design), Plurality **12.95%** and Approval **22.50%**. Approval’s rate depends heavily on the 3-star cutoff and on uniform voters. The denominators differ because each method leaves out its own unresolved ties. Voters on a line change the picture: with 101 voters and three candidates, RCV-IRV misses **33.90%** (33,463 of 98,703) and STAR **4.02%** (3,986 of 99,196). [See why](SPATIAL.md#why-the-methods-miss).
 
 ## Research questions worth asking
 
-**Lead question.** *Under a one-dimensional spatial voter model rather than the uniform one, how often does each method fail to elect the Condorcet winner, and how does that failure rate grow as the field goes from 3 to 10 or more candidates?* In a [spatial model](https://en.wikipedia.org/wiki/Spatial_model_of_voting) voters and candidates sit on a left–right line and voters prefer nearby candidates. The hypothesis is that RCV-IRV’s rate rises sharply through [center squeeze](https://en.wikipedia.org/wiki/Center_squeeze), where a broadly liked middle candidate is eliminated early, while STAR and Ranked Robin stay close to zero. Answering it needs a new voter model and million-election runs in Rust.
+**Lead question.** *Under a one-dimensional spatial voter model rather than the uniform one, how often does each method fail to elect the Condorcet winner, and how does that failure rate grow as the field goes from 3 to 10 or more candidates?* In a [spatial model](https://en.wikipedia.org/wiki/Spatial_model_of_voting) voters and candidates sit on a left–right line and voters prefer nearby candidates. The hypothesis is that RCV-IRV’s rate rises sharply through [center squeeze](https://en.wikipedia.org/wiki/Center_squeeze), where a broadly liked middle candidate is eliminated early, while STAR and Ranked Robin stay close to zero.
+
+**Answered in [Voters on a line](SPATIAL.md).** With 101 voters and 100,000 elections at each size, RCV-IRV’s rate rises from 33.90% with three candidates to 69.40% with ten. Ranked Robin never misses. STAR does not stay near zero: it misses 4.02% with three candidates and 32.30% with ten. Most of STAR’s misses are lost runoffs, and in those runoffs about 60% of ballots give both finalists equal stars. Every rate on that page shows its count, interval and exclusions.
 
 Other questions, STAR first:
 
@@ -162,7 +166,7 @@ Other questions, STAR first:
 | | [In your browser](SIMULATE.md) | [With the Rust library](README.md) |
 | --- | --- | --- |
 | Setup | None | Install Rust, then `cargo run` |
-| Size | 3–6 candidates, up to 1,001 voters and 10,000 elections | Up to 26 candidates (6 with distinct scores), 100,000 voters and 10,000,000 elections |
+| Size | 3–10 candidates (6 with distinct scores), up to 1,001 voters and 10,000 elections | Up to 26 candidates (6 with distinct scores), 100,000 voters and 10,000,000 elections |
 | Exact answers | Reference line for RCV-IRV vs. Ranked Robin | Full `exact` report with printed examples |
 | Saving | A shareable link | A JSON report you can `replay` and check |
 
@@ -184,6 +188,9 @@ Both use **the same Rust code**. The website runs it compiled to [WebAssembly](h
 | Runoff reversal | STAR elects a finalist other than the star leader. |
 | Condorcet winner | A candidate who beats every rival one-on-one. Sometimes there is none. |
 | Condorcet cycle | A beats B, B beats C and C beats A. |
+| Spatial model | Voters and candidates stand on a line, and voters prefer nearer candidates. |
+| Median voter | The voter with as many voters to their left as to their right. |
+| Center squeeze | A broadly liked middle candidate is eliminated early for lack of first choices. |
 | Spoiler | A losing candidate whose presence changes who wins. |
 | Monotonicity | Ranking or scoring a candidate higher should never make them lose. |
 | Tiebreak | A rule’s own steps for settling a tie, such as STAR comparing five-star ratings. |

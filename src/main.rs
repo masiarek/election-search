@@ -94,24 +94,30 @@ fn name(i: usize) -> char {
 }
 fn show(p: &Profile, c: &Count) {
     let mut groups = BTreeMap::new();
-    for r in &p.rows {
-        *groups.entry(r).or_insert(0) += 1;
+    for (i, r) in p.rows.iter().enumerate() {
+        let order = p.rankings.as_ref().map(|o| &o[i]);
+        *groups.entry((r, order)).or_insert(0) += 1;
     }
+    let ranking = |row: &[usize]| {
+        row.iter()
+            .map(|&i| name(i).to_string())
+            .collect::<Vec<_>>()
+            .join(" > ")
+    };
     println!(
         "  {:?}   {}",
         p.kind,
         (0..p.candidates).map(name).collect::<String>()
     );
-    for (row, n) in groups {
+    for ((row, order), n) in groups {
         let value = match p.kind {
-            Kind::Rankings | Kind::Choices => row
-                .iter()
-                .map(|&i| name(i).to_string())
-                .collect::<Vec<_>>()
-                .join(" > "),
+            Kind::Rankings | Kind::Choices => ranking(row),
             _ => format!("{row:?}"),
         };
-        println!("  {n:>5} × {value}");
+        match order {
+            Some(o) => println!("  {n:>5} × {value}   {}", ranking(o)),
+            None => println!("  {n:>5} × {value}"),
+        }
     }
     for (method, r) in METHODS.iter().zip(&c.decisions) {
         if r.available() {

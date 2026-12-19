@@ -104,6 +104,7 @@ pub fn enumerate(voters: usize, examples: usize) -> Result<Totals, String> {
                 .zip(groups)
                 .flat_map(|(order, &n)| std::iter::repeat_n(order.to_vec(), n))
                 .collect(),
+            rankings: None,
         };
         let c = count(&p, 3).expect("valid generated strict profile");
         let Some(w) = c.decisions[1].winner else {

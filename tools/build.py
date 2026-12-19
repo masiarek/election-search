@@ -17,7 +17,7 @@ GROUPS = {
     "Explore": {"PILOT": "Compare five methods", "EXAMPLES": "Worked examples",
                 "RANKED": "Two ranked methods", "SCORES": "Stars and rankings",
                 "MONOTONICITY": "Monotonicity", "CRITERIA": "Voting criteria"},
-    "Research": {"STRATEGY": "Does strategy work?", "VSE": "Checking VSE Sim", "RESEARCH": "Study ideas",
+    "Research": {"SPATIAL": "Voters on a line", "STRATEGY": "Does strategy work?", "VSE": "Checking VSE Sim", "RESEARCH": "Study ideas",
                  "STUDIES": "Frequency and ties"},
     "Project": {"README": "Run the Rust library", "FSD": "Functional specification",
                 "DECISIONS": "Open decisions", "CASES": "Reference cases",

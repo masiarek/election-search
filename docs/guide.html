@@ -22,9 +22,9 @@
 <nav class="major" aria-label="Main"><a href="learn.html">Start here</a><a href="simulate.html">Simulate</a>
 <a href="pilot.html">Compare</a><a href="fsd.html">Requirements</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></nav>
 <button class="search" hidden id="search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg>Search <kbd>/</kbd></button>
-<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html" aria-current="page">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
+<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="spatial.html">Voters on a line</a><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html" aria-current="page">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
 </div></header>
-<main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html" aria-current="page">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
+<main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="spatial.html">Voters on a line</a><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html" aria-current="page">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
         <div class="meta"><span class="kicker">Project &nbsp; / &nbsp; Election Search</span>
         <button type="button" data-print hidden>Print page</button></div><h1 id="election-search">Election Search</h1>
 <p><strong>Rust research prototype · 19 December 2026</strong>
@@ -71,6 +71,9 @@ cargo run --release -- count reference/ann.json --cutoff 4
 # Exhaust a small domain or sample more candidates.
 cargo run --release -- exact --voters 9 --examples 2
 cargo run --release -- simulate --model rankings --candidates 5 --voters 31
+
+# Voters on a left–right line. Does RCV-IRV miss the Condorcet winner in a crowded field?
+cargo run --release -- simulate --model spatial --candidates 10 --voters 101 --event condorcet-miss --method rcv-irv
 
 # STAR versus instant runoff. Strict stars give an unambiguous order.
 cargo run --release -- simulate --method star --against rcv-irv --candidates 4
@@ -121,6 +124,7 @@ cargo run --release -- replay study.json
 </tr>
 </tbody>
 </table></div>
+<p>A scores profile may also hold <code>rankings</code>: one strict ranking per row, best ID first, such as <code>[2,0,1]</code> beside <code>[4,0,5]</code>. A ranking may order equal stars but never contradict them. STAR and Approval then read the stars. RCV-IRV, Ranked Robin, Plurality and the Condorcet and majority checks read the rankings. The <code>spatial</code> model fills in both.</p>
 <h2 id="read-the-evidence">Read the evidence</h2>
 <div class="scroll" tabindex="0"><table>
 <thead>
@@ -136,7 +140,11 @@ cargo run --release -- replay study.json
 </tr>
 <tr>
 <td><a href="simulate.html">Run a simulation</a></td>
-<td>Six experiments to try in the browser</td>
+<td>Seven experiments to try in the browser</td>
+</tr>
+<tr>
+<td><a href="spatial.html">Voters on a line</a></td>
+<td>Which methods miss the Condorcet winner as the field grows?</td>
 </tr>
 <tr>
 <td><a href="ranked.html">Ranked comparison</a></td>
@@ -177,7 +185,7 @@ cargo run --release -- replay study.json
 </tbody>
 </table></div>
 <h2 id="scope">Scope</h2>
-<p>The default is to stop on unresolved ties. Numerical tiebreaks are recorded. <code>--no-tiebreaks</code> filters decided event counts. A tied score row prevents a strict RCV-IRV comparison. Independent whole-star draws in <code>stars</code> permit ties. The <code>strict-stars</code> model samples without replacement within each ballot and allows up to six names. Uniform complete <code>rankings</code> support up to 26. Exact enumeration and the two monotonicity searches cover three complete ranks. Generated simulation runs use one fixed field size at a time. The browser simulator accepts smaller plans than the command line. Version 1 derives each stream from the seed plus the trial number. For independent batches of the same size, separate seeds by at least the trial count to avoid overlapping streams. Preference profiles are synthetic. No personal voter data or operational use.</p>
+<p>The default is to stop on unresolved ties. Numerical tiebreaks are recorded. <code>--no-tiebreaks</code> filters decided event counts. A tied score row prevents a strict RCV-IRV comparison. Independent whole-star draws in <code>stars</code> permit ties. The <code>strict-stars</code> model samples without replacement within each ballot and allows up to six names. Uniform complete <code>rankings</code> support up to 26. The <code>spatial</code> model places voters and candidates on a line and gives each voter 0–5 stars and a strict ranking by distance, for up to 26 names. <a href="spatial.html">Voters on a line</a> states its exact rules. Exact enumeration and the two monotonicity searches cover three complete ranks. Generated simulation runs use one fixed field size at a time. The browser simulator accepts smaller plans than the command line. Version 1 derives each stream from the seed plus the trial number. For independent batches of the same size, separate seeds by at least the trial count to avoid overlapping streams. Preference profiles are synthetic. No personal voter data or operational use.</p>
 <p>This prototype is available from GitHub. Release defaults, crate licensing and the remaining <a href="fsd.html">specification</a> are open for review. The separate <a href="https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/06_Other/simulations/SIMULATOR_REQUIREMENTS.md">STAR Voting Library simulation requirements</a> informed the design.</p>
         <p class="end"><a href="https://github.com/masiarek/election-search/blob/main/README.md">Read source on GitHub ↗</a></p></article></div></main>
 <footer><div class="frame"><span>Election Search · Synthetic research examples</span><a href="learn.html">Start here</a><a href="guide.html">Rust guide</a><a href="decisions.html">Decisions</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></footer>
