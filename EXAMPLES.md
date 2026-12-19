@@ -1,0 +1,93 @@
+# Questions the library should answer
+
+These worked examples describe what a useful result would look like. All use invented ballots. A good result includes enough information to reproduce the count, including ties and the rules applied.
+
+## Same rankings
+
+**Can the same rankings elect different winners?** Yes. The nine voters in [BV2192](CASES.md#c01) score three candidates. Reading each row from highest to lowest gives a strict ranking with no tied or missing choices. Both ranked methods receive exactly those rankings.
+
+| Voters | Ranking | Avi | Brook | Cole |
+| ---: | --- | ---: | ---: | ---: |
+| 4 | Avi > Brook > Cole | 5 | 3 | 0 |
+| 3 | Cole > Brook > Avi | 0 | 3 | 5 |
+| 1 | Brook > Avi > Cole | 3 | 5 | 0 |
+| 1 | Brook > Cole > Avi | 0 | 5 | 3 |
+
+**[RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html)** counts first choices. Avi starts with four, Cole three and Brook two. Brook drops out. One ballot moves to Avi and one to Cole. **Avi wins 5–4.**
+
+**Ranked Robin** compares candidates two at a time. Brook beats Avi 5–4 and Cole 6–3. Avi beats Cole 5–4. **Brook wins both matchups** and is the Condorcet winner, the candidate who beats every opponent. Neither count needs a tiebreak.
+
+The proposed search should find an example like this with filters for three candidates, at most nine voters, different winners and no tiebreaks. This example makes no claim to be the smallest possible.
+
+## How a ballot assumption changes the answer
+
+Keep the same nine sets of scores. STAR Voting means **Score Then Automatic Runoff**. The two highest star totals advance, and a ballot backs whichever finalist it scored higher.
+
+| Rule | Avi | Brook | Cole | Result |
+| --- | ---: | ---: | ---: | --- |
+| STAR total stars | 23 | 31 | 18 | Brook defeats Avi 5–4 |
+| Approve at 3 stars or above | 5 | 9 | 4 | Brook wins |
+| Approve at 4 stars or above | 4 | 2 | 3 | Avi wins |
+
+Both Approval counts are hypothetical. Seven voters gave Brook three stars. Moving the cutoff changes all seven approvals. The project must show that assumption with the result. Direct Approval ballots contain independent yes or no marks.
+
+Rankings alone leave the scores open. The [Blair examples](CASES.md#c04) hold every ranking fixed while changing second-place scores. The STAR winner changes. See [Preference vs. Support](https://masiarek.github.io/star-voting-library/07_Concepts/scores_and_ranks/preference_vs_support.html).
+
+## Runoff reversal
+
+**Can the leader in stars lose the automatic runoff?** In [C02](CASES.md#c02), each voter gives each candidate 0 to 5 stars.
+
+| Voter | Almond | Brownie | Cocoa | Prefers in runoff |
+| --- | ---: | ---: | ---: | --- |
+| 1 | 5 | 1 | 2 | Almond |
+| 2 | 4 | 5 | 0 | Brownie |
+| 3 | 4 | 5 | 0 | Brownie |
+| **Total** | **13** | **11** | **2** | **Brownie 2–1** |
+
+Almond’s four-star advantage on the first ballot outweighs the two single-star differences in the score totals. In the runoff, each of those two ballots backs Brownie. The event requires a **unique** score leader and a different winner in a decisive runoff. A tied score lead is a separate event.
+
+## Which tiebreak mattered?
+
+**Can the same candidate win through different steps?** Both [C07](CASES.md#c07) and [C08](CASES.md#c08) elect Alice. Both end in a 1–0 runoff with one voter scoring the finalists equally. The difference comes earlier.
+
+| Step for the second finalist | C07 | C08 |
+| --- | --- | --- |
+| Ben and Cara tie in total stars | 6–6 | 4–4 |
+| Voters preferring each | 1–1 | 1–1 |
+| Ballots awarding five stars | Ben 1, Cara 0 | Ben 0, Cara 0 |
+| What settles the slot? | Five-star count | Published lot order |
+
+The five-star comparison was **reached twice** and **decisive once**. A lot order is a priority list used when the other checks cannot separate candidates. C08 uses a recorded order. The pair was chosen to teach a rule, so one out of two here cannot estimate how common lots are.
+
+## A STAR result worth investigating
+
+[Five voters in C03](CASES.md#c03) produce three winners under three definitions.
+
+| Voters | Ann | Bob | Carl |
+| ---: | ---: | ---: | ---: |
+| 3 | 5 | 4 | 3 |
+| 2 | 0 | 3 | 5 |
+| **Stars** | **15** | **18** | **19** |
+
+Ann is the unique favorite of three voters and beats each rival 3–2. Carl leads in stars. STAR sends Carl and Bob to the runoff. The same three Ann supporters give Bob 4 and Carl 3, so **Bob wins 3–2**. This is a counterexample to always electing a strict first-choice majority winner and to always electing a Condorcet winner.
+
+**Try removing a losing candidate.** Remove Carl and keep every remaining score unchanged. Ann now beats Bob 3–2. Remove Ann instead, starting again from the original, and Bob still beats Carl 3–2. This gives a positive and a negative test for the precise question “Can deleting one loser change the winner on fixed scores?” It makes no prediction about how people would rescore a changed field.
+
+A single election can exhibit several properties. A report must retain all applicable labels while counting the election only once per statistic. A criterion failure can be a correct application of the rule. A wrong total is a software defect.
+
+## More support, worse result
+
+A change across two elections needs **two sets of ballots and the exact change**. [C14 and C15](CASES.md#c14) give an RCV-IRV example. Here the single omitted name on each source ranking is placed last to make the change explicit. No ballot needs that last choice in these counts.
+
+| Voters | Original | After raising X |
+| ---: | --- | --- |
+| 12 | X > Y > Z | X > Y > Z |
+| 8 | Y > Z > X | Y > Z > X |
+| 4 | Y > Z > X | X > Y > Z |
+| 10 | Z > X > Y | Z > X > Y |
+
+Originally Z goes out with 10 and X beats Y 22–12. After four voters raise X, Y goes out with 8 and Z beats X 18–16. The order of Y and Z stays fixed on every ballot. This is a failure of **monotonicity**, the principle that raising a winner alone should preserve the win.
+
+The score version of that test would allow only the winner’s score to increase. Reassigning stars to the entire ranking would change several candidates at once. A surprising STAR result needs a fresh count and a check of the allowed change before it can be called a counterexample.
+
+[See the event definitions](FSD.md#events) · [Check a complete four-outcome study](STUDIES.md#four-outcomes)

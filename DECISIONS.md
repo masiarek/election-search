@@ -1,0 +1,54 @@
+# Five decisions for a first release
+
+**Owner review requested.** These are recommendations for a first version. A research prototype is authorized. Release defaults and interpretations remain open. It is fine to start with one question and change the plan after seeing a worked count.
+
+<a id="d1"></a>
+
+## 1. Which result should come first?
+
+**Recommendation — a small example that someone can check by hand.** Start with “Find three candidates and at most nine voters where RCV-IRV and Ranked Robin disagree with no decision ties.” The [Avi and Brook case](EXAMPLES.md#same-rankings) sets a clear standard. Add known STAR reversals and ties to the same catalog.
+
+Show [a frequency table](PILOT.md) beside the cases. Start with three names and keep four and five names available separately. Sort examples by simplicity within each field size.
+
+<a id="d2"></a>
+
+## 2. What counts as the same election?
+
+**Recommendation — keep the source and every conversion visible.** For the two ranked methods, compare identical rankings. For STAR versus Approval, score once and show several approval cutoffs. Use direct approval marks when available.
+
+The alternative is to start with an underlying model of voter preferences and generate separate ballots per method. It enables behavioral research but adds assumptions about how voters use stars and what they approve. Rankings by themselves cannot tell us those answers.
+
+<a id="d3"></a>
+
+## 3. What should happen when a tie survives?
+
+**Recommendation — report the unresolved tie first.** Run each named method’s numerical rules. If a supplied lot order exists for a reference case, replay it explicitly in a separate result. Report how many decisions needed that order.
+
+Alternatives include taking a reproducible random draw or exploring every legal tie outcome. A draw permits a single-winner comparison with extra assumptions. Exploring all paths can reveal whether a tie matters but may be expensive. No jurisdiction’s tie rule is assumed.
+
+<a id="d4"></a>
+
+## 4. What kind of frequency would be useful?
+
+**Recommendation — report a simple baseline and a sensitivity check.** Compare 9 and 10 voters with two Approval thresholds. Run the same electorates through each method. Keep the [tiny worked model](STUDIES.md#four-outcomes) as an independent test.
+
+If the real question is how voters might behave in public elections, select a defensible model and evidence for it first. A simulation of independent random scores cannot establish a real-world rate.
+
+<a id="d5"></a>
+
+## 5. How will someone use a discovery?
+
+**Recommendation — a reusable Rust library, a command-line client and a portable result.** A discovery should be easy to share as a Markdown explanation plus a machine-readable replay file. A small approved example could become a Library test case after a separate review.
+
+A browser application would make exploration easier for a classroom. It also adds design and deployment work. The current website lets readers inspect the proposal, search the text, inspect a fixed comparison study and switch between known examples. Generating new elections in the browser would be a separate decision.
+
+## Release boundary
+
+- **A · Demonstrate.** Reproduce known answers, count the five methods on compatible inputs, inspect tie paths, search small ranked elections and save a replay. Verify the example independently.
+- **B · Measure.** Approve the generator, model, budgets and reporting conventions. Add seeded sampling, score searches and paired rate tables.
+- **C · Investigate.** Approve formal definitions for changes to ballots and candidate sets. Add reduction of examples and independent confirmation.
+- **Later.** Alternative voter models, [strategy and satisfaction studies](RESEARCH.md), multi-seat methods and a live graphical simulator require separate goals and tests.
+
+The owner can accept, amend or defer each decision. Record a date, reviewer, chosen option, reason and affected requirements before changing its status. Open engineering choices include supported integer limits, the random generator and its version, output schema, crate name, licensing and performance targets.
+
+[Read the functional specification](FSD.md) · [See the tests](TESTS.md) · [Suggest a change on GitHub](https://github.com/masiarek/election-search/issues)
