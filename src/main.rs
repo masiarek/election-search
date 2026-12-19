@@ -11,6 +11,7 @@ use std::{collections::BTreeMap, fs, path::PathBuf, process::ExitCode};
     about = "Find, count and compare synthetic elections. Use --json for full evidence."
 )]
 struct Cli {
+    /// Print the full result as JSON.
     #[arg(long, global = true)]
     json: bool,
     #[command(subcommand)]
@@ -21,44 +22,57 @@ struct Cli {
 enum Cmd {
     /// Measure a frequency and print a few simple examples.
     Simulate {
+        /// How the invented voters fill in their ballots.
         #[arg(long, value_enum, default_value = "strict-stars")]
         model: Model,
+        /// Candidates per election (2–26, at most 6 for strict-stars).
         #[arg(long, default_value_t = 3)]
         candidates: usize,
+        /// Voters per election (1–100000).
         #[arg(long, default_value_t = 17)]
         voters: usize,
+        /// Lowest star score that counts as an Approval vote (0–5).
         #[arg(long, default_value_t = 3)]
         cutoff: usize,
+        /// Number of independent elections to simulate.
         #[arg(long, default_value_t = 10000)]
         trials: usize,
         /// Inspect a single one-based trial instead of measuring a frequency.
         /// With --json, emit a Profile usable by the count command.
         #[arg(long)]
         trial: Option<usize>,
+        /// Starting number for the random voters. The same seed gives the same elections.
         #[arg(long, default_value_t = 42)]
         seed: u64,
         /// First method or the one to test. STAR, RCV-IRV, RR, Approval, Plurality.
         #[arg(long,default_value="rcv-irv",value_parser=method)]
         method: usize,
+        /// Second method for --event different.
         #[arg(long,default_value="rr",value_parser=method)]
         against: usize,
+        /// The question to measure.
         #[arg(long, value_enum, default_value = "different")]
         event: Event,
+        /// How many of the simplest matching elections to print.
         #[arg(long, default_value_t = 3)]
         examples: usize,
+        /// Leave out elections where a method used a tiebreak.
         #[arg(long)]
         no_tiebreaks: bool,
     },
     /// Enumerate every strict ranking profile for three candidates.
     Exact {
+        /// Voters per election (1–24).
         #[arg(long, default_value_t = 17)]
         voters: usize,
+        /// How many examples of each event to print.
         #[arg(long, default_value_t = 3)]
         examples: usize,
     },
     /// Count a Profile JSON file with zero-based candidate IDs.
     Count {
         path: PathBuf,
+        /// Lowest star score that counts as an Approval vote (0–5).
         #[arg(long, default_value_t = 3)]
         cutoff: usize,
     },

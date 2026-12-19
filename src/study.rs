@@ -6,20 +6,31 @@ use std::collections::{BTreeMap, BTreeSet};
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, clap::ValueEnum)]
 #[serde(rename_all = "kebab-case")]
 pub enum Model {
+    /// Uniform complete rankings, up to 26 candidates.
     Rankings,
+    /// Distinct 0–5 star scores on each ballot, up to 6 candidates.
     StrictStars,
+    /// Independent 0–5 star scores; equal scores allowed.
     Stars,
 }
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, clap::ValueEnum)]
 #[serde(rename_all = "kebab-case")]
 pub enum Event {
+    /// --method and --against elect different winners.
     Different,
+    /// STAR's runoff overturns the unique star leader.
     Reversal,
+    /// --method needs a tiebreak.
     Tie,
+    /// --method misses a first-choice majority.
     MajorityMiss,
+    /// --method misses the Condorcet winner.
     CondorcetMiss,
+    /// Removing one losing candidate changes the --method winner.
     Removal,
+    /// Ranking the RCV-IRV winner higher makes them lose (3 candidates, rankings).
     Upward,
+    /// Ranking an RCV-IRV loser lower makes them win (3 candidates, rankings).
     Downward,
 }
 
