@@ -1,0 +1,407 @@
+//! Reproducible synthetic comparisons. Each trial gets a separate deterministic stream.
+use super::{Count, Kind, METHODS, Profile, count, exact};
+use serde::{Deserialize, Serialize};
+use std::collections::{BTreeMap, BTreeSet};
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, clap::ValueEnum)]
+#[serde(rename_all = "kebab-case")]
+pub enum Model {
+    Rankings,
+    StrictStars,
+    Stars,
+}
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, clap::ValueEnum)]
+#[serde(rename_all = "kebab-case")]
+pub enum Event {
+    Different,
+    Reversal,
+    Tie,
+    MajorityMiss,
+    CondorcetMiss,
+    Removal,
+    Upward,
+    Downward,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Plan {
+    pub model: Model,
+    pub candidates: usize,
+    pub voters: usize,
+    pub cutoff: usize,
+    pub trials: usize,
+    pub seed: u64,
+    pub pair: [usize; 2],
+    pub event: Event,
+    pub examples: usize,
+    pub no_tiebreaks: bool,
+}
+impl Default for Plan {
+    fn default() -> Self {
+        Self {
+            model: Model::StrictStars,
+            candidates: 3,
+            voters: 17,
+            cutoff: 3,
+            trials: 10000,
+            seed: 42,
+            pair: [1, 2],
+            event: Event::Different,
+            examples: 3,
+            no_tiebreaks: false,
+        }
+    }
+}
+#[derive(Debug, Serialize, Default, Deserialize)]
+pub struct Rate {
+    pub hits: usize,
+    pub eligible: usize,
+    pub percent: Option<f64>,
+    pub wilson95: Option<[f64; 2]>,
+}
+impl Rate {
+    fn add(&mut self, yes: bool) {
+        self.eligible += 1;
+        self.hits += usize::from(yes);
+    }
+    fn summarize(&mut self) {
+        if self.eligible == 0 {
+            return;
+        }
+        let n = self.eligible as f64;
+        let p = self.hits as f64 / n;
+        let z = 1.959963984540054;
+        let center = (p + z * z / (2. * n)) / (1. + z * z / n);
+        let half = z * (p * (1. - p) / n + z * z / (4. * n * n)).sqrt() / (1. + z * z / n);
+        self.percent = Some(p * 100.);
+        self.wilson95 = Some([
+            100. * (center - half).max(0.),
+            100. * (center + half).min(1.),
+        ]);
+    }
+}
+#[derive(Debug, Serialize, Default, Deserialize)]
+pub struct Pair {
+    pub decided: Rate,
+    pub plain: Rate,
+    pub left_only: usize,
+    pub right_only: usize,
+    pub neither: usize,
+}
+#[derive(Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct Example {
+    pub trial: usize,
+    pub profile: Profile,
+    pub result: Count,
+    pub change: Option<Profile>,
+    pub removed: Option<usize>,
+}
+#[derive(Debug, Serialize, Deserialize)]
+pub struct Report {
+    pub generator: String,
+    pub plan: Plan,
+    pub methods: [String; 5],
+    pub selected: Rate,
+    pub reasons: BTreeMap<String, usize>,
+    pub comparisons: BTreeMap<String, Pair>,
+    pub tie_steps: BTreeMap<String, usize>,
+    pub examples: Vec<Example>,
+}
+
+// SplitMix64 with rejection sampling. Never use this for real tie decisions.
+struct Stream(u64);
+impl Stream {
+    fn next(&mut self) -> u64 {
+        self.0 = self.0.wrapping_add(0x9e3779b97f4a7c15);
+        let mut x = self.0;
+        x = (x ^ (x >> 30)).wrapping_mul(0xbf58476d1ce4e5b9);
+        x = (x ^ (x >> 27)).wrapping_mul(0x94d049bb133111eb);
+        x ^ (x >> 31)
+    }
+    fn below(&mut self, n: usize) -> usize {
+        let k = n as u64;
+        loop {
+            let x = self.next();
+            if x >= k.wrapping_neg() % k {
+                return (x % k) as usize;
+            }
+        }
+    }
+}
+fn generated(p: &Plan, id: usize) -> Profile {
+    let mut rng = Stream(Stream(p.seed.wrapping_add(id as u64)).next());
+    let n = p.candidates;
+    let rows = (0..p.voters)
+        .map(|_| {
+            if p.model == Model::Stars {
+                return (0..n).map(|_| rng.below(6)).collect();
+            }
+            let pool = if p.model == Model::Rankings { n } else { 6 };
+            let mut row: Vec<_> = (0..pool).collect();
+            for i in 0..n {
+                row.swap(i, i + rng.below(pool - i));
+            }
+            row.truncate(n);
+            row
+        })
+        .collect();
+    Profile {
+        candidates: n,
+        kind: if p.model == Model::Rankings {
+            Kind::Rankings
+        } else {
+            Kind::Scores
+        },
+        rows,
+    }
+}
+
+fn remove(profile: &Profile, id: usize) -> Profile {
+    let mut p = profile.clone();
+    p.candidates -= 1;
+    for r in &mut p.rows {
+        if p.kind == Kind::Rankings {
+            r.retain(|&c| c != id);
+            for c in r {
+                if *c > id {
+                    *c -= 1;
+                }
+            }
+        } else {
+            r.remove(id);
+        }
+    }
+    p
+}
+
+struct Match {
+    yes: bool,
+    change: Option<Profile>,
+    removed: Option<usize>,
+}
+fn evaluate(plan: &Plan, p: &Profile, c: &Count) -> Result<Match, &'static str> {
+    let [a, b] = plan.pair;
+    let d = &c.decisions[a];
+    let has_tie = !d.tiebreaks.is_empty();
+    let mut m = Match {
+        yes: false,
+        change: None,
+        removed: None,
+    };
+    if !d.available() {
+        return Err("incompatible input for first method");
+    }
+    if plan.event == Event::Tie {
+        m.yes = has_tie;
+        return Ok(m);
+    }
+    let winner = d.winner.ok_or("first method unresolved")?;
+    if (plan.no_tiebreaks || plan.event == Event::Removal) && has_tie {
+        return Err("first method used tiebreak");
+    }
+    m.yes = match plan.event {
+        Event::Different => {
+            let other = &c.decisions[b];
+            if !other.available() {
+                return Err("incompatible input for second method");
+            }
+            let w = other.winner.ok_or("second method unresolved")?;
+            if plan.no_tiebreaks && !other.tiebreaks.is_empty() {
+                return Err("second method used tiebreak");
+            }
+            w != winner
+        }
+        Event::Reversal => {
+            let scores = super::leaders(&c.stars);
+            if scores.len() != 1 {
+                return Err("tied star lead");
+            }
+            let [x, y, _] = c.runoff.unwrap();
+            if x == y {
+                return Err("tied runoff");
+            }
+            winner != scores[0]
+        }
+        Event::CondorcetMiss => winner != c.condorcet.ok_or("no Condorcet winner")?,
+        Event::MajorityMiss => winner != c.majority.ok_or("no first-choice majority")?,
+        Event::Upward | Event::Downward => {
+            let (up, down) = exact::paradoxes(p, c);
+            m.change = if plan.event == Event::Upward {
+                up
+            } else {
+                down
+            };
+            m.change.is_some()
+        }
+        Event::Removal => {
+            let mut unknown = false;
+            for i in 0..p.candidates {
+                if i == winner {
+                    continue;
+                }
+                let q = remove(p, i);
+                let check = count(&q, plan.cutoff).expect("valid reduced profile");
+                let after = &check.decisions[a];
+                if after.winner.is_none() || !after.tiebreaks.is_empty() {
+                    unknown = true;
+                    continue;
+                }
+                if after.winner != Some(winner - usize::from(i < winner)) {
+                    m.removed = Some(i);
+                    m.change = Some(q);
+                    break;
+                }
+            }
+            if unknown && m.change.is_none() {
+                return Err("undecided deletion and no verified change");
+            }
+            m.change.is_some()
+        }
+        Event::Tie => unreachable!(),
+    };
+    Ok(m)
+}
+
+fn validate(p: &Plan) -> Result<(), String> {
+    if !(2..=26).contains(&p.candidates)
+        || !(1..=100_000).contains(&p.voters)
+        || p.cutoff > 5
+        || p.examples > 100
+        || !(1..=10_000_000).contains(&p.trials)
+        || p.pair.iter().any(|&i| i >= 5)
+        || (p.model == Model::StrictStars && p.candidates > 6)
+    {
+        return Err("invalid bounds (2–26 names, at most 6 for strict stars, 1–100000 voters, 1–10000000 trials, 0–100 examples, 0–5 cutoff)".into());
+    }
+    Ok(())
+}
+
+/// Generate a particular one-based trial without running earlier trials.
+pub fn sample(p: &Plan, id: usize) -> Result<Profile, String> {
+    validate(p)?;
+    if id == 0 || id > p.trials {
+        return Err("trial ID outside plan".into());
+    }
+    Ok(generated(p, id))
+}
+
+/// Compare all methods on matched trials. Only examples passing the requested event are saved.
+pub fn run(mut p: Plan) -> Result<Report, String> {
+    validate(&p)?;
+    if p.event == Event::Reversal {
+        p.pair[0] = 0;
+    }
+    if matches!(p.event, Event::Upward | Event::Downward) {
+        if p.candidates != 3 || p.model != Model::Rankings {
+            return Err("monotonicity needs --model rankings and three candidates".into());
+        }
+        p.pair[0] = 1;
+    }
+    if p.event == Event::Removal && p.candidates < 3 {
+        return Err("removal requires at least three names".into());
+    }
+    if p.event == Event::Different && p.pair[0] == p.pair[1] {
+        return Err("select two different methods".into());
+    }
+    if p.model == Model::Rankings
+        && (matches!(p.pair[0], 0 | 3)
+            || (p.event == Event::Different && matches!(p.pair[1], 0 | 3)))
+    {
+        return Err("rankings cannot supply stars or approval marks".into());
+    }
+    let mut out = Report {
+        generator: "splitmix64-v1".into(),
+        plan: p.clone(),
+        methods: METHODS.map(String::from),
+        selected: Rate::default(),
+        comparisons: BTreeMap::new(),
+        reasons: BTreeMap::new(),
+        tie_steps: BTreeMap::new(),
+        examples: vec![],
+    };
+    let mut keys = Vec::new();
+    let pairs: Vec<_> = METHODS
+        .iter()
+        .enumerate()
+        .flat_map(|(i, a)| {
+            METHODS
+                .iter()
+                .enumerate()
+                .skip(i + 1)
+                .map(move |(j, b)| (i, j, format!("{a} / {b}")))
+        })
+        .collect();
+    for trial in 1..=p.trials {
+        let profile = generated(&p, trial);
+        let c = count(&profile, p.cutoff)?;
+        for (method, d) in METHODS.iter().zip(&c.decisions) {
+            for step in &d.tiebreaks {
+                let label = step.split(" · ").take(3).collect::<Vec<_>>().join(" · ");
+                *out.tie_steps
+                    .entry(format!("{method} / {label}"))
+                    .or_default() += 1;
+            }
+        }
+        for (i, j, label) in &pairs {
+            let (a, b) = (&c.decisions[*i], &c.decisions[*j]);
+            let pair = out.comparisons.entry(label.clone()).or_default();
+            match (a.winner, b.winner) {
+                (Some(x), Some(y)) => {
+                    pair.decided.add(x != y);
+                    if a.tiebreaks.is_empty() && b.tiebreaks.is_empty() {
+                        pair.plain.add(x != y)
+                    }
+                }
+                (Some(_), None) => pair.left_only += 1,
+                (None, Some(_)) => pair.right_only += 1,
+                _ => pair.neither += 1,
+            }
+        }
+        match evaluate(&p, &profile, &c) {
+            Err(reason) => *out.reasons.entry(reason.into()).or_default() += 1,
+            Ok(m) => {
+                out.selected.add(m.yes);
+                if m.yes && p.examples > 0 {
+                    let rows = profile.rows.iter().collect::<BTreeSet<_>>().len();
+                    let kinds = if p.model == Model::StrictStars {
+                        profile
+                            .rows
+                            .iter()
+                            .map(|r| {
+                                let mut ids: Vec<_> = (0..r.len()).collect();
+                                ids.sort_by_key(|&i| r[i]);
+                                ids
+                            })
+                            .collect::<BTreeSet<_>>()
+                            .len()
+                    } else {
+                        rows
+                    };
+                    let key = (kinds, rows, trial);
+                    let pos = keys.partition_point(|other| *other < key);
+                    if pos < p.examples {
+                        keys.insert(pos, key);
+                        out.examples.insert(
+                            pos,
+                            Example {
+                                trial,
+                                profile,
+                                result: c,
+                                change: m.change,
+                                removed: m.removed,
+                            },
+                        );
+                        keys.truncate(p.examples);
+                        out.examples.truncate(p.examples);
+                    }
+                }
+            }
+        }
+    }
+    for pair in out.comparisons.values_mut() {
+        pair.decided.summarize();
+        pair.plain.summarize();
+    }
+    out.selected.summarize();
+    Ok(out)
+}

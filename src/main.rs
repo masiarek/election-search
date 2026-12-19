@@ -1,0 +1,308 @@
+use clap::{Parser, Subcommand};
+use election_search::{
+    Count, Kind, METHODS, Profile, count, exact,
+    study::{self, Event, Model, Plan, Rate},
+};
+use std::{collections::BTreeMap, fs, path::PathBuf, process::ExitCode};
+
+#[derive(Parser)]
+#[command(
+    version,
+    about = "Find, count and compare synthetic elections. Use --json for full evidence."
+)]
+struct Cli {
+    #[arg(long, global = true)]
+    json: bool,
+    #[command(subcommand)]
+    command: Cmd,
+}
+
+#[derive(Subcommand)]
+enum Cmd {
+    /// Measure a frequency and print a few simple examples.
+    Simulate {
+        #[arg(long, value_enum, default_value = "strict-stars")]
+        model: Model,
+        #[arg(long, default_value_t = 3)]
+        candidates: usize,
+        #[arg(long, default_value_t = 17)]
+        voters: usize,
+        #[arg(long, default_value_t = 3)]
+        cutoff: usize,
+        #[arg(long, default_value_t = 10000)]
+        trials: usize,
+        #[arg(long, default_value_t = 42)]
+        seed: u64,
+        /// First method or the one to test. STAR, RCV-IRV, RR, Approval, Plurality.
+        #[arg(long,default_value="rcv-irv",value_parser=method)]
+        method: usize,
+        #[arg(long,default_value="rr",value_parser=method)]
+        against: usize,
+        #[arg(long, value_enum, default_value = "different")]
+        event: Event,
+        #[arg(long, default_value_t = 3)]
+        examples: usize,
+        #[arg(long)]
+        no_tiebreaks: bool,
+    },
+    /// Enumerate every strict ranking profile for three candidates.
+    Exact {
+        #[arg(long, default_value_t = 17)]
+        voters: usize,
+        #[arg(long, default_value_t = 3)]
+        examples: usize,
+    },
+    /// Count a Profile JSON file with zero-based candidate IDs.
+    Count {
+        path: PathBuf,
+        #[arg(long, default_value_t = 3)]
+        cutoff: usize,
+    },
+    /// Recount the original and any changed ballots from a saved simulation.
+    Replay { path: PathBuf },
+}
+fn method(name: &str) -> Result<usize, String> {
+    match name.to_ascii_lowercase().as_str() {
+        "star" => Ok(0),
+        "rcv-irv" | "irv" => Ok(1),
+        "rr" | "ranked robin" | "ranked-robin" => Ok(2),
+        "approval" => Ok(3),
+        "plurality" => Ok(4),
+        _ => Err(format!("unknown method {name}")),
+    }
+}
+fn name(i: usize) -> char {
+    (b'A' + i as u8) as char
+}
+fn show(p: &Profile, c: &Count) {
+    let mut groups = BTreeMap::new();
+    for r in &p.rows {
+        *groups.entry(r).or_insert(0) += 1;
+    }
+    println!(
+        "  {:?}   {}",
+        p.kind,
+        (0..p.candidates).map(name).collect::<String>()
+    );
+    for (row, n) in groups {
+        let value = match p.kind {
+            Kind::Rankings | Kind::Choices => row
+                .iter()
+                .map(|&i| name(i).to_string())
+                .collect::<Vec<_>>()
+                .join(" > "),
+            _ => format!("{row:?}"),
+        };
+        println!("  {n:>5} × {value}");
+    }
+    for (method, r) in METHODS.iter().zip(&c.decisions) {
+        if r.available() {
+            println!(
+                "  {method:<13} {} {}",
+                r.winner
+                    .map(|i| name(i).to_string())
+                    .unwrap_or_else(|| "unresolved".into()),
+                r.tiebreaks.join(", ")
+            );
+        } else {
+            println!(
+                "  {method:<13} {}",
+                r.reason.as_deref().unwrap_or("unavailable")
+            );
+        }
+    }
+    if !c.stars.is_empty() {
+        println!("  Stars {:?}, approvals {:?}", c.stars, c.approvals);
+        if let (Some([a, b]), Some([x, y, z])) = (c.finalists, c.runoff) {
+            println!("  Runoff {} {x} to {} {y}, equal {z}", name(a), name(b));
+        }
+    }
+    for (idx, round) in c.rounds.iter().enumerate() {
+        let terms = round
+            .iter()
+            .enumerate()
+            .filter_map(|(i, x)| x.map(|k| format!("{} {k}", name(i))))
+            .collect::<Vec<_>>();
+        println!("  Round {}   {}", idx + 1, terms.join(", "));
+    }
+    if !c.pairs.is_empty() {
+        println!("  Head-to-head votes by row {:?}", c.pairs);
+    }
+    if p.kind == Kind::Approvals {
+        println!("  Approvals {:?}", c.approvals);
+    }
+    if p.kind == Kind::Choices {
+        println!("  First choices {:?}", c.first);
+    }
+}
+fn rate(n: u64, d: u64) -> String {
+    if d == 0 {
+        "undefined (0 eligible)".into()
+    } else {
+        format!("{n}/{d} ({:.3}%)", 100. * n as f64 / d as f64)
+    }
+}
+fn line(r: &Rate) -> String {
+    rate(r.hits as u64, r.eligible as u64)
+}
+fn json(x: &impl serde::Serialize) -> Result<(), String> {
+    println!(
+        "{}",
+        serde_json::to_string_pretty(x).map_err(|e| e.to_string())?
+    );
+    Ok(())
+}
+fn read<T: serde::de::DeserializeOwned>(path: &PathBuf) -> Result<T, String> {
+    serde_json::from_slice(&fs::read(path).map_err(|e| e.to_string())?).map_err(|e| e.to_string())
+}
+fn execute(cli: Cli) -> Result<(), String> {
+    match cli.command {
+        Cmd::Count { path, cutoff } => {
+            let p: Profile = read(&path)?;
+            let result = count(&p, cutoff)?;
+            if cli.json {
+                return json(&result);
+            }
+            show(&p, &result);
+        }
+        Cmd::Replay { path } => {
+            let r: study::Report = read(&path)?;
+            if r.generator != "splitmix64-v1" || r.examples.is_empty() {
+                return Err("need a saved v1 simulation with examples".into());
+            }
+            for e in &r.examples {
+                if count(&e.profile, r.plan.cutoff)? != e.result {
+                    return Err(format!("count mismatch at trial {}", e.trial));
+                }
+                if let Some(q) = &e.change {
+                    count(q, r.plan.cutoff)?;
+                }
+            }
+            let repeated = study::run(r.plan.clone())?;
+            if r.examples != repeated.examples
+                || r.selected.hits != repeated.selected.hits
+                || r.selected.eligible != repeated.selected.eligible
+            {
+                return Err("saved evidence differs from seeded replay".into());
+            }
+            if cli.json {
+                return json(&repeated);
+            }
+            println!(
+                "Verified {} example(s) and reproduced the selected rate {}",
+                r.examples.len(),
+                line(&repeated.selected)
+            );
+        }
+        Cmd::Exact { voters, examples } => {
+            let t = exact::enumerate(voters, examples)?;
+            if cli.json {
+                return json(&t);
+            }
+            println!(
+                "Three candidates · {voters} voters · {} patterns · {} equally likely ordered elections",
+                t.patterns, t.ordered
+            );
+            println!(
+                "RCV-IRV / Ranked Robin  {}",
+                rate(t.different, t.both_decided)
+            );
+            println!(
+                "Without tiebreaks       {}",
+                rate(t.different_plain, t.both_plain)
+            );
+            println!("Upward                  {}", rate(t.upward, t.irv_decided));
+            println!(
+                "Downward                {}",
+                rate(t.downward, t.irv_decided)
+            );
+            println!("Both directions         {}", rate(t.overlap, t.irv_decided));
+            for p in &t.disagreements {
+                println!("\nDifferent winners without a tiebreak");
+                show(p, &count(p, 3)?);
+            }
+            for (label, items) in [("Upward", t.raises), ("Downward", t.drops)] {
+                for (p, q) in items {
+                    println!("\n{label} · before");
+                    show(&p, &count(&p, 3)?);
+                    println!("{label} · after");
+                    show(&q, &count(&q, 3)?);
+                }
+            }
+        }
+        Cmd::Simulate {
+            model,
+            candidates,
+            voters,
+            cutoff,
+            trials,
+            seed,
+            method,
+            against,
+            event,
+            examples,
+            no_tiebreaks,
+        } => {
+            let r = study::run(Plan {
+                model,
+                candidates,
+                voters,
+                cutoff,
+                trials,
+                seed,
+                pair: [method, against],
+                event,
+                examples,
+                no_tiebreaks,
+            })?;
+            if cli.json {
+                return json(&r);
+            }
+            println!(
+                "{model:?} · {candidates} candidates · {voters} voters · {trials} trials · seed {seed} · Approval cutoff {cutoff}"
+            );
+            println!(
+                "{event:?} · {} · {}",
+                METHODS[r.plan.pair[0]],
+                line(&r.selected)
+            );
+            if let Some([lo, hi]) = r.selected.wilson95 {
+                println!("95% Wilson interval {lo:.3}% to {hi:.3}%");
+            }
+            for (why, k) in r.reasons {
+                println!("Excluded {k}   {why}");
+            }
+            println!("\nDifferent winners       Both decided     Without tiebreaks");
+            for (label, p) in r.comparisons {
+                if p.decided.eligible > 0 {
+                    println!("{label:<26} {:<23} {}", line(&p.decided), line(&p.plain));
+                }
+            }
+            for (step, n) in r.tie_steps {
+                println!("{n:>7}   {step}");
+            }
+            println!("\n{} examples saved", r.examples.len());
+            for e in r.examples {
+                println!("\nTrial {}", e.trial);
+                show(&e.profile, &e.result);
+                if let Some(q) = e.change {
+                    if let Some(i) = e.removed {
+                        println!("Removed {}, relabel survivors in original order", name(i));
+                    }
+                    println!("After change");
+                    show(&q, &count(&q, cutoff)?);
+                }
+            }
+        }
+    }
+    Ok(())
+}
+
+fn main() -> ExitCode {
+    if let Err(error) = execute(Cli::parse()) {
+        eprintln!("{error}");
+        ExitCode::FAILURE
+    } else {
+        ExitCode::SUCCESS
+    }
+}

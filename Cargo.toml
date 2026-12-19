@@ -1,0 +1,13 @@
+[package]
+name = "election-search"
+version = "0.1.0"
+edition = "2024"
+description = "Find, reproduce and compare synthetic single-winner elections"
+publish = false
+repository = "https://github.com/masiarek/election-search"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+clap = { version = "4", features = ["derive"] }
+star-tabulation = { git = "https://github.com/masiarek/star-tabulation", rev = "40ef9c387138b923dd7a38f0b6a46416f75f9077" }
