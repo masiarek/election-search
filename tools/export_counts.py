@@ -63,23 +63,30 @@ def cases():
     yield trial, f"Trial {trial}", list("ABC"), rows, "A"
 
 
-def render(engine, folder, key, title, names, rows, winner):
-    # The engine writes its full report in a directory under the input folder.
+def full_count(engine, folder, key, yaml):
+    """Keep the engine's input and report together, without temporary file links."""
     src = folder / f"{key}.yaml"
-    marks = "\n".join("  " + ",".join(map(str, row)) for row in [names, *rows])
-    src.write_text(f'election_title: "{title}"\nvoting_method: STAR\nnum_winners: 1\n'
-                   f'ballots: |-\n{marks}\nexpected_winners: [{winner}]\n')
+    src.write_text(yaml)
     subprocess.run([sys.executable, "-B", engine, src], check=True, stdout=subprocess.DEVNULL)
     raw = (folder / f"{folder.name}_tabulated" / f"{key}_tabulated.txt").read_text()
-    # Include the full STAR tally and matrix. Exclude other methods, which use
-    # different ballot conversions in this engine and in Election Search.
-    matrix = raw[raw.index("--- Runoff (Preference) Matrix ---"):].split("\n\n", 1)[0]
+    # These paths point to local side files for hypothetical score conversions.
+    raw = re.sub(r"  Full round-by-round reports .*\n(?:  RCV-[^\n]+\n)+", "", raw)
+    return "\n".join(line.rstrip() for line in raw.splitlines()).strip()
+
+
+def render(engine, folder, key, title, names, rows, winner):
+    marks = "\n".join("  " + ",".join(map(str, row)) for row in [names, *rows])
+    yaml = (f'election_title: "{title}"\nvoting_method: STAR\nnum_winners: 1\n'
+            f'ballots: |-\n{marks}\nexpected_winners: [{winner}]\n')
+    raw = full_count(engine, folder, key, yaml)
     tally = raw[raw.index("--- STAR Voting Method (single winner) ---"):].strip()
     assert tally.endswith("\n " + winner), (key, winner, tally[-125:])
     for name, col in zip(names, zip(*rows), strict=True):
         assert re.search(rf"^ +{name} +-- +{sum(col)}\b", tally, re.M), (key, name, sum(col))
-    text = f"{title}\nSTAR Voting Library · Larry Hastings engine\n\n{matrix}\n\n{tally}"
-    return "\n".join(line.rstrip() for line in text.splitlines()) + "\n"
+    return (f"{title}\nSTAR Voting Library · Larry Hastings’s STAR engine\n"
+            "The Library derives any other methods shown here from the star scores.\n"
+            "Election Search can use different ballot conversions and tie rules.\n\n"
+            f"{raw}\n")
 
 
 if __name__ == "__main__":
@@ -88,6 +95,8 @@ if __name__ == "__main__":
     assert subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=library, text=True).strip() == revision
     engine = library / "STARVote_LH_tabulation_engine/starvote_larry_hastings.py"
     with TemporaryDirectory() as tmp:
-        reports = {item[0]: render(engine, Path(tmp), *item) for item in cases()}
+        folder = Path(tmp) / "cases"
+        folder.mkdir()
+        reports = {item[0]: render(engine, folder, *item) for item in cases()}
     (REF / "counts.json").write_text(json.dumps(reports, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
     print(f"Verified totals and winners for {len(reports)} STAR tabulations.")

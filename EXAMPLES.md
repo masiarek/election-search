@@ -6,7 +6,9 @@ These worked examples describe what a useful result would look like. All use inv
 
 ## Same rankings
 
-**Can the same rankings elect different winners?** Yes. The nine voters in [BV2192](https://bettervoting.com/6bry7c/results) score three candidates. Reading each row from highest to lowest gives a strict ranking with no tied or missing choices. Both ranked methods receive exactly those rankings.
+**Can the same rankings elect different winners?** Yes. Nine voters score three candidates. Reading each row from highest to lowest gives a strict ranking with no tied or missing choices. Both ranked methods receive exactly those rankings.
+
+[BetterVoting · BV2192](https://bettervoting.com/6bry7c/results) · [Full tabulation](docs/cases_tabulated/bv2192_6bry7c_tabulated.txt)
 
 | Voters | Ranking | Avi | Brook | Cole |
 | ---: | --- | ---: | ---: | ---: |
@@ -19,7 +21,7 @@ These worked examples describe what a useful result would look like. All use inv
 
 **[Ranked Robin](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html)** compares candidates two at a time. Brook beats Avi 5–4 and Cole 6–3. Avi beats Cole 5–4. **Brook wins both matchups** and is the Condorcet winner, the candidate who beats every opponent. Neither count needs a tiebreak.
 
-[Larry Hastings’s STAR tabulation](https://masiarek.github.io/star-voting-library/01_STAR/05_Practice/cases/cases_tabulated/ex05_center_squeeze_tabulated.txt) · [Read the C01 case notes](CASES.md#c01) · [Compare the methods on simulated ballots](PILOT.md)
+[Read the C01 case notes](CASES.md#c01) · [Compare the methods on simulated ballots](PILOT.md)
 
 ## How a ballot assumption changes the answer
 
@@ -34,7 +36,10 @@ Keep the same nine sets of scores. [STAR Voting](https://masiarek.github.io/star
 
 Both [Approval](https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html) counts are hypothetical. Seven voters gave Brook three stars. Moving the cutoff changes all seven approvals. The project must show that assumption with the result. Direct Approval ballots contain independent yes or no marks.
 
-Rankings alone leave the scores open. Compare [BV2225](https://bettervoting.com/ywx39y/results) with [BV2226](https://bettervoting.com/82gg36/results) on BetterVoting. Both use the same rankings. The voters who rank Blair second change their scores from one star to four. The STAR winner changes. See [Preference vs. Support](https://masiarek.github.io/star-voting-library/07_Concepts/scores_and_ranks/preference_vs_support.html).
+Rankings alone leave the scores open. These two elections use the same rankings. The voters who rank Blair second change their scores from one star to four. The STAR winner changes. See [Preference vs. Support](https://masiarek.github.io/star-voting-library/07_Concepts/scores_and_ranks/preference_vs_support.html).
+
+- **One star** · [BetterVoting · BV2225](https://bettervoting.com/ywx39y/results) · [Full tabulation](docs/cases_tabulated/bv2225_ywx39y_tabulated.txt)
+- **Four stars** · [BetterVoting · BV2226](https://bettervoting.com/82gg36/results) · [Full tabulation](docs/cases_tabulated/bv2226_82gg36_tabulated.txt)
 
 ## Four ways to mark a STAR ballot
 
@@ -54,7 +59,9 @@ A blank counts as zero. Each column below is one voter. The final column adds ea
 
 **Andre wins 3–1.** Andre and Carmen have the two highest totals. Only the first voter scores Carmen higher. The other three prefer Andre by five, two and one stars respectively. Each gives Andre one runoff vote. The second voter ties four favorites, so a strict ranking would require extra information.
 
-[Larry Hastings’s STAR tabulation](docs/counts/star-ballot.txt) · [Four ballots on BetterVoting · BV2316](https://bettervoting.com/37t9y8/results) · [Download the four ballots](reference/star-ballot.json) · [What the scores tell us](SCORES.md#how-to-read-a-star-ballot)
+[BetterVoting · BV2316](https://bettervoting.com/37t9y8/results) · [Full tabulation](docs/cases_tabulated/bv2316_37t9y8_tabulated.txt)
+
+[Download the four ballots](reference/star-ballot.json) · [What the scores tell us](SCORES.md#how-to-read-a-star-ballot)
 
 ## Runoff reversal
 
@@ -69,7 +76,7 @@ A blank counts as zero. Each column below is one voter. The final column adds ea
 
 Almond’s four-star advantage on the first ballot outweighs the two single-star differences in the score totals. In the runoff, each of those two ballots backs Brownie. The event requires a **unique** score leader and a different winner in a decisive runoff. A tied score lead is a separate event.
 
-[STAR count · C02](https://masiarek.github.io/star-voting-library/01_STAR/02_Examples/runoff_overturns_leader/cases/cases_tabulated/01a_c3_b3_more-stars-fewer-voters_tabulated.txt) · [BetterVoting · BV2312](https://bettervoting.com/wf9729/results)
+[BetterVoting · BV2312](https://bettervoting.com/wf9729/results) · [Full tabulation](docs/cases_tabulated/bv2312_wf9729_tabulated.txt)
 
 ## Which tiebreak mattered?
 
@@ -84,15 +91,17 @@ Almond’s four-star advantage on the first ballot outweighs the two single-star
 
 The five-star comparison was **reached twice** and **decisive once**. A lot order is a priority list used when the other checks cannot separate candidates. C08 uses a recorded order. The pair was chosen to teach a rule, so one out of two here cannot estimate how common lots are.
 
-[See four counts on BetterVoting · BV2314](https://bettervoting.com/dvwbfd/results). Races 1 and 2 show the finalist ties above. Races 3 and 4 show a tied runoff. With no five-star scores, a draw selects Alice in C09. One five-star score settles C10 for Alice.
+Races 1 and 2 show the finalist ties above. Races 3 and 4 show a tied runoff. With no five-star scores, a draw selects Alice in C09. One five-star score settles C10 for Alice. The full tabulation includes all four of Larry Hastings’s STAR counts.
 
-**Larry Hastings’s STAR tabulations** · [STAR count · C07](https://masiarek.github.io/star-voting-library/01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_tabulated/tie_break_01_scoring_five_star_breaks_tabulated.txt) · [STAR count · C08](https://masiarek.github.io/star-voting-library/01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_tabulated/tie_break_02_scoring_no_fives_to_lot_tabulated.txt) · [STAR count · C09](https://masiarek.github.io/star-voting-library/01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_tabulated/tie_break_03_runoff_no_fives_to_lot_tabulated.txt) · [STAR count · C10](https://masiarek.github.io/star-voting-library/01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_tabulated/tie_break_04_runoff_five_star_breaks_tabulated.txt)
+[BetterVoting · BV2314](https://bettervoting.com/dvwbfd/results) · [Full tabulation](docs/cases_tabulated/bv2314_dvwbfd_tabulated.txt)
 
 ## Four candidates on 11 stars
 
 [Case C12](CASES.md#c12) shows why it helps to compare the finalists as well as the winner. The same five ballots give Ada, Ben, Cara and Doug 11 stars apiece.
 
-| Step | [Library count](https://masiarek.github.io/star-voting-library/01_STAR/03_Criteria/tie_break_ladder/cases/cases_tabulated/tie_break_ladder_matchups_eliminate_loser_tabulated.txt) | [BetterVoting · BV2315](https://bettervoting.com/gggv29/results) |
+[BetterVoting · BV2315](https://bettervoting.com/gggv29/results) · [Full tabulation](docs/cases_tabulated/bv2315_gggv29_tabulated.txt)
+
+| Step | Library count | BetterVoting count |
 | --- | --- | --- |
 | Compare the tied candidates | Doug loses all three matchups and drops out. | The count skips the matchup step for this four-way tie. |
 | Count five-star scores | Ada, Ben and Cara each have one. | Doug has two and advances. The other three have one each. |
@@ -113,7 +122,9 @@ The counts diverge **before the draw**. The Election Search prototype stops when
 
 Ann is the unique favorite of three voters and beats each rival 3–2. Carl leads in stars. STAR sends Carl and Bob to the runoff. The same three Ann supporters give Bob 4 and Carl 3, so **Bob wins 3–2**. This is a counterexample to always electing a strict first-choice majority winner and to always electing a Condorcet winner.
 
-[STAR count · C03](https://masiarek.github.io/star-voting-library/01_STAR/02_Examples/cases/cases_tabulated/three_winners_cw_score_runoff_tabulated.txt) · [BetterVoting · BV2313](https://bettervoting.com/rvp9tj/results) · [Compare all five methods](CRITERIA.md#one-dataset-for-five-methods)
+[BetterVoting · BV2313](https://bettervoting.com/rvp9tj/results) · [Full tabulation](docs/cases_tabulated/bv2313_rvp9tj_tabulated.txt)
+
+[Compare all five methods](CRITERIA.md#one-dataset-for-five-methods)
 
 **Try removing a losing candidate.** [Remove Carl](docs/counts/c03-without-carl.txt) and keep every remaining score unchanged. Ann now beats Bob 3–2. [Remove Ann](docs/counts/c03-without-ann.txt) instead, starting again from the original, and Bob still beats Carl 3–2. This gives a positive and a negative test for the precise question “Can deleting one loser change the winner on fixed scores?” It makes no prediction about how people would rescore a changed field.
 

@@ -2,7 +2,9 @@
 
 A correct winner can hide a wrong count. [C12](CASES.md#c12) elects Ada even under a mistaken rule that picks the wrong second finalist. A check of the winner alone would miss the defect.
 
-[See how two counts of C12 pick different finalists](EXAMPLES.md#four-candidates-on-11-stars) · [Compare C03 on BetterVoting](https://bettervoting.com/rvp9tj/results)
+[See how two counts of C12 pick different finalists](EXAMPLES.md#four-candidates-on-11-stars)
+
+**Compare C03** · [BetterVoting · BV2313](https://bettervoting.com/rvp9tj/results) · [Full tabulation](docs/cases_tabulated/bv2313_rvp9tj_tabulated.txt)
 
 ## Evidence
 

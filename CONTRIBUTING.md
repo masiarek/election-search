@@ -73,15 +73,28 @@ To read the original counter’s report for the three-voter reversal, run this c
 cargo run --locked -- tests/data/cases/01a_c3_b3_more-stars-fewer-voters.json
 ```
 
+## Link an election
+
+Give readers two links together. **BetterVoting · BV number** opens the election results. **Full tabulation** opens the matching `_tabulated.txt` file on GitHub. See the [before and after elections](MONOTONICITY.md#see-a-second-example-on-bettervoting) or [browse the reports](https://github.com/masiarek/election-search/tree/main/docs/cases_tabulated).
+
+Keep all races in one report, in BetterVoting order. Start with the recorded winners and Library winners side by side. Include the synthetic ballots, the full count and any tiebreaks for each race. For STAR, include Larry Hastings’s scoring and runoff report. Explain differences in winners or elimination order.
+
+Verify the BetterVoting ID, candidate order, ballots and recorded results. Add only synthetic inputs to [the report profiles](https://github.com/masiarek/election-search/blob/main/reference/bv/profiles.json). Each ranked row gives the number of ballots followed by the preference order. Each score or mark row follows the candidate names in the first row.
+
+In Markdown, place the results link first and a relative link to the report in `docs/cases_tabulated/` second. The site opens the report in GitHub’s file view. For a standalone example without a BetterVoting election, link the full count on its own.
+
 ## Refresh the STAR tabulations
 
-The [report exporter](tools/export_counts.py) reads the STAR Voting Library revision above and runs its Larry Hastings engine on the synthetic examples. Use an environment with the Library’s Python dependencies. From Election Search run the following, then rebuild the reader.
+The [BetterVoting report exporter](tools/bv_reports.py) runs the Library engine on each race and combines the reports for each election. The [STAR exporter](tools/export_counts.py) creates the standalone reports for simulations and worked examples. Use the pinned Library checkout above with its Python dependencies installed.
 
 ```sh
 ../reference-library/.venv/bin/python -B tools/export_counts.py ../reference-library
+../reference-library/.venv/bin/python -B tools/bv_reports.py ../reference-library
+.venv/bin/python -B tools/build.py
+.venv/bin/python -B tools/check_docs.py
 ```
 
-The exporter checks totals and winners, then saves the head-to-head table and STAR count in [the report file](https://github.com/masiarek/election-search/blob/main/reference/counts.json). Other methods in the upstream report can use different ballot conversions. Each pilot example links to its own text file. The reader can display Brook’s four scenarios without a network request.
+The standalone exporter checks totals and winners and saves the inputs and full engine output in [the report file](https://github.com/masiarek/election-search/blob/main/reference/counts.json). The reader can display Brook’s four scenarios without a network request. Some Library comparisons derive other ballots from stars. Use the separately listed races to check what BetterVoting counted.
 
 ## Changing a baseline
 

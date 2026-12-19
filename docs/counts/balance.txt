@@ -1,5 +1,31 @@
 Opposite scores and the five-star tiebreak
-STAR Voting Library · Larry Hastings engine
+STAR Voting Library · Larry Hastings’s STAR engine
+The Library derives any other methods shown here from the star scores.
+Election Search can use different ballot conversions and tie rules.
+
+======================================================================
+SOURCE FILE:     balance.yaml
+TABULATED FILE:  balance_tabulated.txt
+======================================================================
+
+election_title: "Opposite scores and the five-star tiebreak"
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  A,B,C
+  4,0,0
+  0,4,0
+  5,2,0
+  0,3,5
+expected_winners: [A]
+
+# file: balance.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== Opposite scores and the five-star tiebreak ===
 
 --- Runoff (Preference) Matrix ---
 Head-to-head / pairwise comparison
@@ -10,6 +36,12 @@ Legend: For - Equal Support - Against
          * A > |    ---     |2 - 0 - 2  |2 - 1 - 1  |
          * B > | 2 - 0 - 2  |   ---     |2 - 1 - 1  |
            C > | 1 - 1 - 2  |1 - 1 - 2  |   ---     |
+
+[Condorcet Winner]
+  No strict Condorcet winner; unbeaten candidates: A, B (pairwise ties)
+
+[Condorcet Loser]
+  Condorcet Loser: C — loses every head-to-head matchup
 
 --- STAR Voting Method (single winner) ---
 [STAR Voting]

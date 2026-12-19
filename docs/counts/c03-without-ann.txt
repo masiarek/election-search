@@ -1,5 +1,32 @@
 C03 without Ann
-STAR Voting Library · Larry Hastings engine
+STAR Voting Library · Larry Hastings’s STAR engine
+The Library derives any other methods shown here from the star scores.
+Election Search can use different ballot conversions and tie rules.
+
+======================================================================
+SOURCE FILE:     c03-without-ann.yaml
+TABULATED FILE:  c03-without-ann_tabulated.txt
+======================================================================
+
+election_title: "C03 without Ann"
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Bob,Carl
+  4,3
+  4,3
+  4,3
+  3,5
+  3,5
+expected_winners: [Bob]
+
+# file: c03-without-ann.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== C03 without Ann ===
 
 --- Runoff (Preference) Matrix ---
 Head-to-head / pairwise comparison
@@ -9,6 +36,21 @@ Legend: For - Equal Support - Against
 -----------------------------------------
        * Bob > |    ---     |3 - 0 - 2  |
       * Carl > | 2 - 0 - 3  |   ---     |
+
+[Condorcet Winner]
+  Condorcet Winner: Bob — matches the STAR winner
+
+[Condorcet Loser]
+  Condorcet Loser: Carl — loses every head-to-head matchup
+
+[Runoff Reversal]
+ - Score Round Winner(s) = (Carl)
+ - Runoff Round Winner   = (Bob)
+  Candidate Carl earned the highest total score, but
+  Candidate Bob won the automatic runoff — not a malfunction,
+  STAR working as designed: the runoff elects the finalist preferred
+  by the majority (of voters with a preference).
+
 
 --- STAR Voting Method (single winner) ---
 [STAR Voting]

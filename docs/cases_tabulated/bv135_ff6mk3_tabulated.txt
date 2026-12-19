@@ -1,0 +1,72 @@
+======================================================================
+BV135 · Approval Voting with five ballots
+======================================================================
+https://bettervoting.com/ff6mk3/results
+5 synthetic ballots per race · One winner per race
+
+Race  Method            BetterVoting        Library recount
+1     Approval          Bob                 Bob
+
+The first column of winners comes from the recorded BetterVoting results.
+The STAR Voting Library recounted each race using the ballots below.
+
+Library revision f6e6993bc7d3c22493e06c96930e737b0253a97a
+
+======================================================================
+RACE 1 · Approval
+======================================================================
+BetterVoting winner    Bob
+Library winner         Bob
+
+======================================================================
+SOURCE FILE:     bv135_ff6mk3_race_1.yaml
+TABULATED FILE:  bv135_ff6mk3_race_1_tabulated.txt
+======================================================================
+
+election_title: "BV135 · Race 1 · Approval"
+bv_test_id: BV135
+bv_election_id: ff6mk3
+voting_method: Approval
+num_winners: 1
+ballots: |-
+  Ann,Bob,Cal
+  1,1,0
+  1,1,0
+  1,0,1
+  0,1,1
+  0,1,0
+expected_winners: ["Bob"]
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+--- Approval Voting (single winner) ---
+ Tabulating 5 ballots (any non-zero score = approval).
+
+Ballots:
+   columns = Ann, Bob, Cal      (1 = approve; 0 = not approved)
+     2 × 1,1,0
+     1 × 1,0,1
+     1 × 0,1,1
+     1 × 0,1,0
+
+   Bob -- 4 (80%) -- Elected
+   Ann -- 3 (60%)
+   Cal -- 2 (40%)
+
+[Approval Distribution] (how many candidates each ballot approved)
+   9 approvals across 5 ballots — average 1.8 of 3 (range 1–2).
+     approved 1: 1 ballot
+     approved 2: 4 ballots
+
+[Co-Approval Matrix]
+ Of the voters who approved the ROW candidate, the % who ALSO approved the COLUMN candidate.
+        |  Bob   |  Ann   |  Cal   |
+   ---------------------------------
+   Bob  |   --   |  50%   |  25%   |
+   Ann  |  67%   |   --   |  33%   |
+   Cal  |  50%   |  50%   |   --   |
+
+Winner — Approval Voting (single winner)
+  Bob

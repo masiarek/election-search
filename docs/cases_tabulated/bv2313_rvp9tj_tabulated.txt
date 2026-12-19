@@ -1,0 +1,353 @@
+======================================================================
+BV2313 · Ann, Bob and Carl — five ways to count five ballots
+======================================================================
+https://bettervoting.com/rvp9tj/results
+5 synthetic ballots per race · One winner per race
+
+Race  Method            BetterVoting        Library recount
+1     STAR              Bob                 Bob
+2     RCV-IRV           Ann                 Ann
+3     Ranked Robin      Ann                 Ann
+4     Approval          Ann                 Ann
+5     Plurality         Ann                 Ann
+
+The first column of winners comes from the recorded BetterVoting results.
+The STAR Voting Library recounted each race using the ballots below.
+Larry Hastings’s STAR engine counts the scores and the automatic runoff.
+Any comparisons derived from stars use the Library’s conversion rules.
+For other races, read the separate count using that race’s own ballots.
+
+Race 4 · Ann and Bob have three approvals each. The recorded draw gives Ann
+the seat. Election Search leaves this tie unresolved when measuring
+criteria.
+
+Library revision f6e6993bc7d3c22493e06c96930e737b0253a97a
+
+======================================================================
+RACE 1 · STAR
+======================================================================
+BetterVoting winner    Bob
+Library winner         Bob
+
+======================================================================
+SOURCE FILE:     bv2313_rvp9tj_race_1.yaml
+TABULATED FILE:  bv2313_rvp9tj_race_1_tabulated.txt
+======================================================================
+
+election_title: "BV2313 · Race 1 · STAR"
+bv_test_id: BV2313
+bv_election_id: rvp9tj
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Ann,Bob,Carl
+  5,4,3
+  5,4,3
+  5,4,3
+  0,3,5
+  0,3,5
+expected_winners: ["Bob"]
+
+# file: bv2313_rvp9tj_race_1.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== BV2313 · Race 1 · STAR ===
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+               |     Ann    |  * Bob    |  * Carl   |
+-----------------------------------------------------
+         Ann > |    ---     |3 - 0 - 2  |3 - 0 - 2  |
+       * Bob > | 2 - 0 - 3  |   ---     |3 - 0 - 2  |
+      * Carl > | 2 - 0 - 3  |2 - 0 - 3  |   ---     |
+
+[Condorcet Winner]
+  Condorcet Winner: Ann — STAR elected Bob instead (Ann was eliminated in the scoring round)
+
+[Condorcet Loser]
+  Condorcet Loser: Carl — loses every head-to-head matchup
+
+[Divergence from STAR]
+  STAR                   = Bob
+  Choose-One (Plurality) = Ann   (differs from STAR)
+  RCV-IRV                = Ann   (differs from STAR)
+  RCV-RR (Condorcet)     = Ann   (differs from STAR)
+  Note: no ballots had tied scores, so RCV-IRV vs STAR here is a genuine
+        method difference, not a tie-breaking artifact.
+  Note: Ranked Robin (RCV-RR) sides with RCV-IRV, so STAR is the outlier
+        here — STAR need not elect the Condorcet candidate.
+
+[Runoff Reversal]
+ - Score Round Winner(s) = (Carl)
+ - Runoff Round Winner   = (Bob)
+  Candidate Carl earned the highest total score, but
+  Candidate Bob won the automatic runoff — not a malfunction,
+  STAR working as designed: the runoff elects the finalist preferred
+  by the majority (of voters with a preference).
+
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 5 ballots.
+Count × Ann,Bob,Carl
+    3 ×   5,  4,   3
+    2 ×   0,  3,   5
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+Ann        3  0  0  0  0  2  |    15   3.0
+Bob        0  3  2  0  0  0  |    18   3.6
+Carl       2  0  3  0  0  0  |    19   3.8
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Carl          -- 19 -- First place
+   Bob           -- 18 -- Second place
+   Ann           -- 15
+ Carl and Bob advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Bob           -- 3 -- First place
+   Carl          -- 2
+   Equal Support -- 0
+ Bob wins.
+   Runoff math:
+     5  ballots cast
+   − 0  Equal Support (no preference between the two finalists)
+     ─
+     5  voters with a preference  (majority = 3)
+           Bob 3 (60%)  ·  Carl 2 (40%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Bob
+
+======================================================================
+RACE 2 · RCV-IRV
+======================================================================
+BetterVoting winner    Ann
+Library winner         Ann
+BetterVoting eliminated  Nobody
+
+======================================================================
+SOURCE FILE:     bv2313_rvp9tj_race_2.yaml
+TABULATED FILE:  bv2313_rvp9tj_race_2_tabulated.txt
+======================================================================
+
+election_title: "BV2313 · Race 2 · RCV-IRV"
+bv_test_id: BV2313
+bv_election_id: rvp9tj
+voting_method: RCV_IRV
+num_winners: 1
+ballots: |-
+  3:Ann>Bob>Carl
+  2:Carl>Bob>Ann
+expected_winners: ["Ann"]
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+--- RCV / Instant-Runoff Voting (single winner) ---
+  BV2313 · Race 2 · RCV-IRV
+ Tabulating 5 ballots (ranked ballots).
+
+FINAL RESULT
+Candidate      Votes  Status
+-----------  -------  --------
+Ann                3  Elected
+Carl               2  Rejected
+Bob                0  Rejected
+
+
+Winner(s) — RCV / Instant-Runoff Voting (single winner)
+  Ann
+
+--- Smith Set (the generalized Condorcet winner) ---
+The smallest group whose every member beats every candidate outside it —
+the honest answer to "who is even in contention?".
+   Smith set (1 of 3): Ann
+   Outside (2):        Bob, Carl
+   One member ⇒ Ann is the Condorcet winner, beating every rival head-to-head.
+   RCV-IRV winner Ann is INSIDE the Smith set. ✓
+      Not guaranteed — RCV-IRV is not Smith-efficient — but it holds here.
+   More: 07_Concepts/topics/smith_set.md
+
+======================================================================
+RACE 3 · Ranked Robin
+======================================================================
+BetterVoting winner    Ann
+Library winner         Ann
+
+======================================================================
+SOURCE FILE:     bv2313_rvp9tj_race_3.yaml
+TABULATED FILE:  bv2313_rvp9tj_race_3_tabulated.txt
+======================================================================
+
+election_title: "BV2313 · Race 3 · Ranked Robin"
+bv_test_id: BV2313
+bv_election_id: rvp9tj
+voting_method: RankedRobin
+num_winners: 1
+ballots: |-
+  3:Ann>Bob>Carl
+  2:Carl>Bob>Ann
+expected_winners: ["Ann"]
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+--- Ranked Robin (RCV-RR / Copeland) Method (single winner) ---
+ Tabulating 5 ballots (ranked ballots).
+
+Ballots:
+     3 × Ann > Bob > Carl
+     2 × Carl > Bob > Ann
+
+Round-Robin — every pair, head-to-head (For – Against):
+   Ann   beats Bob    3 – 2
+   Ann   beats Carl   3 – 2
+   Bob   beats Carl   3 – 2
+
+--- Pairwise (Round-Robin) Matrix ---
+Head-to-head / pairwise comparison — the Ranked Robin tally
+Legend: For - Equal Support - Against   (row vs column)
+         |    Ann    |   Bob    |  Carl    |
+--------------------------------------------
+   Ann > |    ---    |3 - 0 - 2 |3 - 0 - 2 |
+   Bob > | 2 - 0 - 3 |   ---    |3 - 0 - 2 |
+  Carl > | 2 - 0 - 3 |2 - 0 - 3 |   ---    |
+
+Win–loss record — Copeland score = wins + ½·ties (highest score wins; ties broken by the Ranked Robin degrees, then lot order):
+    #  Candidate  W–L–T  Copeland  Margin  Beats
+    1  Ann        2–0–0         2      +2  Bob, Carl
+    2  Bob        1–1–0         1      +0  Carl
+    3  Carl       0–2–0         0      -2  —
+
+Winner — Ranked Robin (RCV-RR): Ann
+   beats every opponent head-to-head — the Condorcet winner.
+
+--- Smith Set (the generalized Condorcet winner) ---
+The smallest group whose every member beats every candidate outside it —
+the honest answer to "who is even in contention?".
+   Smith set (1 of 3): Ann
+   Outside (2):        Bob, Carl
+   One member ⇒ Ann is the Condorcet winner, beating every rival head-to-head.
+   Ranked Robin (RCV-RR) winner Ann is INSIDE the Smith set. ✓
+      Guaranteed: Ranked Robin (Copeland) is Smith-efficient — every member of
+      the set outscores every outsider, so the top of the win–loss table is
+      always inside the set, however the tie among them is then broken.
+   More: 07_Concepts/topics/smith_set.md
+
+======================================================================
+RACE 4 · Approval · 4 or 5 stars
+======================================================================
+BetterVoting winner    Ann
+Library winner         Ann
+BetterVoting tiebreak  draw
+BetterVoting priority  Ann > Carl > Bob
+
+======================================================================
+SOURCE FILE:     bv2313_rvp9tj_race_4.yaml
+TABULATED FILE:  bv2313_rvp9tj_race_4_tabulated.txt
+======================================================================
+
+election_title: "BV2313 · Race 4 · Approval · 4 or 5 stars"
+bv_test_id: BV2313
+bv_election_id: rvp9tj
+voting_method: Approval
+num_winners: 1
+lot_numbers: ["Ann", "Carl", "Bob"]
+ballots: |-
+  Ann,Bob,Carl
+  1,1,0
+  1,1,0
+  1,1,0
+  0,0,1
+  0,0,1
+expected_winners: ["Ann"]
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+--- Approval Voting (single winner) ---
+ Tabulating 5 ballots (any non-zero score = approval).
+
+Ballots:
+   columns = Ann, Bob, Carl      (1 = approve; 0 = not approved)
+     3 × 1,1,0
+     2 × 0,0,1
+
+   Ann  -- 3 (60%) -- Elected
+   Bob  -- 3 (60%)
+   Carl -- 2 (40%)
+  Note: Ann, Bob each have 3 approvals and tie for the last 1 seat.
+        Candidate priority order (Ann > Bob) broke the tie: Ann elected, Bob not elected.
+
+[Approval Distribution] (how many candidates each ballot approved)
+   8 approvals across 5 ballots — average 1.6 of 3 (range 1–2).
+     approved 1: 2 ballots
+     approved 2: 3 ballots
+
+[Co-Approval Matrix]
+ Of the voters who approved the ROW candidate, the % who ALSO approved the COLUMN candidate.
+         |  Ann   |  Bob   |  Carl  |
+   ----------------------------------
+   Ann   |   --   |  100%  |   0%   |
+   Bob   |  100%  |   --   |   0%   |
+   Carl  |   0%   |   0%   |   --   |
+
+Winner — Approval Voting (single winner)
+  Ann
+
+======================================================================
+RACE 5 · Plurality
+======================================================================
+BetterVoting winner    Ann
+Library winner         Ann
+
+======================================================================
+SOURCE FILE:     bv2313_rvp9tj_race_5.yaml
+TABULATED FILE:  bv2313_rvp9tj_race_5_tabulated.txt
+======================================================================
+
+election_title: "BV2313 · Race 5 · Plurality"
+bv_test_id: BV2313
+bv_election_id: rvp9tj
+voting_method: Plurality
+num_winners: 1
+ballots: |-
+  Ann,Bob,Carl
+  1,0,0
+  1,0,0
+  1,0,0
+  0,0,1
+  0,0,1
+expected_winners: ["Ann"]
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+--- Choose-One / Plurality Voting Method (single winner) ---
+ Tabulating 5 ballots.
+
+                    Ann    Bob    Carl
+                     X      -      -
+                     X      -      -
+                     X      -      -
+                     -      -      X
+                     -      -      X
+
+  Count the marks:  Ann 3 · Carl 2 · Bob 0
+
+Winner — Choose-One / Plurality Voting Method (single winner)
+ Ann   (3 of 5 marks)

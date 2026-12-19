@@ -1,5 +1,44 @@
 Trial 3-08472
-STAR Voting Library · Larry Hastings engine
+STAR Voting Library · Larry Hastings’s STAR engine
+The Library derives any other methods shown here from the star scores.
+Election Search can use different ballot conversions and tie rules.
+
+======================================================================
+SOURCE FILE:     3-08472.yaml
+TABULATED FILE:  3-08472_tabulated.txt
+======================================================================
+
+election_title: "Trial 3-08472"
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  A,B,C
+  0,2,4
+  1,2,5
+  2,3,0
+  0,2,5
+  5,3,1
+  5,3,1
+  4,1,5
+  2,4,0
+  0,2,3
+  4,5,3
+  4,1,5
+  2,4,1
+  5,3,0
+  2,3,1
+  4,2,1
+  3,0,1
+  1,0,5
+expected_winners: [A]
+
+# file: 3-08472.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== Trial 3-08472 ===
 
 --- Runoff (Preference) Matrix ---
 Head-to-head / pairwise comparison
@@ -10,6 +49,22 @@ Legend: For - Equal Support - Against
            * A > |     ---      | 8 -  0 -  9 |10 -  0 -  7 |
              B > |  9 -  0 -  8 |    ---      | 9 -  0 -  8 |
            * C > |  7 -  0 - 10 | 8 -  0 -  9 |    ---      |
+
+[Condorcet Winner]
+  Condorcet Winner: B — STAR elected A instead (B was eliminated in the scoring round)
+
+[Condorcet Loser]
+  Condorcet Loser: C — loses every head-to-head matchup — elected by Choose-One (Plurality)!
+
+[Divergence from STAR]
+  STAR                   = A
+  Choose-One (Plurality) = C   (differs from STAR)
+  RCV-IRV                = B   (differs from STAR)
+  RCV-RR (Condorcet)     = B   (differs from STAR)
+  Note: no ballots had tied scores, so RCV-IRV vs STAR here is a genuine
+        method difference, not a tie-breaking artifact.
+  Note: Ranked Robin (RCV-RR) sides with RCV-IRV, so STAR is the outlier
+        here — STAR need not elect the Condorcet candidate.
 
 --- STAR Voting Method (single winner) ---
 [STAR Voting]

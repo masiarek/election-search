@@ -1,0 +1,109 @@
+======================================================================
+BV2316 · Four ways to mark a STAR ballot
+======================================================================
+https://bettervoting.com/37t9y8/results
+4 synthetic ballots per race · One winner per race
+
+Race  Method            BetterVoting        Library recount
+1     STAR              Andre               Andre
+
+The first column of winners comes from the recorded BetterVoting results.
+The STAR Voting Library recounted each race using the ballots below.
+Larry Hastings’s STAR engine counts the scores and the automatic runoff.
+Any comparisons derived from stars use the Library’s conversion rules.
+For other races, read the separate count using that race’s own ballots.
+
+Library revision f6e6993bc7d3c22493e06c96930e737b0253a97a
+
+======================================================================
+RACE 1 · STAR
+======================================================================
+BetterVoting winner    Andre
+Library winner         Andre
+
+======================================================================
+SOURCE FILE:     bv2316_37t9y8_race_1.yaml
+TABULATED FILE:  bv2316_37t9y8_race_1_tabulated.txt
+======================================================================
+
+election_title: "BV2316 · Race 1 · STAR"
+bv_test_id: BV2316
+bv_election_id: 37t9y8
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Andre,Blake,Carmen,David,Erin
+  5,5,0,5,5
+  5,4,3,2,0
+  5,0,4,1,0
+  0,0,5,0,0
+expected_winners: ["Andre"]
+
+# file: bv2316_37t9y8_race_1.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== BV2316 · Race 1 · STAR ===
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+               |  * Andre   |   Blake   | * Carmen  |   David   |    Erin   |
+-----------------------------------------------------------------------------
+     * Andre > |    ---     |2 - 2 - 0  |3 - 0 - 1  |2 - 2 - 0  |2 - 2 - 0  |
+       Blake > | 0 - 2 - 2  |   ---     |2 - 0 - 2  |1 - 2 - 1  |1 - 3 - 0  |
+    * Carmen > | 1 - 0 - 3  |2 - 0 - 2  |   ---     |3 - 0 - 1  |3 - 0 - 1  |
+       David > | 0 - 2 - 2  |1 - 2 - 1  |1 - 0 - 3  |   ---     |2 - 2 - 0  |
+        Erin > | 0 - 2 - 2  |0 - 3 - 1  |1 - 0 - 3  |0 - 2 - 2  |   ---     |
+
+[Condorcet Winner]
+  Condorcet Winner: Andre — matches the STAR winner
+
+[Condorcet Loser]
+  Condorcet Loser: Erin — loses every head-to-head matchup
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 4 ballots.
+Andre,Blake,Carmen,David,Erin
+    5,    5,     0,    5,   5
+    5,    4,     3,    2,   0
+    5,    0,     4,    1,   0
+    0,    0,     5,    0,   0
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+Andre      3  0  0  0  0  1  |    15   3.8
+Blake      1  1  0  0  0  2  |     9   2.3
+Carmen     1  1  1  0  0  1  |    12   3.0
+David      1  0  0  1  1  1  |     8   2.0
+Erin       1  0  0  0  0  3  |     5   1.3
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Andre         -- 15 -- First place
+   Carmen        -- 12 -- Second place
+   Blake         --  9
+   David         --  8
+   Erin          --  5
+ Andre and Carmen advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Andre         -- 3 -- First place
+   Carmen        -- 1
+   Equal Support -- 0
+ Andre wins.
+   Runoff math:
+     4  ballots cast
+   − 0  Equal Support (no preference between the two finalists)
+     ─
+     4  voters with a preference  (majority = 3)
+           Andre 3 (75%)  ·  Carmen 1 (25%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Andre

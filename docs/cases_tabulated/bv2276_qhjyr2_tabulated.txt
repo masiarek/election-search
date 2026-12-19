@@ -1,0 +1,120 @@
+======================================================================
+BV2276 · A tie for the second finalist
+======================================================================
+https://bettervoting.com/qhjyr2/results
+5 synthetic ballots per race · One winner per race
+
+Race  Method            BetterVoting        Library recount
+1     STAR              Ana                 Ana
+
+The first column of winners comes from the recorded BetterVoting results.
+The STAR Voting Library recounted each race using the ballots below.
+Larry Hastings’s STAR engine counts the scores and the automatic runoff.
+Any comparisons derived from stars use the Library’s conversion rules.
+For other races, read the separate count using that race’s own ballots.
+
+Library revision f6e6993bc7d3c22493e06c96930e737b0253a97a
+
+======================================================================
+RACE 1 · STAR
+======================================================================
+BetterVoting winner    Ana
+Library winner         Ana
+BetterVoting tiebreak  head-to-head comparison
+
+======================================================================
+SOURCE FILE:     bv2276_qhjyr2_race_1.yaml
+TABULATED FILE:  bv2276_qhjyr2_race_1_tabulated.txt
+======================================================================
+
+election_title: "BV2276 · Race 1 · STAR"
+bv_test_id: BV2276
+bv_election_id: qhjyr2
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Ana,Ben,Cora,Dev
+  5,4,2,1
+  5,3,5,0
+  3,1,3,0
+  1,4,0,5
+  1,2,4,5
+expected_winners: ["Ana"]
+
+# file: bv2276_qhjyr2_race_1.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== BV2276 · Race 1 · STAR ===
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+        Note: Ben and Cora tied at 14 in the Scoring Round, and the
+              head-to-head rung advanced Cora. The * marks who advanced, not
+              who scored highest.
+
+               |   * Ana    |    Ben    |  * Cora   |    Dev    |
+-----------------------------------------------------------------
+       * Ana > |    ---     |3 - 0 - 2  |2 - 2 - 1  |3 - 0 - 2  |
+         Ben > | 2 - 0 - 3  |   ---     |2 - 0 - 3  |3 - 0 - 2  |
+      * Cora > | 1 - 2 - 2  |3 - 0 - 2  |   ---     |3 - 0 - 2  |
+         Dev > | 2 - 0 - 3  |2 - 0 - 3  |2 - 0 - 3  |   ---     |
+
+[Condorcet Winner]
+  Condorcet Winner: Ana — matches the STAR winner
+
+[Condorcet Loser]
+  Condorcet Loser: Dev — loses every head-to-head matchup
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 5 ballots.
+Ana,Ben,Cora,Dev
+  5,  4,   2,  1
+  5,  3,   5,  0
+  3,  1,   3,  0
+  1,  4,   0,  5
+  1,  2,   4,  5
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+Ana        2  0  1  0  2  0  |    15   3.0
+Ben        0  2  1  1  1  0  |    14   2.8
+Cora       1  1  1  1  0  1  |    14   2.8
+Dev        2  0  0  0  1  2  |    11   2.2
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Ana           -- 15 -- First place
+   Ben           -- 14 -- Tied for second place
+   Cora          -- 14 -- Tied for second place
+   Dev           -- 11
+ Ana advances, but there's a two-way tie for second.
+
+[STAR Voting: Scoring Round: First tiebreaker]
+ The candidate preferred in the most head-to-head matchups advances.
+   Cora          -- 3 -- Second place
+   Ben           -- 2
+   Equal Support -- 0
+ Ana and Cora advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Ana           -- 2 -- First place
+   Cora          -- 1
+   Equal Support -- 2
+ Ana wins.
+   Runoff math:
+     5  ballots cast
+   − 2  Equal Support (no preference between the two finalists)
+     ─
+     3  voters with a preference  (majority = 2)
+           Ana 2 (67%)  ·  Cora 1 (33%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Ana

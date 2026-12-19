@@ -28,7 +28,9 @@ Two criteria point to Ann for different reasons.
 | [Approval at 4+](https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html) | Approve every score of 4 or 5. Ann and Bob tie with 3 each. Carl has 2. | Unresolved under the study rules |
 | [Plurality](https://masiarek.github.io/star-voting-library/06_Other/Plurality/index.html) | Ann 3, Bob 0, Carl 2. | Passes both here |
 
-[Compare all five counts on BetterVoting · BV2313](https://bettervoting.com/rvp9tj/results). BetterVoting drew Ann to resolve the Approval tie. The study leaves a tie unresolved when it needs a draw.
+BetterVoting drew Ann to resolve the Approval tie. The study leaves a tie unresolved when it needs a draw.
+
+[BetterVoting · BV2313](https://bettervoting.com/rvp9tj/results) · [Full tabulation](docs/cases_tabulated/bv2313_rvp9tj_tabulated.txt)
 
 Approval at 3+ ties Bob and Carl with five each. Approval at 5 elects Ann. The complete scores supply the independent preferences for these tests. Approval marks alone would leave the order within the approved set unknown.
 
@@ -44,7 +46,9 @@ The [first-choice majority test](https://masiarek.github.io/star-voting-library/
 
 ### Does the method elect the head-to-head winner?
 
-A [Condorcet winner](https://masiarek.github.io/star-voting-library/07_Concepts/topics/condorcet/index.html) beats every rival in a separate contest. In [C01](SCORES.md#one-election-with-two-winners), just two of nine voters put Brook first. Yet Brook beats Avi 5–4 and Cole 6–3. **No one has a first-choice majority**, so only the head-to-head test applies. RCV-IRV and Plurality pick Avi. Ranked Robin elects Brook because Brook alone wins both matchups. [See the ballots on BetterVoting · BV2192](https://bettervoting.com/6bry7c/results).
+A [Condorcet winner](https://masiarek.github.io/star-voting-library/07_Concepts/topics/condorcet/index.html) beats every rival in a separate contest. In [C01](SCORES.md#one-election-with-two-winners), just two of nine voters put Brook first. Yet Brook beats Avi 5–4 and Cole 6–3. **No one has a first-choice majority**, so only the head-to-head test applies. RCV-IRV and Plurality pick Avi. Ranked Robin elects Brook because Brook alone wins both matchups.
+
+[BetterVoting · BV2192](https://bettervoting.com/6bry7c/results) · [Full tabulation](docs/cases_tabulated/bv2192_6bry7c_tabulated.txt)
 
 ### Can removing one loser change the winner?
 
@@ -64,7 +68,10 @@ In [C03](EXAMPLES.md#a-star-result-worth-investigating), Bob wins STAR. **[Remov
 
 [Later-no-harm](https://masiarek.github.io/star-voting-library/01_STAR/05_Practice/ex10_later_no_harm.html) tests what happens when you add support **for a lower choice** while keeping your earlier choices fixed.
 
-Four voters give Amir 5 stars each. When they give Bess zero, [Amir beats Cato 6–3 · BV2195](https://bettervoting.com/g6q42v/results). When they give Bess 3 stars each, she gains 12 stars, reaches the STAR runoff and [beats Amir 5–4 · BV2196](https://bettervoting.com/yyhj9x/results). Amir still has 24 stars. His opponent changed. [STAR count before](https://masiarek.github.io/star-voting-library/01_STAR/05_Practice/cases/cases_tabulated/ex10_reticent_tabulated.txt) · [STAR count after](https://masiarek.github.io/star-voting-library/01_STAR/05_Practice/cases/cases_tabulated/ex10_generous_tabulated.txt)
+Four voters give Amir 5 stars each. When they give Bess zero, Amir beats Cato 6–3. When they give Bess 3 stars each, she gains 12 stars, reaches the STAR runoff and beats Amir 5–4. Amir still has 24 stars. His opponent changed.
+
+- **Bess gets zero stars** · [BetterVoting · BV2195](https://bettervoting.com/g6q42v/results) · [Full tabulation](docs/cases_tabulated/bv2195_g6q42v_tabulated.txt)
+- **Bess gets three stars** · [BetterVoting · BV2196](https://bettervoting.com/yyhj9x/results) · [Full tabulation](docs/cases_tabulated/bv2196_yyhj9x_tabulated.txt)
 
 ### Is a runoff reversal a criterion failure?
 

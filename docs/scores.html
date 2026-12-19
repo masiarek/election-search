@@ -31,8 +31,8 @@
 <p><a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html">STAR</a> uses stars to select two finalists and a head-to-head vote to choose the winner. <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a>, or instant runoff, needs rankings. Sorting distinct scores gives the preference order expressed on each ballot. <a href="https://masiarek.github.io/star-voting-library/07_Concepts/scores_and_ranks/ranking_does_not_determine_scores.html">Many different sets of scores can fit the same ranking.</a></p>
 <p><a href="#how-to-read-a-star-ballot">See four ways to fill out a STAR ballot</a> · <a href="#what-if-only-the-rankings-survived">Try changing Brook’s stars</a></p>
 <h2 id="one-election-with-two-winners">One election with two winners</h2>
-<p><a href="https://bettervoting.com/6bry7c/results">BetterVoting · BV2192</a> has nine complete score ballots. <a href="cases.html#c01">Case C01</a> gives the source files.</p>
-<p><a href="https://masiarek.github.io/star-voting-library/01_STAR/05_Practice/cases/cases_tabulated/ex05_center_squeeze_tabulated.txt">Larry Hastings’s STAR tabulation</a> · <a href="https://masiarek.github.io/star-voting-library/01_STAR/05_Practice/cases/cases_pages/ex05_center_squeeze.html#what-the-engine-says">Worked example</a> · <a href="https://masiarek.github.io/star-voting-library/01_STAR/05_Practice/cases/cases_tabulated/ex05_center_squeeze_RCV-IRV_tabulated.txt">Follow the RCV-IRV transfers</a></p>
+<p>Nine voters give each candidate a score. <a href="cases.html#c01">Case C01</a> gives the source files.</p>
+<p><a href="https://bettervoting.com/6bry7c/results">BetterVoting · BV2192</a> · <a aria-label="Full tabulation for BV2192" href="https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2192_6bry7c_tabulated.txt">Full tabulation</a></p>
 <p>The Library’s transfer report leaves zero scores unranked. Here they come last. The same two Brook ballots transfer in either count. Reading the scores from highest to lowest gives the ranking in the last column. The four rows cover all nine voters.</p>
 <div class="scroll" tabindex="0"><table>
 <thead>
@@ -85,8 +85,39 @@
             <select id="star-choice"><option value="1">1 star</option><option value="2">2 stars</option>
             <option value="3" selected>3 stars (original)</option><option value="4">4 stars</option></select>
             <p aria-live="polite" id="score-result"></p>
-            <details class="trial"><summary>Show Larry Hastings’s STAR tabulation</summary><div data-stars="1" hidden><a href="counts/brook-1.txt">Open STAR count as text</a> · <a href="https://bettervoting.com/tmxyhh/results">BetterVoting · BV2311 · race 1</a><pre tabindex="0" aria-label="STAR count for option 1">Brook in second place with 1 star (hypothetical)
-STAR Voting Library · Larry Hastings engine
+            <details class="trial"><summary>Show Larry Hastings’s STAR tabulation</summary><div data-stars="1" hidden><a href="https://bettervoting.com/tmxyhh/results">BetterVoting · BV2311 · race 1</a> · <a href="https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2311_tmxyhh_tabulated.txt" aria-label="Full tabulation for BV2311">Full tabulation</a><pre tabindex="0" aria-label="STAR count for option 1">Brook in second place with 1 star (hypothetical)
+STAR Voting Library · Larry Hastings’s STAR engine
+The Library derives any other methods shown here from the star scores.
+Election Search can use different ballot conversions and tie rules.
+
+======================================================================
+SOURCE FILE:     brook-1.yaml
+TABULATED FILE:  brook-1_tabulated.txt
+======================================================================
+
+election_title: &quot;Brook in second place with 1 star (hypothetical)&quot;
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Avi,Brook,Cole
+  5,1,0
+  5,1,0
+  5,1,0
+  5,1,0
+  0,1,5
+  0,1,5
+  0,1,5
+  3,5,0
+  0,5,3
+expected_winners: [Avi]
+
+# file: brook-1.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== Brook in second place with 1 star (hypothetical) ===
 
 --- Runoff (Preference) Matrix ---
 Head-to-head / pairwise comparison
@@ -97,6 +128,16 @@ Legend: For - Equal Support - Against
        * Avi &gt; |    ---     |4 - 0 - 5  |5 - 0 - 4  |
        Brook &gt; | 5 - 0 - 4  |   ---     |6 - 0 - 3  |
       * Cole &gt; | 4 - 0 - 5  |3 - 0 - 6  |   ---     |
+
+[Condorcet Winner]
+  Condorcet Winner: Brook — STAR elected Avi instead (Brook was eliminated in the scoring round)
+
+[Condorcet Loser]
+  Condorcet Loser: Cole — loses every head-to-head matchup
+
+[Divergence from STAR]
+  STAR               = Avi
+  RCV-RR (Condorcet) = Brook   (differs from STAR)
 
 --- STAR Voting Method (single winner) ---
 [STAR Voting]
@@ -136,8 +177,39 @@ Cole       3  0  1  0  0  5  |    18   2.0
 
 [STAR Voting: Winner — STAR Voting Method (single winner)]
  Avi
-</pre></div><div data-stars="2" hidden><a href="counts/brook-2.txt">Open STAR count as text</a> · <a href="https://bettervoting.com/tmxyhh/results">BetterVoting · BV2311 · race 2</a><pre tabindex="0" aria-label="STAR count for option 2">Brook in second place with 2 stars (hypothetical)
-STAR Voting Library · Larry Hastings engine
+</pre></div><div data-stars="2" hidden><a href="https://bettervoting.com/tmxyhh/results">BetterVoting · BV2311 · race 2</a> · <a href="https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2311_tmxyhh_tabulated.txt" aria-label="Full tabulation for BV2311">Full tabulation</a><pre tabindex="0" aria-label="STAR count for option 2">Brook in second place with 2 stars (hypothetical)
+STAR Voting Library · Larry Hastings’s STAR engine
+The Library derives any other methods shown here from the star scores.
+Election Search can use different ballot conversions and tie rules.
+
+======================================================================
+SOURCE FILE:     brook-2.yaml
+TABULATED FILE:  brook-2_tabulated.txt
+======================================================================
+
+election_title: &quot;Brook in second place with 2 stars (hypothetical)&quot;
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Avi,Brook,Cole
+  5,2,0
+  5,2,0
+  5,2,0
+  5,2,0
+  0,2,5
+  0,2,5
+  0,2,5
+  3,5,0
+  0,5,3
+expected_winners: [Brook]
+
+# file: brook-2.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== Brook in second place with 2 stars (hypothetical) ===
 
 --- Runoff (Preference) Matrix ---
 Head-to-head / pairwise comparison
@@ -148,6 +220,22 @@ Legend: For - Equal Support - Against
        * Avi &gt; |    ---     |4 - 0 - 5  |5 - 0 - 4  |
      * Brook &gt; | 5 - 0 - 4  |   ---     |6 - 0 - 3  |
         Cole &gt; | 4 - 0 - 5  |3 - 0 - 6  |   ---     |
+
+[Condorcet Winner]
+  Condorcet Winner: Brook — matches the STAR winner
+
+[Condorcet Loser]
+  Condorcet Loser: Cole — loses every head-to-head matchup
+
+[Divergence from STAR]
+  STAR                   = Brook
+  Choose-One (Plurality) = Avi   (differs from STAR)
+  RCV-IRV                = Avi   (differs from STAR)
+  Approval               = Avi   (differs from STAR)
+  Note: no ballots had tied scores, so RCV-IRV vs STAR here is a genuine
+        method difference, not a tie-breaking artifact.
+  Note: Ranked Robin (RCV-RR) agrees with STAR, so RCV-IRV is the lone
+        outlier — the classic center-squeeze signature.
 
 --- STAR Voting Method (single winner) ---
 [STAR Voting]
@@ -187,8 +275,39 @@ Cole       3  0  1  0  0  5  |    18   2.0
 
 [STAR Voting: Winner — STAR Voting Method (single winner)]
  Brook
-</pre></div><div data-stars="3" hidden><a href="counts/brook-3.txt">Open STAR count as text</a> · <a href="https://bettervoting.com/6bry7c/results">BetterVoting · BV2192 · original</a><pre tabindex="0" aria-label="STAR count for option 3">Brook in second place with 3 stars (original)
-STAR Voting Library · Larry Hastings engine
+</pre></div><div data-stars="3" hidden><a href="https://bettervoting.com/6bry7c/results">BetterVoting · BV2192 · original</a> · <a href="https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2192_6bry7c_tabulated.txt" aria-label="Full tabulation for BV2192">Full tabulation</a><pre tabindex="0" aria-label="STAR count for option 3">Brook in second place with 3 stars (original)
+STAR Voting Library · Larry Hastings’s STAR engine
+The Library derives any other methods shown here from the star scores.
+Election Search can use different ballot conversions and tie rules.
+
+======================================================================
+SOURCE FILE:     brook-3.yaml
+TABULATED FILE:  brook-3_tabulated.txt
+======================================================================
+
+election_title: &quot;Brook in second place with 3 stars (original)&quot;
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Avi,Brook,Cole
+  5,3,0
+  5,3,0
+  5,3,0
+  5,3,0
+  0,3,5
+  0,3,5
+  0,3,5
+  3,5,0
+  0,5,3
+expected_winners: [Brook]
+
+# file: brook-3.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== Brook in second place with 3 stars (original) ===
 
 --- Runoff (Preference) Matrix ---
 Head-to-head / pairwise comparison
@@ -199,6 +318,21 @@ Legend: For - Equal Support - Against
        * Avi &gt; |    ---     |4 - 0 - 5  |5 - 0 - 4  |
      * Brook &gt; | 5 - 0 - 4  |   ---     |6 - 0 - 3  |
         Cole &gt; | 4 - 0 - 5  |3 - 0 - 6  |   ---     |
+
+[Condorcet Winner]
+  Condorcet Winner: Brook — matches the STAR winner
+
+[Condorcet Loser]
+  Condorcet Loser: Cole — loses every head-to-head matchup
+
+[Divergence from STAR]
+  STAR                   = Brook
+  Choose-One (Plurality) = Avi   (differs from STAR)
+  RCV-IRV                = Avi   (differs from STAR)
+  Note: no ballots had tied scores, so RCV-IRV vs STAR here is a genuine
+        method difference, not a tie-breaking artifact.
+  Note: Ranked Robin (RCV-RR) agrees with STAR, so RCV-IRV is the lone
+        outlier — the classic center-squeeze signature.
 
 --- STAR Voting Method (single winner) ---
 [STAR Voting]
@@ -238,8 +372,39 @@ Cole       3  0  1  0  0  5  |    18   2.0
 
 [STAR Voting: Winner — STAR Voting Method (single winner)]
  Brook
-</pre></div><div data-stars="4" hidden><a href="counts/brook-4.txt">Open STAR count as text</a> · <a href="https://bettervoting.com/tmxyhh/results">BetterVoting · BV2311 · race 3</a><pre tabindex="0" aria-label="STAR count for option 4">Brook in second place with 4 stars (hypothetical)
-STAR Voting Library · Larry Hastings engine
+</pre></div><div data-stars="4" hidden><a href="https://bettervoting.com/tmxyhh/results">BetterVoting · BV2311 · race 3</a> · <a href="https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2311_tmxyhh_tabulated.txt" aria-label="Full tabulation for BV2311">Full tabulation</a><pre tabindex="0" aria-label="STAR count for option 4">Brook in second place with 4 stars (hypothetical)
+STAR Voting Library · Larry Hastings’s STAR engine
+The Library derives any other methods shown here from the star scores.
+Election Search can use different ballot conversions and tie rules.
+
+======================================================================
+SOURCE FILE:     brook-4.yaml
+TABULATED FILE:  brook-4_tabulated.txt
+======================================================================
+
+election_title: &quot;Brook in second place with 4 stars (hypothetical)&quot;
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Avi,Brook,Cole
+  5,4,0
+  5,4,0
+  5,4,0
+  5,4,0
+  0,4,5
+  0,4,5
+  0,4,5
+  3,5,0
+  0,5,3
+expected_winners: [Brook]
+
+# file: brook-4.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== Brook in second place with 4 stars (hypothetical) ===
 
 --- Runoff (Preference) Matrix ---
 Head-to-head / pairwise comparison
@@ -250,6 +415,21 @@ Legend: For - Equal Support - Against
        * Avi &gt; |    ---     |4 - 0 - 5  |5 - 0 - 4  |
      * Brook &gt; | 5 - 0 - 4  |   ---     |6 - 0 - 3  |
         Cole &gt; | 4 - 0 - 5  |3 - 0 - 6  |   ---     |
+
+[Condorcet Winner]
+  Condorcet Winner: Brook — matches the STAR winner
+
+[Condorcet Loser]
+  Condorcet Loser: Cole — loses every head-to-head matchup
+
+[Divergence from STAR]
+  STAR                   = Brook
+  Choose-One (Plurality) = Avi   (differs from STAR)
+  RCV-IRV                = Avi   (differs from STAR)
+  Note: no ballots had tied scores, so RCV-IRV vs STAR here is a genuine
+        method difference, not a tie-breaking artifact.
+  Note: Ranked Robin (RCV-RR) agrees with STAR, so RCV-IRV is the lone
+        outlier — the classic center-squeeze signature.
 
 --- STAR Voting Method (single winner) ---
 [STAR Voting]
@@ -291,7 +471,11 @@ Cole       3  0  1  0  0  5  |    18   2.0
  Brook
 </pre></div></details></div>
 
-<p>Open a row for Larry Hastings’s STAR tabulation. <a href="https://bettervoting.com/tmxyhh/results">BV2311</a> shows the three hypothetical counts in order, with 1, 2 and 4 stars. <a href="https://bettervoting.com/6bry7c/results">BV2192</a> has the original 3-star ballots.</p>
+<p>Open a row for Larry Hastings’s STAR tabulation. Compare the original ballots with the three alternatives.</p>
+<ul>
+<li><strong>3 stars, original</strong> · <a href="https://bettervoting.com/6bry7c/results">BetterVoting · BV2192</a> · <a aria-label="Full tabulation for BV2192" href="https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2192_6bry7c_tabulated.txt">Full tabulation</a></li>
+<li><strong>1, 2 and 4 stars, in order</strong> · <a href="https://bettervoting.com/tmxyhh/results">BetterVoting · BV2311</a> · <a aria-label="Full tabulation for BV2311" href="https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2311_tmxyhh_tabulated.txt">Full tabulation</a></li>
+</ul>
 <div class="scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -338,7 +522,11 @@ Cole       3  0  1  0  0  5  |    18   2.0
 </tr>
 </tbody>
 </table></div>
-<p>The rankings alone are consistent with both agreement and disagreement. The four rows are selected scenarios. <strong>Three rows out of four is not a probability.</strong> The other marks were fixed for this illustration, and no distribution over scores has been supplied. See the same effect with Blair in <a href="cases.html#c04">C04 and C05</a>. Compare the ballots on BetterVoting at <a href="https://bettervoting.com/ywx39y/results">one star · BV2225</a> and <a href="https://bettervoting.com/82gg36/results">four stars · BV2226</a>. <a href="https://masiarek.github.io/star-voting-library/method_comparisons/preference_vs_support/cases/cases_tabulated/bv2225_ywx39y_center_tolerated_tabulated.txt">STAR count · C04</a> · <a href="https://masiarek.github.io/star-voting-library/method_comparisons/preference_vs_support/cases/cases_tabulated/bv2226_82gg36_center_supported_tabulated.txt">STAR count · C05</a></p>
+<p>The rankings alone are consistent with both agreement and disagreement. The four rows are selected scenarios. <strong>Three rows out of four is not a probability.</strong> The other marks were fixed for this illustration, and no distribution over scores has been supplied. See the same effect with Blair in <a href="cases.html#c04">C04 and C05</a>.</p>
+<ul>
+<li><strong>Blair gets one star</strong> · <a href="https://bettervoting.com/ywx39y/results">BetterVoting · BV2225</a> · <a aria-label="Full tabulation for BV2225" href="https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2225_ywx39y_tabulated.txt">Full tabulation</a></li>
+<li><strong>Blair gets four stars</strong> · <a href="https://bettervoting.com/82gg36/results">BetterVoting · BV2226</a> · <a aria-label="Full tabulation for BV2226" href="https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2226_82gg36_tabulated.txt">Full tabulation</a></li>
+</ul>
 <h2 id="how-to-read-a-star-ballot">How to read a STAR ballot</h2>
 <p>Read across a candidate’s row to find their score. A blank earns zero stars. You can give several candidates the same score. If two finalists get the same score, the ballot gives neither a runoff vote.</p>
 <figure class="ballot">

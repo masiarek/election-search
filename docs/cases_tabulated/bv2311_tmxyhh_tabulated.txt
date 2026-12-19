@@ -1,0 +1,317 @@
+======================================================================
+BV2311 · Brook in second place — same rankings, different scores
+======================================================================
+https://bettervoting.com/tmxyhh/results
+9 synthetic ballots per race · One winner per race
+
+Race  Method            BetterVoting        Library recount
+1     STAR              Avi                 Avi
+2     STAR              Brook               Brook
+3     STAR              Brook               Brook
+
+The first column of winners comes from the recorded BetterVoting results.
+The STAR Voting Library recounted each race using the ballots below.
+Larry Hastings’s STAR engine counts the scores and the automatic runoff.
+Any comparisons derived from stars use the Library’s conversion rules.
+For other races, read the separate count using that race’s own ballots.
+
+Library revision f6e6993bc7d3c22493e06c96930e737b0253a97a
+
+======================================================================
+RACE 1 · STAR · 1 star for Brook
+======================================================================
+BetterVoting winner    Avi
+Library winner         Avi
+
+======================================================================
+SOURCE FILE:     bv2311_tmxyhh_race_1.yaml
+TABULATED FILE:  bv2311_tmxyhh_race_1_tabulated.txt
+======================================================================
+
+election_title: "BV2311 · Race 1 · STAR · 1 star for Brook"
+bv_test_id: BV2311
+bv_election_id: tmxyhh
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Avi,Brook,Cole
+  5,1,0
+  5,1,0
+  5,1,0
+  5,1,0
+  3,5,0
+  0,5,3
+  0,1,5
+  0,1,5
+  0,1,5
+expected_winners: ["Avi"]
+
+# file: bv2311_tmxyhh_race_1.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== BV2311 · Race 1 · STAR · 1 star for Brook ===
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+               |   * Avi    |   Brook   |  * Cole   |
+-----------------------------------------------------
+       * Avi > |    ---     |4 - 0 - 5  |5 - 0 - 4  |
+       Brook > | 5 - 0 - 4  |   ---     |6 - 0 - 3  |
+      * Cole > | 4 - 0 - 5  |3 - 0 - 6  |   ---     |
+
+[Condorcet Winner]
+  Condorcet Winner: Brook — STAR elected Avi instead (Brook was eliminated in the scoring round)
+
+[Condorcet Loser]
+  Condorcet Loser: Cole — loses every head-to-head matchup
+
+[Divergence from STAR]
+  STAR               = Avi
+  RCV-RR (Condorcet) = Brook   (differs from STAR)
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 9 ballots.
+Count × Avi,Brook,Cole
+    4 ×   5,    1,   0
+    3 ×   0,    1,   5
+    1 ×   3,    5,   0
+    1 ×   0,    5,   3
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+Avi        4  0  1  0  0  4  |    23   2.6
+Brook      2  0  0  0  7  0  |    17   1.9
+Cole       3  0  1  0  0  5  |    18   2.0
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Avi           -- 23 -- First place
+   Cole          -- 18 -- Second place
+   Brook         -- 17
+ Avi and Cole advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Avi           -- 5 -- First place
+   Cole          -- 4
+   Equal Support -- 0
+ Avi wins.
+   Runoff math:
+     9  ballots cast
+   − 0  Equal Support (no preference between the two finalists)
+     ─
+     9  voters with a preference  (majority = 5)
+           Avi 5 (56%)  ·  Cole 4 (44%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Avi
+
+======================================================================
+RACE 2 · STAR · 2 stars for Brook
+======================================================================
+BetterVoting winner    Brook
+Library winner         Brook
+
+======================================================================
+SOURCE FILE:     bv2311_tmxyhh_race_2.yaml
+TABULATED FILE:  bv2311_tmxyhh_race_2_tabulated.txt
+======================================================================
+
+election_title: "BV2311 · Race 2 · STAR · 2 stars for Brook"
+bv_test_id: BV2311
+bv_election_id: tmxyhh
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Avi,Brook,Cole
+  5,2,0
+  5,2,0
+  5,2,0
+  5,2,0
+  3,5,0
+  0,5,3
+  0,2,5
+  0,2,5
+  0,2,5
+expected_winners: ["Brook"]
+
+# file: bv2311_tmxyhh_race_2.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== BV2311 · Race 2 · STAR · 2 stars for Brook ===
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+               |   * Avi    | * Brook   |    Cole   |
+-----------------------------------------------------
+       * Avi > |    ---     |4 - 0 - 5  |5 - 0 - 4  |
+     * Brook > | 5 - 0 - 4  |   ---     |6 - 0 - 3  |
+        Cole > | 4 - 0 - 5  |3 - 0 - 6  |   ---     |
+
+[Condorcet Winner]
+  Condorcet Winner: Brook — matches the STAR winner
+
+[Condorcet Loser]
+  Condorcet Loser: Cole — loses every head-to-head matchup
+
+[Divergence from STAR]
+  STAR                   = Brook
+  Choose-One (Plurality) = Avi   (differs from STAR)
+  RCV-IRV                = Avi   (differs from STAR)
+  Approval               = Avi   (differs from STAR)
+  Note: no ballots had tied scores, so RCV-IRV vs STAR here is a genuine
+        method difference, not a tie-breaking artifact.
+  Note: Ranked Robin (RCV-RR) agrees with STAR, so RCV-IRV is the lone
+        outlier — the classic center-squeeze signature.
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 9 ballots.
+Count × Avi,Brook,Cole
+    4 ×   5,    2,   0
+    3 ×   0,    2,   5
+    1 ×   3,    5,   0
+    1 ×   0,    5,   3
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+Avi        4  0  1  0  0  4  |    23   2.6
+Brook      2  0  0  7  0  0  |    24   2.7
+Cole       3  0  1  0  0  5  |    18   2.0
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Brook         -- 24 -- First place
+   Avi           -- 23 -- Second place
+   Cole          -- 18
+ Brook and Avi advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Brook         -- 5 -- First place
+   Avi           -- 4
+   Equal Support -- 0
+ Brook wins.
+   Runoff math:
+     9  ballots cast
+   − 0  Equal Support (no preference between the two finalists)
+     ─
+     9  voters with a preference  (majority = 5)
+           Brook 5 (56%)  ·  Avi 4 (44%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Brook
+
+======================================================================
+RACE 3 · STAR · 4 stars for Brook
+======================================================================
+BetterVoting winner    Brook
+Library winner         Brook
+
+======================================================================
+SOURCE FILE:     bv2311_tmxyhh_race_3.yaml
+TABULATED FILE:  bv2311_tmxyhh_race_3_tabulated.txt
+======================================================================
+
+election_title: "BV2311 · Race 3 · STAR · 4 stars for Brook"
+bv_test_id: BV2311
+bv_election_id: tmxyhh
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Avi,Brook,Cole
+  5,4,0
+  5,4,0
+  5,4,0
+  5,4,0
+  3,5,0
+  0,5,3
+  0,4,5
+  0,4,5
+  0,4,5
+expected_winners: ["Brook"]
+
+# file: bv2311_tmxyhh_race_3.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== BV2311 · Race 3 · STAR · 4 stars for Brook ===
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+               |   * Avi    | * Brook   |    Cole   |
+-----------------------------------------------------
+       * Avi > |    ---     |4 - 0 - 5  |5 - 0 - 4  |
+     * Brook > | 5 - 0 - 4  |   ---     |6 - 0 - 3  |
+        Cole > | 4 - 0 - 5  |3 - 0 - 6  |   ---     |
+
+[Condorcet Winner]
+  Condorcet Winner: Brook — matches the STAR winner
+
+[Condorcet Loser]
+  Condorcet Loser: Cole — loses every head-to-head matchup
+
+[Divergence from STAR]
+  STAR                   = Brook
+  Choose-One (Plurality) = Avi   (differs from STAR)
+  RCV-IRV                = Avi   (differs from STAR)
+  Note: no ballots had tied scores, so RCV-IRV vs STAR here is a genuine
+        method difference, not a tie-breaking artifact.
+  Note: Ranked Robin (RCV-RR) agrees with STAR, so RCV-IRV is the lone
+        outlier — the classic center-squeeze signature.
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 9 ballots.
+Count × Avi,Brook,Cole
+    4 ×   5,    4,   0
+    3 ×   0,    4,   5
+    1 ×   3,    5,   0
+    1 ×   0,    5,   3
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+Avi        4  0  1  0  0  4  |    23   2.6
+Brook      2  7  0  0  0  0  |    38   4.2
+Cole       3  0  1  0  0  5  |    18   2.0
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Brook         -- 38 -- First place
+   Avi           -- 23 -- Second place
+   Cole          -- 18
+ Brook and Avi advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Brook         -- 5 -- First place
+   Avi           -- 4
+   Equal Support -- 0
+ Brook wins.
+   Runoff math:
+     9  ballots cast
+   − 0  Equal Support (no preference between the two finalists)
+     ─
+     9  voters with a preference  (majority = 5)
+           Brook 5 (56%)  ·  Avi 4 (44%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Brook

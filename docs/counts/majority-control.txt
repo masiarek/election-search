@@ -1,5 +1,32 @@
 First-choice majority and head-to-head winner
-STAR Voting Library · Larry Hastings engine
+STAR Voting Library · Larry Hastings’s STAR engine
+The Library derives any other methods shown here from the star scores.
+Election Search can use different ballot conversions and tie rules.
+
+======================================================================
+SOURCE FILE:     majority-control.yaml
+TABULATED FILE:  majority-control_tabulated.txt
+======================================================================
+
+election_title: "First-choice majority and head-to-head winner"
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  A,B,C
+  5,2,0
+  5,2,0
+  5,2,0
+  0,2,5
+  0,2,5
+expected_winners: [A]
+
+# file: majority-control.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== First-choice majority and head-to-head winner ===
 
 --- Runoff (Preference) Matrix ---
 Head-to-head / pairwise comparison
@@ -8,6 +35,18 @@ Legend: For - Equal Support - Against
         Note: B and C tied at 10 in the Scoring Round, and the head-to-head
               rung advanced B. The * marks who advanced, not who scored
               highest.
+
+               |    * A     |   * B     |     C     |
+-----------------------------------------------------
+         * A > |    ---     |3 - 0 - 2  |3 - 0 - 2  |
+         * B > | 2 - 0 - 3  |   ---     |3 - 0 - 2  |
+           C > | 2 - 0 - 3  |2 - 0 - 3  |   ---     |
+
+[Condorcet Winner]
+  Condorcet Winner: A — matches the STAR winner
+
+[Condorcet Loser]
+  Condorcet Loser: C — loses every head-to-head matchup
 
 --- STAR Voting Method (single winner) ---
 [STAR Voting]

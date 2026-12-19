@@ -1,0 +1,113 @@
+======================================================================
+BV2312 · Almond leads on stars, Brownie wins the runoff
+======================================================================
+https://bettervoting.com/wf9729/results
+3 synthetic ballots per race · One winner per race
+
+Race  Method            BetterVoting        Library recount
+1     STAR              Brownie             Brownie
+
+The first column of winners comes from the recorded BetterVoting results.
+The STAR Voting Library recounted each race using the ballots below.
+Larry Hastings’s STAR engine counts the scores and the automatic runoff.
+Any comparisons derived from stars use the Library’s conversion rules.
+For other races, read the separate count using that race’s own ballots.
+
+Library revision f6e6993bc7d3c22493e06c96930e737b0253a97a
+
+======================================================================
+RACE 1 · STAR
+======================================================================
+BetterVoting winner    Brownie
+Library winner         Brownie
+
+======================================================================
+SOURCE FILE:     bv2312_wf9729_race_1.yaml
+TABULATED FILE:  bv2312_wf9729_race_1_tabulated.txt
+======================================================================
+
+election_title: "BV2312 · Race 1 · STAR"
+bv_test_id: BV2312
+bv_election_id: wf9729
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Almond,Brownie,Cocoa
+  5,1,2
+  4,5,0
+  4,5,0
+expected_winners: ["Brownie"]
+
+# file: bv2312_wf9729_race_1.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== BV2312 · Race 1 · STAR ===
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+                |  * Almond   | * Brownie  |    Cocoa   |
+---------------------------------------------------------
+     * Almond > |     ---     | 1 - 0 - 2  | 3 - 0 - 0  |
+    * Brownie > |  2 - 0 - 1  |    ---     | 2 - 0 - 1  |
+        Cocoa > |  0 - 0 - 3  | 1 - 0 - 2  |    ---     |
+
+[Condorcet Winner]
+  Condorcet Winner: Brownie — matches the STAR winner
+
+[Condorcet Loser]
+  Condorcet Loser: Cocoa — loses every head-to-head matchup
+
+[Divergence from STAR]
+  STAR     = Brownie
+  Approval = Almond   (differs from STAR)
+
+[Runoff Reversal]
+ - Score Round Winner(s) = (Almond)
+ - Runoff Round Winner   = (Brownie)
+  Candidate Almond earned the highest total score, but
+  Candidate Brownie won the automatic runoff — not a malfunction,
+  STAR working as designed: the runoff elects the finalist preferred
+  by the majority (of voters with a preference).
+
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 3 ballots.
+Count × Almond,Brownie,Cocoa
+    2 ×      4,      5,    0
+    1 ×      5,      1,    2
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+Almond     1  2  0  0  0  0  |    13   4.3
+Brownie    2  0  0  0  1  0  |    11   3.7
+Cocoa      0  0  0  1  0  2  |     2   0.7
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Almond        -- 13 -- First place
+   Brownie       -- 11 -- Second place
+   Cocoa         --  2
+ Almond and Brownie advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Brownie       -- 2 -- First place
+   Almond        -- 1
+   Equal Support -- 0
+ Brownie wins.
+   Runoff math:
+     3  ballots cast
+   − 0  Equal Support (no preference between the two finalists)
+     ─
+     3  voters with a preference  (majority = 2)
+           Brownie 2 (67%)  ·  Almond 1 (33%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Brownie

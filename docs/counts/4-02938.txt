@@ -1,5 +1,44 @@
 Trial 4-02938
-STAR Voting Library · Larry Hastings engine
+STAR Voting Library · Larry Hastings’s STAR engine
+The Library derives any other methods shown here from the star scores.
+Election Search can use different ballot conversions and tie rules.
+
+======================================================================
+SOURCE FILE:     4-02938.yaml
+TABULATED FILE:  4-02938_tabulated.txt
+======================================================================
+
+election_title: "Trial 4-02938"
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  A,B,C,D
+  1,5,0,3
+  3,4,2,5
+  2,4,1,3
+  5,4,1,0
+  5,0,1,3
+  5,0,4,3
+  4,0,3,2
+  1,5,0,2
+  5,1,4,2
+  2,3,0,4
+  4,2,1,5
+  5,0,4,3
+  2,5,1,4
+  3,0,1,4
+  4,1,2,0
+  3,4,1,5
+  5,0,1,2
+expected_winners: [D]
+
+# file: 4-02938.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== Trial 4-02938 ===
 
 --- Runoff (Preference) Matrix ---
 Head-to-head / pairwise comparison
@@ -11,6 +50,26 @@ Legend: For - Equal Support - Against
              B > |  7 -  0 - 10 |    ---      | 9 -  0 -  8 | 6 -  0 - 11 |
              C > |  0 -  0 - 17 | 8 -  0 -  9 |    ---      | 6 -  0 - 11 |
            * D > |  9 -  0 -  8 |11 -  0 -  6 |11 -  0 -  6 |    ---      |
+
+[Condorcet Winner]
+  Condorcet Winner: D — matches the STAR winner
+
+[Condorcet Loser]
+  Condorcet Loser: C — loses every head-to-head matchup
+
+[Divergence from STAR]
+  STAR                   = D
+  Choose-One (Plurality) = A   (differs from STAR)
+  Approval               = A   (differs from STAR)
+
+[Runoff Reversal]
+ - Score Round Winner(s) = (A)
+ - Runoff Round Winner   = (D)
+  Candidate A earned the highest total score, but
+  Candidate D won the automatic runoff — not a malfunction,
+  STAR working as designed: the runoff elects the finalist preferred
+  by the majority (of voters with a preference).
+
 
 --- STAR Voting Method (single winner) ---
 [STAR Voting]

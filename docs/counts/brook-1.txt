@@ -1,5 +1,36 @@
 Brook in second place with 1 star (hypothetical)
-STAR Voting Library · Larry Hastings engine
+STAR Voting Library · Larry Hastings’s STAR engine
+The Library derives any other methods shown here from the star scores.
+Election Search can use different ballot conversions and tie rules.
+
+======================================================================
+SOURCE FILE:     brook-1.yaml
+TABULATED FILE:  brook-1_tabulated.txt
+======================================================================
+
+election_title: "Brook in second place with 1 star (hypothetical)"
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Avi,Brook,Cole
+  5,1,0
+  5,1,0
+  5,1,0
+  5,1,0
+  0,1,5
+  0,1,5
+  0,1,5
+  3,5,0
+  0,5,3
+expected_winners: [Avi]
+
+# file: brook-1.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== Brook in second place with 1 star (hypothetical) ===
 
 --- Runoff (Preference) Matrix ---
 Head-to-head / pairwise comparison
@@ -10,6 +41,16 @@ Legend: For - Equal Support - Against
        * Avi > |    ---     |4 - 0 - 5  |5 - 0 - 4  |
        Brook > | 5 - 0 - 4  |   ---     |6 - 0 - 3  |
       * Cole > | 4 - 0 - 5  |3 - 0 - 6  |   ---     |
+
+[Condorcet Winner]
+  Condorcet Winner: Brook — STAR elected Avi instead (Brook was eliminated in the scoring round)
+
+[Condorcet Loser]
+  Condorcet Loser: Cole — loses every head-to-head matchup
+
+[Divergence from STAR]
+  STAR               = Avi
+  RCV-RR (Condorcet) = Brook   (differs from STAR)
 
 --- STAR Voting Method (single winner) ---
 [STAR Voting]

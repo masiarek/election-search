@@ -74,11 +74,19 @@ python3 -B tools/check_reference.py ../reference-library ../reference-counter
 <p>To read the original counter’s report for the three-voter reversal, run this command from the reference-counter directory.</p>
 <pre><code class="language-sh">cargo run --locked -- tests/data/cases/01a_c3_b3_more-stars-fewer-voters.json
 </code></pre>
+<h2 id="link-an-election">Link an election</h2>
+<p>Give readers two links together. <strong>BetterVoting · BV number</strong> opens the election results. <strong>Full tabulation</strong> opens the matching <code>_tabulated.txt</code> file on GitHub. See the <a href="monotonicity.html#see-a-second-example-on-bettervoting">before and after elections</a> or <a href="https://github.com/masiarek/election-search/tree/main/docs/cases_tabulated">browse the reports</a>.</p>
+<p>Keep all races in one report, in BetterVoting order. Start with the recorded winners and Library winners side by side. Include the synthetic ballots, the full count and any tiebreaks for each race. For STAR, include Larry Hastings’s scoring and runoff report. Explain differences in winners or elimination order.</p>
+<p>Verify the BetterVoting ID, candidate order, ballots and recorded results. Add only synthetic inputs to <a href="https://github.com/masiarek/election-search/blob/main/reference/bv/profiles.json">the report profiles</a>. Each ranked row gives the number of ballots followed by the preference order. Each score or mark row follows the candidate names in the first row.</p>
+<p>In Markdown, place the results link first and a relative link to the report in <code>docs/cases_tabulated/</code> second. The site opens the report in GitHub’s file view. For a standalone example without a BetterVoting election, link the full count on its own.</p>
 <h2 id="refresh-the-star-tabulations">Refresh the STAR tabulations</h2>
-<p>The <a href="https://github.com/masiarek/election-search/blob/main/tools/export_counts.py">report exporter</a> reads the STAR Voting Library revision above and runs its Larry Hastings engine on the synthetic examples. Use an environment with the Library’s Python dependencies. From Election Search run the following, then rebuild the reader.</p>
+<p>The <a href="https://github.com/masiarek/election-search/blob/main/tools/bv_reports.py">BetterVoting report exporter</a> runs the Library engine on each race and combines the reports for each election. The <a href="https://github.com/masiarek/election-search/blob/main/tools/export_counts.py">STAR exporter</a> creates the standalone reports for simulations and worked examples. Use the pinned Library checkout above with its Python dependencies installed.</p>
 <pre><code class="language-sh">../reference-library/.venv/bin/python -B tools/export_counts.py ../reference-library
+../reference-library/.venv/bin/python -B tools/bv_reports.py ../reference-library
+.venv/bin/python -B tools/build.py
+.venv/bin/python -B tools/check_docs.py
 </code></pre>
-<p>The exporter checks totals and winners, then saves the head-to-head table and STAR count in <a href="https://github.com/masiarek/election-search/blob/main/reference/counts.json">the report file</a>. Other methods in the upstream report can use different ballot conversions. Each pilot example links to its own text file. The reader can display Brook’s four scenarios without a network request.</p>
+<p>The standalone exporter checks totals and winners and saves the inputs and full engine output in <a href="https://github.com/masiarek/election-search/blob/main/reference/counts.json">the report file</a>. The reader can display Brook’s four scenarios without a network request. Some Library comparisons derive other ballots from stars. Use the separately listed races to check what BetterVoting counted.</p>
 <h2 id="changing-a-baseline">Changing a baseline</h2>
 <p>Propose a revision change separately. Compare the ballot, method, tie rules and expected trace with the prior version. Document the reason for every changed result. Preserve the previous inputs in version history. Record the exact commands and observations in <a href="tests.html#evidence">Tests</a>. Updating the test answer to match a new result requires an independent explanation.</p>
         <p class="end"><a href="https://github.com/masiarek/election-search/blob/main/CONTRIBUTING.md">Read source on GitHub ↗</a></p></article></div></main>
