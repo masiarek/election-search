@@ -22,9 +22,9 @@
 <nav class="major" aria-label="Main"><a href="learn.html">Start here</a><a href="simulate.html">Simulate</a>
 <a href="pilot.html">Compare</a><a href="fsd.html">Requirements</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></nav>
 <button class="search" hidden id="search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg>Search <kbd>/</kbd></button>
-<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html" aria-current="page">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="spatial.html">Voters on a line</a><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
+<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html" aria-current="page">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html">Five goals for voting</a><a href="split.html">Vote splitting</a><h2>Research</h2><a href="spatial.html">Voters on a line</a><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
 </div></header>
-<main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html" aria-current="page">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="spatial.html">Voters on a line</a><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
+<main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html" aria-current="page">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html">Five goals for voting</a><a href="split.html">Vote splitting</a><h2>Research</h2><a href="spatial.html">Voters on a line</a><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
         <div class="meta"><span class="kicker">Explore &nbsp; / &nbsp; Election Search</span>
         <button type="button" data-print hidden>Print page</button></div><h1 id="can-more-support-make-a-winner-lose">Can more support make a winner lose?</h1>
 <p><strong>Yes.</strong> In <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a>, or instant runoff voting, gaining first choices can change which opponent a winner faces in the final round.</p>
@@ -73,13 +73,13 @@
 <tr>
 <th>BetterVoting results</th>
 <th>First choices</th>
-<th>Eliminated</th>
+<th>First out</th>
 <th>Final</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a href="https://bettervoting.com/6fj2kg/results">Before · BV2145</a></td>
+<td><a href="https://bettervoting.com/6fj2kg/results">Before · BV2145</a><br><a href="https://masiarek.github.io/star-voting-library/method_comparisons/felsenthal_paradoxes/bv2145_6fj2kg_felsenthal_ex2.html#view-2-lh-engine">Full tabulation</a></td>
 <td>Ada 5, Ben 6, Cleo 6</td>
 <td>Ada</td>
 <td>Ben beats Cleo 9–8</td>
@@ -92,7 +92,8 @@
 </tr>
 </tbody>
 </table></div>
-<p>Ben has two more first choices. He now faces Ada, who beats him. In both elections Ranked Robin and STAR elect Ada.</p>
+<p><strong>BV2145</strong> · <a href="https://masiarek.github.io/star-voting-library/method_comparisons/felsenthal_paradoxes/cases/cases_pages/bv2145_6fj2kg_irv.html#what-the-engine-says">RCV-IRV rounds and transfers</a> · <a href="https://masiarek.github.io/star-voting-library/method_comparisons/felsenthal_paradoxes/cases/cases_pages/bv2145_6fj2kg_ranked_robin.html#what-the-engine-says">Ranked Robin</a> · <a href="https://masiarek.github.io/star-voting-library/method_comparisons/felsenthal_paradoxes/cases/cases_tabulated/bv2145_6fj2kg_star_tabulated.txt">Larry Hastings’s STAR report</a></p>
+<p>Ben has two more first choices. He now faces Ada, who beats him. In both elections <a href="https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html">Ranked Robin</a> and STAR elect Ada.</p>
 <h2 id="how-often-in-actual-election-records">How often in actual election records?</h2>
 <p>Graham-Squire and McCune examined <strong>182 U.S. elections from 2004–2022 with no first-choice majority</strong>. Their <a href="https://arxiv.org/pdf/2301.12075#page=12">paper, sections 3, 5 and 6 and Table 7</a>, reports three upward cases (1.6%) and two downward cases (1.1%). Their search could miss examples. The counts measure possible outcomes of hypothetical edits. They cannot show that a voter actually made a strategic change.</p>
 <div class="scroll" tabindex="0"><table>

@@ -22,13 +22,67 @@
 <nav class="major" aria-label="Main"><a href="learn.html">Start here</a><a href="simulate.html">Simulate</a>
 <a href="pilot.html">Compare</a><a href="fsd.html">Requirements</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></nav>
 <button class="search" hidden id="search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg>Search <kbd>/</kbd></button>
-<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="spatial.html">Voters on a line</a><a href="strategy.html">Does strategy work?</a><a href="vse.html" aria-current="page">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
+<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html">Five goals for voting</a><a href="split.html">Vote splitting</a><h2>Research</h2><a href="spatial.html">Voters on a line</a><a href="strategy.html">Does strategy work?</a><a href="vse.html" aria-current="page">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
 </div></header>
-<main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="spatial.html">Voters on a line</a><a href="strategy.html">Does strategy work?</a><a href="vse.html" aria-current="page">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
+<main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html">Five goals for voting</a><a href="split.html">Vote splitting</a><h2>Research</h2><a href="spatial.html">Voters on a line</a><a href="strategy.html">Does strategy work?</a><a href="vse.html" aria-current="page">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
         <div class="meta"><span class="kicker">Research &nbsp; / &nbsp; Election Search</span>
         <button type="button" data-print hidden>Print page</button></div><h1 id="can-we-reproduce-vse-sims-chart">Can we reproduce VSE Sim’s chart?</h1>
 <p><strong>Yes, with the revision that produced the chart.</strong> The current code we tested gives a different result. The biggest gap is the fully strategic scenario. Its published voter satisfaction efficiency is <strong>60.50%</strong>. The later code gives <strong>77.28%</strong>. The gap is 16.78 percentage points using the displayed values.</p>
 <p>This checks one <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a> study from <a href="https://github.com/electionscience/vse-sim">VSE Sim</a>, which models instant runoff voting under different strategies. It does not validate every chart or tell us how actual voters behave.</p>
+<p><a href="#what-the-six-colors-mean">Read the six-color strategy legend</a> · <a href="#which-results-changed">Skip to the replication</a></p>
+<h2 id="what-the-six-colors-mean">What the six colors mean</h2>
+<p>In the <a href="https://sarawolk.medium.com/2020-vision-could-star-voting-slay-the-electability-dragon-a4eddb5ade75">five-method chart in Sara Wolk’s article</a>, <strong>each row is a voting method</strong>. Each color changes how voters fill out their ballots. Farther right means higher average voter satisfaction efficiency (VSE) under that model. The chart uses the label IRV for <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a>.</p>
+<p>An <strong>honest</strong> voter uses their own preferences. A <strong>strategic</strong> voter uses a prescribed tactic based on polling information. The tactic varies by method and can backfire. <strong>One-sided</strong> means that only a designated group can try it, usually voters who prefer a particular challenger to the projected leader. Everyone outside that group votes sincerely.</p>
+<p>Imagine 100 voters, 40 of whom are in that group.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Color and chart label</th>
+<th>Who gets the tactical ballot?</th>
+<th>In this example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="legend-dot" style="background:#1f77b4"></span><strong>a. Blue · 100% honest</strong></td>
+<td>Nobody. This is the starting point.</td>
+<td>0</td>
+</tr>
+<tr>
+<td><span class="legend-dot" style="background:#9467bd"></span><strong>b. Purple · 50% one-sided</strong></td>
+<td>Each person in the group has a 50% chance.</td>
+<td>About 20 of 40</td>
+</tr>
+<tr>
+<td><span class="legend-dot" style="background:#8c564b"></span><strong>c. Brown · 50% strategic</strong></td>
+<td>Each voter across all sides has a 50% chance.</td>
+<td>About 50 of 100</td>
+</tr>
+<tr>
+<td><span class="legend-dot" style="background:#ff7f0e"></span><strong>d. Orange · Smart one-sided</strong></td>
+<td>Intended as a hindsight check. The group uses a tactic only if it succeeds. See the code caveat below.</td>
+<td>Intended to use 0 or 40</td>
+</tr>
+<tr>
+<td><span class="legend-dot" style="background:#2ca02c"></span><strong>e. Green · 100% one-sided</strong></td>
+<td>Everyone in the group uses the tactic.</td>
+<td>40 of 100</td>
+</tr>
+<tr>
+<td><span class="legend-dot" style="background:#d62728"></span><strong>f. Red · 100% strategic</strong></td>
+<td>Everyone on every side uses the prescribed tactic.</td>
+<td>100 of 100</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 50% settings are independent coin flips. The number of tactical voters can vary. A tactical ballot can also happen to match the voter’s sincere ballot. Compare <strong>purple with brown</strong> to see why the size of the eligible group matters. Compare <strong>green with red</strong> to see what changes when the other side also acts strategically.</p>
+<h3 id="what-does-a-dot-at-095-mean">What does a dot at 0.95 mean?</h3>
+<p>Suppose a random candidate would average 50 satisfaction points and the best candidate would average 70. A winner averaging 69 captures 19 of the 20 available points above random. That is <strong>0.95 VSE</strong>. It says how much of the possible gain was achieved. It gives neither the percentage of voters who liked the winner nor the percentage of elections that chose the very best candidate.</p>
+<p>To understand what the tactic does for the person trying it, measure <a href="strategy.html#what-happened-when-the-ballot-changed">how often it helps or backfires</a>. That is a different outcome from average satisfaction across all voters.</p>
+<h3 id="a-caution-about-orange">A caution about orange</h3>
+<p><a href="https://rpubs.com/Jameson-Quinn">Jameson Quinn’s description</a> gives the intended meaning of “smart.” We found a discrepancy in the <a href="https://github.com/electionscience/vse-sim/blob/792f13d50b074578c7dbdb606545b25e08c87538/dataClasses.py#L199-L214">historical calculation</a>. When the one-sided tactic elects its target, the code selects the <strong>honest</strong> result for that series. Otherwise it keeps the <strong>one-sided</strong> result, including possible backfires. The <a href="https://github.com/electionscience/vse-sim/blob/558e6568f0aa2abe6d76234e4916b31d8abc9669/src/vse_sim/core.py#L219-L236">later code we checked</a> has the same branch.</p>
+<p>The <a href="https://github.com/electionscience/vse-sim/blob/792f13d50b074578c7dbdb606545b25e08c87538/vseCheck.R#L46-L48">historical legend</a> maps that series to <a href="https://github.com/electionscience/vse-sim/blob/792f13d50b074578c7dbdb606545b25e08c87538/vseCheck.R#L83-L86">orange</a>. The <a href="https://github.com/electionscience/vse-sim/blob/792f13d50b074578c7dbdb606545b25e08c87538/stratFunctions.py#L81-L108">group selection</a> is method-specific. For example, the <a href="https://github.com/electionscience/vse-sim/blob/792f13d50b074578c7dbdb606545b25e08c87538/methods.py#L263-L272">historical score-runoff model</a> can target the third-place candidate. The <a href="https://github.com/electionscience/vse-sim/blob/792f13d50b074578c7dbdb606545b25e08c87538/vse.py#L119-L125">mixed models</a> use random assignment.</p>
+<p>We have not traced the screenshot to an exact data export. Treat the orange points as unverified evidence for the intended tactic. The five-percentage RCV-IRV replication below is a <strong>separate study</strong>. It excludes the one-sided scenarios.</p>
 <h2 id="which-results-changed">Which results changed?</h2>
 <p>The <a href="https://github.com/electionscience/vse-sim/blob/558e6568f0aa2abe6d76234e4916b31d8abc9669/docs/irv-simulation.md">published configuration</a> uses the KS voter model, 40 voters, six candidates, noisy polling information, seed <code>target15000</code> and ten seeded chunks of 1,500 elections. Each electorate is counted under five ballot strategies. A strategy percentage describes how ballots are generated. It is separate from the percentage of voters who benefit.</p>
 <figure class="chart"><figcaption>Mean satisfaction efficiency by strategic share</figcaption><p><span>Chart version</span> <span>Later version</span></p><div><b>0%</b><div><div class="track"><span style="width:86.58%"></span><strong>86.58%</strong></div><div class="track"><span style="width:86.81%"></span><strong>86.81%</strong></div></div></div><div><b>25%</b><div><div class="track"><span style="width:82.15%"></span><strong>82.15%</strong></div><div class="track"><span style="width:86.29%"></span><strong>86.29%</strong></div></div></div><div><b>50%</b><div><div class="track"><span style="width:72.97%"></span><strong>72.97%</strong></div><div class="track"><span style="width:82.34%"></span><strong>82.34%</strong></div></div></div><div><b>75%</b><div><div class="track"><span style="width:65.43%"></span><strong>65.43%</strong></div><div class="track"><span style="width:78.87%"></span><strong>78.87%</strong></div></div></div><div><b>100%</b><div><div class="track"><span style="width:60.50%"></span><strong>60.50%</strong></div><div class="track"><span style="width:77.28%"></span><strong>77.28%</strong></div></div></div></figure>

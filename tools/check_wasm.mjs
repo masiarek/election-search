@@ -23,6 +23,7 @@ const plans = [
   { event: "majority-miss", pair: [4, 0] },
   { event: "removal", pair: [0, 0], candidates: 4, voters: 9 },
   { event: "upward", model: "rankings", pair: [1, 0] },
+  { event: "downward", model: "rankings", pair: [1, 0] },
   { event: "different", model: "rankings", pair: [1, 2], voters: 9, seed: 7 },
   { event: "condorcet-miss", model: "spatial", pair: [1, 0], candidates: 8, voters: 101 },
   { event: "different", model: "spatial", pair: [0, 4], candidates: 10, voters: 17, seed: 9 },
@@ -38,6 +39,8 @@ for (const change of plans) {
   assert.deepEqual(browser.reasons, report.reasons, label);
   const ci = wilson(browser.hits, browser.eligible);
   if (ci) ci.forEach((x, i) => assert.ok(Math.abs(100 * x - report.selected.wilson95[i]) < 1e-9, label));
+  const changed = ["upward", "downward", "removal"].includes(plan.event);
+  if (changed) assert.ok(browser.examples.length, label);
   if (browser.examples.length) {
     const trial = browser.examples[0];
     const shown = call({ op: "election", plan, trial });
@@ -48,6 +51,14 @@ for (const change of plans) {
     try {
       writeFileSync(join(dir, "profile.json"), JSON.stringify(profile));
       assert.deepEqual(shown.result, cli(["count", join(dir, "profile.json"), "--cutoff", String(plan.cutoff)]), label);
+      if (changed) {
+        // Stopping at the first hit makes it the CLI's only matching example.
+        const [example] = cli([...cliArgs({ ...plan, trials: trial }), "--examples", "1"]).examples;
+        assert.deepEqual(shown.change, example.change, label);
+        assert.equal(shown.removed, example.removed, label);
+        writeFileSync(join(dir, "changed.json"), JSON.stringify(example.change));
+        assert.deepEqual(shown.after, cli(["count", join(dir, "changed.json"), "--cutoff", String(plan.cutoff)]), label);
+      }
     } finally {
       rmSync(dir, { recursive: true });
     }

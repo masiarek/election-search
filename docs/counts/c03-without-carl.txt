@@ -1,0 +1,46 @@
+C03 without Carl
+STAR Voting Library · Larry Hastings engine
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+               |   * Ann    |  * Bob    |
+-----------------------------------------
+       * Ann > |    ---     |3 - 0 - 2  |
+       * Bob > | 2 - 0 - 3  |   ---     |
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 5 ballots.
+Count × Ann,Bob
+    3 ×   5,  4
+    2 ×   0,  3
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+Ann        3  0  0  0  0  2  |    15   3.0
+Bob        0  3  2  0  0  0  |    18   3.6
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Bob           -- 18 -- First place
+   Ann           -- 15 -- Second place
+ Bob and Ann advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Ann           -- 3 -- First place
+   Bob           -- 2
+   Equal Support -- 0
+ Ann wins.
+   Runoff math:
+     5  ballots cast
+   − 0  Equal Support (no preference between the two finalists)
+     ─
+     5  voters with a preference  (majority = 3)
+           Ann 3 (60%)  ·  Bob 2 (40%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Ann

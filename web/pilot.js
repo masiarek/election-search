@@ -35,6 +35,7 @@ function example(id,r,methods){
     '<p class="key"><a href="https://bettervoting.com/wbg9jm/results">BetterVoting · BV2309 ↗</a> · Ranked Robin picked C there by draw. <a href="#trial-3-03885">Why A here?</a></p>' : "";
   const trace=methods.map(m=>'<p><b>'+data.methods[m]+'</b> &nbsp; '+logs[m]+'</p>').join("");
   return '<details class="trial"><summary><small>'+id+'</small> '+title+'</summary><div class="trace">'+trace+
+      '<p><a href="counts/'+id+'.txt">Larry Hastings’s STAR tabulation · '+id+'</a></p>'+
       '<div class="scroll"><table><thead><tr><th>Voters</th><th>'+names.join('</th><th>')+'</th><th>Ranking</th></tr></thead><tbody>'+body+
       '</tbody></table></div><p class="key">Scores in stars. Trial '+Number(id.split("-")[1])+'.</p></div></details>'+external;
 }

@@ -1,8 +1,10 @@
 # Which voting criteria can fail?
 
-**Keep a counterexample and a control.** A valid failure disproves a guarantee for the specified rule. A passing control checks that the test can recognize an ordinary case. One success, or a million random successes, cannot prove the guarantee.
+A **voting criterion** states what a method should guarantee. A counterexample shows one way that guarantee can fail. A **control** is an example with a known outcome that lets us check whether the test works. Passing even a million examples cannot prove a guarantee.
 
-Consider the [five ballots in C03](EXAMPLES.md#a-star-result-worth-investigating). A criterion is a question about what the rule should do. Correct software can produce a result that fails a criterion.
+[Can we measure Equal Vote’s five goals?](PILLARS.md) · [Test opposite ballots](PILLARS.md#a-star-tie-that-changes) · [Try splitting a 60–40 majority](SPLIT.md)
+
+Consider the [five ballots in C03](EXAMPLES.md#a-star-result-worth-investigating). Each number is a score from 0 to 5 stars. Correct software can produce a result that fails a criterion.
 
 | Voters | Ann | Bob | Carl |
 | ---: | ---: | ---: | ---: |
@@ -11,31 +13,68 @@ Consider the [five ballots in C03](EXAMPLES.md#a-star-result-worth-investigating
 
 ## One dataset for five methods
 
-Ann is first on three ballots and beats each other candidate 3–2. Test two criteria. Does a **first-choice majority** win? Does the candidate who beats **every rival head-to-head** win? Both tests require Ann here.
+Two criteria point to Ann for different reasons.
+
+- The [majority criterion](https://masiarek.github.io/star-voting-library/07_Concepts/topics/majority_criterion/index.html) asks whether someone ranked first by **more than half the voters** wins. Ann is the unique favorite on three of five ballots.
+- The [Condorcet criterion](https://masiarek.github.io/star-voting-library/07_Concepts/topics/condorcet/index.html) asks whether someone who **beats every rival one-on-one** wins. Ann beats Bob 3–2 and Carl 3–2. Voters can prefer someone to every rival in separate matchups even when relatively few rank that candidate first.
+
+[Why a first-choice majority also wins every matchup](https://masiarek.github.io/star-voting-library/07_Concepts/topics/majority_criterion/condorcet_implies_majority.html) · [See the tabulated STAR election](https://masiarek.github.io/star-voting-library/01_STAR/02_Examples/cases/cases_pages/three_winners_cw_score_runoff.html#what-the-engine-says)
 
 | Method | Calculation | Result on these ballots |
 | --- | --- | --- |
-| STAR | Totals are Ann 15, Bob 18, Carl 19. Bob wins the runoff against Carl 3–2. | Fails both tests |
+| [STAR](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html) | Totals are Ann 15, Bob 18, Carl 19. Bob wins the runoff against Carl 3–2. | Fails both tests |
 | [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html) | Ann has an immediate majority in instant runoff voting. | Passes both here |
-| Ranked Robin | Ann wins both head-to-head comparisons. | Passes both here |
-| Approval at 4+ | Ann 3, Bob 3, Carl 2. | Unresolved. Neither pass nor failure |
-| Plurality | Ann 3, Bob 0, Carl 2. | Passes both here |
+| [Ranked Robin](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html) | Ann wins both head-to-head comparisons. | Passes both here |
+| [Approval at 4+](https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html) | Approve every score of 4 or 5. Ann and Bob tie with 3 each. Carl has 2. | Unresolved under the study rules |
+| [Plurality](https://masiarek.github.io/star-voting-library/06_Other/Plurality/index.html) | Ann 3, Bob 0, Carl 2. | Passes both here |
+
+[Compare all five counts on BetterVoting · BV2313](https://bettervoting.com/rvp9tj/results). BetterVoting drew Ann to resolve the Approval tie. The study leaves a tie unresolved when it needs a draw.
 
 Approval at 3+ ties Bob and Carl with five each. Approval at 5 elects Ann. The complete scores supply the independent preferences for these tests. Approval marks alone would leave the order within the approved set unknown.
 
 ## Controls that make failures easier to check
 
-- **First-choice majority and head-to-head tests.** Give three voters 5, 2, 0 stars for A, B, C and two voters 0, 2, 5. A wins 3–2 against C. A also wins under each other method at an Approval threshold of 3. All five pass here.
-- **Approval can miss a majority.** Use three rows of 5, 4, 0 and two of 0, 5, 1 with cutoff 4. A is first on three and beats both rivals. B receives five approvals and A three.
-- **RCV-IRV and Plurality can miss a head-to-head winner.** [C01](SCORES.md) gives Brook two first choices and wins over both rivals. Both methods pick Avi. Ranked Robin must elect a strict head-to-head winner whenever one exists, since that candidate alone wins every matchup.
-- **Removing one loser.** Delete Carl from C03 and Bob loses to Ann. Delete Ann instead and Bob still beats Carl. These are opposite outcomes under the same fixed-score test. It assumes remaining marks stay fixed.
-- **Raising a winner.** Compare the [17-voter pair](MONOTONICITY.md) in either direction. Moving a winner up differs from adding a backup choice. For a score test change only the target’s stars.
+### Does the method elect the majority favorite?
 
-A STAR score leader losing a runoff is an intended possibility of the rule. Call it a reversal. Calling it a failure requires a separate criterion.
+The [first-choice majority test](https://masiarek.github.io/star-voting-library/07_Concepts/topics/majority_criterion/index.html) counts voters who put a candidate **alone at the top**. The [head-to-head test](https://masiarek.github.io/star-voting-library/07_Concepts/topics/condorcet/index.html) counts how many prefer that candidate to each opponent, one matchup at a time. A first-choice majority guarantees a win in every matchup. The reverse can fail.
+
+**All five methods pass this example.** In A, B, C order, three voters give 5, 2, 0 stars and two give 0, 2, 5. A is first for three of five voters and beats both rivals 3–2. All five methods elect A when the Approval cutoff is 3 stars. [Check the STAR runoff](docs/counts/majority-control.txt).
+
+**[Approval can miss a majority.](https://masiarek.github.io/star-voting-library/method_comparisons/approval_majority_criterion/index.html)** Now three voters give 5, 4, 0 stars and two give 0, 5, 1. With a cutoff of 4, all five approve B and three approve A. B wins even though the same three voters prefer A to B and A to C. The approval count measures how many voters accept a candidate. It cannot tell which of two approved candidates a voter prefers. [See why STAR elects A here](docs/counts/approval-control.txt).
+
+### Does the method elect the head-to-head winner?
+
+A [Condorcet winner](https://masiarek.github.io/star-voting-library/07_Concepts/topics/condorcet/index.html) beats every rival in a separate contest. In [C01](SCORES.md#one-election-with-two-winners), just two of nine voters put Brook first. Yet Brook beats Avi 5–4 and Cole 6–3. **No one has a first-choice majority**, so only the head-to-head test applies. RCV-IRV and Plurality pick Avi. Ranked Robin elects Brook because Brook alone wins both matchups. [See the ballots on BetterVoting · BV2192](https://bettervoting.com/6bry7c/results).
+
+### Can removing one loser change the winner?
+
+The [spoiler test](https://masiarek.github.io/star-voting-library/07_Concepts/topics/spoiler_effect.html) measures whether the result depends on a losing candidate being in the race. Remove one loser, leave everyone else’s scores unchanged and count again.
+
+In [C03](EXAMPLES.md#a-star-result-worth-investigating), Bob wins STAR. **[Remove Carl](docs/counts/c03-without-carl.txt)** and Ann beats Bob 3–2. **[Remove Ann](docs/counts/c03-without-ann.txt)** and Bob still beats Carl 3–2. Only Carl’s removal changes the winner. The test holds scores fixed because rescoring would change two things at once.
+
+[Move votes between two similar candidates](SPLIT.md) to compare vote splitting with a change of winner.
+
+### Can raising a winner make that candidate lose?
+
+[Monotonicity](MONOTONICITY.md#what-is-monotonicity) tests the effect of more support **for the winner**. Move the winner up on some ballots, preserving the order of the other names. On score ballots, raise only the winner’s score. A loss after that change is a failure.
+
+[Follow 17 voters through both counts](MONOTONICITY.md#one-small-example-both-directions). Two voters move the winner up. That changes who drops out first in RCV-IRV and who faces the winner in the final round.
+
+### Can adding a backup hurt your favorite?
+
+[Later-no-harm](https://masiarek.github.io/star-voting-library/01_STAR/05_Practice/ex10_later_no_harm.html) tests what happens when you add support **for a lower choice** while keeping your earlier choices fixed.
+
+Four voters give Amir 5 stars each. When they give Bess zero, [Amir beats Cato 6–3 · BV2195](https://bettervoting.com/g6q42v/results). When they give Bess 3 stars each, she gains 12 stars, reaches the STAR runoff and [beats Amir 5–4 · BV2196](https://bettervoting.com/yyhj9x/results). Amir still has 24 stars. His opponent changed. [STAR count before](https://masiarek.github.io/star-voting-library/01_STAR/05_Practice/cases/cases_tabulated/ex10_reticent_tabulated.txt) · [STAR count after](https://masiarek.github.io/star-voting-library/01_STAR/05_Practice/cases/cases_tabulated/ex10_generous_tabulated.txt)
+
+### Is a runoff reversal a criterion failure?
+
+A [STAR runoff reversal](EXAMPLES.md#runoff-reversal) means the candidate with the most stars lost the final head-to-head vote. The reversal alone tells us nothing about whether a majority or Condorcet winner existed.
 
 ## What the pilot found
 
-Each fraction counts a different winner among elections where the relevant target exists and that method decided the contest. These are three-candidate results for the [17-voter simulation](PILOT.md). Different tie rates change the denominators.
+Read each fraction as **misses divided by eligible elections**. In the first column an election qualifies when someone has a first-choice majority. In the second, someone must beat every opponent head-to-head. Each method must also name a winner. Ties can therefore change the denominator. These are three-candidate results from the [17-voter simulation](PILOT.md#methodology).
+
+For example, **84 / 9,216 ≈ 0.91%** means STAR elected someone else in 84 of the 9,216 elections with a head-to-head winner and a resolved STAR count. Each election counts once, even if the winner lost several matchups.
 
 | Method | Missed a strict first-choice majority | Missed a head-to-head winner |
 | --- | ---: | ---: |

@@ -395,18 +395,33 @@ fn judged(p: &Plan, id: usize) -> Result<(Profile, Count, Result<Match, &'static
     Ok((profile, c, m))
 }
 
-/// Generate, count and judge one one-based trial, as `run` does.
-/// Adding the verdicts for trials 1 to `trials` reproduces its selected rate.
-pub fn verdict(p: &Plan, id: usize) -> Result<Verdict, String> {
+/// Inspect a trial, including the changed ballots behind a reversal of a result.
+pub fn inspect(p: &Plan, id: usize) -> Result<(Verdict, Example), String> {
     let p = prepare(p.clone())?;
     if id == 0 || id > p.trials {
         return Err("trial ID outside plan".into());
     }
-    Ok(match judged(&p, id)?.2 {
-        Ok(m) if m.yes => Verdict::Hit,
-        Ok(_) => Verdict::Miss,
-        Err(reason) => Verdict::Excluded(reason),
-    })
+    let (profile, result, judgement) = judged(&p, id)?;
+    let (outcome, change, removed) = match judgement {
+        Ok(m) if m.yes => (Verdict::Hit, m.change, m.removed),
+        Ok(_) => (Verdict::Miss, None, None),
+        Err(reason) => (Verdict::Excluded(reason), None, None),
+    };
+    Ok((
+        outcome,
+        Example {
+            trial: id,
+            profile,
+            result,
+            change,
+            removed,
+        },
+    ))
+}
+
+/// Adding the verdicts for trials 1 to `trials` reproduces the selected rate.
+pub fn verdict(p: &Plan, id: usize) -> Result<Verdict, String> {
+    Ok(inspect(p, id)?.0)
 }
 
 /// Compare all methods on matched trials. Only examples passing the requested event are saved.
@@ -507,3 +522,5 @@ pub fn run(p: Plan) -> Result<Report, String> {
     out.selected.summarize();
     Ok(out)
 }
+
+pub mod splitting;

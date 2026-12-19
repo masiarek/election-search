@@ -1,0 +1,66 @@
+Trial 4-02938
+STAR Voting Library · Larry Hastings engine
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+                 |     * A      |      B      |      C      |    * D      |
+---------------------------------------------------------------------------
+           * A > |     ---      |10 -  0 -  7 |17 -  0 -  0 | 8 -  0 -  9 |
+             B > |  7 -  0 - 10 |    ---      | 9 -  0 -  8 | 6 -  0 - 11 |
+             C > |  0 -  0 - 17 | 8 -  0 -  9 |    ---      | 6 -  0 - 11 |
+           * D > |  9 -  0 -  8 |11 -  0 -  6 |11 -  0 -  6 |    ---      |
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 17 ballots.
+Count × A,B,C,D
+    2 × 5,0,4,3
+    1 × 1,5,0,3
+    1 × 3,4,2,5
+    1 × 2,4,1,3
+    1 × 5,4,1,0
+    1 × 5,0,1,3
+    1 × 4,0,3,2
+    1 × 1,5,0,2
+    1 × 5,1,4,2
+    1 × 2,3,0,4
+    1 × 4,2,1,5
+    1 × 2,5,1,4
+    1 × 3,0,1,4
+    1 × 4,1,2,0
+    1 × 3,4,1,5
+    1 × 5,0,1,2
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+A          6  3  3  3  2  0  |    59   3.5
+B          3  4  1  1  2  6  |    38   2.2
+C          0  3  1  2  8  3  |    27   1.6
+D          3  3  5  4  0  2  |    50   2.9
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   A             -- 59 -- First place
+   D             -- 50 -- Second place
+   B             -- 38
+   C             -- 27
+ A and D advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   D             -- 9 -- First place
+   A             -- 8
+   Equal Support -- 0
+ D wins.
+   Runoff math:
+     17  ballots cast
+   −  0  Equal Support (no preference between the two finalists)
+     ──
+     17  voters with a preference  (majority = 9)
+           D 9 (53%)  ·  A 8 (47%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ D

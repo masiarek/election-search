@@ -6,7 +6,7 @@
 
 ## 1. Which result should come first?
 
-**Recommendation — a small example that someone can check by hand.** Start with “Find three candidates and at most nine voters where RCV-IRV and Ranked Robin disagree with no decision ties.” The [Avi and Brook case](EXAMPLES.md#same-rankings) sets a clear standard. Add known STAR reversals and ties to the same catalog.
+**Recommendation — a small example that someone can check by hand.** Start with “Find three candidates and at most nine voters where [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html) and [Ranked Robin](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html) disagree with no decision ties.” The [Avi and Brook case](EXAMPLES.md#same-rankings) sets a clear standard. Add known [STAR](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html) reversals and ties to the same catalog.
 
 Show [a frequency table](PILOT.md) beside the cases. Start with three names and keep four and five names available separately. Sort examples by simplicity within each field size.
 
@@ -14,7 +14,7 @@ Show [a frequency table](PILOT.md) beside the cases. Start with three names and 
 
 ## 2. What counts as the same election?
 
-**Recommendation — keep the source and every conversion visible.** For the two ranked methods, compare identical rankings. For STAR versus Approval, score once and show several approval cutoffs. Use direct approval marks when available.
+**Recommendation — keep the source and every conversion visible.** For the two ranked methods, compare identical rankings. For STAR versus [Approval](https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html), score once and show several approval cutoffs. Use direct approval marks when available.
 
 The alternative is to start with an underlying model of voter preferences and generate separate ballots per method. It enables behavioral research but adds assumptions about how voters use stars and what they approve. Rankings by themselves cannot tell us those answers.
 
@@ -40,16 +40,14 @@ If the real question is how voters might behave in public elections, select a de
 
 **Recommendation — a reusable Rust library, a command-line client and a portable result.** A discovery should be easy to share as a Markdown explanation plus a machine-readable replay file. A small approved example could become a Library test case after a separate review.
 
-A browser application would make exploration easier for a classroom. It also adds design and deployment work. The website lets readers inspect the proposal, search the text, inspect a fixed comparison study and switch between known examples.
-
-**Decided 19 December 2026 by the owner: small simulations online, heavy lifting in Rust.** The [simulator page](SIMULATE.md) generates new elections in the browser with the Rust library compiled to WebAssembly, so there is no second implementation of the counting rules to keep in step. It is limited to small plans. Large runs, exact enumeration and saved replays stay in the command-line client. Reason: newcomers can learn from results without installing anything. Affects FR-08, FR-10 and FR-16.
+**Prototype update · 19 December 2026.** The [browser simulator](SIMULATE.md) runs the Rust library compiled to WebAssembly. Newcomers can run small experiments, compare their estimates with an exact reference for two ranked methods, inspect the ballots and share the settings. The command-line client supports larger runs, full exact reports and saved replays. The browser and command-line results are [checked together](CONTRIBUTING.md#rebuild-the-browser-simulator). This affects FR-08, FR-10 and FR-16.
 
 ## Release boundary
 
 - **A · Demonstrate.** Reproduce known answers, count the five methods on compatible inputs, inspect tie paths, search small ranked elections and save a replay. Verify the example independently.
 - **B · Measure.** Approve the generator, model, budgets and reporting conventions. Add seeded sampling, score searches and paired rate tables.
 - **C · Investigate.** Approve formal definitions for changes to ballots and candidate sets. Add reduction of examples and independent confirmation.
-- **Later.** Voter models beyond the [one-dimensional spatial model](SPATIAL.md), [strategy and satisfaction studies](RESEARCH.md), Score voting as a sixth method and multi-seat methods require separate goals and tests.
+- **Later.** Voter models beyond the [one-dimensional spatial model](SPATIAL.md), [strategy and satisfaction studies](RESEARCH.md), [Score voting](https://masiarek.github.io/star-voting-library/06_Other/Range/index.html) as a sixth method and multi-seat methods require separate goals and tests.
 
 The prototype already samples complete rankings, two kinds of uniform score ballots and voters on a left–right line. The owner can accept, amend or defer each release decision. Record a date, reviewer, chosen option, reason and affected requirements before changing its status. Open engineering choices include supported integer limits, the random generator and its version, output schema, crate name, licensing and performance targets.
 

@@ -6,14 +6,14 @@ Finding a counterexample establishes that something **can** happen. A frequency 
 
 Two voters choose between A and B. Each independently has a 50% chance of scoring A 5 stars and B 4, or the reverse. Write A or B for the favorite. All four ordered outcomes below are equally likely.
 
-| Favorites | Stars A, B | STAR runoff | Approve 4+ | Approve 5 only |
+| Favorites | Stars A, B | [STAR](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html) runoff | Approve 4+ | Approve 5 only |
 | --- | --- | --- | --- | --- |
 | AA | 10, 8 | A wins 2–0 | 2–2 | A wins 2–0 |
 | AB | 9, 9 | 1–1 | 2–2 | 1–1 |
 | BA | 9, 9 | 1–1 | 2–2 | 1–1 |
 | BB | 8, 10 | B wins 2–0 | 2–2 | B wins 2–0 |
 
-**Approval ties for the lead in 4 of 4 trials at the lower cutoff and 2 of 4 at the higher one.** STAR has a tied runoff in 2 of 4. In both split outcomes, the totals tie 9–9 and both candidates have one five-star rating. A last-resort decision would be needed. No lot was used in this exercise.
+**[Approval](https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html) ties for the lead in 4 of 4 trials at the lower cutoff and 2 of 4 at the higher one.** STAR has a tied runoff in 2 of 4. In both split outcomes, the totals tie 9–9 and both candidates have one five-star rating. A last-resort decision would be needed. No lot was used in this exercise.
 
 Two tied score leaders in a two-candidate contest both advance. **Zero of four** trials need a finalist selection tiebreak. Two trials have a unique score leader and an untied runoff. Neither reverses, so the conditional reversal rate is **0/2**. With Approval at 4+, there are zero jointly decided trials. Its winner disagreement rate with STAR is **undefined**.
 
@@ -35,7 +35,7 @@ These are exact probabilities for an invented two-voter model. The table is an a
 
 This is a stress test of the counting rules. Independent uniform scores are a deliberately simple assumption. They do not model campaign dynamics, preferences in a particular city or the chance that actual voters use a scale in a particular way.
 
-For the ranked comparison, start a **separate** study. Draw a complete ranking uniformly from all six permutations for each voter. Send the identical rankings to RCV-IRV and Ranked Robin. State how many trial counts end in ties. Mixing strict ballots and tie-permitting ballots changes the experiment.
+For the ranked comparison, start a **separate** study. Draw a complete ranking uniformly from all six permutations for each voter. Send the identical rankings to [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html) and [Ranked Robin](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html). State how many trial counts end in ties. Mixing strict ballots and tie-permitting ballots changes the experiment.
 
 A later study could generate underlying preferences and apply different scoring or approval strategies. Report each model separately. [The Library’s model guide](https://masiarek.github.io/star-voting-library/07_Concepts/topics/election_simulation_models.html) describes alternatives.
 

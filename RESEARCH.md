@@ -1,6 +1,6 @@
 # How should we compare voting methods?
 
-Try the [single-voter strategy experiment](STRATEGY.md). Start with one question, such as “How often do STAR and instant runoff elect different candidates?” Keep the ballot model and the tie rules visible when changing the chart. Use the same voters across all methods. [Try the five-method comparison](PILOT.md).
+Try the [single-voter strategy experiment](STRATEGY.md). Start with one question, such as “How often do [STAR](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html) and [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html) elect different candidates?” Keep the ballot model and the tie rules visible when changing the chart. Use the same voters across all methods. [Try the five-method comparison](PILOT.md).
 
 ## Useful starting points
 
@@ -29,7 +29,7 @@ A voter benefits when the new winner is better according to the voter’s **orig
 
 Take four voters ranking A > C > B, three ranking B > C > A and two ranking C > B > A. [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html) eliminates C. B beats A 5–4. If two A supporters report C > A > B, A drops out with two votes. C wins 6–3. Those two voters prefer C to B. This is a successful coordinated compromise in this example. It offers no information about how predictable that outcome would be.
 
-**Study 1 would test opportunity.** Freeze an electorate, its underlying preferences and every other ballot. For one designated voter, enumerate every legal ballot within a small field. With three candidates there are 216 ways to assign 0–5 stars, 6 complete strict orders for each ranked method, 8 approval subsets including the empty set, and 3 Plurality choices. Record the best attainable gain. An exhaustive search assumes perfect knowledge. Track the share of voters who could gain separately from the share of elections in which anyone could.
+**Study 1 would test opportunity.** Freeze an electorate, its underlying preferences and every other ballot. For one designated voter, enumerate every legal ballot within a small field. With three candidates there are 216 ways to assign 0–5 stars, 6 complete strict orders for each ranked method, 8 [Approval](https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html) subsets including the empty set, and 3 [Plurality](https://masiarek.github.io/star-voting-library/06_Other/Plurality/index.html) choices. Record the best attainable gain. An exhaustive search assumes perfect knowledge. Track the share of voters who could gain separately from the share of elections in which anyone could.
 
 **Study 2 would test a tactic.** Before looking at outcomes, choose rules for sincere ballots, a polling error distribution and a strategy. Compare a baseline with one altered ballot, then separately with groups of stated sizes. Explicitly define how STAR scores and Approval thresholds represent sincere support. For every trial save the original preferences, information available at decision time, submitted marks and winners. Keep all other inputs fixed.
 

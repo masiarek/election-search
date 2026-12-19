@@ -2,13 +2,17 @@
 
 [**What’s the difference between ranks and scores?**](https://masiarek.github.io/star-voting-library/07_Concepts/scores_and_ranks/scores_vs_ranks.html) A ranking tells us who comes first, second and third. A score tells us how many stars each candidate gets. Giving Avi, Brook and Cole **5, 4, 0** or **5, 1, 0** produces the same ranking, Avi > Brook > Cole. Brook gets three fewer stars on the second ballot.
 
-STAR uses stars to select two finalists and a head-to-head vote to choose the winner. [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html), or instant runoff, needs rankings. Sorting distinct scores gives the preference order expressed on each ballot. [Many different sets of scores can fit the same ranking.](https://masiarek.github.io/star-voting-library/07_Concepts/scores_and_ranks/ranking_does_not_determine_scores.html)
+[STAR](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html) uses stars to select two finalists and a head-to-head vote to choose the winner. [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html), or instant runoff, needs rankings. Sorting distinct scores gives the preference order expressed on each ballot. [Many different sets of scores can fit the same ranking.](https://masiarek.github.io/star-voting-library/07_Concepts/scores_and_ranks/ranking_does_not_determine_scores.html)
+
+[See four ways to fill out a STAR ballot](#how-to-read-a-star-ballot) · [Try changing Brook’s stars](#what-if-only-the-rankings-survived)
 
 ## One election with two winners
 
 [BetterVoting · BV2192](https://bettervoting.com/6bry7c/results) has nine complete score ballots. [Case C01](CASES.md#c01) gives the source files.
 
-[See the tabulated election](https://masiarek.github.io/star-voting-library/01_STAR/05_Practice/cases/cases_pages/ex05_center_squeeze.html#what-the-engine-says) · [Follow the RCV-IRV transfers](https://masiarek.github.io/star-voting-library/01_STAR/05_Practice/cases/cases_tabulated/ex05_center_squeeze_RCV-IRV_tabulated.txt) Reading the scores from highest to lowest gives the ranking in the last column. The four rows cover all nine voters.
+[Larry Hastings’s STAR tabulation](https://masiarek.github.io/star-voting-library/01_STAR/05_Practice/cases/cases_tabulated/ex05_center_squeeze_tabulated.txt) · [Worked example](https://masiarek.github.io/star-voting-library/01_STAR/05_Practice/cases/cases_pages/ex05_center_squeeze.html#what-the-engine-says) · [Follow the RCV-IRV transfers](https://masiarek.github.io/star-voting-library/01_STAR/05_Practice/cases/cases_tabulated/ex05_center_squeeze_RCV-IRV_tabulated.txt)
+
+The Library’s transfer report leaves zero scores unranked. Here they come last. The same two Brook ballots transfer in either count. Reading the scores from highest to lowest gives the ranking in the last column. The four rows cover all nine voters.
 
 | Voters | Avi | Brook | Cole | Derived ranking |
 | ---: | ---: | ---: | ---: | --- |
@@ -29,14 +33,26 @@ Seven voters put Brook second. Keep every mark except the score for Brook on tho
 
 <!-- score-guide -->
 
+Open a row for Larry Hastings’s STAR tabulation. [BV2311](https://bettervoting.com/tmxyhh/results) shows the three hypothetical counts in order, with 1, 2 and 4 stars. [BV2192](https://bettervoting.com/6bry7c/results) has the original 3-star ballots.
+
 | Stars for Brook when second | Avi | Brook | Cole | STAR | RCV-IRV |
 | --- | ---: | ---: | ---: | --- | --- |
-| 1 · hypothetical | 23 | 17 | 18 | Avi 5–4 over Cole | Avi 5–4 |
-| 2 · hypothetical | 23 | 24 | 18 | Brook 5–4 over Avi | Avi 5–4 |
-| 3 · original case | 23 | 31 | 18 | Brook 5–4 over Avi | Avi 5–4 |
-| 4 · hypothetical | 23 | 38 | 18 | Brook 5–4 over Avi | Avi 5–4 |
+| [1 · hypothetical](docs/counts/brook-1.txt) | 23 | 17 | 18 | Avi 5–4 over Cole | Avi 5–4 |
+| [2 · hypothetical](docs/counts/brook-2.txt) | 23 | 24 | 18 | Brook 5–4 over Avi | Avi 5–4 |
+| [3 · original case](docs/counts/brook-3.txt) | 23 | 31 | 18 | Brook 5–4 over Avi | Avi 5–4 |
+| [4 · hypothetical](docs/counts/brook-4.txt) | 23 | 38 | 18 | Brook 5–4 over Avi | Avi 5–4 |
 
-The rankings alone are consistent with both agreement and disagreement. The four rows are selected scenarios. **Three rows out of four is not a probability.** The other marks were fixed for this illustration, and no distribution over scores has been supplied. See the same effect with Blair in [C04 and C05](CASES.md#c04). Compare the ballots on BetterVoting at [one star · BV2225](https://bettervoting.com/ywx39y/results) and [four stars · BV2226](https://bettervoting.com/82gg36/results).
+The rankings alone are consistent with both agreement and disagreement. The four rows are selected scenarios. **Three rows out of four is not a probability.** The other marks were fixed for this illustration, and no distribution over scores has been supplied. See the same effect with Blair in [C04 and C05](CASES.md#c04). Compare the ballots on BetterVoting at [one star · BV2225](https://bettervoting.com/ywx39y/results) and [four stars · BV2226](https://bettervoting.com/82gg36/results). [STAR count · C04](https://masiarek.github.io/star-voting-library/method_comparisons/preference_vs_support/cases/cases_tabulated/bv2225_ywx39y_center_tolerated_tabulated.txt) · [STAR count · C05](https://masiarek.github.io/star-voting-library/method_comparisons/preference_vs_support/cases/cases_tabulated/bv2226_82gg36_center_supported_tabulated.txt)
+
+## How to read a STAR ballot
+
+Read across a candidate’s row to find their score. A blank earns zero stars. You can give several candidates the same score. If two finalists get the same score, the ballot gives neither a runoff vote.
+
+<!-- star-ballot -->
+
+Look at the bottom two small ballots. In “ranked,” Andre gets 5 stars and Blake gets 4. In “nuance,” Andre gets 5 and Blake gets 0. Either ballot gives Andre **one** runoff vote against Blake. The difference of four stars for Blake matters when selecting the finalists.
+
+[Read all four ballots as a table and count the runoff](EXAMPLES.md#four-ways-to-mark-a-star-ballot).
 
 ## When sorting fails
 

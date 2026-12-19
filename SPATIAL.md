@@ -2,7 +2,7 @@
 
 This page answers the project’s [lead research question](LEARN.md#research-questions-worth-asking). Voters and candidates stand on a left–right line, and every voter prefers nearer candidates. How often does each method fail to elect the candidate who beats every rival one-on-one? And does that change as the field grows from 3 to 10 candidates?
 
-The hypothesis was that RCV-IRV’s failure rate rises with the number of candidates, through [center squeeze](https://en.wikipedia.org/wiki/Center_squeeze), while STAR and Ranked Robin stay close to zero.
+We compare five methods: [STAR](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html), [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html), [Ranked Robin](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html), [Approval](https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html) and [Plurality](https://masiarek.github.io/star-voting-library/06_Other/Plurality/index.html). The hypothesis was that RCV-IRV’s failure rate rises with the number of candidates, through [center squeeze](https://en.wikipedia.org/wiki/Center_squeeze), while STAR and Ranked Robin stay close to zero.
 
 ## The answer in one table
 
@@ -242,7 +242,7 @@ Elections with no Condorcet winner under uniform voters, 101 voters and 100,000 
 
 ## Repeat it
 
-The browser simulator runs the same model: choose **Voters on a left–right line** under **Ballots**. [Try three candidates](SIMULATE.md?event=condorcet-miss&a=1&model=spatial&candidates=3&voters=101&trials=1000&seed=42#simulator), then change **Candidates** to 10.
+The browser simulator runs the same model: choose **Voters on a line** under **Ballots**. [Try three candidates](SIMULATE.md?event=condorcet-miss&a=1&model=spatial&candidates=3&voters=101&trials=1000&seed=42#simulator), then change **Candidates** to 10.
 
 Every number on this page comes from the release client and is saved in [the study data](reference/spatial.json). [The study script](tools/spatial.py) reruns every cell and rewrites the tables. The [diagnosis example](examples/spatial.rs) recounts the same elections to find out why each miss happened.
 

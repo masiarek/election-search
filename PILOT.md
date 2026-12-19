@@ -1,8 +1,10 @@
 # When do the five methods disagree?
 
-Explore **[30,000 synthetic elections](#methodology)** counted in Rust. Choose a candidate count and two methods to see how often they picked different winners. Open a trial for its score ballots, rankings and counts. The first comparison uses [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html), or instant runoff, and Ranked Robin.
+Explore **[30,000 synthetic elections](#methodology)** counted in Rust. Choose a candidate count and two methods to see how often they picked different winners. Open a trial for its score ballots, rankings and counts. The first comparison uses [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html), or instant runoff, and [Ranked Robin](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html). You can also compare [STAR](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html), [Approval](https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html) and [Plurality](https://masiarek.github.io/star-voting-library/06_Other/Plurality/index.html).
 
 <!-- pilot -->
+
+[Run a different experiment](SPLIT.md) with a 60–40 majority and a new candidate.
 
 ## Methodology
 
@@ -56,7 +58,7 @@ We chose **trial 3-03189** because five methods pick three different winners wit
 | STAR Voting | **A** | C leads with 53 stars, A has 51 and B has 47. A beats C 9–8 in the runoff. |
 | Approval | **A** | At 3 stars or more, A has 12 approvals. B and C each have 10. |
 
-[See five counts on BetterVoting · BV2310](https://bettervoting.com/cxbty4/results) · [Download the 17 score ballots](reference/trial-3-03189.json) · [Try the count in Rust](#check-a-run)
+[See five counts on BetterVoting · BV2310](https://bettervoting.com/cxbty4/results) · [Download the 17 score ballots](reference/trial-3-03189.json) · [Larry Hastings’s STAR tabulation](docs/counts/3-03189.txt) · [Try the count in Rust](#check-a-run)
 
 ## Trial 3-03885
 
@@ -68,7 +70,7 @@ We chose **trial 3-03189** because five methods pick three different winners wit
 
 Ranked Robin finds a cycle. A beats C 13–4, C beats B 11–6 and B beats A 9–8. Each candidate wins one matchup. Add the winning and losing margins to break the tie. A scores +9 − 1 = **+8**. B scores +1 − 5 = −4 and C scores +5 − 9 = −4. **A wins the tiebreak.** Selecting “Exclude decision tiebreaks” therefore removes this trial.
 
-[Compare Ranked Robin tiebreak rules](https://masiarek.github.io/star-voting-library/07_Concepts/tabulation_engines/tiebreak_ladders.html#ranked-robin-the-degrees) · [Download these 17 ballots](reference/trial-3-03885.json) · [Return to the comparison](#when-do-the-five-methods-disagree)
+[Compare Ranked Robin tiebreak rules](https://masiarek.github.io/star-voting-library/07_Concepts/tabulation_engines/tiebreak_ladders.html#ranked-robin-the-degrees) · [Download these 17 ballots](reference/trial-3-03885.json) · [Larry Hastings’s STAR tabulation](docs/counts/3-03885.txt) · [Return to the comparison](#when-do-the-five-methods-disagree)
 
 ## Why the denominator matters
 

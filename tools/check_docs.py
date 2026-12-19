@@ -4,8 +4,11 @@ from html.parser import HTMLParser
 import json
 import re
 
+from export_counts import cases
+
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
+METHOD = re.compile(r"\b(?:STAR|RCV-IRV|Ranked Robin|RR|Approval|Plurality|Score voting)\b")
 
 
 class Audit(HTMLParser):
@@ -13,11 +16,21 @@ class Audit(HTMLParser):
         super().__init__()
         self.ids = set()
         self.refs = []
+        self.methods = {}
+        self.in_main = False
+        self.skip = 0
+        self.href = None
         self.feed(path.read_text())
         self.close()
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
+        if tag == "main":
+            self.in_main = True
+        if tag == "a":
+            self.href = attributes.get("href")
+        if tag in self.skip_tags:
+            self.skip += 1
         if "id" in attributes:
             key = attributes["id"]
             assert key not in self.ids, f"duplicate ID {key}"
@@ -26,12 +39,37 @@ class Audit(HTMLParser):
             if key in attributes:
                 self.refs.append(attributes[key])
 
+    # Only the first mention in the reading text or a table needs a guide.
+    skip_tags = {"nav", "form", "button", "pre", "code", "h1", "h2", "h3", "h4", "svg", "script"}
+
+    def handle_endtag(self, tag):
+        if tag == "main":
+            self.in_main = False
+        if tag == "a":
+            self.href = None
+        if tag in self.skip_tags:
+            self.skip -= 1
+
+    def handle_data(self, data):
+        if self.in_main and not self.skip:
+            for method in METHOD.findall(data):
+                self.methods.setdefault("Ranked Robin" if method == "RR" else method, self.href)
+
 
 pages = {p.name: Audit(p) for p in DOCS.glob("*.html")}
 search = json.loads((DOCS / "search-index.js").read_text().split("=", 1)[1].strip()[:-1])
 pages["index.html"].refs.extend(s["link"] for s in search)
-assert len(pages) == 20 and len(search) >= 100
+assert len(pages) == 22 and len(search) >= 100
+assert {"balance-try", "balance-result", "reverse"} <= pages["pillars.html"].ids
+assert {"switchers", "chance", "split-verdict", "results-body"} <= pages["split.html"].ids
+assert "split.js" in pages["split.html"].refs
+assert "what-the-six-colors-mean" in pages["vse.html"].ids
+for name in pages:
+    placeholder = re.search(r"<!-- [a-z-]+ -->", (DOCS / name).read_text())
+    assert placeholder is None, f"Unexpanded placeholder in {name}: {placeholder[0]}"
 for page, audit in pages.items():
+    for method, href in audit.methods.items():
+        assert href, f"{page}: link the first mention of {method} to a guide"
     for link in audit.refs:
         if link.startswith("https://"):
             continue
@@ -80,4 +118,21 @@ for d in data["studies"]:
                 if key == "simple":
                     assert 0 not in (a,b) or r["selection"] == "clear"
                     assert 2 not in (a,b) or len(r["robin"]) == 1
-print("Site links, anchors, search, 19 requirements, 10 events, 20 cases and 60 report views passed.")
+
+# Verify the printable STAR counts against their inputs, including the dynamically linked trials.
+reports = json.loads((ROOT / "reference/counts.json").read_text())
+assert set(reports) == {p.stem for p in (DOCS / "counts").glob("*.txt")}
+inputs = list(cases())
+assert {case[0] for case in inputs} == set(reports)
+for key, title, names, rows, winner in inputs:
+    report = (DOCS / "counts" / f"{key}.txt").read_text()
+    assert report == reports[key] and report.startswith(title + "\n") and report.endswith(f"\n {winner}\n"), key
+    assert f"Tabulating {len(rows)} ballots." in report, key
+    for name, votes in zip(names, zip(*rows), strict=True):
+        assert re.search(rf"^ +{name} +-- +{sum(votes)}\b", report, re.M), (key, name)
+
+for name in ("scores.html", "examples.html"):
+    assert {"star-ballot.png", "https://www.equalvote.org/star"} <= set(pages[name].refs)
+for n in range(1, 5):
+    assert f"counts/brook-{n}.txt" in pages["scores.html"].refs
+print(f"Site links, anchors, search, 19 requirements, 10 events, 20 cases, {len(inputs)} STAR counts and 60 report views passed.")

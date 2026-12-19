@@ -15,6 +15,8 @@ python3 -B tools/pilot.py
 cargo run --release --locked --example strategy > reference/strategy.json
 python3 -B tools/check_strategy.py
 python3 -B tools/spatial.py --check
+cargo run --release --locked --example splitting > reference/splitting.json
+python3 -B tools/check_splitting.py
 ```
 
 The [pilot](PILOT.md) checks Rust outcomes with a second implementation and updates the pilot data. [The spatial check](tools/spatial.py) reruns three cells of the [Voters on a line](SPATIAL.md) study and confirms that its tables show the [saved data](reference/spatial.json). Run `python3 -B tools/spatial.py` without `--check` to remeasure every cell. It takes several minutes.
@@ -30,7 +32,7 @@ cargo build --release --locked
 node tools/check_wasm.mjs docs/simulator.wasm target/release/election-search
 ```
 
-[The build script](tools/build_wasm.sh) writes `docs/simulator.wasm` and replaces local folder names in it with neutral paths. [The check](tools/check_wasm.mjs) runs 13 plans through the [browser engine](web/engine.mjs) and the client, and requires identical rates, exclusion reasons, example ballots, counts and exact totals. The workflow runs it on a fresh build and on the committed file. A newer Rust compiler may produce different bytes with the same results, so the file is compared by behavior rather than byte for byte. The [VSE recount](VSE.md#repeat-the-check) is a separate test requiring the pinned upstream source and its locked environment.
+[The build script](tools/build_wasm.sh) writes `docs/simulator.wasm` and replaces local folder names in it with neutral paths. [The check](tools/check_wasm.mjs) runs 14 plans through the [browser engine](web/engine.mjs) and the client, and requires identical rates, exclusion reasons, example ballots, counts before and after a change, and exact totals. The workflow runs it on a fresh build and on the committed file. A newer Rust compiler may produce different bytes with the same results, so the file is compared by behavior rather than byte for byte. The [VSE recount](VSE.md#repeat-the-check) is a separate test requiring the pinned upstream source and its locked environment.
 
 ## Review a decision
 
@@ -64,13 +66,23 @@ git -C ../reference-counter checkout --detach 40ef9c387138b923dd7a38f0b6a46416f7
 python3 -B tools/check_reference.py ../reference-library ../reference-counter
 ```
 
-[The check script](tools/check_reference.py) verifies the two revisions, confirms the source paths and compares each selected source file with the source digest recorded by the existing counter. It runs each of the 12 STAR cases twice, by exact test name, and fails if a test is missing. Cargo may fetch its locked dependencies. The [integration tests](tests/research.rs) cover adapted examples for the other four methods.
+[The check script](tools/check_reference.py) verifies the two revisions, confirms the source paths and compares each selected source file with the source digest recorded by the existing counter. It runs each of the 12 [STAR](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html) cases twice, by exact test name, and fails if a test is missing. Cargo may fetch its locked dependencies. The [integration tests](tests/research.rs) cover adapted examples for the other four methods.
 
 To read the original counter’s report for the three-voter reversal, run this command from the reference-counter directory.
 
 ```sh
 cargo run --locked -- tests/data/cases/01a_c3_b3_more-stars-fewer-voters.json
 ```
+
+## Refresh the STAR tabulations
+
+The [report exporter](tools/export_counts.py) reads the STAR Voting Library revision above and runs its Larry Hastings engine on the synthetic examples. Use an environment with the Library’s Python dependencies. From Election Search run the following, then rebuild the reader.
+
+```sh
+../reference-library/.venv/bin/python -B tools/export_counts.py ../reference-library
+```
+
+The exporter checks totals and winners, then saves the head-to-head table and STAR count in [the report file](https://github.com/masiarek/election-search/blob/main/reference/counts.json). Other methods in the upstream report can use different ballot conversions. Each pilot example links to its own text file. The reader can display Brook’s four scenarios without a network request.
 
 ## Changing a baseline
 

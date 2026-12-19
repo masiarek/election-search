@@ -1,0 +1,69 @@
+Trial 5-09031
+STAR Voting Library · Larry Hastings engine
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+                 |       A      |      B      |      C      |    * D      |    * E      |
+-----------------------------------------------------------------------------------------
+             A > |     ---      | 7 -  0 - 10 | 9 -  0 -  8 | 5 -  0 - 12 | 7 -  0 - 10 |
+             B > | 10 -  0 -  7 |    ---      |11 -  0 -  6 | 6 -  0 - 11 | 7 -  0 - 10 |
+             C > |  8 -  0 -  9 | 6 -  0 - 11 |    ---      | 6 -  0 - 11 | 8 -  0 -  9 |
+           * D > | 12 -  0 -  5 |11 -  0 -  6 |11 -  0 -  6 |    ---      | 8 -  0 -  9 |
+           * E > | 10 -  0 -  7 |10 -  0 -  7 | 9 -  0 -  8 | 9 -  0 -  8 |    ---      |
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 17 ballots.
+Count × A,B,C,D,E
+    2 × 2,0,5,3,4
+    1 × 0,5,1,4,2
+    1 × 1,5,2,0,4
+    1 × 4,2,1,5,3
+    1 × 3,1,0,4,2
+    1 × 3,5,1,4,0
+    1 × 3,4,2,5,0
+    1 × 0,1,5,3,2
+    1 × 3,4,2,5,1
+    1 × 1,0,5,2,3
+    1 × 2,5,0,1,4
+    1 × 4,0,5,1,2
+    1 × 5,0,1,4,3
+    1 × 0,2,1,3,4
+    1 × 3,5,1,2,4
+    1 × 2,4,0,3,5
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+A          1  2  5  4  2  3  |    38   2.2
+B          5  3  0  2  2  5  |    43   2.5
+C          5  0  0  3  6  3  |    37   2.2
+D          3  4  5  2  2  1  |    52   3.1
+E          1  6  3  4  1  2  |    47   2.8
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   D             -- 52 -- First place
+   E             -- 47 -- Second place
+   B             -- 43
+   A             -- 38
+   C             -- 37
+ D and E advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   E             -- 9 -- First place
+   D             -- 8
+   Equal Support -- 0
+ E wins.
+   Runoff math:
+     17  ballots cast
+   −  0  Equal Support (no preference between the two finalists)
+     ──
+     17  voters with a preference  (majority = 9)
+           E 9 (53%)  ·  D 8 (47%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ E

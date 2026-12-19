@@ -22,16 +22,18 @@
 <nav class="major" aria-label="Main"><a href="learn.html">Start here</a><a href="simulate.html">Simulate</a>
 <a href="pilot.html">Compare</a><a href="fsd.html">Requirements</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></nav>
 <button class="search" hidden id="search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg>Search <kbd>/</kbd></button>
-<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html" aria-current="page">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="spatial.html">Voters on a line</a><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
+<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html" aria-current="page">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html">Five goals for voting</a><a href="split.html">Vote splitting</a><h2>Research</h2><a href="spatial.html">Voters on a line</a><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
 </div></header>
-<main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html" aria-current="page">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="spatial.html">Voters on a line</a><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
+<main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html" aria-current="page">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html">Five goals for voting</a><a href="split.html">Vote splitting</a><h2>Research</h2><a href="spatial.html">Voters on a line</a><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
         <div class="meta"><span class="kicker">Explore &nbsp; / &nbsp; Election Search</span>
         <button type="button" data-print hidden>Print page</button></div><h1 id="when-do-star-and-rcv-irv-disagree">When do STAR and RCV-IRV disagree?</h1>
 <p><a href="https://masiarek.github.io/star-voting-library/07_Concepts/scores_and_ranks/scores_vs_ranks.html"><strong>What’s the difference between ranks and scores?</strong></a> A ranking tells us who comes first, second and third. A score tells us how many stars each candidate gets. Giving Avi, Brook and Cole <strong>5, 4, 0</strong> or <strong>5, 1, 0</strong> produces the same ranking, Avi &gt; Brook &gt; Cole. Brook gets three fewer stars on the second ballot.</p>
-<p>STAR uses stars to select two finalists and a head-to-head vote to choose the winner. <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a>, or instant runoff, needs rankings. Sorting distinct scores gives the preference order expressed on each ballot. <a href="https://masiarek.github.io/star-voting-library/07_Concepts/scores_and_ranks/ranking_does_not_determine_scores.html">Many different sets of scores can fit the same ranking.</a></p>
+<p><a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html">STAR</a> uses stars to select two finalists and a head-to-head vote to choose the winner. <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a>, or instant runoff, needs rankings. Sorting distinct scores gives the preference order expressed on each ballot. <a href="https://masiarek.github.io/star-voting-library/07_Concepts/scores_and_ranks/ranking_does_not_determine_scores.html">Many different sets of scores can fit the same ranking.</a></p>
+<p><a href="#how-to-read-a-star-ballot">See four ways to fill out a STAR ballot</a> · <a href="#what-if-only-the-rankings-survived">Try changing Brook’s stars</a></p>
 <h2 id="one-election-with-two-winners">One election with two winners</h2>
 <p><a href="https://bettervoting.com/6bry7c/results">BetterVoting · BV2192</a> has nine complete score ballots. <a href="cases.html#c01">Case C01</a> gives the source files.</p>
-<p><a href="https://masiarek.github.io/star-voting-library/01_STAR/05_Practice/cases/cases_pages/ex05_center_squeeze.html#what-the-engine-says">See the tabulated election</a> · <a href="https://masiarek.github.io/star-voting-library/01_STAR/05_Practice/cases/cases_tabulated/ex05_center_squeeze_RCV-IRV_tabulated.txt">Follow the RCV-IRV transfers</a> Reading the scores from highest to lowest gives the ranking in the last column. The four rows cover all nine voters.</p>
+<p><a href="https://masiarek.github.io/star-voting-library/01_STAR/05_Practice/cases/cases_tabulated/ex05_center_squeeze_tabulated.txt">Larry Hastings’s STAR tabulation</a> · <a href="https://masiarek.github.io/star-voting-library/01_STAR/05_Practice/cases/cases_pages/ex05_center_squeeze.html#what-the-engine-says">Worked example</a> · <a href="https://masiarek.github.io/star-voting-library/01_STAR/05_Practice/cases/cases_tabulated/ex05_center_squeeze_RCV-IRV_tabulated.txt">Follow the RCV-IRV transfers</a></p>
+<p>The Library’s transfer report leaves zero scores unranked. Here they come last. The same two Brook ballots transfer in either count. Reading the scores from highest to lowest gives the ranking in the last column. The four rows cover all nine voters.</p>
 <div class="scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -82,8 +84,214 @@
             <label for="star-choice">Stars for Brook when second</label>
             <select id="star-choice"><option value="1">1 star</option><option value="2">2 stars</option>
             <option value="3" selected>3 stars (original)</option><option value="4">4 stars</option></select>
-            <p aria-live="polite" id="score-result"></p></div>
+            <p aria-live="polite" id="score-result"></p>
+            <details class="trial"><summary>Show Larry Hastings’s STAR tabulation</summary><div data-stars="1" hidden><a href="counts/brook-1.txt">Open STAR count as text</a> · <a href="https://bettervoting.com/tmxyhh/results">BetterVoting · BV2311 · race 1</a><pre tabindex="0" aria-label="STAR count for option 1">Brook in second place with 1 star (hypothetical)
+STAR Voting Library · Larry Hastings engine
 
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+               |   * Avi    |   Brook   |  * Cole   |
+-----------------------------------------------------
+       * Avi &gt; |    ---     |4 - 0 - 5  |5 - 0 - 4  |
+       Brook &gt; | 5 - 0 - 4  |   ---     |6 - 0 - 3  |
+      * Cole &gt; | 4 - 0 - 5  |3 - 0 - 6  |   ---     |
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 9 ballots.
+Count × Avi,Brook,Cole
+    4 ×   5,    1,   0
+    3 ×   0,    1,   5
+    1 ×   3,    5,   0
+    1 ×   0,    5,   3
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+Avi        4  0  1  0  0  4  |    23   2.6
+Brook      2  0  0  0  7  0  |    17   1.9
+Cole       3  0  1  0  0  5  |    18   2.0
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Avi           -- 23 -- First place
+   Cole          -- 18 -- Second place
+   Brook         -- 17
+ Avi and Cole advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Avi           -- 5 -- First place
+   Cole          -- 4
+   Equal Support -- 0
+ Avi wins.
+   Runoff math:
+     9  ballots cast
+   − 0  Equal Support (no preference between the two finalists)
+     ─
+     9  voters with a preference  (majority = 5)
+           Avi 5 (56%)  ·  Cole 4 (44%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Avi
+</pre></div><div data-stars="2" hidden><a href="counts/brook-2.txt">Open STAR count as text</a> · <a href="https://bettervoting.com/tmxyhh/results">BetterVoting · BV2311 · race 2</a><pre tabindex="0" aria-label="STAR count for option 2">Brook in second place with 2 stars (hypothetical)
+STAR Voting Library · Larry Hastings engine
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+               |   * Avi    | * Brook   |    Cole   |
+-----------------------------------------------------
+       * Avi &gt; |    ---     |4 - 0 - 5  |5 - 0 - 4  |
+     * Brook &gt; | 5 - 0 - 4  |   ---     |6 - 0 - 3  |
+        Cole &gt; | 4 - 0 - 5  |3 - 0 - 6  |   ---     |
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 9 ballots.
+Count × Avi,Brook,Cole
+    4 ×   5,    2,   0
+    3 ×   0,    2,   5
+    1 ×   3,    5,   0
+    1 ×   0,    5,   3
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+Avi        4  0  1  0  0  4  |    23   2.6
+Brook      2  0  0  7  0  0  |    24   2.7
+Cole       3  0  1  0  0  5  |    18   2.0
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Brook         -- 24 -- First place
+   Avi           -- 23 -- Second place
+   Cole          -- 18
+ Brook and Avi advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Brook         -- 5 -- First place
+   Avi           -- 4
+   Equal Support -- 0
+ Brook wins.
+   Runoff math:
+     9  ballots cast
+   − 0  Equal Support (no preference between the two finalists)
+     ─
+     9  voters with a preference  (majority = 5)
+           Brook 5 (56%)  ·  Avi 4 (44%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Brook
+</pre></div><div data-stars="3" hidden><a href="counts/brook-3.txt">Open STAR count as text</a> · <a href="https://bettervoting.com/6bry7c/results">BetterVoting · BV2192 · original</a><pre tabindex="0" aria-label="STAR count for option 3">Brook in second place with 3 stars (original)
+STAR Voting Library · Larry Hastings engine
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+               |   * Avi    | * Brook   |    Cole   |
+-----------------------------------------------------
+       * Avi &gt; |    ---     |4 - 0 - 5  |5 - 0 - 4  |
+     * Brook &gt; | 5 - 0 - 4  |   ---     |6 - 0 - 3  |
+        Cole &gt; | 4 - 0 - 5  |3 - 0 - 6  |   ---     |
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 9 ballots.
+Count × Avi,Brook,Cole
+    4 ×   5,    3,   0
+    3 ×   0,    3,   5
+    1 ×   3,    5,   0
+    1 ×   0,    5,   3
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+Avi        4  0  1  0  0  4  |    23   2.6
+Brook      2  0  7  0  0  0  |    31   3.4
+Cole       3  0  1  0  0  5  |    18   2.0
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Brook         -- 31 -- First place
+   Avi           -- 23 -- Second place
+   Cole          -- 18
+ Brook and Avi advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Brook         -- 5 -- First place
+   Avi           -- 4
+   Equal Support -- 0
+ Brook wins.
+   Runoff math:
+     9  ballots cast
+   − 0  Equal Support (no preference between the two finalists)
+     ─
+     9  voters with a preference  (majority = 5)
+           Brook 5 (56%)  ·  Avi 4 (44%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Brook
+</pre></div><div data-stars="4" hidden><a href="counts/brook-4.txt">Open STAR count as text</a> · <a href="https://bettervoting.com/tmxyhh/results">BetterVoting · BV2311 · race 3</a><pre tabindex="0" aria-label="STAR count for option 4">Brook in second place with 4 stars (hypothetical)
+STAR Voting Library · Larry Hastings engine
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+               |   * Avi    | * Brook   |    Cole   |
+-----------------------------------------------------
+       * Avi &gt; |    ---     |4 - 0 - 5  |5 - 0 - 4  |
+     * Brook &gt; | 5 - 0 - 4  |   ---     |6 - 0 - 3  |
+        Cole &gt; | 4 - 0 - 5  |3 - 0 - 6  |   ---     |
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 9 ballots.
+Count × Avi,Brook,Cole
+    4 ×   5,    4,   0
+    3 ×   0,    4,   5
+    1 ×   3,    5,   0
+    1 ×   0,    5,   3
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+Avi        4  0  1  0  0  4  |    23   2.6
+Brook      2  7  0  0  0  0  |    38   4.2
+Cole       3  0  1  0  0  5  |    18   2.0
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Brook         -- 38 -- First place
+   Avi           -- 23 -- Second place
+   Cole          -- 18
+ Brook and Avi advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Brook         -- 5 -- First place
+   Avi           -- 4
+   Equal Support -- 0
+ Brook wins.
+   Runoff math:
+     9  ballots cast
+   − 0  Equal Support (no preference between the two finalists)
+     ─
+     9  voters with a preference  (majority = 5)
+           Brook 5 (56%)  ·  Avi 4 (44%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Brook
+</pre></div></details></div>
+
+<p>Open a row for Larry Hastings’s STAR tabulation. <a href="https://bettervoting.com/tmxyhh/results">BV2311</a> shows the three hypothetical counts in order, with 1, 2 and 4 stars. <a href="https://bettervoting.com/6bry7c/results">BV2192</a> has the original 3-star ballots.</p>
 <div class="scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -97,7 +305,7 @@
 </thead>
 <tbody>
 <tr>
-<td>1 · hypothetical</td>
+<td><a href="counts/brook-1.txt">1 · hypothetical</a></td>
 <td style="text-align: right;">23</td>
 <td style="text-align: right;">17</td>
 <td style="text-align: right;">18</td>
@@ -105,7 +313,7 @@
 <td>Avi 5–4</td>
 </tr>
 <tr>
-<td>2 · hypothetical</td>
+<td><a href="counts/brook-2.txt">2 · hypothetical</a></td>
 <td style="text-align: right;">23</td>
 <td style="text-align: right;">24</td>
 <td style="text-align: right;">18</td>
@@ -113,7 +321,7 @@
 <td>Avi 5–4</td>
 </tr>
 <tr>
-<td>3 · original case</td>
+<td><a href="counts/brook-3.txt">3 · original case</a></td>
 <td style="text-align: right;">23</td>
 <td style="text-align: right;">31</td>
 <td style="text-align: right;">18</td>
@@ -121,7 +329,7 @@
 <td>Avi 5–4</td>
 </tr>
 <tr>
-<td>4 · hypothetical</td>
+<td><a href="counts/brook-4.txt">4 · hypothetical</a></td>
 <td style="text-align: right;">23</td>
 <td style="text-align: right;">38</td>
 <td style="text-align: right;">18</td>
@@ -130,7 +338,20 @@
 </tr>
 </tbody>
 </table></div>
-<p>The rankings alone are consistent with both agreement and disagreement. The four rows are selected scenarios. <strong>Three rows out of four is not a probability.</strong> The other marks were fixed for this illustration, and no distribution over scores has been supplied. See the same effect with Blair in <a href="cases.html#c04">C04 and C05</a>. Compare the ballots on BetterVoting at <a href="https://bettervoting.com/ywx39y/results">one star · BV2225</a> and <a href="https://bettervoting.com/82gg36/results">four stars · BV2226</a>.</p>
+<p>The rankings alone are consistent with both agreement and disagreement. The four rows are selected scenarios. <strong>Three rows out of four is not a probability.</strong> The other marks were fixed for this illustration, and no distribution over scores has been supplied. See the same effect with Blair in <a href="cases.html#c04">C04 and C05</a>. Compare the ballots on BetterVoting at <a href="https://bettervoting.com/ywx39y/results">one star · BV2225</a> and <a href="https://bettervoting.com/82gg36/results">four stars · BV2226</a>. <a href="https://masiarek.github.io/star-voting-library/method_comparisons/preference_vs_support/cases/cases_tabulated/bv2225_ywx39y_center_tolerated_tabulated.txt">STAR count · C04</a> · <a href="https://masiarek.github.io/star-voting-library/method_comparisons/preference_vs_support/cases/cases_tabulated/bv2226_82gg36_center_supported_tabulated.txt">STAR count · C05</a></p>
+<h2 id="how-to-read-a-star-ballot">How to read a STAR ballot</h2>
+<p>Read across a candidate’s row to find their score. A blank earns zero stars. You can give several candidates the same score. If two finalists get the same score, the ballot gives neither a runoff vote.</p>
+<figure class="ballot">
+  <a class="poster" href="star-ballot.png">
+    <img src="star-ballot.png" alt="A flexible ballot for every voter. Four STAR ballots show one favorite, four tied favorites, five distinct scores and two tied last choices." width="1931" height="1931" loading="lazy" decoding="async">
+    <span>View full size ↗</span>
+  </a>
+  <figcaption>Graphic from the <a href="https://www.equalvote.org/star">Equal Vote Coalition’s guide to STAR Voting</a></figcaption>
+</figure>
+
+
+<p>Look at the bottom two small ballots. In “ranked,” Andre gets 5 stars and Blake gets 4. In “nuance,” Andre gets 5 and Blake gets 0. Either ballot gives Andre <strong>one</strong> runoff vote against Blake. The difference of four stars for Blake matters when selecting the finalists.</p>
+<p><a href="examples.html#four-ways-to-mark-a-star-ballot">Read all four ballots as a table and count the runoff</a>.</p>
 <h2 id="when-sorting-fails">When sorting fails</h2>
 <p><strong>Equal scores.</strong> If Avi and Brook both get 5 stars and Cole gets 1, the ballot says Avi = Brook &gt; Cole. Both Avi &gt; Brook &gt; Cole and Brook &gt; Avi &gt; Cole respect the strict comparisons. Choosing the first name in a file would inject a preference. A strict comparison excludes this election and reports why. A future sensitivity study could examine both orders.</p>
 <p><strong>More candidates than scores.</strong> There are six whole-star levels from 0 through 5. With seven candidates every complete score row must have an equal pair. A strict projection of such a field is impossible without more information. Conversely, a strict three-candidate ranking fits <strong>20</strong> different score rows, one per choice of three distinct levels from six.</p>

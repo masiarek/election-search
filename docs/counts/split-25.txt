@@ -1,0 +1,50 @@
+Vote splitting with 35, 25 and 40 first choices
+STAR Voting Library · Larry Hastings engine
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+                 |     * A      |      B      |    * C      |
+-------------------------------------------------------------
+           * A > |     ---      |75 -  0 - 25 |60 -  0 - 40 |
+             B > | 25 -  0 - 75 |    ---      |60 -  0 - 40 |
+           * C > | 40 -  0 - 60 |40 -  0 - 60 |    ---      |
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 100 ballots.
+Count × A,B,C
+   40 × 1,0,5
+   35 × 5,2,0
+   25 × 4,5,0
+
+[Score Distribution] (how many ballots gave each star rating)
+                   Score
+Candidate   5   4   3   2   1   0  | Total   Avg
+A          35  25   0   0  40   0  |   315   3.2
+B          25   0   0  35   0  40  |   195   2.0
+C          40   0   0   0   0  60  |   200   2.0
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   A             -- 315 -- First place
+   C             -- 200 -- Second place
+   B             -- 195
+ A and C advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   A             -- 60 -- First place
+   C             -- 40
+   Equal Support --  0
+ A wins.
+   Runoff math:
+     100  ballots cast
+   −   0  Equal Support (no preference between the two finalists)
+     ───
+     100  voters with a preference  (majority = 51)
+           A 60 (60%)  ·  C 40 (40%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ A

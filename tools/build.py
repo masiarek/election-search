@@ -2,6 +2,7 @@
 import csv
 from html import escape, unescape
 import json
+from math import comb
 from pathlib import Path
 import re
 from shutil import copyfile
@@ -16,7 +17,8 @@ GROUPS = {
     "Start": {"LEARN": "Start here", "SIMULATE": "Run a simulation"},
     "Explore": {"PILOT": "Compare five methods", "EXAMPLES": "Worked examples",
                 "RANKED": "Two ranked methods", "SCORES": "Stars and rankings",
-                "MONOTONICITY": "Monotonicity", "CRITERIA": "Voting criteria"},
+                "MONOTONICITY": "Monotonicity", "CRITERIA": "Voting criteria",
+                "PILLARS": "Five goals for voting", "SPLIT": "Vote splitting"},
     "Research": {"SPATIAL": "Voters on a line", "STRATEGY": "Does strategy work?", "VSE": "Checking VSE Sim", "RESEARCH": "Study ideas",
                  "STUDIES": "Frequency and ties"},
     "Project": {"README": "Run the Rust library", "FSD": "Functional specification",
@@ -25,6 +27,7 @@ GROUPS = {
 }
 PAGES = {k: "guide.html" if k == "README" else k.lower() + ".html" for group in GROUPS.values() for k in group}
 TERMS = "https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html"
+COUNTS = json.loads((ROOT / "reference/counts.json").read_text())
 INDEX = []
 DOCS.mkdir(exist_ok=True)
 
@@ -34,7 +37,12 @@ def cases():
     body = ["# Twenty reference elections",
             "Synthetic inputs from the [STAR Voting Library](https://github.com/masiarek/star-voting-library). "
             "The [tests](TESTS.md#evidence) distinguish published lot orders from the prototype’s decision to stop. "
-            "The [RCV-IRV terminology guide](" + TERMS + ") covers instant runoff voting."]
+            "Compare [STAR](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html), [RCV-IRV](" + TERMS + ") (instant runoff voting), "
+            "[Ranked Robin](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html), "
+            "[Approval](https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html) and "
+            "[Plurality](https://masiarek.github.io/star-voting-library/06_Other/Plurality/index.html).",
+            "[Download eight BetterVoting demonstrations · BV2309–BV2316](reference/bv-catalog.tsv) "
+            "as tab-separated catalog rows. Each includes a results link and a note about the count."]
     lib = f'https://github.com/masiarek/star-voting-library/blob/{manifest["library_revision"]}/'
     rust = f'https://github.com/masiarek/star-tabulation/blob/{manifest["counter_revision"]}/tests/data/cases/'
     for item in manifest["cases"]:
@@ -48,8 +56,15 @@ def cases():
             body.append("Adapted case checked in the [integration tests](tests/research.rs).")
         tabulation = "https://masiarek.github.io/star-voting-library/" + item["page"].removesuffix(".md") + ".html#what-the-engine-says"
         links += f' · [Tabulated election]({tabulation})'
+        if item["method"] == "STAR":
+            src = Path(item["source"])
+            report = src.parent / "cases_tabulated" / (src.stem + "_tabulated.txt")
+            links += f' · [Larry Hastings’s STAR tabulation](https://masiarek.github.io/star-voting-library/{report})'
         if bv := item.get("bettervoting"):
-            links += f' · [BetterVoting results · {bv["id"]}](https://bettervoting.com/{bv["election"]}/results)'
+            race = f' · race {bv["race"]}' if "race" in bv else ""
+            links += f' · [BetterVoting results · {bv["id"]}{race}](https://bettervoting.com/{bv["election"]}/results)'
+            if "note" in bv:
+                body.append(bv["note"])
         body.append(links)
     (ROOT / "CASES.md").write_text("\n\n".join(body) + "\n")
 
@@ -62,8 +77,8 @@ def relink(m):
     path = m[1]
     if path.endswith(".md"):
         path = PAGES[path[:-3]]
-    elif path.startswith("reference/"):
-        path = path.split("/")[1]
+    elif path.startswith("reference/") or path.startswith("docs/counts/"):
+        path = path.split("/", 1)[1]
     else:
         path = GH + "/blob/main/" + path
     return f'href="{path}'
@@ -98,6 +113,52 @@ def trial_profile(trial):
             '</tr></thead><tbody>' + "".join(rows) + '</tbody></table></div></div></details>')
 
 
+def split_rates():
+    data = json.loads((ROOT / "reference/splitting.json").read_text())
+    options, rows = [], []
+    for run in data["simulations"]:
+        percent = run["percent"]
+        selected = " selected" if percent == 50 else ""
+        options.append(f'<option{selected} value="{percent}">{percent}%</option>')
+        p = percent / 100
+        risk = sum(comb(60, k) * p**k * (1-p)**(60-k) for k in range(21, 40))
+        amount = run["outcomes"][4]["spoiler"]
+        exact = "&lt;0.01%" if risk < 0.0001 else f"{risk:.2%}"
+        rows.append(f'<tr><td>{percent}%</td><td>{amount:,}</td><td>{amount/data["trials"]:.2%}</td>'
+                    f'<td>{exact}</td></tr>')
+    return ('''<section class="lab split" hidden aria-label="Compare the simulated results">
+        <label for="chance">Chance each A supporter switches to B</label>
+        <select id="chance">''' + "".join(options) + '''</select>
+        <p id="split-rate" aria-live="polite"></p>
+        <div class="scroll" tabindex="0"><table aria-label="Outcomes per method out of 10,000 trials">
+        <thead><tr><th>Method</th><th>A wins</th><th>B wins</th><th>C wins</th><th>Ties</th></tr></thead>
+        <tbody id="results-body"></tbody></table></div>
+        <p class="key">C wins counts spoilers. B wins counts victories by the newcomer. Ties include unresolved eliminations.</p></section>
+        <div class="scroll" tabindex="0"><table aria-label="Plurality simulation and exact chance of C winning">
+        <thead><tr><th>Chance of switching</th><th>C wins in 10,000</th><th>Simulated share</th>
+        <th>Exact probability, rounded</th></tr></thead><tbody>''' + "".join(rows) + '</tbody></table></div>')
+
+
+def score_guide():
+    panels = []
+    for n in range(1, 5):
+        key = f"brook-{n}"
+        bv = "6bry7c" if n == 3 else "tmxyhh"
+        label = "BV2192 · original" if n == 3 else f"BV2311 · race {[1, 2, 4].index(n) + 1}"
+        panels.append(
+            f'<div data-stars="{n}" hidden>'
+            f'<a href="counts/{key}.txt">Open STAR count as text</a> · '
+            f'<a href="https://bettervoting.com/{bv}/results">BetterVoting · {label}</a>'
+            f'<pre tabindex="0" aria-label="STAR count for option {n}">{escape(COUNTS[key])}</pre></div>')
+    return ('''<div class="guide" hidden>
+            <label for="star-choice">Stars for Brook when second</label>
+            <select id="star-choice"><option value="1">1 star</option><option value="2">2 stars</option>
+            <option value="3" selected>3 stars (original)</option><option value="4">4 stars</option></select>
+            <p aria-live="polite" id="score-result"></p>
+            <details class="trial"><summary>Show Larry Hastings’s STAR tabulation</summary>'''
+            + "".join(panels) + '</details></div>')
+
+
 def navigation(current):
     links = ""
     for section, items in GROUPS.items():
@@ -124,20 +185,25 @@ def page(name, title, content, group="Overview"):
     if not home:
         content = content.replace("<!-- pilot -->", (WEB / "pilot.html").read_text())
         content = content.replace("<!-- simulator -->", (WEB / "simulator.html").read_text())
+        if name == "PILLARS":
+            content = content.replace("<!-- balance -->", (WEB / "balance.html").read_text())
+        if name == "SPLIT":
+            content = content.replace("<!-- split -->", (WEB / "split.html").read_text())
+            content = content.replace("<!-- split-rates -->", split_rates())
         if name == "PILOT":
             content = content.replace("<!-- trial-profile -->", trial_profile("3-03189"))
             content = content.replace("<!-- cycle-profile -->", trial_profile("3-03885"))
         content = content.replace("<!-- vse-chart -->", vse())
-        content = content.replace("<!-- score-guide -->", """<div class="guide" hidden>
-            <label for="star-choice">Stars for Brook when second</label>
-            <select id="star-choice"><option value="1">1 star</option><option value="2">2 stars</option>
-            <option value="3" selected>3 stars (original)</option><option value="4">4 stars</option></select>
-            <p aria-live="polite" id="score-result"></p></div>""")
+        if "<!-- star-ballot -->" in content:
+            content = content.replace("<!-- star-ballot -->", (WEB / "ballot.html").read_text())
+        if name == "SCORES":
+            content = content.replace("<!-- score-guide -->", score_guide())
         content = f"""<div class="frame layout"><aside>{navigation(name)}</aside><article>
         <div class="meta"><span class="kicker">{group} &nbsp; / &nbsp; Election Search</span>
         <button type="button" data-print hidden>Print page</button></div>{content}
         <p class="end"><a href="{GH}/blob/main/{name}.md">Read source on GitHub ↗</a></p></article></div>"""
     extra = {"PILOT": '<script defer src="pilot.js"></script>',
+             "SPLIT": '<script defer src="split.js"></script>',
              "SIMULATE": '<script type="module" src="simulator.js"></script>'}.get(name, "")
     html = f"""<!doctype html>
 <html lang="en">
@@ -181,15 +247,20 @@ page("HOME", "Five voting methods, one electorate", (WEB / "home.html").read_tex
 for group, entries in GROUPS.items():
     for name, label in entries.items():
         html = markdown.markdown((ROOT / (name + ".md")).read_text(), extensions=["tables","toc","fenced_code","sane_lists"])
-        html = re.sub(r'href="([A-Z_]+\.md|(?:src|examples|reference|tests|tools|web|wasm)/[a-z0-9_./]+)', relink, html)
+        html = re.sub(r'href="([A-Z_]+\.md|(?:src|examples|reference|tests|tools|web|wasm|docs/counts)/[a-z0-9_./-]+)', relink, html)
         page(name, label, html, group)
-for asset in ["styles.css", "symbol.svg", "app.js", "engine.mjs", "simulator.js"]:
+for asset in ["styles.css", "symbol.svg", "app.js", "star-ballot.png", "engine.mjs", "simulator.js"]:
     copyfile(WEB / asset, DOCS / asset)
 for item in (ROOT / "reference").iterdir():
-    if item.suffix in (".csv", ".json"):
+    if item.suffix in (".csv", ".json", ".tsv") and item.name != "counts.json":
         copyfile(item, DOCS / item.name)
+(DOCS / "counts").mkdir(exist_ok=True)
+for key, report in COUNTS.items():
+    (DOCS / "counts" / f"{key}.txt").write_text(report)
 (DOCS / "search-index.js").write_text("window.SECTIONS=" + json.dumps(INDEX,ensure_ascii=False) + ";\n")
-(DOCS / "pilot.js").write_text("window.PILOT=" + (DOCS / "pilot.json").read_text().strip() + ";\n" + (WEB / "pilot.js").read_text())
+for script, data in [("pilot", "pilot"), ("split", "splitting")]:
+    dataset = (DOCS / (data + ".json")).read_text().strip()
+    (DOCS / (script + ".js")).write_text(f"window.{data.upper()}={dataset};\n" + (WEB / (script + ".js")).read_text())
 (DOCS / ".nojekyll").touch()
 (DOCS / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: " + SITE + "sitemap.xml\n")
 (DOCS / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

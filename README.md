@@ -3,14 +3,14 @@
 **Rust research prototype · 19 December 2026**
 [Start here](LEARN.md) · [Run a simulation in your browser](https://masiarek.github.io/election-search/simulate.html) · [Open the searchable website](https://masiarek.github.io/election-search/) · [Compare five methods](https://masiarek.github.io/election-search/pilot.html) · [Review the requirements](FSD.md) · [Five decisions](DECISIONS.md)
 
-The same voters can elect different winners under different counting rules. Election Search invents voters and counts their ballots under STAR Voting, [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html) (instant runoff), Ranked Robin, Approval and Plurality. It finds small elections where the winner changes, prints the ballots so you can check them by hand, and measures how often each surprise happens. RCV is the broader family of ranked choice methods.
+The same voters can elect different winners under different counting rules. Election Search invents voters and counts their ballots under [STAR Voting](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html), [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html) (instant runoff), [Ranked Robin](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html), [Approval](https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html) and [Plurality](https://masiarek.github.io/star-voting-library/06_Other/Plurality/index.html). It finds small elections where the winner changes, prints the ballots so you can check them by hand, and measures how often each surprise happens. RCV is the broader family of ranked choice methods.
 
-**New to election simulations?** [Start here](LEARN.md) explains the goals, the science behind the numbers (voter models, samples, 95% intervals and seeds) and the research questions worth asking. Nothing to install: the [browser simulator](https://masiarek.github.io/election-search/simulate.html) runs this Rust library compiled to WebAssembly and shows the `cargo run` command that reproduces each run.
+**New to election simulations?** [Start here](LEARN.md) explains the goals, the science behind the numbers (voter models, samples, 95% intervals and seeds) and the research questions worth asking. The [browser simulator](https://masiarek.github.io/election-search/simulate.html) runs this Rust library compiled to WebAssembly and shows the `cargo run` command that reproduces each run.
 
 | | [In the browser](SIMULATE.md) | With Rust, from this repository |
 | --- | --- | --- |
 | Good for | Learning and quick questions | Long runs, large fields, exact counts and saved evidence |
-| Limits | 3–6 candidates, 1,001 voters, 10,000 elections | 26 candidates, 100,000 voters, 10,000,000 elections |
+| Limits | 3–6 candidates, 1,001 voters, 10,000 elections | 26 candidates (6 with distinct stars), 100,000 voters, 10,000,000 elections |
 | Same answers? | Yes. An automated check compares the two on every change. | |
 
 ## Start with one command
@@ -24,6 +24,8 @@ cargo run --release --locked -- simulate
 ```
 
 The default run compares RCV-IRV and Ranked Robin using identical rankings from 0–5 stars. It measures 10,000 elections with 17 voters, three candidates and seed 42. It prints exclusions and a 95% Wilson interval, compares all ten pairs and prints three simple examples. [Explore the results](PILOT.md). Use `--examples 0` for totals alone. Use `--json` for full data.
+
+[Try the vote-splitting simulation](SPLIT.md) · [Test the five goals](PILLARS.md) · [Read the VSE legend](VSE.md#what-the-six-colors-mean)
 
 ## Ask another question
 
