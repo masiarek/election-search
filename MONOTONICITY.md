@@ -1,6 +1,12 @@
 # Can more support make a winner lose?
 
-**Yes.** In [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html), or instant runoff voting, moving A up can change which rival A faces. A can gain first choices and lose. This is an **upward monotonicity failure**. A **downward failure** starts with a loser who wins after some voters move that candidate down. All voters, candidates and other relative preferences must stay fixed.
+**Yes.** In [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html), or instant runoff voting, gaining first choices can change which opponent a winner faces in the final round.
+
+## What is monotonicity?
+
+[Monotonicity](https://masiarek.github.io/star-voting-library/07_Concepts/topics/monotonicity/index.html) means a winner should keep winning when some voters move that candidate higher. Keep the same voters and candidates. On each changed ballot, keep every other candidate in the same relative order. Moving from B > A > C to A > B > C qualifies because B still ranks above C.
+
+An **upward failure** means raising the winner makes that candidate lose. A **downward failure** means lowering a loser helps that candidate win. [Read how RCV-IRV can fail this test](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV_IRV_non_monotonicity.html) or [see why raising one STAR score preserves a win](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/properties_and_limits/STAR_monotonicity.html).
 
 ## One small example, both directions
 
@@ -17,14 +23,25 @@
 
 **Read it backwards** to see a downward failure. Lowering A on those same two ballots turns A from loser to winner. The two starting elections are different. A study can therefore find very different frequencies for the two directions.
 
+## See a second example on BetterVoting
+
+Open the RCV-IRV race in each of these two 17-voter elections. Follow Ben as two voters move him from second to first.
+
+| BetterVoting results | First choices | Eliminated | Final |
+| --- | --- | --- | --- |
+| [Before · BV2145](https://bettervoting.com/6fj2kg/results) | Ada 5, Ben 6, Cleo 6 | Ada | Ben beats Cleo 9–8 |
+| [After · BV2146](https://bettervoting.com/krk2px/results) | Ada 5, Ben 8, Cleo 4 | Cleo | Ada beats Ben 9–8 |
+
+Ben has two more first choices. He now faces Ada, who beats him. In both elections Ranked Robin and STAR elect Ada.
+
 ## How often in actual election records?
 
 Graham-Squire and McCune examined **182 U.S. elections from 2004–2022 with no first-choice majority**. Their [paper, sections 3, 5 and 6 and Table 7](https://arxiv.org/pdf/2301.12075#page=12), reports three upward cases (1.6%) and two downward cases (1.1%). Their search could miss examples. The counts measure possible outcomes of hypothetical edits. They cannot show that a voter actually made a strategic change.
 
 | Finding | Original elections where the authors found it |
 | --- | --- |
-| Upward | Burlington mayor 2009, Minneapolis Ward 2 in 2021 and the August 2022 Alaska U.S. House special election |
-| Downward | San Francisco District 7 in 2020 and Minneapolis Ward 2 in 2021 |
+| Upward | Burlington mayor 2009, Minneapolis Ward 2 in 2021 and [the August 2022 Alaska U.S. House special election](https://masiarek.github.io/star-voting-library/method_comparisons/monotonicity/upward_monotonicity_alaska.html) |
+| Downward | [San Francisco District 7 in 2020](https://masiarek.github.io/star-voting-library/method_comparisons/monotonicity/downward_monotonicity_sf.html) and Minneapolis Ward 2 in 2021 |
 | At least one direction | Four distinct elections out of 182, about 2.2%. Minneapolis belongs to both groups. |
 
 The often quoted **15%** comes from [Ornstein and Norman’s spatial model](https://sites.lsa.umich.edu/ornstein/wp-content/uploads/sites/157/2014/09/Ornstein-Norman-2014.pdf#page=6). They report roughly 15–51% upward failures across their competitive three-candidate simulations. They varied how simulated voters and candidates were positioned. Applying that range to all elections or to downward failures would change the question.

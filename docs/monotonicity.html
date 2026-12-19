@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Monotonicity · Election Search</title>
-<meta name="description" content="Can more support make a winner lose? Yes. In RCV-IRV , or instant runoff voting, moving A up can change which rival A faces. A can gain first choices and lose. This is an…">
+<meta name="description" content="Can more support make a winner lose? Yes. In RCV-IRV , or instant runoff voting, gaining first choices can change which opponent a winner faces in the final round. What is…">
 <meta name="theme-color" content="#073e39">
 <meta property="og:title" content="Monotonicity · Election Search">
-<meta property="og:description" content="Can more support make a winner lose? Yes. In RCV-IRV , or instant runoff voting, moving A up can change which rival A faces. A can gain first choices and lose. This is an…">
+<meta property="og:description" content="Can more support make a winner lose? Yes. In RCV-IRV , or instant runoff voting, gaining first choices can change which opponent a winner faces in the final round. What is…">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://masiarek.github.io/election-search/monotonicity.html">
 <link rel="canonical" href="https://masiarek.github.io/election-search/monotonicity.html">
@@ -27,7 +27,10 @@
 <main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html" aria-current="page">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
         <div class="meta"><span class="kicker">Explore &nbsp; / &nbsp; Election Search</span>
         <button type="button" data-print hidden>Print page</button></div><h1 id="can-more-support-make-a-winner-lose">Can more support make a winner lose?</h1>
-<p><strong>Yes.</strong> In <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a>, or instant runoff voting, moving A up can change which rival A faces. A can gain first choices and lose. This is an <strong>upward monotonicity failure</strong>. A <strong>downward failure</strong> starts with a loser who wins after some voters move that candidate down. All voters, candidates and other relative preferences must stay fixed.</p>
+<p><strong>Yes.</strong> In <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a>, or instant runoff voting, gaining first choices can change which opponent a winner faces in the final round.</p>
+<h2 id="what-is-monotonicity">What is monotonicity?</h2>
+<p><a href="https://masiarek.github.io/star-voting-library/07_Concepts/topics/monotonicity/index.html">Monotonicity</a> means a winner should keep winning when some voters move that candidate higher. Keep the same voters and candidates. On each changed ballot, keep every other candidate in the same relative order. Moving from B &gt; A &gt; C to A &gt; B &gt; C qualifies because B still ranks above C.</p>
+<p>An <strong>upward failure</strong> means raising the winner makes that candidate lose. A <strong>downward failure</strong> means lowering a loser helps that candidate win. <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV_IRV_non_monotonicity.html">Read how RCV-IRV can fail this test</a> or <a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/properties_and_limits/STAR_monotonicity.html">see why raising one STAR score preserves a win</a>.</p>
 <h2 id="one-small-example-both-directions">One small example, both directions</h2>
 <div class="scroll" tabindex="0"><table>
 <thead>
@@ -63,6 +66,33 @@
 <p><strong>Before</strong>, A and B have six first choices each. C has five and drops out. All five transfer to A, who beats B <strong>11–6</strong>. The tie for first needs no decision.</p>
 <p><strong>After</strong>, only two voters move A up. A leads with eight, B falls to four and C still has five. B drops out. Those four ballots go to C, who beats A <strong>9–8</strong>. A wins against B and loses against C. The extra support changed the opponent.</p>
 <p><strong>Read it backwards</strong> to see a downward failure. Lowering A on those same two ballots turns A from loser to winner. The two starting elections are different. A study can therefore find very different frequencies for the two directions.</p>
+<h2 id="see-a-second-example-on-bettervoting">See a second example on BetterVoting</h2>
+<p>Open the RCV-IRV race in each of these two 17-voter elections. Follow Ben as two voters move him from second to first.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>BetterVoting results</th>
+<th>First choices</th>
+<th>Eliminated</th>
+<th>Final</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://bettervoting.com/6fj2kg/results">Before · BV2145</a></td>
+<td>Ada 5, Ben 6, Cleo 6</td>
+<td>Ada</td>
+<td>Ben beats Cleo 9–8</td>
+</tr>
+<tr>
+<td><a href="https://bettervoting.com/krk2px/results">After · BV2146</a></td>
+<td>Ada 5, Ben 8, Cleo 4</td>
+<td>Cleo</td>
+<td>Ada beats Ben 9–8</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ben has two more first choices. He now faces Ada, who beats him. In both elections Ranked Robin and STAR elect Ada.</p>
 <h2 id="how-often-in-actual-election-records">How often in actual election records?</h2>
 <p>Graham-Squire and McCune examined <strong>182 U.S. elections from 2004–2022 with no first-choice majority</strong>. Their <a href="https://arxiv.org/pdf/2301.12075#page=12">paper, sections 3, 5 and 6 and Table 7</a>, reports three upward cases (1.6%) and two downward cases (1.1%). Their search could miss examples. The counts measure possible outcomes of hypothetical edits. They cannot show that a voter actually made a strategic change.</p>
 <div class="scroll" tabindex="0"><table>
@@ -75,11 +105,11 @@
 <tbody>
 <tr>
 <td>Upward</td>
-<td>Burlington mayor 2009, Minneapolis Ward 2 in 2021 and the August 2022 Alaska U.S. House special election</td>
+<td>Burlington mayor 2009, Minneapolis Ward 2 in 2021 and <a href="https://masiarek.github.io/star-voting-library/method_comparisons/monotonicity/upward_monotonicity_alaska.html">the August 2022 Alaska U.S. House special election</a></td>
 </tr>
 <tr>
 <td>Downward</td>
-<td>San Francisco District 7 in 2020 and Minneapolis Ward 2 in 2021</td>
+<td><a href="https://masiarek.github.io/star-voting-library/method_comparisons/monotonicity/downward_monotonicity_sf.html">San Francisco District 7 in 2020</a> and Minneapolis Ward 2 in 2021</td>
 </tr>
 <tr>
 <td>At least one direction</td>

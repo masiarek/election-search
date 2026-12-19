@@ -10,7 +10,7 @@ Synthetic inputs from the [STAR Voting Library](https://github.com/masiarek/star
 
 The existing STAR crate passed the winner and reference count checks. Election Search stops if a lot is needed.
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/05_Practice/cases/cases_pages/ex05_center_squeeze.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/05_Practice/cases/ex05_center_squeeze.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/ex05_center_squeeze.json) · [BetterVoting results · BV2192](https://bettervoting.com/6bry7c/results)
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/05_Practice/cases/cases_pages/ex05_center_squeeze.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/05_Practice/cases/ex05_center_squeeze.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/ex05_center_squeeze.json) · [Tabulated election](https://masiarek.github.io/star-voting-library/01_STAR/05_Practice/cases/cases_pages/ex05_center_squeeze.html#what-the-engine-says) · [BetterVoting results · BV2192](https://bettervoting.com/6bry7c/results)
 
 <a id="c02"></a>
 
@@ -20,7 +20,7 @@ The existing STAR crate passed the winner and reference count checks. Election S
 
 The existing STAR crate passed the winner and reference count checks. Election Search stops if a lot is needed.
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/02_Examples/runoff_overturns_leader/cases/cases_pages/01a_c3_b3_more-stars-fewer-voters.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/02_Examples/runoff_overturns_leader/cases/01a_c3_b3_more-stars-fewer-voters.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/01a_c3_b3_more-stars-fewer-voters.json)
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/02_Examples/runoff_overturns_leader/cases/cases_pages/01a_c3_b3_more-stars-fewer-voters.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/02_Examples/runoff_overturns_leader/cases/01a_c3_b3_more-stars-fewer-voters.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/01a_c3_b3_more-stars-fewer-voters.json) · [Tabulated election](https://masiarek.github.io/star-voting-library/01_STAR/02_Examples/runoff_overturns_leader/cases/cases_pages/01a_c3_b3_more-stars-fewer-voters.html#what-the-engine-says)
 
 <a id="c03"></a>
 
@@ -30,7 +30,7 @@ The existing STAR crate passed the winner and reference count checks. Election S
 
 The existing STAR crate passed the winner and reference count checks. Election Search stops if a lot is needed.
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/02_Examples/cases/cases_pages/three_winners_cw_score_runoff.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/02_Examples/cases/three_winners_cw_score_runoff.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/three_winners_cw_score_runoff.json)
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/02_Examples/cases/cases_pages/three_winners_cw_score_runoff.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/02_Examples/cases/three_winners_cw_score_runoff.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/three_winners_cw_score_runoff.json) · [Tabulated election](https://masiarek.github.io/star-voting-library/01_STAR/02_Examples/cases/cases_pages/three_winners_cw_score_runoff.html#what-the-engine-says)
 
 <a id="c04"></a>
 
@@ -40,7 +40,7 @@ The existing STAR crate passed the winner and reference count checks. Election S
 
 The existing STAR crate passed the winner and reference count checks. Election Search stops if a lot is needed.
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/method_comparisons/preference_vs_support/cases/cases_pages/bv2225_ywx39y_center_tolerated.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/method_comparisons/preference_vs_support/cases/bv2225_ywx39y_center_tolerated.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/bv2225_ywx39y_center_tolerated.json) · [BetterVoting results · BV2225](https://bettervoting.com/ywx39y/results)
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/method_comparisons/preference_vs_support/cases/cases_pages/bv2225_ywx39y_center_tolerated.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/method_comparisons/preference_vs_support/cases/bv2225_ywx39y_center_tolerated.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/bv2225_ywx39y_center_tolerated.json) · [Tabulated election](https://masiarek.github.io/star-voting-library/method_comparisons/preference_vs_support/cases/cases_pages/bv2225_ywx39y_center_tolerated.html#what-the-engine-says) · [BetterVoting results · BV2225](https://bettervoting.com/ywx39y/results)
 
 <a id="c05"></a>
 
@@ -50,7 +50,7 @@ The existing STAR crate passed the winner and reference count checks. Election S
 
 The existing STAR crate passed the winner and reference count checks. Election Search stops if a lot is needed.
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/method_comparisons/preference_vs_support/cases/cases_pages/bv2226_82gg36_center_supported.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/method_comparisons/preference_vs_support/cases/bv2226_82gg36_center_supported.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/bv2226_82gg36_center_supported.json) · [BetterVoting results · BV2226](https://bettervoting.com/82gg36/results)
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/method_comparisons/preference_vs_support/cases/cases_pages/bv2226_82gg36_center_supported.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/method_comparisons/preference_vs_support/cases/bv2226_82gg36_center_supported.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/bv2226_82gg36_center_supported.json) · [Tabulated election](https://masiarek.github.io/star-voting-library/method_comparisons/preference_vs_support/cases/cases_pages/bv2226_82gg36_center_supported.html#what-the-engine-says) · [BetterVoting results · BV2226](https://bettervoting.com/82gg36/results)
 
 <a id="c06"></a>
 
@@ -60,7 +60,7 @@ The existing STAR crate passed the winner and reference count checks. Election S
 
 The existing STAR crate passed the winner and reference count checks. Election Search stops if a lot is needed.
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/bv2276_qhjyr2_second_finalist_tie.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_ladder/cases/bv2276_qhjyr2_second_finalist_tie.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/bv2276_qhjyr2_second_finalist_tie.json) · [BetterVoting results · BV2276](https://bettervoting.com/qhjyr2/results)
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/bv2276_qhjyr2_second_finalist_tie.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_ladder/cases/bv2276_qhjyr2_second_finalist_tie.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/bv2276_qhjyr2_second_finalist_tie.json) · [Tabulated election](https://masiarek.github.io/star-voting-library/01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/bv2276_qhjyr2_second_finalist_tie.html#what-the-engine-says) · [BetterVoting results · BV2276](https://bettervoting.com/qhjyr2/results)
 
 <a id="c07"></a>
 
@@ -70,7 +70,7 @@ The existing STAR crate passed the winner and reference count checks. Election S
 
 The existing STAR crate passed the winner and reference count checks. Election Search stops if a lot is needed.
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_pages/tie_break_01_scoring_five_star_breaks.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_dead_rung/cases/tie_break_01_scoring_five_star_breaks.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/tie_break_01_scoring_five_star_breaks.json)
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_pages/tie_break_01_scoring_five_star_breaks.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_dead_rung/cases/tie_break_01_scoring_five_star_breaks.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/tie_break_01_scoring_five_star_breaks.json) · [Tabulated election](https://masiarek.github.io/star-voting-library/01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_pages/tie_break_01_scoring_five_star_breaks.html#what-the-engine-says)
 
 <a id="c08"></a>
 
@@ -80,7 +80,7 @@ The existing STAR crate passed the winner and reference count checks. Election S
 
 The existing STAR crate passed the winner and reference count checks. Election Search stops if a lot is needed.
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_pages/tie_break_02_scoring_no_fives_to_lot.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_dead_rung/cases/tie_break_02_scoring_no_fives_to_lot.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/tie_break_02_scoring_no_fives_to_lot.json)
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_pages/tie_break_02_scoring_no_fives_to_lot.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_dead_rung/cases/tie_break_02_scoring_no_fives_to_lot.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/tie_break_02_scoring_no_fives_to_lot.json) · [Tabulated election](https://masiarek.github.io/star-voting-library/01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_pages/tie_break_02_scoring_no_fives_to_lot.html#what-the-engine-says)
 
 <a id="c09"></a>
 
@@ -90,7 +90,7 @@ The existing STAR crate passed the winner and reference count checks. Election S
 
 The existing STAR crate passed the winner and reference count checks. Election Search stops if a lot is needed.
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_pages/tie_break_03_runoff_no_fives_to_lot.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_dead_rung/cases/tie_break_03_runoff_no_fives_to_lot.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/tie_break_03_runoff_no_fives_to_lot.json)
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_pages/tie_break_03_runoff_no_fives_to_lot.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_dead_rung/cases/tie_break_03_runoff_no_fives_to_lot.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/tie_break_03_runoff_no_fives_to_lot.json) · [Tabulated election](https://masiarek.github.io/star-voting-library/01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_pages/tie_break_03_runoff_no_fives_to_lot.html#what-the-engine-says)
 
 <a id="c10"></a>
 
@@ -100,7 +100,7 @@ The existing STAR crate passed the winner and reference count checks. Election S
 
 The existing STAR crate passed the winner and reference count checks. Election Search stops if a lot is needed.
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_pages/tie_break_04_runoff_five_star_breaks.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_dead_rung/cases/tie_break_04_runoff_five_star_breaks.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/tie_break_04_runoff_five_star_breaks.json)
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_pages/tie_break_04_runoff_five_star_breaks.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_dead_rung/cases/tie_break_04_runoff_five_star_breaks.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/tie_break_04_runoff_five_star_breaks.json) · [Tabulated election](https://masiarek.github.io/star-voting-library/01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_pages/tie_break_04_runoff_five_star_breaks.html#what-the-engine-says)
 
 <a id="c11"></a>
 
@@ -110,7 +110,7 @@ The existing STAR crate passed the winner and reference count checks. Election S
 
 The existing STAR crate passed the winner and reference count checks. Election Search stops if a lot is needed.
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/bv2180_fp62p2_ice_cream_ladder.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_ladder/cases/bv2180_fp62p2_ice_cream_ladder.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/bv2180_fp62p2_ice_cream_ladder.json) · [BetterVoting results · BV2180](https://bettervoting.com/fp62p2/results)
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/bv2180_fp62p2_ice_cream_ladder.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_ladder/cases/bv2180_fp62p2_ice_cream_ladder.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/bv2180_fp62p2_ice_cream_ladder.json) · [Tabulated election](https://masiarek.github.io/star-voting-library/01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/bv2180_fp62p2_ice_cream_ladder.html#what-the-engine-says) · [BetterVoting results · BV2180](https://bettervoting.com/fp62p2/results)
 
 <a id="c12"></a>
 
@@ -120,7 +120,7 @@ The existing STAR crate passed the winner and reference count checks. Election S
 
 The existing STAR crate passed the winner and reference count checks. Election Search stops if a lot is needed.
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/tie_break_ladder_matchups_eliminate_loser.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_ladder/cases/tie_break_ladder_matchups_eliminate_loser.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/tie_break_ladder_matchups_eliminate_loser.json)
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/tie_break_ladder_matchups_eliminate_loser.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_ladder/cases/tie_break_ladder_matchups_eliminate_loser.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/tie_break_ladder_matchups_eliminate_loser.json) · [Tabulated election](https://masiarek.github.io/star-voting-library/01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/tie_break_ladder_matchups_eliminate_loser.html#what-the-engine-says)
 
 <a id="c13"></a>
 
@@ -130,7 +130,7 @@ The existing STAR crate passed the winner and reference count checks. Election S
 
 Adapted case checked in the [integration tests](tests/research.rs).
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/04_Approval/02_Examples/cases/cases_pages/approval_101_c3_b5.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/04_Approval/02_Examples/cases/approval_101_c3_b5.yaml) · [BetterVoting results · BV135](https://bettervoting.com/ff6mk3/results)
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/04_Approval/02_Examples/cases/cases_pages/approval_101_c3_b5.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/04_Approval/02_Examples/cases/approval_101_c3_b5.yaml) · [Tabulated election](https://masiarek.github.io/star-voting-library/04_Approval/02_Examples/cases/cases_pages/approval_101_c3_b5.html#what-the-engine-says) · [BetterVoting results · BV135](https://bettervoting.com/ff6mk3/results)
 
 <a id="c14"></a>
 
@@ -140,7 +140,7 @@ Adapted case checked in the [integration tests](tests/research.rs).
 
 Adapted case checked in the [integration tests](tests/research.rs).
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/method_comparisons/monotonicity/cases/cases_pages/monotonicity_irv_before.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/method_comparisons/monotonicity/cases/monotonicity_irv_before.yaml)
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/method_comparisons/monotonicity/cases/cases_pages/monotonicity_irv_before.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/method_comparisons/monotonicity/cases/monotonicity_irv_before.yaml) · [Tabulated election](https://masiarek.github.io/star-voting-library/method_comparisons/monotonicity/cases/cases_pages/monotonicity_irv_before.html#what-the-engine-says)
 
 <a id="c15"></a>
 
@@ -150,7 +150,7 @@ Adapted case checked in the [integration tests](tests/research.rs).
 
 Adapted case checked in the [integration tests](tests/research.rs).
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/method_comparisons/monotonicity/cases/cases_pages/monotonicity_irv_after.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/method_comparisons/monotonicity/cases/monotonicity_irv_after.yaml)
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/method_comparisons/monotonicity/cases/cases_pages/monotonicity_irv_after.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/method_comparisons/monotonicity/cases/monotonicity_irv_after.yaml) · [Tabulated election](https://masiarek.github.io/star-voting-library/method_comparisons/monotonicity/cases/cases_pages/monotonicity_irv_after.html#what-the-engine-says)
 
 <a id="c16"></a>
 
@@ -160,7 +160,7 @@ Adapted case checked in the [integration tests](tests/research.rs).
 
 Adapted case checked in the [integration tests](tests/research.rs).
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/cases_pages/rr_degrees_three_way_cycle.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/rr_degrees_three_way_cycle.yaml)
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/cases_pages/rr_degrees_three_way_cycle.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/rr_degrees_three_way_cycle.yaml) · [Tabulated election](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/cases_pages/rr_degrees_three_way_cycle.html#what-the-engine-says)
 
 <a id="c17"></a>
 
@@ -170,7 +170,7 @@ Adapted case checked in the [integration tests](tests/research.rs).
 
 Adapted case checked in the [integration tests](tests/research.rs).
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/cases_pages/rr_degrees_finalists_vs_field.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/rr_degrees_finalists_vs_field.yaml)
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/cases_pages/rr_degrees_finalists_vs_field.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/rr_degrees_finalists_vs_field.yaml) · [Tabulated election](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/cases_pages/rr_degrees_finalists_vs_field.html#what-the-engine-says)
 
 <a id="c18"></a>
 
@@ -180,7 +180,7 @@ Adapted case checked in the [integration tests](tests/research.rs).
 
 Adapted case checked in the [integration tests](tests/research.rs).
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/06_Other/RCV_IRV/cases/cases_pages/put_two_universes_c3_b4.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/06_Other/RCV_IRV/cases/put_two_universes_c3_b4.yaml)
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/06_Other/RCV_IRV/cases/cases_pages/put_two_universes_c3_b4.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/06_Other/RCV_IRV/cases/put_two_universes_c3_b4.yaml) · [Tabulated election](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/cases/cases_pages/put_two_universes_c3_b4.html#what-the-engine-says)
 
 <a id="c19"></a>
 
@@ -190,7 +190,7 @@ Adapted case checked in the [integration tests](tests/research.rs).
 
 Adapted case checked in the [integration tests](tests/research.rs).
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/cases_pages/dead_heat_lot_tiebreak.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/dead_heat_lot_tiebreak.yaml)
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/cases_pages/dead_heat_lot_tiebreak.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/dead_heat_lot_tiebreak.yaml) · [Tabulated election](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/cases_pages/dead_heat_lot_tiebreak.html#what-the-engine-says)
 
 <a id="c20"></a>
 
@@ -200,4 +200,4 @@ Adapted case checked in the [integration tests](tests/research.rs).
 
 Adapted case checked in the [integration tests](tests/research.rs).
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/06_Other/Plurality/cases/cases_pages/lunch_choose_one_dead_tie.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/06_Other/Plurality/cases/lunch_choose_one_dead_tie.yaml) · [BetterVoting results · BV2257](https://bettervoting.com/q2rkfm/results)
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/06_Other/Plurality/cases/cases_pages/lunch_choose_one_dead_tie.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/06_Other/Plurality/cases/lunch_choose_one_dead_tie.yaml) · [Tabulated election](https://masiarek.github.io/star-voting-library/06_Other/Plurality/cases/cases_pages/lunch_choose_one_dead_tie.html#what-the-engine-says) · [BetterVoting results · BV2257](https://bettervoting.com/q2rkfm/results)

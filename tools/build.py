@@ -45,6 +45,8 @@ def cases():
             body.append("The existing STAR crate passed the winner and reference count checks. Election Search stops if a lot is needed.")
         else:
             body.append("Adapted case checked in the [integration tests](tests/research.rs).")
+        tabulation = "https://masiarek.github.io/star-voting-library/" + item["page"].removesuffix(".md") + ".html#what-the-engine-says"
+        links += f' · [Tabulated election]({tabulation})'
         if bv := item.get("bettervoting"):
             links += f' · [BetterVoting results · {bv["id"]}](https://bettervoting.com/{bv["election"]}/results)'
         body.append(links)
@@ -79,17 +81,18 @@ def vse():
             '<p><span>Chart version</span> <span>Later version</span></p>' + "".join(bars) + '</figure>')
 
 
-def trial_profile():
-    profile = json.loads((ROOT / "reference/trial-3-03189.json").read_text())
+def trial_profile(trial):
+    profile = json.loads((ROOT / f"reference/trial-{trial}.json").read_text())
     rows = []
     for i, scores in enumerate(profile["rows"], 1):
         marks = dict(zip("ABC", scores, strict=True))
         order = " &gt; ".join(sorted(marks, key=marks.get, reverse=True))
         approved = ", ".join(c for c, score in marks.items() if score >= 3)
+        approved = approved or "None"
         cells = "".join(f"<td>{score}</td>" for score in scores)
         rows.append(f'<tr><th scope="row">{i}</th>{cells}<td>{order}</td><td>{approved}</td></tr>')
     return ('<details class="trial"><summary>See all 17 ballots and their rankings</summary>'
-            '<div class="trace"><div class="scroll" tabindex="0"><table aria-label="Trial 3-03189 scores in stars">'
+            f'<div class="trace"><div class="scroll" tabindex="0"><table aria-label="Trial {trial} scores in stars">'
             '<thead><tr><th>Voter</th><th>A</th><th>B</th><th>C</th><th>Ranking</th><th>Approves</th>'
             '</tr></thead><tbody>' + "".join(rows) + '</tbody></table></div></div></details>')
 
@@ -120,7 +123,8 @@ def page(name, title, content, group="Overview"):
     if not home:
         content = content.replace("<!-- pilot -->", (WEB / "pilot.html").read_text())
         if name == "PILOT":
-            content = content.replace("<!-- trial-profile -->", trial_profile())
+            content = content.replace("<!-- trial-profile -->", trial_profile("3-03189"))
+            content = content.replace("<!-- cycle-profile -->", trial_profile("3-03885"))
         content = content.replace("<!-- vse-chart -->", vse())
         content = content.replace("<!-- score-guide -->", """<div class="guide" hidden>
             <label for="star-choice">Stars for Brook when second</label>

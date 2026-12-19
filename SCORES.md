@@ -1,10 +1,14 @@
 # When do STAR and RCV-IRV disagree?
 
-**Start from the scores when they exist.** STAR uses stars to select two finalists and a head-to-head vote to choose the winner. [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html), or instant runoff, needs rankings. Sorting distinct scores gives the preference order expressed on each ballot. The reverse conversion leaves many possibilities.
+[**What’s the difference between ranks and scores?**](https://masiarek.github.io/star-voting-library/07_Concepts/scores_and_ranks/scores_vs_ranks.html) A ranking tells us who comes first, second and third. A score tells us how many stars each candidate gets. Giving Avi, Brook and Cole **5, 4, 0** or **5, 1, 0** produces the same ranking, Avi > Brook > Cole. Brook gets three fewer stars on the second ballot.
+
+STAR uses stars to select two finalists and a head-to-head vote to choose the winner. [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html), or instant runoff, needs rankings. Sorting distinct scores gives the preference order expressed on each ballot. [Many different sets of scores can fit the same ranking.](https://masiarek.github.io/star-voting-library/07_Concepts/scores_and_ranks/ranking_does_not_determine_scores.html)
 
 ## One election with two winners
 
-[BetterVoting · BV2192](https://bettervoting.com/6bry7c/results) has nine complete score ballots. [Case C01](CASES.md#c01) gives the source files. Reading the scores from highest to lowest gives the ranking in the last column. The four rows cover all nine voters.
+[BetterVoting · BV2192](https://bettervoting.com/6bry7c/results) has nine complete score ballots. [Case C01](CASES.md#c01) gives the source files.
+
+[See the tabulated election](https://masiarek.github.io/star-voting-library/01_STAR/05_Practice/cases/cases_pages/ex05_center_squeeze.html#what-the-engine-says) · [Follow the RCV-IRV transfers](https://masiarek.github.io/star-voting-library/01_STAR/05_Practice/cases/cases_tabulated/ex05_center_squeeze_RCV-IRV_tabulated.txt) Reading the scores from highest to lowest gives the ranking in the last column. The four rows cover all nine voters.
 
 | Voters | Avi | Brook | Cole | Derived ranking |
 | ---: | ---: | ---: | ---: | --- |
@@ -32,7 +36,7 @@ Seven voters put Brook second. Keep every mark except the score for Brook on tho
 | 3 · original case | 23 | 31 | 18 | Brook 5–4 over Avi | Avi 5–4 |
 | 4 · hypothetical | 23 | 38 | 18 | Brook 5–4 over Avi | Avi 5–4 |
 
-The rankings alone are consistent with both agreement and disagreement. The four rows are selected scenarios. **Three rows out of four is not a probability.** The other marks were fixed for this illustration, and no distribution over scores has been supplied. [C04 and C05](CASES.md#c04) give a second pair of Library cases with this property.
+The rankings alone are consistent with both agreement and disagreement. The four rows are selected scenarios. **Three rows out of four is not a probability.** The other marks were fixed for this illustration, and no distribution over scores has been supplied. See the same effect with Blair in [C04 and C05](CASES.md#c04). Compare the ballots on BetterVoting at [one star · BV2225](https://bettervoting.com/ywx39y/results) and [four stars · BV2226](https://bettervoting.com/82gg36/results).
 
 ## When sorting fails
 
