@@ -181,26 +181,28 @@ Both use **the same Rust code**. The website runs it compiled to [WebAssembly](h
 
 ## Words used on this site
 
+Select a term to read an explanation or see a worked example in the STAR Voting Library.
+
 | Term | Meaning |
 | --- | --- |
-| Profile | All the ballots in one election. |
-| Synthetic election | An election with computer-generated ballots. No real voter is involved. |
-| Model | The rule for inventing voters, such as uniform random scores. |
-| Trial | One simulated election. Trials are numbered from 1. |
-| Seed | The starting number for the random generator. The same seed and settings give the same voters. |
-| Eligible | An election that qualifies for a question, for example one with a single star leader. |
-| 95% interval | The range of rates consistent with a sample. It targets 95% coverage over many repeated samples. |
-| Exact count | An answer found by counting every possible election instead of sampling. |
-| Star leader | The candidate with the most stars, which is the Score voting winner. |
-| Runoff reversal | STAR elects a finalist other than the star leader. |
-| Condorcet winner | A candidate who beats every rival one-on-one. Sometimes there is none. |
-| Condorcet cycle | A beats B, B beats C and C beats A. |
-| Spatial model | Voters and candidates stand on a line, and voters prefer nearer candidates. |
-| Median voter | The voter with as many voters to their left as to their right. |
-| Center squeeze | A broadly liked middle candidate is eliminated early for lack of first choices. |
-| Spoiler | A losing candidate whose presence changes who wins. |
-| Monotonicity | Ranking or scoring a candidate higher should never make them lose. |
-| Tiebreak | A rule’s own steps for settling a tie, such as STAR comparing five-star ratings. |
-| Lot | A random draw or published order used when every tiebreak step fails. Election Search stops instead. |
+| [Profile](https://masiarek.github.io/star-voting-library/07_Concepts/GLOSSARY.html#core-vocabulary:~:text=Preference%20profile%20%2F%20profile) | All the ballots in one election. |
+| [Synthetic election](https://masiarek.github.io/star-voting-library/07_Concepts/topics/election_simulation_models.html) | An election with computer-generated ballots. No real voter is involved. |
+| [Model](https://masiarek.github.io/star-voting-library/07_Concepts/topics/election_simulation_models.html#two-families-of-model) | The rule for inventing voters, such as uniform random scores. |
+| [Trial](https://masiarek.github.io/star-voting-library/07_Concepts/topics/statistics_for_voting.html#7-expected-value-sampling-error-and-monte-carlo) | One simulated election. Trials are numbered from 1. |
+| [Seed](https://masiarek.github.io/star-voting-library/07_Concepts/GLOSSARY.html#properties-criteria:~:text=Seed%20%28pseudo%2Drandom%29) | The starting number for the random generator. The same seed and settings give the same voters. |
+| [Eligible](https://masiarek.github.io/star-voting-library/07_Concepts/topics/condorcet/condorcet_efficiency_measured.html#what-is-actually-being-measured) | An election that qualifies for a specific test. For a runoff reversal, we need a single star leader. |
+| [95% interval](https://masiarek.github.io/star-voting-library/07_Concepts/topics/ties/how_often_condorcet_methods_tie.html#the-headline-at-a-public-election-electorate-confirmed) | A range around an estimated rate. Across many fresh samples, about 95% of these ranges should contain the model’s true rate. |
+| [Exact count](https://masiarek.github.io/star-voting-library/07_Concepts/topics/election_simulation_models.html#a-correction-worth-flagging) | An answer found by counting every possible election instead of sampling. |
+| [Star leader](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/properties_and_limits/STAR_three_winner_notions.html#the-three-notions) | A candidate with the highest total score. A sole leader wins Score voting but can lose the STAR runoff. |
+| [Runoff reversal](https://masiarek.github.io/star-voting-library/01_STAR/02_Examples/runoff_overturns_leader/index.html) | The candidate with the most stars loses the STAR runoff to the other finalist. |
+| [Condorcet winner](https://masiarek.github.io/star-voting-library/07_Concepts/topics/condorcet/index.html) | A candidate who beats every rival one-on-one. Sometimes there is none. |
+| [Condorcet cycle](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/cycle_resolution.html#the-problem-majority-rule-can-eat-its-own-tail) | A beats B, B beats C and C beats A. |
+| [Spatial model](https://masiarek.github.io/star-voting-library/07_Concepts/topics/spatial_voting_model.html#the-picture) | Voters prefer candidates closer to them. In our simulation, everyone has a position on a line. |
+| [Median voter](https://masiarek.github.io/star-voting-library/07_Concepts/topics/spatial_voting_model.html#the-one-theorem-to-know-the-median-voter) | The voter in the middle when we line up an odd number of voters by position. |
+| [Center squeeze](https://masiarek.github.io/star-voting-library/07_Concepts/topics/center_squeeze/index.html) | A broadly liked middle candidate is eliminated early for lack of first choices. |
+| [Spoiler](https://masiarek.github.io/star-voting-library/07_Concepts/topics/spoiler_effect.html#what-it-is) | A losing candidate whose presence changes who wins. |
+| [Monotonicity](https://masiarek.github.io/star-voting-library/07_Concepts/topics/monotonicity/index.html) | Raising a winner’s rank or score should never make them lose. Keep the other candidates in the same order or leave their scores unchanged. |
+| [Tiebreak](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.html#the-ladder-both-rounds) | A rule’s own steps for settling a tie, such as STAR comparing five-star ratings. |
+| [Lot](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.html#the-lot-order-the-floor-of-both-ladders) | A random draw or published order used when every tiebreak step fails. Election Search stops instead. |
 
 [Run a simulation](SIMULATE.md) · [Compare five methods on 30,000 elections](PILOT.md) · [Worked examples](EXAMPLES.md)
