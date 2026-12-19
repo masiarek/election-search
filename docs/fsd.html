@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Functional specification · Election Search</title>
+<meta name="description" content="Functional specification Proposal 0.1 · Single-winner elections · Draft with a limited Rust prototype The proposed Rust library would accept a question, produce a checkable…">
+<meta name="theme-color" content="#073e39">
+<meta property="og:title" content="Functional specification · Election Search">
+<meta property="og:description" content="Functional specification Proposal 0.1 · Single-winner elections · Draft with a limited Rust prototype The proposed Rust library would accept a question, produce a checkable…">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://masiarek.github.io/election-search/fsd.html">
+<link rel="canonical" href="https://masiarek.github.io/election-search/fsd.html">
+<link rel="icon" href="symbol.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script defer src="search-index.js"></script><script defer src="app.js"></script>
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame bar">
+<a class="brand" href="index.html"><img width="35" height="35" alt="" src="symbol.svg">Election Search</a>
+<nav class="major" aria-label="Main"><a href="pilot.html">Compare</a><a href="vse.html">VSE study</a>
+<a href="fsd.html">Requirements</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></nav>
+<button class="search" hidden id="search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg>Search <kbd>/</kbd></button>
+<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="vse.html">Checking VSE Sim</a><a href="research.html">Strategy and satisfaction</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html" aria-current="page">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
+</div></header>
+<main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="vse.html">Checking VSE Sim</a><a href="research.html">Strategy and satisfaction</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html" aria-current="page">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
+        <div class="meta"><span class="kicker">Project &nbsp; / &nbsp; Election Search</span>
+        <button type="button" data-print hidden>Print page</button></div><h1 id="functional-specification">Functional specification</h1>
+<p><strong>Proposal 0.1 · Single-winner elections · Draft with a limited Rust prototype</strong></p>
+<p>The proposed Rust library would accept a question, produce a checkable example, and later estimate how often the same event occurs under a specified model. “Shall” defines a proposed acceptance condition. Use <a href="tests.html#evidence">the status register</a> to separate implemented checks from the longer-term requirements.</p>
+<h2 id="people-and-questions">People and questions</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>As a reader I want to…</th>
+<th>I will know it works when…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>US-01</td>
+<td>Find a small example for a lesson</td>
+<td>I can explain both winners on paper using the same input.</td>
+</tr>
+<tr>
+<td>US-02</td>
+<td>Check a surprising result</td>
+<td>I can see every round, tie and allowed ballot change.</td>
+</tr>
+<tr>
+<td>US-03</td>
+<td>Compare how often events occur</td>
+<td>I can see the model, exclusions, raw counts and uncertainty.</td>
+</tr>
+<tr>
+<td>US-04</td>
+<td>Check a new Rust implementation</td>
+<td>I can replay a reference case and locate the first differing step.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="proposed-first-release">Proposed first release</h2>
+<p>Start with <strong>a Rust library and a small command-line client</strong> that can inspect a case, search a bounded set of rankings and replay a saved result. Provide a catalog of known examples. The documentation website is a reader for the proposal. A live browser simulator, multi-seat rules, real voter records and administrative election procedures are outside this release.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>A reviewer can do this</th>
+<th>Requirements</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A · Compare and find</td>
+<td>Reproduce <a href="examples.html#same-rankings">Avi and Brook</a>, find another disagreement, open the <a href="examples.html#runoff-reversal">runoff reversal</a> and inspect a tie</td>
+<td>FR-01 through FR-08, FR-13 through FR-16</td>
+</tr>
+<tr>
+<td>B · Measure</td>
+<td>Run matched STAR and Approval studies and compare tie and reversal rates</td>
+<td>FR-09, FR-10, FR-16 through FR-18</td>
+</tr>
+<tr>
+<td>C · Investigate</td>
+<td>Find, reduce and recheck two-election counterexamples</td>
+<td>FR-11, FR-12, FR-17, FR-19</td>
+</tr>
+</tbody>
+</table></div>
+<p>Step A includes counting and searching stored cases for all five methods. Its first exhaustive search is limited to complete strict rankings. Sampling, generated score searches and automated changes to elections can wait for B and C. A prototype may try a fixed study from a later step early. Production scope and research assumptions remain open.</p>
+<h2 id="inputs-and-rules">Inputs and rules</h2>
+<p><strong>FR-01 · Validate a profile.</strong> A profile is the set of ballots for one contest. The library shall accept synthetic profiles with at least two distinct candidate IDs, one seat, at least one voter and positive whole-number ballot counts. Names are display labels. Repeated rows and their weighted equivalents must count identically. Reject duplicate IDs, unknown candidates, missing fields, invalid weights, incompatible rules, scores outside 0–5 and totals that exceed the supported range. Report the field and reason. Never silently round or truncate.</p>
+<p><strong>FR-02 · Preserve the evidence.</strong> The library shall keep the original representation, effective representation and conversion rule with every count. Equal scores, an omitted name and an explicit zero have different meanings. A reference adapter may apply a named source rule such as blank-as-zero, retain the original marker and log the conversion. Unhandled forms must be reported as unsupported.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Eligible counts in the first release</th>
+<th>Boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Complete strict ranking</td>
+<td><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a>, Ranked Robin (RR) and Plurality</td>
+<td>The two ranked methods receive the identical order. No automatic scores.</td>
+</tr>
+<tr>
+<td>Complete rankings allowing ties</td>
+<td>RR</td>
+<td>A tied pair gives neither candidate a preference vote. Strict RCV-IRV reports an incompatible input.</td>
+</tr>
+<tr>
+<td>0–5 whole stars for each candidate</td>
+<td>STAR directly, RR by ordering scores, RCV-IRV only for a strict order, Approval by a stated threshold</td>
+<td>Equal scores stay equal. No alphabetical tie splitting.</td>
+</tr>
+<tr>
+<td>One choice per voter</td>
+<td>Plurality (choose one)</td>
+<td>A complete strict ranking supplies its first choice. Scores need a unique top mark.</td>
+</tr>
+<tr>
+<td>Approve or leave unapproved for each candidate</td>
+<td>Approval directly</td>
+<td>The voter may approve all, some or none. No ordering within either group.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>FR-03 · Count by a named rule.</strong> The library shall return a winner or an explicit unresolved result, the rule version and the evidence below. Count comparisons using whole voters and integer star totals. Candidate IDs remain fixed across methods.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Proposed rule</th>
+<th>Required evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RCV-IRV</td>
+<td>Count the highest remaining name on each ballot. Elect a candidate with more than half the active votes. Otherwise eliminate one lowest candidate and repeat.</td>
+<td>Starting votes, active and inactive counts, totals, eliminated candidate and transfers in each round. A tie for last that needs a decision must be visible.</td>
+</tr>
+<tr>
+<td>Ranked Robin</td>
+<td>For each pair count voters preferring each side. Award two units per win, one per draw and zero per loss, equivalent to one point and half a point. Maximize the total.</td>
+<td>Both directions of each comparison, equal preferences, wins, draws, points and any tiebreak margins.</td>
+</tr>
+<tr>
+<td>STAR Voting</td>
+<td>Add stars. Advance the top two. Each voter backs the finalist scored higher. Equal scores count as Equal Support and add to neither finalist’s runoff total.</td>
+<td>Totals, five-star counts, finalists, pairwise table, both runoff counts, Equal Support and decision path.</td>
+</tr>
+<tr>
+<td>Plurality</td>
+<td>Count one top choice per ballot. The most votes wins.</td>
+<td>First-choice totals and tied leaders. No transfers.</td>
+</tr>
+<tr>
+<td>Approval Voting</td>
+<td>Count each approval once for that candidate. The largest total wins.</td>
+<td>Totals, number of voters, tied leaders, source of the approvals and cutoff if derived.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="tie-decisions">Tie decisions</h2>
+<p><strong>FR-04 · Resolve ties explicitly.</strong> A tie is decision-relevant when it blocks selection, elimination or the choice of winner. The library shall apply the selected policy only to the affected group and retain other numerical ties as observations. Two tied score leaders occupying both available slots need no selection tiebreak. A three-way tie spanning the two slots does.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Proposed order after the primary count ties</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>STAR finalist selection</td>
+<td>Head-to-head matchups won within the tied group, then number of five-star ratings, then the configured final step. For a two-way comparison use preference votes. A drawn matchup adds no win.</td>
+</tr>
+<tr>
+<td>STAR runoff</td>
+<td>Total stars, then five-star ratings, then the final step.</td>
+</tr>
+<tr>
+<td>Ranked Robin</td>
+<td>Sum signed head-to-head margins against the initial tied leaders, then against the full field for those still tied, then the final step. A signed margin is votes for minus votes against.</td>
+</tr>
+<tr>
+<td>RCV-IRV</td>
+<td>For the proposed single-elimination rule, a tied minimum or a tied final uses the final step. Batch elimination and prior-round rules require separate profiles.</td>
+</tr>
+<tr>
+<td>Approval and Plurality</td>
+<td>Tied top total goes directly to the final step.</td>
+</tr>
+</tbody>
+</table></div>
+<p>At each step fill only the slots that can be settled. Pass just the group spanning the remaining cutoff to the next step. A <strong>lot</strong> is a recorded priority order. The proposed research default stops as unresolved if the last numerical check ties. A named replay profile may use a supplied complete priority order, favoring the earliest remaining candidate for selection and eliminating the latest for a tied last place. Require a permutation of the candidate IDs. Never infer a draw from input column order. See <a href="decisions.html#d3">D3</a>.</p>
+<p><strong>FR-05 · Record each tie step.</strong> Return the stage, round, affected slots, tied IDs, measure and value for each candidate, who advanced, who remains tied and which step settled the decision. Distinguish a step reached, a partial narrowing and a decisive step. Preserve the trace when the last step cannot decide. Keep “would need a lot” separate from “used a lot.” See <a href="studies.html#ties">how to count ties</a>.</p>
+<h2 id="events">Events</h2>
+<p><strong>FR-06 · Define a match before searching.</strong> Each versioned event shall return yes, no or ineligible with a reason and the evidence supporting the verdict. Use the same definition for search, replay and frequency studies. Events may overlap. In the primary comparisons, exclude wins that require a lot and unresolved results. An explicit secondary report may include recorded lots.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Event ID</th>
+<th>Eligible cases</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1 · Ranked disagreement</td>
+<td>Identical complete strict orders and two decided winners</td>
+<td>RCV-IRV and RR elect different IDs. An optional “no tiebreaks” flag excludes any applied tie step.</td>
+</tr>
+<tr>
+<td>E2 · STAR reversal</td>
+<td>Unique star leader, determined finalists and unequal runoff votes</td>
+<td>The other finalist beats the score leader. Report tied leads and tied runoffs separately.</td>
+</tr>
+<tr>
+<td>E3 · Tie step</td>
+<td>A named method and decision stage observed</td>
+<td>A specified step was reached, narrowed the group, settled the tie or left it unresolved, as requested.</td>
+</tr>
+<tr>
+<td>E4 · Condorcet miss</td>
+<td>A unique candidate beats each other candidate head-to-head on the declared preferences and the method has a decided winner</td>
+<td>A different candidate wins. When no such candidate exists, the test is ineligible. Report a cycle separately from a draw.</td>
+</tr>
+<tr>
+<td>E5 · First-choice majority miss</td>
+<td>A unique favorite on more than half of all ballots and a decided winner</td>
+<td>The favorite loses. A tied top score gives no sole favorite on that ballot.</td>
+</tr>
+<tr>
+<td>E6 · STAR versus Approval</td>
+<td>One shared source electorate, declared scoring and approval rules and two decided winners</td>
+<td>The winners differ. A second report compares each method’s own tie rate over all valid trials.</td>
+</tr>
+<tr>
+<td>E7 · Losing candidate removal</td>
+<td>Two valid counts, same voters, at least two candidates left, one original loser removed, retained marks unchanged</td>
+<td>The original winner loses. Record the removed ID and both counts.</td>
+</tr>
+<tr>
+<td>E8 · Raising a winner</td>
+<td>Two valid counts with identical candidates, voters and weights. Only the original winner moves up, preserving everyone else’s order or scores</td>
+<td>The original winner loses. Report the changed rows. A failed precondition invalidates the test.</td>
+</tr>
+<tr>
+<td>E9 · STAR versus RCV-IRV</td>
+<td>One complete score profile with distinct stars within each row and two decided winners</td>
+<td>STAR and the strict ranking count elect different IDs. Keep the scores.</td>
+</tr>
+<tr>
+<td>E10 · Lowering a loser</td>
+<td>Two counts on the same voters and candidates. Move a single losing candidate down on one or more ballots without changing the order of others</td>
+<td>That candidate wins the new count. Save the exact change.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A Condorcet winner is preferred to every rival head-to-head. Approval marks alone cannot establish a complete strict order. A study using a separate underlying preference order must identify that source. For E7, E8 and E10 require both counts to be free of decision tiebreaks in the initial study. Specify whether a trial is a pair of profiles or one baseline with several tested changes.</p>
+<h2 id="finding-and-replaying-examples">Finding and replaying examples</h2>
+<p><strong>FR-07 · Bound the search.</strong> The caller shall choose catalog lookup, complete enumeration within stated bounds, or seeded sampling. Accept method profiles, event filters combined with AND, candidate and voter bounds, allowed ballot forms, tie policy, maximum trials and maximum saved examples. Reject infeasible requests without starting when they exceed explicit limits. Report the number visited and a stop reason. Counting every profile is optional for finding a match and mandatory for claiming bounded absence.</p>
+<p><strong>FR-08 · Replay the result.</strong> Save a self-contained, versioned record of ballots, weights, transformations, rule IDs, any lot order, full counts, event definition and verdict. For generated data add the model, generator and version, seed, trial index and search bounds. Record the software revision. Replay shall work from the saved ballots without redrawing them and flag the first unexpected difference. Equal inputs must produce identical substantive records regardless of execution order.</p>
+<p>A draft request for <a href="examples.html#same-rankings">the first story</a> could look like this. These are proposed fields, not a runnable command.</p>
+<pre><code class="language-json">{
+  &quot;mode&quot;: &quot;enumerate&quot;,
+  &quot;ballot&quot;: &quot;complete-strict&quot;,
+  &quot;candidates&quot;: 3,
+  &quot;voters&quot;: [3, 9],
+  &quot;methods&quot;: [&quot;RCV-IRV&quot;, &quot;Ranked Robin&quot;],
+  &quot;event&quot;: &quot;E1&quot;,
+  &quot;tie_policy&quot;: &quot;stop&quot;,
+  &quot;no_tiebreaks&quot;: true,
+  &quot;max_trials&quot;: 5000,
+  &quot;max_examples&quot;: 1
+}
+</code></pre>
+<p>An example result includes the input above, a stable case ID, the matched ballots, each method’s round or matchup evidence, and a stop reason such as “first match.” If a bound is reached early, report “incomplete.” If every admissible profile was checked, state the exact domain covered. No example found in a sample says nothing about impossibility.</p>
+<h2 id="frequency-studies">Frequency studies</h2>
+<p><strong>FR-09 · Pair the trials.</strong> For a fixed study plan the library shall generate one synthetic electorate per trial and derive each method’s ballots from it using declared rules. Keep native ballot stress tests separate. Record voter model, parameter values, candidate count, voter count, rounding, cutoffs, treatment of ties and sampling unit. A repeated seed and generator version must reproduce each trial independently of worker count.</p>
+<p><strong>FR-10 · Publish interpretable rates.</strong> For each event and stratum, report attempts, invalid inputs, eligible cases, exclusions by reason, hits, denominator, rate, uncertainty method and stop condition. Show both the marginal rates and paired outcomes when comparing methods. A zero denominator gives “undefined.” A trial budget set before sampling must be independent of the number of interesting cases saved. <a href="studies.html">Study design</a> defines the arithmetic.</p>
+<h2 id="counterexamples">Counterexamples</h2>
+<p><strong>FR-11 · Validate the change.</strong> For a paired event, the library shall check the original, the changed profile, the allowed edit and all invariants before classifying the result. Save both traces. A failure to conserve votes or an impossible count is an implementation discrepancy and must be investigated separately from an election rule’s behavior.</p>
+<p><strong>FR-12 · Reduce a finding.</strong> Offer a deterministic attempt to remove voters or candidates and rerun the full predicate after each edit. Preserve the original, the reduced example and the edit log, including ties and required preconditions. Revert an edit that invalidates the event. Call an example “smallest” only after exhausting all smaller cases in a specified ordering and domain. Reduced examples never replace the original statistical trials.</p>
+<h2 id="reference-checks-and-failure-handling">Reference checks and failure handling</h2>
+<p><strong>FR-13 · Verify the count.</strong> Compare each supported method against a pinned, synthetic <a href="cases.html">reference case</a> using its exact rule profile. Compare intermediate quantities as well as winners. Report passed, failed, unsupported and incompatible-rule cases separately. A missing, empty or mismatched required case set fails the check. Preserve the expected answer independently of the implementation under test.</p>
+<p><strong>FR-14 · Protect the study.</strong> The library shall reject malformed ballots and unsupported configurations with a reason, use checked arithmetic, and stop on invariant violations or a failed required reference check. Preserve partial counts with their incomplete status. Never publish a successful estimate from that run. No participant identifiers, operational logs or live voting data enter the project.</p>
+<h2 id="specific-research-reports">Specific research reports</h2>
+<p><a id="fr-15"></a></p>
+<p><strong>FR-15 · Compare scores with ranks.</strong> The <a href="scores.html">comparison</a> shall derive each order by descending stars, record the original score row and reject an implicit split of equal scores. Report the share lost to equal scores. A seven-candidate score ballot cannot yield a complete strict order. Start from rankings only in a separately labeled sensitivity study. Show which assignments were tried and an example for each winner. Claim “every” or “none” only after exhausting the declared domain. Omitted names stay unknown.</p>
+<p><a id="fr-16"></a></p>
+<p><strong>FR-16 · Print examples beside the rate.</strong> For each selected pair of the five methods, report differences over jointly decided elections, both unresolved, each side alone unresolved, and a second rate excluding all decision tiebreaks. Use the same simulated voters. Show counts, rules and exclusions. Default to three examples. Zero suppresses examples. If fewer exist, show how many were found. Sort by candidate count, voter count, distinct orders, distinct ballot rows and stable trial ID. Allow larger fields to be viewed separately. Print ballots with multiplicities, winner evidence, settings and replay IDs. Example selection must never stop a frequency run. Check <a href="ranked.html">the nine-voter benchmark</a>.</p>
+<p><strong>FR-17 · Separate directions and search units.</strong> The <a href="monotonicity.html">monotonicity study</a> shall report E8 and E10 over decided starting profiles. One original election may qualify in both directions. Test a single candidate at a time. Preserve voter weights, other names’ relative order and other candidates’ scores as appropriate. Count a baseline once per direction. Show the original and changed rows, number of voters changed, counts and which opponent changed. A tied endpoint is excluded in the decision-free study. A limited search means unknown unless a valid witness was found. Also report rates per attempted edit separately if requested.</p>
+<p><strong>FR-18 · Compare satisfaction.</strong> Report candidate utilities, model, information available to each voter, ballot mapping, common eligible trials, exclusions, winner utility, best utility and expected utility under uniform random choice. Distinguish the average of normalized gains from the ratio of aggregate gains. Define zero-denominator handling. An <a href="vse.html">independent replication</a> shall pin the upstream version and inputs, check winners before utilities, compare the published precision, flag changes and retain aggregate evidence. Keep external tie policies separate.</p>
+<p><strong>FR-19 · Organize criterion tests and strategic changes.</strong> The <a href="criteria.html">criteria register</a> shall distinguish a counterexample, a passing control, inapplicable inputs, an unfinished search and a bounded negative result. Include method version and reason for each. For <a href="research.html">strategy</a>, keep underlying preferences fixed, specify who can change which marks using what information and classify benefit, harm or no change at voter and election levels. Separate a search with perfect information from the observed success of a preselected tactic.</p>
+<h2 id="proposed-rust-boundaries">Proposed Rust boundaries</h2>
+<p>One Rust library would expose validation, counting, event evaluation, search, replay and aggregation as separate operations. A small command-line program would handle files and progress. The library should take structured data and return records without writing to the terminal. JSON would be the replay format. A separate adapter could export a synthetic example to the STAR Voting Library’s YAML format after review.</p>
+<p>Reuse <a href="https://github.com/masiarek/star-tabulation/tree/40ef9c387138b923dd7a38f0b6a46416f75f9077">star-tabulation</a> for STAR after testing the adapter. Its default contest uses column order as a last resort. Explicitly select the study policy. Check that an unresolved tie returns enough detail for FR-05 before relying on that path. Keep the Python library as a separate reference. Published criteria, test data and the software under test must remain independently reviewable.</p>
+<p><a href="tests.html">Read the acceptance tests</a> · <a href="decisions.html">Review the five decisions</a></p>
+        <p class="end"><a href="https://github.com/masiarek/election-search/blob/main/FSD.md">Read source on GitHub ↗</a></p></article></div></main>
+<footer><div class="frame"><span>Election Search · Synthetic research examples</span><a href="guide.html">Rust guide</a><a href="decisions.html">Decisions</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></footer>
+<dialog aria-label="Search this library"><form method="dialog">
+<label for="query">Search Election Search</label><button aria-label="Close search">Close</button></form>
+<input type="search" id="query" placeholder="Try runoff, majority, C03 or FR-16" autocomplete="off">
+<div id="matches" aria-live="polite"></div></dialog>
+</body></html>

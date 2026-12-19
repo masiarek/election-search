@@ -1,0 +1,63 @@
+# Can more support make a winner lose?
+
+**Yes.** In [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html), or instant runoff voting, moving A up can change which rival A faces. A can gain first choices and lose. This is an **upward monotonicity failure**. A **downward failure** starts with a loser who wins after some voters move that candidate down. All voters, candidates and other relative preferences must stay fixed.
+
+## One small example, both directions
+
+| Voters | Original | After the change |
+| ---: | --- | --- |
+| 6 | A > B > C | A > B > C |
+| 5 | C > A > B | C > A > B |
+| 4 | B > C > A | B > C > A |
+| **2** | **B > A > C** | **A > B > C** |
+
+**Before**, A and B have six first choices each. C has five and drops out. All five transfer to A, who beats B **11–6**. The tie for first needs no decision.
+
+**After**, only two voters move A up. A leads with eight, B falls to four and C still has five. B drops out. Those four ballots go to C, who beats A **9–8**. A wins against B and loses against C. The extra support changed the opponent.
+
+**Read it backwards** to see a downward failure. Lowering A on those same two ballots turns A from loser to winner. The two starting elections are different. A study can therefore find very different frequencies for the two directions.
+
+## How often in actual election records?
+
+Graham-Squire and McCune examined **182 U.S. elections from 2004–2022 with no first-choice majority**. Their [paper, sections 3, 5 and 6 and Table 7](https://arxiv.org/pdf/2301.12075#page=12), reports three upward cases (1.6%) and two downward cases (1.1%). Their search could miss examples. The counts measure possible outcomes of hypothetical edits. They cannot show that a voter actually made a strategic change.
+
+| Finding | Original elections where the authors found it |
+| --- | --- |
+| Upward | Burlington mayor 2009, Minneapolis Ward 2 in 2021 and the August 2022 Alaska U.S. House special election |
+| Downward | San Francisco District 7 in 2020 and Minneapolis Ward 2 in 2021 |
+| At least one direction | Four distinct elections out of 182, about 2.2%. Minneapolis belongs to both groups. |
+
+The often quoted **15%** comes from [Ornstein and Norman’s spatial model](https://sites.lsa.umich.edu/ornstein/wp-content/uploads/sites/157/2014/09/Ornstein-Norman-2014.pdf#page=6). They report roughly 15–51% upward failures across their competitive three-candidate simulations. They varied how simulated voters and candidates were positioned. Applying that range to all elections or to downward failures would change the question.
+
+## An exact calculation with invented ballots
+
+For each of 17 voters, pick one of the six complete orders uniformly and independently. Count each starting election once per direction if **any** valid change exists. Allow any number of voters to move a single name. Both endpoints must have a decided winner without breaking an elimination or final tie. An unrelated tie for first can remain. This model includes first-round majority winners, unlike the paper’s sample.
+
+| Measure | Ordered elections | Share of decided starts |
+| --- | ---: | ---: |
+| All possible lists | 16,926,659,444,736 | — |
+| Excluded for an unresolved count | 1,927,110,721,536 | — |
+| Decided starting elections | 14,999,548,723,200 | 100% |
+| Upward | 772,851,695,616 | 5.1525% |
+| Downward | 72,631,278,720 | 0.4842% |
+| Both | 0 | 0% |
+
+With **nine** voters under the same assumptions, neither direction occurs among 9,217,536 decided starts. The rate changes with field size, voter count, ties and the distribution of preferences. Neither table is a general forecast.
+
+## Why the check works
+
+With three names, a winner who gains support can lose only if the other finalist goes out first. Rust shifts just enough of that finalist’s first choices to make this happen. It takes ballots that already prefer the winner over the original eliminated candidate first. This gives the new opponent the best possible chance against the winner. Any additional shifts could only help the winner in that matchup.
+
+Only the original losing finalist could win by moving down. The original winner must be pushed into last place. Rust transfers the minimum needed to the eliminated rival by lowering that finalist alone. Each such change weakens the finalist against the rival, so further moves cannot rescue a failed attempt. Every proposed endpoint is recounted.
+
+An [independent Python check](tools/check_monotonicity.py) follows every reachable one-position change across the 26,334 grouped starting profiles, including intermediate ties. It gets the same totals as [Rust](src/exact.rs). This reasoning is limited to three complete ranks and this tie policy. The general search across larger fields remains open.
+
+## Print examples
+
+```sh
+cargo run --release -- exact --voters 17 --examples 1
+cargo run --release -- simulate --model rankings --event upward --trials 10000 --examples 3
+cargo run --release -- simulate --model rankings --event downward --trials 10000 --examples 3
+```
+
+**Later-no-harm** asks whether adding a backup choice can hurt a candidate already ranked higher. Here the voters move an existing name. A **Condorcet failure** asks whether a candidate who beats every rival head-to-head loses. That test needs only one election. [See the other criteria](CRITERIA.md).

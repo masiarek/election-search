@@ -1,0 +1,70 @@
+"""Validate site links, study totals, search records, reference evidence and trace IDs."""
+from pathlib import Path
+from html.parser import HTMLParser
+import json
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+DOCS = ROOT / "docs"
+
+
+class Audit(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.ids = set()
+        self.refs = []
+        self.feed(path.read_text())
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        if "id" in attributes:
+            key = attributes["id"]
+            assert key not in self.ids, f"duplicate ID {key}"
+            self.ids.add(key)
+        for key in ("href", "src"):
+            if key in attributes:
+                self.refs.append(attributes[key])
+
+
+pages = {p.name: Audit(p) for p in DOCS.glob("*.html")}
+search = json.loads((DOCS / "search-index.js").read_text().split("=", 1)[1].strip()[:-1])
+pages["index.html"].refs.extend(s["link"] for s in search)
+assert len(pages) == 16 and len(search) >= 100
+for page, audit in pages.items():
+    for link in audit.refs:
+        if link.startswith("https://"):
+            continue
+        name, _, anchor = link.partition("#")
+        name = name or page
+        assert (DOCS / name).is_file(), (page, link)
+        if anchor:
+            assert anchor in pages[name].ids, (page, link)
+
+spec, tests = [(ROOT / name).read_text() for name in ("FSD.md", "TESTS.md")]
+reqs = re.findall(r"\*\*FR-(\d+)", spec)
+assert reqs == [f"{i:02}" for i in range(1, 20)]
+for key in reqs:
+    assert re.search(rf"\| FT-{key} \| US-\d+ · FR-{key} \|", tests)
+assert re.findall(r"\| E(\d+) ·", spec) == list(map(str, range(1, 11)))
+for i in range(1, 21):
+    assert f"c{i:02}" in pages["cases.html"].ids
+data = json.loads((DOCS / "pilot.json").read_text())
+assert [d["size"] for d in data["studies"]] == [3, 4, 5]
+for d in data["studies"]:
+    assert len(d["pairs"]) == 10
+    for pair, row in d["pairs"].items():
+        a, b = map(int, pair)
+        assert 0 < row["hits"] <= row["n"] <= data["trials"]
+        assert row["plain_hits"] <= row["hits"] and row["plain"] <= row["n"]
+        for key in ("examples", "simple"):
+            assert len(set(row[key])) == 3
+            for case in row[key]:
+                r = d["examples"][case]
+                assert len(r["rows"]) == data["voters"]
+                w = r["winners"]
+                assert w[a] and w[b] and w[a] != w[b]
+                if key == "simple":
+                    assert 0 not in (a,b) or r["selection"] == "clear"
+                    assert 2 not in (a,b) or len(r["robin"]) == 1
+print("Site links, anchors, search, 19 requirements, 10 events, 20 cases and 60 report views passed.")

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stars and rankings · Election Search</title>
+<meta name="description" content="When do STAR and RCV-IRV disagree? Start from the scores when they exist. STAR uses stars to select two finalists and a head-to-head vote to choose the winner. RCV-IRV , or…">
+<meta name="theme-color" content="#073e39">
+<meta property="og:title" content="Stars and rankings · Election Search">
+<meta property="og:description" content="When do STAR and RCV-IRV disagree? Start from the scores when they exist. STAR uses stars to select two finalists and a head-to-head vote to choose the winner. RCV-IRV , or…">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://masiarek.github.io/election-search/scores.html">
+<link rel="canonical" href="https://masiarek.github.io/election-search/scores.html">
+<link rel="icon" href="symbol.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script defer src="search-index.js"></script><script defer src="app.js"></script>
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame bar">
+<a class="brand" href="index.html"><img width="35" height="35" alt="" src="symbol.svg">Election Search</a>
+<nav class="major" aria-label="Main"><a href="pilot.html">Compare</a><a href="vse.html">VSE study</a>
+<a href="fsd.html">Requirements</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></nav>
+<button class="search" hidden id="search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg>Search <kbd>/</kbd></button>
+<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html" aria-current="page">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="vse.html">Checking VSE Sim</a><a href="research.html">Strategy and satisfaction</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
+</div></header>
+<main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html" aria-current="page">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="vse.html">Checking VSE Sim</a><a href="research.html">Strategy and satisfaction</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
+        <div class="meta"><span class="kicker">Explore &nbsp; / &nbsp; Election Search</span>
+        <button type="button" data-print hidden>Print page</button></div><h1 id="when-do-star-and-rcv-irv-disagree">When do STAR and RCV-IRV disagree?</h1>
+<p><strong>Start from the scores when they exist.</strong> STAR uses stars to select two finalists and a head-to-head vote to choose the winner. <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a>, or instant runoff, needs rankings. Sorting distinct scores gives the preference order expressed on each ballot. The reverse conversion leaves many possibilities.</p>
+<h2 id="one-election-with-two-winners">One election with two winners</h2>
+<p><a href="cases.html#c01">Library case C01</a> has nine complete score ballots. Reading the scores from highest to lowest gives the ranking in the last column. The four rows cover all nine voters.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Voters</th>
+<th style="text-align: right;">Avi</th>
+<th style="text-align: right;">Brook</th>
+<th style="text-align: right;">Cole</th>
+<th>Derived ranking</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td>Avi &gt; Brook &gt; Cole</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+<td>Cole &gt; Brook &gt; Avi</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td>Brook &gt; Avi &gt; Cole</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+<td>Brook &gt; Cole &gt; Avi</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>STAR elects Brook.</strong> Brook has 31 stars, Avi 23 and Cole 18. Five voters prefer Brook to Avi and four prefer Avi to Brook. Brook wins 5–4.</p>
+<p><strong>RCV-IRV elects Avi.</strong> Avi has four first choices, Cole three and Brook two. Brook goes out. The two transfers split, and Avi beats Cole 5–4.</p>
+<p>Every comparison above follows directly from the scores. No one had to invent a ranking to break an equal score. This is a clean disagreement on the same expressed order. A second example is <a href="examples.html#a-star-result-worth-investigating">C03</a>, where Ann wins the first-choice majority and Bob wins STAR.</p>
+<h2 id="what-if-only-the-rankings-survived">What if only the rankings survived?</h2>
+<p>Seven voters put Brook second. Keep every mark except the score for Brook on those seven ballots. If each gives Brook one star, Brook has 17 stars. With three stars each, Brook has 31. Both assignments preserve all nine orders.</p>
+<div class="guide" hidden>
+            <label for="star-choice">Stars for Brook when second</label>
+            <select id="star-choice"><option value="1">1 star</option><option value="2">2 stars</option>
+            <option value="3" selected>3 stars (original)</option><option value="4">4 stars</option></select>
+            <p aria-live="polite" id="score-result"></p></div>
+
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Stars for Brook when second</th>
+<th style="text-align: right;">Avi</th>
+<th style="text-align: right;">Brook</th>
+<th style="text-align: right;">Cole</th>
+<th>STAR</th>
+<th>RCV-IRV</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · hypothetical</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">18</td>
+<td>Avi 5–4 over Cole</td>
+<td>Avi 5–4</td>
+</tr>
+<tr>
+<td>2 · hypothetical</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">18</td>
+<td>Brook 5–4 over Avi</td>
+<td>Avi 5–4</td>
+</tr>
+<tr>
+<td>3 · original case</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">18</td>
+<td>Brook 5–4 over Avi</td>
+<td>Avi 5–4</td>
+</tr>
+<tr>
+<td>4 · hypothetical</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">18</td>
+<td>Brook 5–4 over Avi</td>
+<td>Avi 5–4</td>
+</tr>
+</tbody>
+</table></div>
+<p>The rankings alone are consistent with both agreement and disagreement. The four rows are selected scenarios. <strong>Three rows out of four is not a probability.</strong> The other marks were fixed for this illustration, and no distribution over scores has been supplied. <a href="cases.html#c04">C04 and C05</a> give a second pair of Library cases with this property.</p>
+<h2 id="when-sorting-fails">When sorting fails</h2>
+<p><strong>Equal scores.</strong> If Avi and Brook both get 5 stars and Cole gets 1, the ballot says Avi = Brook &gt; Cole. Both Avi &gt; Brook &gt; Cole and Brook &gt; Avi &gt; Cole respect the strict comparisons. Choosing the first name in a file would inject a preference. A strict comparison excludes this election and reports why. A future sensitivity study could examine both orders.</p>
+<p><strong>More candidates than scores.</strong> There are six whole-star levels from 0 through 5. With seven candidates every complete score row must have an equal pair. A strict projection of such a field is impossible without more information. Conversely, a strict three-candidate ranking fits <strong>20</strong> different score rows, one per choice of three distinct levels from six.</p>
+<p><strong>Missing names.</strong> If a voter stops after one name, the order of the others remains unknown. A blank counted as zero by a score rule does not supply the missing preference among zeroes.</p>
+<h2 id="how-the-study-should-report-this">How the study should report this</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Starting information</th>
+<th>Permitted claim</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Complete scores, strict on every ballot</td>
+<td>An exact comparison using the order implied by those scores.</td>
+</tr>
+<tr>
+<td>Scores with ties</td>
+<td>Show the weak order and the reason a strict count is unavailable. Report sensitivity results separately if a completion model is chosen.</td>
+</tr>
+<tr>
+<td>Rankings alone</td>
+<td>Report STAR outcomes conditional on stated scoring assumptions. If feasible, enumerate allowed assignments and give the possible winners with a supporting assignment for each.</td>
+</tr>
+<tr>
+<td>A modeled electorate</td>
+<td>Generate scores and rankings using a disclosed strategy for each method. Compare the same simulated voters and retain both ballot sets.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A frequency report must show how many elections were lost to score ties. Even one ambiguous ballot can make the whole election ineligible for an exact comparison. Filtering out those elections can change the population drastically. An undefined rate is the correct result if none qualify.</p>
+<p><a href="https://masiarek.github.io/star-voting-library/07_Concepts/scores_and_ranks/preference_vs_support.html">Preference vs. Support</a> · <a href="fsd.html#fr-15">Projection requirements</a> · <a href="ranked.html">Ranked comparison report</a></p>
+        <p class="end"><a href="https://github.com/masiarek/election-search/blob/main/SCORES.md">Read source on GitHub ↗</a></p></article></div></main>
+<footer><div class="frame"><span>Election Search · Synthetic research examples</span><a href="guide.html">Rust guide</a><a href="decisions.html">Decisions</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></footer>
+<dialog aria-label="Search this library"><form method="dialog">
+<label for="query">Search Election Search</label><button aria-label="Close search">Close</button></form>
+<input type="search" id="query" placeholder="Try runoff, majority, C03 or FR-16" autocomplete="off">
+<div id="matches" aria-live="polite"></div></dialog>
+</body></html>

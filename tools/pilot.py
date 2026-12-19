@@ -96,7 +96,7 @@ def count(rows):
 
 def study(size, stream):
     seed = 42 + 10000 * (size-3)
-    pairs = {f"{i}{j}": dict(n=0, hits=0, plain=0, plain_hits=0, examples=[]) for i, j in combinations(range(5), 2)}
+    pairs = {f"{i}{j}": dict(n=0, hits=0, plain=0, plain_hits=0, examples=[], simple=[]) for i, j in combinations(range(5), 2)}
     ties = Counter()
     every = 0
     welfare = [0] * 5
@@ -142,17 +142,21 @@ def study(size, stream):
                 pair["plain_hits"] += a != b
             if a != b:
                 pair["hits"] += 1
-                examples = pair["examples"]
-                if len(examples) < 3 or key < examples[-1]:
-                    examples.append(key)
-                    examples.sort()
-                    del examples[3:]
-                    sample[case] = dict(rows=rows, **r)
+                for column in ("examples", "simple"):
+                    if column == "simple" and any(decision_ties[int(k)] for k in ij):
+                        continue
+                    examples = pair[column]
+                    if len(examples) < 3 or key < examples[-1]:
+                        examples.append(key)
+                        examples.sort()
+                        del examples[3:]
+                        sample[case] = dict(rows=rows, **r)
     selected = {}
     for pair in pairs.values():
-        pair["examples"] = [k[-1] for k in pair["examples"]]
-        for case in pair["examples"]:
-            selected[case] = sample[case]
+        for column in ("examples", "simple"):
+            pair[column] = [k[-1] for k in pair[column]]
+            for case in pair[column]:
+                selected[case] = sample[case]
     assert sum(ties[s] for s in ("clear", "matchups", "fives", "unresolved")) == TRIALS
     assert ties["STAR"] == ties["unresolved"]
     assert events["condorcet"][2][0] == 0

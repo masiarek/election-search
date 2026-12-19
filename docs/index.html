@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five voting methods, one electorate · Election Search</title>
+<meta name="description" content="Rust prototype 0.1 What changes the winner? Compare five voting methods on the same simulated voters. Explore 30,000 elections or start with nine ballots you can count by…">
+<meta name="theme-color" content="#073e39">
+<meta property="og:title" content="Five voting methods, one electorate · Election Search">
+<meta property="og:description" content="Rust prototype 0.1 What changes the winner? Compare five voting methods on the same simulated voters. Explore 30,000 elections or start with nine ballots you can count by…">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://masiarek.github.io/election-search/">
+<link rel="canonical" href="https://masiarek.github.io/election-search/">
+<link rel="icon" href="symbol.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script defer src="search-index.js"></script><script defer src="app.js"></script>
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame bar">
+<a class="brand" href="index.html"><img width="35" height="35" alt="" src="symbol.svg">Election Search</a>
+<nav class="major" aria-label="Main"><a href="pilot.html">Compare</a><a href="vse.html">VSE study</a>
+<a href="fsd.html">Requirements</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></nav>
+<button class="search" hidden id="search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg>Search <kbd>/</kbd></button>
+<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="vse.html">Checking VSE Sim</a><a href="research.html">Strategy and satisfaction</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
+</div></header>
+<main id="main"><section class="intro frame">
+  <div class="kicker status"><span></span> Rust prototype <b>0.1</b></div>
+  <h1>What changes the winner?</h1>
+  <p>Compare five voting methods on the same simulated voters. Explore 30,000 elections or start with nine ballots you can count by hand.</p>
+  <div class="actions"><a class="primary" href="pilot.html">Compare five methods <span aria-hidden="true">→</span></a><a class="textlink" href="guide.html">Run the Rust library <span aria-hidden="true">↗</span></a></div>
+</section>
+<section class="frame demo" aria-labelledby="examples-heading">
+  <div class="demohead"><h2 id="examples-heading">Worked examples</h2><span>Fixed, synthetic ballots</span></div>
+  <div class="switches" role="tablist" aria-label="Worked examples" hidden>
+    <button role="tab" id="s0" aria-controls="p0" aria-selected="true"><b>01</b> Same rankings</button>
+    <button role="tab" id="s1" aria-controls="p1" aria-selected="false" tabindex="-1"><b>02</b> Runoff reversal</button>
+    <button role="tab" id="s2" aria-controls="p2" aria-selected="false" tabindex="-1"><b>03</b> Tie decisions</button>
+  </div>
+  <div class="panel" role="tabpanel" id="p0" aria-labelledby="s0">
+    <div class="input">
+      <div class="kicker">9 voters &nbsp; / &nbsp; 3 candidates</div>
+      <h3>Everyone ranks all three.</h3>
+      <div class="scroll" tabindex="0"><table><thead><tr><th>Voters</th><th>First</th><th>Second</th><th>Third</th></tr></thead>
+      <tbody><tr><td>4</td><td>Avi</td><td>Brook</td><td>Cole</td></tr>
+      <tr><td>3</td><td>Cole</td><td>Brook</td><td>Avi</td></tr>
+      <tr><td>1</td><td>Brook</td><td>Avi</td><td>Cole</td></tr>
+      <tr><td>1</td><td>Brook</td><td>Cole</td><td>Avi</td></tr></tbody></table></div>
+    </div>
+    <div class="result">
+      <div class="kicker">Two ways to count</div>
+      <div class="outcome"><h3>Avi wins <em>5–4</em></h3><p><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a> eliminates Brook first. Avi and Cole each gain one vote.</p></div>
+      <div class="outcome alt"><h3>Brook wins <em>both matchups</em></h3><p>Ranked Robin compares every pair. Brook beats Avi 5–4 and Cole 6–3.</p></div>
+      <a href="ranked.html" class="textlink">How often do they differ? <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <div class="panel" role="tabpanel" id="p1" aria-labelledby="s1">
+    <div class="input">
+      <div class="kicker">3 voters &nbsp; / &nbsp; 0 to 5 stars</div>
+      <h3>Almond leads in stars.</h3>
+      <div class="scroll" tabindex="0"><table><thead><tr><th>Voter</th><th>Almond</th><th>Brownie</th><th>Cocoa</th></tr></thead>
+      <tbody><tr><td>1</td><td>5</td><td>1</td><td>2</td></tr><tr><td>2</td><td>4</td><td>5</td><td>0</td></tr><tr><td>3</td><td>4</td><td>5</td><td>0</td></tr><tr><td>Total</td><td>13</td><td>11</td><td>2</td></tr></tbody></table></div>
+    </div>
+    <div class="result">
+      <div class="kicker">STAR Voting</div>
+      <div class="outcome"><h3>Almond <em>13 stars</em></h3><p>The two highest totals advance. Brownie reaches the runoff with 11 stars.</p></div>
+      <div class="outcome alt"><h3>Brownie wins <em>2–1</em></h3><p>Two voters score Brownie higher. Each gives Brownie one runoff vote.</p></div>
+      <a href="examples.html#runoff-reversal" class="textlink">Check the reversal <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <div class="panel" role="tabpanel" id="p2" aria-labelledby="s2">
+    <div class="input">
+      <div class="kicker">Two tied finalist decisions</div>
+      <h3>Which step settled the tie?</h3>
+      <div class="scroll" tabindex="0"><table><thead><tr><th>Ben vs. Cara</th><th>C07</th><th>C08</th></tr></thead>
+      <tbody><tr><td>Stars</td><td>6–6</td><td>4–4</td></tr><tr><td>Head-to-head</td><td>1–1</td><td>1–1</td></tr><tr><td>Five-star votes</td><td>1–0</td><td>0–0</td></tr><tr><td>Decided by</td><td>Five stars</td><td>Lot</td></tr></tbody></table></div>
+    </div>
+    <div class="result">
+      <div class="kicker">Five-star comparison</div>
+      <div class="outcome"><h3>Reached <em>twice</em></h3><p>Ben and Cara tie in stars and head-to-head votes in both examples.</p></div>
+      <div class="outcome alt"><h3>Decisive <em>once</em></h3><p>Only C07 has a five-star vote for Ben. C08 needs the recorded lot order.</p></div>
+      <a href="examples.html#which-tiebreak-mattered" class="textlink">Read the two counts <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+<section class="frame directory" aria-labelledby="directory"><h2 id="directory">Explore the research</h2>
+  <div class="links">
+    <a href="scores.html"><b>Stars and rankings <span>→</span></b><p>Change one score on seven ballots and keep the rankings fixed. Who wins?</p></a>
+    <a href="monotonicity.html"><b>When support hurts <span>→</span></b><p>Two voters raise A. A goes from winning 11–6 to losing 9–8.</p></a>
+    <a href="vse.html"><b>Checking VSE Sim <span>→</span></b><p>Recount the same study across two revisions. See why a chart changed from 60.50% to 77.28%.</p></a>
+    <a href="criteria.html"><b>Voting criteria <span>→</span></b><p>Inspect failures and passing controls for five methods.</p></a>
+    <a href="research.html"><b>Strategy and satisfaction <span>→</span></b><p>Separate a tactic that can work from a tactic that usually works.</p></a>
+    <a href="pilot.html"><b>Simulation results <span>→</span></b><p>Choose two methods and a field size. Print three examples where the winners differ.</p></a>
+    <a href="fsd.html"><b>Functional specification <span>→</span></b><p>Five voting methods, ten events and the evidence each count needs.</p></a>
+    <a href="studies.html"><b>Frequency studies <span>→</span></b><p>See why changing an Approval cutoff changes the tie rate in four possible outcomes.</p></a>
+    <a href="examples.html#a-star-result-worth-investigating"><b>Surprising results <span>→</span></b><p>Remove one losing candidate from five ballots and the STAR winner changes.</p></a>
+    <a href="cases.html"><b>Reference cases <span>→</span></b><p>Trace 20 examples back to the STAR Voting Library and check the original inputs.</p></a>
+    <a href="tests.html"><b>Tests and evidence <span>→</span></b><p>Check STAR results, replay a trial and compare independent counts.</p></a>
+    <a href="decisions.html"><b>Open decisions <span>→</span></b><p>Choose a first milestone, a tie policy and the questions worth simulating.</p></a>
+  </div>
+</section>
+</main>
+<footer><div class="frame"><span>Election Search · Synthetic research examples</span><a href="guide.html">Rust guide</a><a href="decisions.html">Decisions</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></footer>
+<dialog aria-label="Search this library"><form method="dialog">
+<label for="query">Search Election Search</label><button aria-label="Close search">Close</button></form>
+<input type="search" id="query" placeholder="Try runoff, majority, C03 or FR-16" autocomplete="off">
+<div id="matches" aria-live="polite"></div></dialog>
+</body></html>

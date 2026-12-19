@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worked examples · Election Search</title>
+<meta name="description" content="Questions the library should answer These worked examples describe what a useful result would look like. All use invented ballots. A good result includes enough information…">
+<meta name="theme-color" content="#073e39">
+<meta property="og:title" content="Worked examples · Election Search">
+<meta property="og:description" content="Questions the library should answer These worked examples describe what a useful result would look like. All use invented ballots. A good result includes enough information…">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://masiarek.github.io/election-search/examples.html">
+<link rel="canonical" href="https://masiarek.github.io/election-search/examples.html">
+<link rel="icon" href="symbol.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script defer src="search-index.js"></script><script defer src="app.js"></script>
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame bar">
+<a class="brand" href="index.html"><img width="35" height="35" alt="" src="symbol.svg">Election Search</a>
+<nav class="major" aria-label="Main"><a href="pilot.html">Compare</a><a href="vse.html">VSE study</a>
+<a href="fsd.html">Requirements</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></nav>
+<button class="search" hidden id="search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg>Search <kbd>/</kbd></button>
+<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html" aria-current="page">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="vse.html">Checking VSE Sim</a><a href="research.html">Strategy and satisfaction</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
+</div></header>
+<main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html" aria-current="page">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="vse.html">Checking VSE Sim</a><a href="research.html">Strategy and satisfaction</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
+        <div class="meta"><span class="kicker">Explore &nbsp; / &nbsp; Election Search</span>
+        <button type="button" data-print hidden>Print page</button></div><h1 id="questions-the-library-should-answer">Questions the library should answer</h1>
+<p>These worked examples describe what a useful result would look like. All use invented ballots. A good result includes enough information to reproduce the count, including ties and the rules applied.</p>
+<h2 id="same-rankings">Same rankings</h2>
+<p><strong>Can the same rankings elect different winners?</strong> Yes. The nine voters in <a href="cases.html#c01">BV2192</a> score three candidates. Reading each row from highest to lowest gives a strict ranking with no tied or missing choices. Both ranked methods receive exactly those rankings.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Voters</th>
+<th>Ranking</th>
+<th style="text-align: right;">Avi</th>
+<th style="text-align: right;">Brook</th>
+<th style="text-align: right;">Cole</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Avi &gt; Brook &gt; Cole</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Cole &gt; Brook &gt; Avi</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Brook &gt; Avi &gt; Cole</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Brook &gt; Cole &gt; Avi</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a></strong> counts first choices. Avi starts with four, Cole three and Brook two. Brook drops out. One ballot moves to Avi and one to Cole. <strong>Avi wins 5–4.</strong></p>
+<p><strong>Ranked Robin</strong> compares candidates two at a time. Brook beats Avi 5–4 and Cole 6–3. Avi beats Cole 5–4. <strong>Brook wins both matchups</strong> and is the Condorcet winner, the candidate who beats every opponent. Neither count needs a tiebreak.</p>
+<p>The <a href="pilot.html">simulation</a> can find an example like this with filters for three candidates, at most nine voters, different winners and no tiebreaks. This example makes no claim to be the smallest possible.</p>
+<h2 id="how-a-ballot-assumption-changes-the-answer">How a ballot assumption changes the answer</h2>
+<p>Keep the same nine sets of scores. STAR Voting means <strong>Score Then Automatic Runoff</strong>. The two highest star totals advance, and a ballot backs whichever finalist it scored higher.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th style="text-align: right;">Avi</th>
+<th style="text-align: right;">Brook</th>
+<th style="text-align: right;">Cole</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plurality first choices</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td>Avi wins</td>
+</tr>
+<tr>
+<td>STAR total stars</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">18</td>
+<td>Brook defeats Avi 5–4</td>
+</tr>
+<tr>
+<td>Approve at 3 stars or above</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">4</td>
+<td>Brook wins</td>
+</tr>
+<tr>
+<td>Approve at 4 stars or above</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td>Avi wins</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both Approval counts are hypothetical. Seven voters gave Brook three stars. Moving the cutoff changes all seven approvals. The project must show that assumption with the result. Direct Approval ballots contain independent yes or no marks.</p>
+<p>Rankings alone leave the scores open. The <a href="cases.html#c04">Blair examples</a> hold every ranking fixed while changing second-place scores. The STAR winner changes. See <a href="https://masiarek.github.io/star-voting-library/07_Concepts/scores_and_ranks/preference_vs_support.html">Preference vs. Support</a>.</p>
+<h2 id="runoff-reversal">Runoff reversal</h2>
+<p><strong>Can the leader in stars lose the automatic runoff?</strong> In <a href="cases.html#c02">C02</a>, each voter gives each candidate 0 to 5 stars.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Voter</th>
+<th style="text-align: right;">Almond</th>
+<th style="text-align: right;">Brownie</th>
+<th style="text-align: right;">Cocoa</th>
+<th>Prefers in runoff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td>Almond</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td>Brownie</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td>Brownie</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>13</strong></td>
+<td style="text-align: right;"><strong>11</strong></td>
+<td style="text-align: right;"><strong>2</strong></td>
+<td><strong>Brownie 2–1</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Almond’s four-star advantage on the first ballot outweighs the two single-star differences in the score totals. In the runoff, each of those two ballots backs Brownie. The event requires a <strong>unique</strong> score leader and a different winner in a decisive runoff. A tied score lead is a separate event.</p>
+<h2 id="which-tiebreak-mattered">Which tiebreak mattered?</h2>
+<p><strong>Can the same candidate win through different steps?</strong> Both <a href="cases.html#c07">C07</a> and <a href="cases.html#c08">C08</a> elect Alice. Both end in a 1–0 runoff with one voter scoring the finalists equally. The difference comes earlier.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Step for the second finalist</th>
+<th>C07</th>
+<th>C08</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ben and Cara tie in total stars</td>
+<td>6–6</td>
+<td>4–4</td>
+</tr>
+<tr>
+<td>Voters preferring each</td>
+<td>1–1</td>
+<td>1–1</td>
+</tr>
+<tr>
+<td>Ballots awarding five stars</td>
+<td>Ben 1, Cara 0</td>
+<td>Ben 0, Cara 0</td>
+</tr>
+<tr>
+<td>What settles the slot?</td>
+<td>Five-star count</td>
+<td>Published lot order</td>
+</tr>
+</tbody>
+</table></div>
+<p>The five-star comparison was <strong>reached twice</strong> and <strong>decisive once</strong>. A lot order is a priority list used when the other checks cannot separate candidates. C08 uses a recorded order. The pair was chosen to teach a rule, so one out of two here cannot estimate how common lots are.</p>
+<h2 id="a-star-result-worth-investigating">A STAR result worth investigating</h2>
+<p><a href="cases.html#c03">Five voters in C03</a> produce three winners under three definitions.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Voters</th>
+<th style="text-align: right;">Ann</th>
+<th style="text-align: right;">Bob</th>
+<th style="text-align: right;">Carl</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>Stars</strong></td>
+<td style="text-align: right;"><strong>15</strong></td>
+<td style="text-align: right;"><strong>18</strong></td>
+<td style="text-align: right;"><strong>19</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Ann is the unique favorite of three voters and beats each rival 3–2. Carl leads in stars. STAR sends Carl and Bob to the runoff. The same three Ann supporters give Bob 4 and Carl 3, so <strong>Bob wins 3–2</strong>. This is a counterexample to always electing a strict first-choice majority winner and to always electing a Condorcet winner.</p>
+<p><strong>Try removing a losing candidate.</strong> Remove Carl and keep every remaining score unchanged. Ann now beats Bob 3–2. Remove Ann instead, starting again from the original, and Bob still beats Carl 3–2. This gives a positive and a negative test for the precise question “Can deleting one loser change the winner on fixed scores?” It makes no prediction about how people would rescore a changed field.</p>
+<p>A single election can exhibit several properties. A report must retain all applicable labels while counting the election only once per statistic. A criterion failure can be a correct application of the rule. A wrong total is a software defect.</p>
+<h2 id="more-support-worse-result">More support, worse result</h2>
+<p>A change across two elections needs <strong>two sets of ballots and the exact change</strong>. <a href="cases.html#c14">C14 and C15</a> give an RCV-IRV example. Here the single omitted name on each source ranking is placed last to make the change explicit. No ballot needs that last choice in these counts.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Voters</th>
+<th>Original</th>
+<th>After raising X</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">12</td>
+<td>X &gt; Y &gt; Z</td>
+<td>X &gt; Y &gt; Z</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Y &gt; Z &gt; X</td>
+<td>Y &gt; Z &gt; X</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Y &gt; Z &gt; X</td>
+<td>X &gt; Y &gt; Z</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>Z &gt; X &gt; Y</td>
+<td>Z &gt; X &gt; Y</td>
+</tr>
+</tbody>
+</table></div>
+<p>Originally Z goes out with 10 and X beats Y 22–12. After four voters raise X, Y goes out with 8 and Z beats X 18–16. The order of Y and Z stays fixed on every ballot. This is a failure of <strong>monotonicity</strong>, the principle that raising a winner alone should preserve the win.</p>
+<p>The score version of that test would allow only the winner’s score to increase. Reassigning stars to the entire ranking would change several candidates at once. A surprising STAR result needs a fresh count and a check of the allowed change before it can be called a counterexample.</p>
+<p><a href="fsd.html#events">See the event definitions</a> · <a href="studies.html#four-outcomes">Check a complete four-outcome study</a></p>
+        <p class="end"><a href="https://github.com/masiarek/election-search/blob/main/EXAMPLES.md">Read source on GitHub ↗</a></p></article></div></main>
+<footer><div class="frame"><span>Election Search · Synthetic research examples</span><a href="guide.html">Rust guide</a><a href="decisions.html">Decisions</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></footer>
+<dialog aria-label="Search this library"><form method="dialog">
+<label for="query">Search Election Search</label><button aria-label="Close search">Close</button></form>
+<input type="search" id="query" placeholder="Try runoff, majority, C03 or FR-16" autocomplete="off">
+<div id="matches" aria-live="polite"></div></dialog>
+</body></html>

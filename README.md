@@ -1,33 +1,72 @@
 # Election Search
 
-**Requirements draft 0.1 · 19 December 2026 · Awaiting review**
+**Rust research prototype · 19 December 2026**
+[Open the searchable website](https://masiarek.github.io/election-search/) · [Compare five methods](https://masiarek.github.io/election-search/pilot.html) · [Review the requirements](FSD.md) · [Five decisions](DECISIONS.md)
 
-[Read or search the draft on GitHub Pages](https://masiarek.github.io/election-search/) · [Start with the examples](EXAMPLES.md) · [Review the five decisions](DECISIONS.md)
+Find small elections where the winner changes. Count the same simulated voters under STAR, [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html) (instant runoff), Ranked Robin, Approval and Plurality. Print the ballots and check the result. RCV is the broader family of ranked choice methods.
 
-Election Search is a proposed Rust library for finding small elections with interesting results, explaining why they happen and measuring their frequency under stated assumptions. The site lets readers search the proposal and inspect worked examples. The Rust search and simulation functions are awaiting a scope decision.
+## Start with one command
 
-## What would be useful first?
+Use a Rust toolchain supporting the 2024 edition. The initial build fetches the pinned [STAR counter](https://github.com/masiarek/star-tabulation).
 
-Give the library a question like “Can the same nine rankings elect different winners without a tie?” It should return the ballots, both counts and a short explanation that a reader can check on paper. The [first example](EXAMPLES.md#same-rankings) gives Avi a 5–4 win under [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html), or instant runoff voting, while Ranked Robin elects Brook. RCV is the broader family of ranked choice methods.
+```sh
+git clone https://github.com/masiarek/election-search.git
+cd election-search
+cargo run --release --locked -- simulate
+```
 
-I recommend starting with one reproducible example and a way to check it. After the count is trustworthy, use the same definition of the event in a frequency study. This keeps “can it happen?” separate from “how often does it happen under this model?”
+The default run compares RCV-IRV and Ranked Robin using identical rankings from 0–5 stars. It measures 10,000 elections with 17 voters, three candidates and seed 42. It prints exclusions and a 95% Wilson interval, compares all ten pairs and prints three simple examples. [Explore the results](PILOT.md). Use `--examples 0` for totals alone. Use `--json` for full data.
 
-## What readers can review
+## Ask another question
 
-| Page | Question |
+```sh
+# Read a five-voter example. Compare the four-star Approval cutoff.
+cargo run --release -- count reference/ann.json --cutoff 4
+
+# Exhaust a small domain or sample more candidates.
+cargo run --release -- exact --voters 9 --examples 2
+cargo run --release -- simulate --model rankings --candidates 5 --voters 31
+
+# STAR versus instant runoff. Strict stars give an unambiguous order.
+cargo run --release -- simulate --method star --against rcv-irv --candidates 4
+
+# Study ties with equal scores allowed. Compare Approval and STAR.
+cargo run --release -- simulate --model stars --event tie --method star --voters 10
+cargo run --release -- simulate --model stars --method approval --against star --cutoff 4
+cargo run --release -- simulate --event reversal --examples 2
+
+# Check criteria and save a result.
+cargo run --release -- simulate --event condorcet-miss --method plurality
+cargo run --release -- simulate --event removal --method star
+cargo run --release -- simulate --model rankings --event upward
+cargo run --release -- simulate --model rankings --event downward --json > study.json
+cargo run --release -- replay study.json
+```
+
+The command-line program and library share [the same counting functions](src/lib.rs). Try `cargo run -- simulate --help` for options. A `Profile` JSON file contains `candidates`, `kind` and `rows`. Candidate IDs start at 0 for A. Write one row per voter.
+
+| Kind | One valid three-name row | Interpretation |
+| --- | --- | --- |
+| scores | `[5,0,3]` | A gets five stars, B zero, C three. Approval uses the named cutoff. |
+| rankings | `[0,2,1]` | A over C over B. Use each ID exactly once. No invented scores. |
+| approvals | `[1,0,1]` | Approve A and C. |
+| choices | `[2]` | Choose C alone. |
+
+## Read the evidence
+
+| Report | Question |
 | --- | --- |
-| [Examples](EXAMPLES.md) | Would these answers help teach or investigate an election? |
-| [Functional specification](FSD.md) | What would the software accept, do and return? |
-| [Study design](STUDIES.md) | What is the denominator? Which assumptions might change the answer? |
-| [Tests and traceability](TESTS.md) | What would catch an incorrect winner, path or rate? |
-| [Reference cases](CASES.md) | Which source elections have already been checked with existing Rust? |
-| [Decisions](DECISIONS.md) | What would the first release include? What should wait? |
-| [Contributing](CONTRIBUTING.md) | How do I rebuild the pages or repeat the reference checks? |
+| [Ranked comparison](RANKED.md) | How do tiebreaks affect the disagreement rate? |
+| [Scores and ranks](SCORES.md) | Can identical orders yield different STAR results? |
+| [Criteria](CRITERIA.md) and [examples](EXAMPLES.md) | Which cases demonstrate a failure? Which act as controls? |
+| [Monotonicity](MONOTONICITY.md) | When can raising the winner or lowering a loser reverse a result? |
+| [VSE replication](VSE.md) | Why did a published result change after a polling fix? |
+| [Study design](STUDIES.md) and [future research](RESEARCH.md) | How should we measure frequency, welfare and strategy? |
+| [Tests](TESTS.md) and [20 reference cases](CASES.md) | What was independently checked against the [STAR Voting Library](https://github.com/masiarek/star-voting-library)? |
+| [Rebuild and verify](CONTRIBUTING.md) | How do I run the tests and rebuild the website? |
 
-## What exists today
+## Scope
 
-The [STAR Voting Library](https://github.com/masiarek/star-voting-library) supplies worked elections and reference results. Its [simulation study](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/06_Other/simulations/SIMULATOR_REQUIREMENTS.md) distinguishes finding examples from estimating rates. This proposal brings those two tasks together and leaves its Python reference library intact.
+The default is to stop on unresolved ties. Numerical tiebreaks are recorded. `--no-tiebreaks` filters decided event counts. A tied score row prevents a strict RCV-IRV comparison. Independent whole-star draws in `stars` permit ties. The `strict-stars` model samples without replacement within each ballot and allows up to six names. Uniform complete `rankings` support up to 26. Exact enumeration and the two monotonicity searches cover three complete ranks. Generated simulation runs use one fixed field size at a time. Preference profiles are synthetic. No personal voter data or operational use.
 
-The separate [star-tabulation](https://github.com/masiarek/star-tabulation) project already counts single-winner STAR elections in Rust. We checked 12 selected synthetic cases against that counter. [See the results and limits](TESTS.md#evidence). The other proposed method adapters, search functions and statistics have no implementation in this repository yet.
-
-Use only synthetic examples. This project is for research and teaching. It does not administer elections. No license for the future Rust package has been selected.
+This prototype is available from GitHub. Release defaults, crate licensing and the remaining [specification](FSD.md) are open for review. The separate [STAR Voting Library simulation requirements](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/06_Other/simulations/SIMULATOR_REQUIREMENTS.md) informed the design.

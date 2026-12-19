@@ -1,0 +1,171 @@
+"""Build a standalone, searchable GitHub Pages reader from the review documents."""
+import csv
+from html import escape, unescape
+import json
+from pathlib import Path
+import re
+from shutil import copyfile
+import markdown
+
+ROOT = Path(__file__).resolve().parents[1]
+DOCS = ROOT / "docs"
+WEB = ROOT / "web"
+SITE = "https://masiarek.github.io/election-search/"
+GH = "https://github.com/masiarek/election-search"
+GROUPS = {
+    "Explore": {"PILOT": "Compare five methods", "EXAMPLES": "Worked examples",
+                "RANKED": "Two ranked methods", "SCORES": "Stars and rankings",
+                "MONOTONICITY": "Monotonicity", "CRITERIA": "Voting criteria"},
+    "Research": {"VSE": "Checking VSE Sim", "RESEARCH": "Strategy and satisfaction",
+                 "STUDIES": "Frequency and ties"},
+    "Project": {"README": "Run the Rust library", "FSD": "Functional specification",
+                "DECISIONS": "Open decisions", "CASES": "Reference cases",
+                "TESTS": "Tests and evidence", "CONTRIBUTING": "Rebuild and verify"},
+}
+PAGES = {k: "guide.html" if k == "README" else k.lower() + ".html" for group in GROUPS.values() for k in group}
+TERMS = "https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html"
+INDEX = []
+DOCS.mkdir(exist_ok=True)
+
+
+def cases():
+    manifest = json.loads((ROOT / "reference/cases.json").read_text())
+    body = ["# Twenty reference elections",
+            "Synthetic inputs from the [STAR Voting Library](https://github.com/masiarek/star-voting-library). "
+            "The [tests](TESTS.md#evidence) distinguish published lot orders from the prototype’s decision to stop. "
+            "The [RCV-IRV terminology guide](" + TERMS + ") covers instant runoff voting."]
+    lib = f'https://github.com/masiarek/star-voting-library/blob/{manifest["library_revision"]}/'
+    rust = f'https://github.com/masiarek/star-tabulation/blob/{manifest["counter_revision"]}/tests/data/cases/'
+    for item in manifest["cases"]:
+        key = item["id"]
+        body += [f'<a id="{key.lower()}"></a>', f'## {key} · {item["title"]}', f'**{item["method"]}** · {item["note"]}']
+        links = f'[Worked case]({lib}{item["page"]}) · [Source ballot]({lib}{item["source"]})'
+        if "fixture" in item:
+            links += f' · [Rust fixture]({rust}{item["fixture"]}.json)'
+            body.append("The existing STAR crate passed the winner and reference count checks. Election Search stops if a lot is needed.")
+        else:
+            body.append("Adapted case checked in the [integration tests](tests/research.rs).")
+        body.append(links)
+    (ROOT / "CASES.md").write_text("\n\n".join(body) + "\n")
+
+
+def plain(html):
+    return " ".join(unescape(re.sub("<[^>]*>", " ", html)).split())
+
+
+def relink(m):
+    path = m[1]
+    if path.endswith(".md"):
+        path = PAGES[path[:-3]]
+    elif path.startswith("reference/"):
+        path = path.split("/")[1]
+    else:
+        path = GH + "/blob/main/" + path
+    return f'href="{path}'
+
+
+def vse():
+    rows = list(csv.DictReader((ROOT / "reference/vse.csv").open()))
+    bars = []
+    for old, new in zip(rows[:5], rows[10:], strict=True):
+        bars.append(f'<div><b>{old["strategic_percent"]}%</b><div>')
+        for item in (old, new):
+            v = float(item["mean_vse_percent"])
+            bars.append(f'<div class="track"><span style="width:{v:.2f}%"></span><strong>{v:.2f}%</strong></div>')
+        bars.append("</div></div>")
+    return ('<figure class="chart"><figcaption>Mean satisfaction efficiency by strategic share</figcaption>'
+            '<p><span>Chart version</span> <span>Later version</span></p>' + "".join(bars) + '</figure>')
+
+
+def navigation(current):
+    links = ""
+    for section, items in GROUPS.items():
+        links += f'<h2>{section}</h2>'
+        for name, title in items.items():
+            active = ' aria-current="page"' if name == current else ""
+            links += f'<a href="{PAGES[name]}"{active}>{title}</a>'
+    return f'<nav aria-label="Sections">{links}</nav>'
+
+
+def page(name, title, content, group="Overview"):
+    home = name == "HOME"
+    filename = "index.html" if home else PAGES[name]
+    path = SITE + ("" if home else filename)
+    desc = plain(content)[:175].rsplit(" ", 1)[0] + "…"
+    for i, block in enumerate(re.split(r'(?=<h2\b)', content)):
+        anchor = re.match(r'<h2 id="([^"]+)">(.+?)</h2>', block)
+        heading = plain(anchor[2]) if anchor else title
+        href = filename + ("#" + anchor[1] if anchor else "")
+        txt = plain(block[anchor.end():] if anchor else block)
+        if txt:
+            INDEX.append(dict(page=title, title=heading, link=href, text=txt))
+    content = re.sub(r'<table>.*?</table>', lambda m: '<div class="scroll" tabindex="0">'+m[0]+'</div>', content, flags=re.S)
+    if not home:
+        content = content.replace("<!-- pilot -->", (WEB / "pilot.html").read_text())
+        content = content.replace("<!-- vse-chart -->", vse())
+        content = content.replace("<!-- score-guide -->", """<div class="guide" hidden>
+            <label for="star-choice">Stars for Brook when second</label>
+            <select id="star-choice"><option value="1">1 star</option><option value="2">2 stars</option>
+            <option value="3" selected>3 stars (original)</option><option value="4">4 stars</option></select>
+            <p aria-live="polite" id="score-result"></p></div>""")
+        content = f"""<div class="frame layout"><aside>{navigation(name)}</aside><article>
+        <div class="meta"><span class="kicker">{group} &nbsp; / &nbsp; Election Search</span>
+        <button type="button" data-print hidden>Print page</button></div>{content}
+        <p class="end"><a href="{GH}/blob/main/{name}.md">Read source on GitHub ↗</a></p></article></div>"""
+    extra = '<script defer src="pilot.js"></script>' if name == "PILOT" else ""
+    html = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escape(title)} · Election Search</title>
+<meta name="description" content="{escape(desc)}">
+<meta name="theme-color" content="#073e39">
+<meta property="og:title" content="{escape(title)} · Election Search">
+<meta property="og:description" content="{escape(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{path}">
+<link rel="canonical" href="{path}">
+<link rel="icon" href="symbol.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script defer src="search-index.js"></script>{extra}<script defer src="app.js"></script>
+</head>
+<body class="{'home' if home else 'reading'}">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame bar">
+<a class="brand" href="index.html"><img width="35" height="35" alt="" src="symbol.svg">Election Search</a>
+<nav class="major" aria-label="Main"><a href="pilot.html">Compare</a><a href="vse.html">VSE study</a>
+<a href="fsd.html">Requirements</a><a href="{GH}">GitHub ↗</a></nav>
+<button class="search" hidden id="search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg>Search <kbd>/</kbd></button>
+<details class="small"><summary>Menu</summary><div>{navigation(name)}<a href="{GH}">GitHub ↗</a></div></details>
+</div></header>
+<main id="main">{content}</main>
+<footer><div class="frame"><span>Election Search · Synthetic research examples</span><a href="guide.html">Rust guide</a><a href="decisions.html">Decisions</a><a href="{GH}">GitHub ↗</a></div></footer>
+<dialog aria-label="Search this library"><form method="dialog">
+<label for="query">Search Election Search</label><button aria-label="Close search">Close</button></form>
+<input type="search" id="query" placeholder="Try runoff, majority, C03 or FR-16" autocomplete="off">
+<div id="matches" aria-live="polite"></div></dialog>
+</body></html>
+"""
+    (DOCS / filename).write_text(html)
+
+
+cases()
+page("HOME", "Five voting methods, one electorate", (WEB / "home.html").read_text())
+for group, entries in GROUPS.items():
+    for name, label in entries.items():
+        html = markdown.markdown((ROOT / (name + ".md")).read_text(), extensions=["tables","toc","fenced_code","sane_lists"])
+        html = re.sub(r'href="([A-Z_]+\.md|(?:src|examples|reference|tests|tools)/[a-z0-9_./]+)', relink, html)
+        page(name, label, html, group)
+for asset in ["styles.css", "symbol.svg", "app.js"]:
+    copyfile(WEB / asset, DOCS / asset)
+for item in (ROOT / "reference").iterdir():
+    if item.suffix in (".csv", ".json"):
+        copyfile(item, DOCS / item.name)
+(DOCS / "search-index.js").write_text("window.SECTIONS=" + json.dumps(INDEX,ensure_ascii=False) + ";\n")
+(DOCS / "pilot.js").write_text("window.PILOT=" + (DOCS / "pilot.json").read_text().strip() + ";\n" + (WEB / "pilot.js").read_text())
+(DOCS / ".nojekyll").touch()
+(DOCS / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: " + SITE + "sitemap.xml\n")
+(DOCS / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    "".join(f"<url><loc>{SITE}{path}</loc></url>\n" for path in ["", *PAGES.values()]) + "</urlset>\n")
+print(f"Built {len(PAGES)+1} pages and {len(INDEX)} searchable sections.")

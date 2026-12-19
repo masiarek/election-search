@@ -1,6 +1,20 @@
 # Rebuild and verify
 
-This repository contains a requirements draft, an HTML reader and a check of an existing Rust dependency. The small Python programs build the documentation and run selected upstream tests. They do not implement the proposed election search.
+This repository contains a Rust library, an experimental command-line client, requirements and an HTML reader. Use only synthetic data.
+
+## Check the prototype
+
+```sh
+cargo fmt --check
+cargo build --release --locked
+cargo clippy --locked --all-targets -- -D warnings
+cargo test --locked --all-targets
+python3 -B tools/check_nine.py
+python3 -B tools/check_monotonicity.py
+python3 -B tools/pilot.py
+```
+
+The [pilot](PILOT.md) checks Rust outcomes with a second implementation and updates the pilot data. The [VSE recount](VSE.md#repeat-the-check) is a separate test requiring the pinned upstream source and its locked environment.
 
 ## Review a decision
 
@@ -34,7 +48,7 @@ git -C ../reference-counter checkout --detach 40ef9c387138b923dd7a38f0b6a46416f7
 python3 -B tools/check_reference.py ../reference-library ../reference-counter
 ```
 
-[The check script](tools/check_reference.py) verifies the two revisions, confirms the source paths and compares each selected source file with the source digest recorded by the existing counter. It runs each of the 12 STAR cases twice, by exact test name, and fails if a test is missing. Cargo may fetch its locked dependencies. The reference cases for the other methods remain planned inputs.
+[The check script](tools/check_reference.py) verifies the two revisions, confirms the source paths and compares each selected source file with the source digest recorded by the existing counter. It runs each of the 12 STAR cases twice, by exact test name, and fails if a test is missing. Cargo may fetch its locked dependencies. The [integration tests](tests/research.rs) cover adapted examples for the other four methods.
 
 To read the original counter’s report for the three-voter reversal, run this command from the reference-counter directory.
 

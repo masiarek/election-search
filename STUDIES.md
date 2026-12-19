@@ -1,6 +1,6 @@
 # How often does it happen?
 
-Finding a counterexample establishes that something **can** happen. A frequency needs a population, a way to draw from it and a denominator. This page proposes a first experiment and gives a tiny calculation that anyone can verify. No Monte Carlo study has been run.
+Finding a counterexample establishes that something **can** happen. A frequency needs a population, a way to draw from it and a denominator. This page proposes a first experiment and gives a tiny calculation that anyone can verify. The [completed pilot](PILOT.md) uses distinct scores to allow five-way comparisons.
 
 ## Four outcomes
 
@@ -40,6 +40,12 @@ For the ranked comparison, start a **separate** study. Draw a complete ranking u
 A later study could generate underlying preferences and apply different scoring or approval strategies. Report each model separately. [The Library’s model guide](https://masiarek.github.io/star-voting-library/07_Concepts/topics/election_simulation_models.html) describes alternatives.
 
 ## Ties
+
+We ran a separate check allowing equal scores. With three names, ten voters, 5,000 independent uniform score elections and seed 42, **387** STAR counts needed a decision for finalist selection. Head-to-head settled 274. Of the 113 reaching five-star counts, 73 were settled there and 40 stayed tied. Of the 4,960 counts reaching the runoff, 834 tied. Total stars decided 720 of these, five-star counts decided 79 and 35 needed a lot. No lot was drawn.
+
+```sh
+cargo run --release -- simulate --model stars --method star --event tie --trials 5000 --voters 10 --examples 0
+```
 
 **Report the decision first.** A STAR tie for a finalist slot, a tied runoff, an Approval top tie and a tie for elimination in RCV-IRV are four different events. Compare the same question across methods by also reporting “any decision tie per election” and “unable to finish without an external choice.”
 

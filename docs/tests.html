@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tests and evidence · Election Search</title>
+<meta name="description" content="How we would know the result is right A correct winner can hide a wrong count. C12 elects Ada even under a mistaken rule that picks the wrong second finalist. A check of the…">
+<meta name="theme-color" content="#073e39">
+<meta property="og:title" content="Tests and evidence · Election Search">
+<meta property="og:description" content="How we would know the result is right A correct winner can hide a wrong count. C12 elects Ada even under a mistaken rule that picks the wrong second finalist. A check of the…">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://masiarek.github.io/election-search/tests.html">
+<link rel="canonical" href="https://masiarek.github.io/election-search/tests.html">
+<link rel="icon" href="symbol.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script defer src="search-index.js"></script><script defer src="app.js"></script>
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame bar">
+<a class="brand" href="index.html"><img width="35" height="35" alt="" src="symbol.svg">Election Search</a>
+<nav class="major" aria-label="Main"><a href="pilot.html">Compare</a><a href="vse.html">VSE study</a>
+<a href="fsd.html">Requirements</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></nav>
+<button class="search" hidden id="search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg>Search <kbd>/</kbd></button>
+<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="vse.html">Checking VSE Sim</a><a href="research.html">Strategy and satisfaction</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html" aria-current="page">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
+</div></header>
+<main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="vse.html">Checking VSE Sim</a><a href="research.html">Strategy and satisfaction</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html" aria-current="page">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
+        <div class="meta"><span class="kicker">Project &nbsp; / &nbsp; Election Search</span>
+        <button type="button" data-print hidden>Print page</button></div><h1 id="how-we-would-know-the-result-is-right">How we would know the result is right</h1>
+<p>A correct winner can hide a wrong count. <a href="cases.html#c12">C12</a> elects Ada even under a mistaken rule that picks the wrong second finalist. A check of the winner alone would miss the defect.</p>
+<h2 id="evidence">Evidence</h2>
+<p>On 19 December 2026, we ran <strong>24 selected checks against the existing Rust STAR counter</strong>. All passed. We also ran its command-line report for each of the 12 cases and inspected the decision paths. The selected input files correspond to the pinned Library YAML sources. This is evidence about the existing counter on those inputs. The prototype has its own <a href="https://github.com/masiarek/election-search/blob/main/tests/research.rs">Rust integration tests</a>. This is partial evidence for the proposed acceptance suite.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Status</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="cases.html#c01">C01–C12</a> · STAR</td>
+<td>12 of 12 winner checks passed</td>
+<td>Existing Rust results compared with the answer keys</td>
+</tr>
+<tr>
+<td><a href="cases.html#c01">C01–C12</a> · reference counts</td>
+<td>12 of 12 count checks passed</td>
+<td>Candidate totals, finalist membership, runoff votes, Equal Support and the tied group and deciding measure reported for each tied stage</td>
+</tr>
+<tr>
+<td><a href="cases.html#c13">C13–C20</a> · other methods</td>
+<td>Adapted examples checked in Rust</td>
+<td>C14 and C15 complete the last unranked name. C18 uses single elimination. C19 and C20 stop at a tie.</td>
+</tr>
+<tr>
+<td>Election Search · FT-01 through FT-19</td>
+<td>Proposed acceptance suite</td>
+<td>Partial coverage. Reporting, filtering, profile limits and replay remain under review</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Rust prototype uses the same pinned STAR crate. It checks <a href="star.json">derived score rows and totals</a> for all 12 cases. C08, C09 and C12 stop before an external lot and C11 uses the source’s blank-as-zero convention. The other nine select the expected winner. Applying the Library lot order is tested in the upstream suite. The <a href="pilot.html">30,000-trial pilot</a>, <a href="ranked.html">exact nine-voter arithmetic</a>, <a href="monotonicity.html">monotonicity counts</a> and <a href="vse.html">independent VSE recount</a> have separate verification paths.</p>
+<p><strong>Open work</strong> includes direct weighted profile input, named lot-order replay in the client, general reduction, cross-version replay migrations, alternative preference models and a broader strategy search. The current replay verifies selected examples and the selected rate by rerunning the original plan. It does not certify every field in a report.</p>
+<p>The reference count comparison does not check every intermediate tiebreak value. FT-05 adds this obligation. The selected cases deliberately exercise unusual behavior. Their proportions are unsuitable for estimating frequencies.</p>
+<p><a href="contributing.html#repeat-the-rust-checks">Reproduce the checks</a> · <a href="cases.html">Reference register</a> · <a href="cases.json">Machine-readable list</a></p>
+<h2 id="acceptance-tests">Acceptance tests</h2>
+<p>Each row is a proposed test with a positive control and a boundary or failure check. The story and requirement columns provide the traceability register. IDs belong to this project. No change to the STAR Secure specification is implied.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Story and requirement</th>
+<th>Positive observation</th>
+<th>Boundary or failure to detect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FT-01</td>
+<td>US-01 · FR-01</td>
+<td>Expanding C01 into nine rows or using weights 4, 3, 1, 1 gives the same totals and counts.</td>
+<td>Reject a repeated ID, missing column, score of 6, zero weight or arithmetic overflow.</td>
+</tr>
+<tr>
+<td>FT-02</td>
+<td>US-01 · FR-02</td>
+<td>C04 and C05 give identical rankings but different stars. Changing the C01 approval cutoff from 3 to 4 changes Brook’s total from 9 to 2.</td>
+<td>Do not create stars from a ranking or quietly split equal ranks for a strict count. Reject an unnamed blank policy in C11.</td>
+</tr>
+<tr>
+<td>FT-03</td>
+<td>US-04 · FR-03</td>
+<td>Reproduce C01, C02, C13 and C16 by their declared methods. On C01’s strict projection get Avi by RCV-IRV and Brook by RR.</td>
+<td>Detect the wrong second finalist in C12 even if Ada wins. C17 must use tied-group margins before full-field margins.</td>
+</tr>
+<tr>
+<td>FT-04</td>
+<td>US-02 · FR-04</td>
+<td>C06 uses head-to-head. C07 and C10 use five-star counts. C08 and C09 need lots. C19 reaches both margin checks.</td>
+<td>Withhold the lot in C09 and return unresolved. In C18 flag a policy mismatch if the reference uses batch elimination.</td>
+</tr>
+<tr>
+<td>FT-05</td>
+<td>US-02 · FR-05</td>
+<td>In C11 see two tied decisions. In C12 record four candidates narrowing to three before five-star ratings and the final lot.</td>
+<td>Fail a report that says the five-star check decided C08, or that the first-place tie in C14 required elimination.</td>
+</tr>
+<tr>
+<td>FT-06</td>
+<td>US-01 · FR-06</td>
+<td>C01 matches E1. C02 matches E2. C03 matches E2, E4 and E5. C01 with a 4-star cutoff matches E6.</td>
+<td>C09 cannot be an E2 reversal. C16 has no Condorcet winner, so E4 is ineligible. C01 with a 3-star cutoff has no E6 disagreement.</td>
+</tr>
+<tr>
+<td>FT-07</td>
+<td>US-01 · FR-07</td>
+<td>Exhausting the grouped three-name, seven-voter strict domain visits 792 profiles once each.</td>
+<td>A cap of 791 reports incomplete, even if no match has appeared. A first hit has no frequency claim.</td>
+</tr>
+<tr>
+<td>FT-08</td>
+<td>US-04 · FR-08</td>
+<td>Replay C02 from saved ballots with the generator disabled. Reordering the input rows preserves all substantive results.</td>
+<td>Change a stored total, lot order, rule version or required field. Locate the discrepancy or refuse unsupported replay.</td>
+</tr>
+<tr>
+<td>FT-09</td>
+<td>US-03 · FR-09</td>
+<td>Reproduce the same source electorates and index-to-trial mapping with one worker and multiple workers.</td>
+<td>Fail a paired study that advances a different generator for each method.</td>
+</tr>
+<tr>
+<td>FT-10</td>
+<td>US-03 · FR-10</td>
+<td>Reproduce the <a href="studies.html#four-outcomes">four outcomes</a> with four, two and two ties. In C07 and C08 five-star is tried twice and decisive once.</td>
+<td>Undefined denominators stay undefined. Combining the two ordered split trials into one without its multiplicity produces the wrong rate.</td>
+</tr>
+<tr>
+<td>FT-11</td>
+<td>US-02 · FR-11</td>
+<td>Recount C03 after deleting Carl. Ann replaces Bob. Verify C14 and C15 with the explicit strict completion for E8.</td>
+<td>Deleting Ann leaves Bob elected. Changing Y’s order relative to Z invalidates a proposed pure raise of X.</td>
+</tr>
+<tr>
+<td>FT-12</td>
+<td>US-02 · FR-12</td>
+<td>Start from three copies of every ballot in C02. Removing a complete copy keeps the same leader and reversal.</td>
+<td>Reject a reduction leaving only identical ballots. Keep the original count and trial weight. No smallest claim from a local search.</td>
+</tr>
+<tr>
+<td>FT-13</td>
+<td>US-04 · FR-13</td>
+<td>Compare all mandatory cases for the supported profile with the pinned counts and record mismatches by field.</td>
+<td>Remove one mandatory fixture or change a finalist in the expected answer. An empty suite cannot pass.</td>
+</tr>
+<tr>
+<td>FT-14</td>
+<td>US-04 · FR-14</td>
+<td>A complete run reports valid accounting for each trial. A stopped run retains a partial summary and stop reason.</td>
+<td>Inject a lost runoff vote, mismatched voter total or failed required baseline. Suppress a successful rate report.</td>
+</tr>
+<tr>
+<td>FT-15</td>
+<td>US-02 · FR-15</td>
+<td>On C01, Brook wins STAR and Avi wins the strict ranking count. Changing seven second-place scores to 1 preserves ranks and changes STAR.</td>
+<td>Reject a silently broken 5, 5, 1 tie or a strict seven-name projection.</td>
+</tr>
+<tr>
+<td>FT-16</td>
+<td>US-03 · FR-16</td>
+<td>Reproduce both columns of the nine-voter report. Request 0, 1 and 3 examples and compare totals. C20 has a Plurality tie.</td>
+<td>Count each excluded trial once. A zero denominator has no percentage.</td>
+</tr>
+<tr>
+<td>FT-17</td>
+<td>US-02 · FR-17</td>
+<td>Check the 17-voter pair in both directions and both exact weighted counts.</td>
+<td>Changing another pair or counting every possible edit as a new original election must fail.</td>
+</tr>
+<tr>
+<td>FT-18</td>
+<td>US-04 · FR-18</td>
+<td>Compare published and recomputed election-level gains at fixed precision. Distinguish the two aggregation rules on an unequal-gap example.</td>
+<td>Detect a different winner, missing seeds or zero gain over random.</td>
+</tr>
+<tr>
+<td>FT-19</td>
+<td>US-01 · FR-19</td>
+<td>Keep the failure and control for removing Carl and Ann. Classify individual gains and losses using frozen preferences.</td>
+<td>An unfinished search cannot certify a method. A changed winner alone does not establish a strategic gain.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="invariants-to-check-on-every-run">Invariants to check on every run</h2>
+<ul>
+<li>In a STAR runoff the two vote totals plus Equal Support equal voter weight. Each candidate’s total is between zero and five times voter weight.</li>
+<li>For any complete pairwise comparison, both directions plus the equal count equal voter weight. A strict Condorcet winner must be elected by RR.</li>
+<li>In each RCV-IRV round, active votes plus inactive ballots equal initial voter weight. Eliminated candidates cannot receive later transfers.</li>
+<li>In Plurality the sum of counted first choices equals the number of valid votes. A tied maximum requires an explicit decision.</li>
+<li>A candidate’s approvals cannot exceed voter weight. The sum across candidates can.</li>
+<li>Permuting names while carrying candidate IDs and any lot order along must permute the result. Reordering the input rows cannot change an outcome.</li>
+<li>A reversal, a Condorcet miss and a tie are separate events. Never add overlapping event counts to estimate “any unusual election.”</li>
+</ul>
+<h2 id="what-to-do-when-counts-disagree">What to do when counts disagree</h2>
+<p>First compare the ballot interpretation and the tie policies. If those agree, locate the first differing total or decision. Save both traces and the smallest reproducible synthetic input available. Classify the result as a conversion problem, rule difference, implementation defect, reference issue or open question. Preserve the original pinned expectation until someone reviews a proposed correction.</p>
+<p>For each future run retain the test ID, software revision, rule and data revisions, exact inputs, expected and actual observations, result, reviewer and any unresolved question. Passing the tests demonstrates behavior on the checked examples. It does not prove every possible election correct.</p>
+        <p class="end"><a href="https://github.com/masiarek/election-search/blob/main/TESTS.md">Read source on GitHub ↗</a></p></article></div></main>
+<footer><div class="frame"><span>Election Search · Synthetic research examples</span><a href="guide.html">Rust guide</a><a href="decisions.html">Decisions</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></footer>
+<dialog aria-label="Search this library"><form method="dialog">
+<label for="query">Search Election Search</label><button aria-label="Close search">Close</button></form>
+<input type="search" id="query" placeholder="Try runoff, majority, C03 or FR-16" autocomplete="off">
+<div id="matches" aria-live="polite"></div></dialog>
+</body></html>

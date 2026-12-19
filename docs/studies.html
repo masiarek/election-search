@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frequency and ties · Election Search</title>
+<meta name="description" content="How often does it happen? Finding a counterexample establishes that something can happen. A frequency needs a population, a way to draw from it and a denominator. This page…">
+<meta name="theme-color" content="#073e39">
+<meta property="og:title" content="Frequency and ties · Election Search">
+<meta property="og:description" content="How often does it happen? Finding a counterexample establishes that something can happen. A frequency needs a population, a way to draw from it and a denominator. This page…">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://masiarek.github.io/election-search/studies.html">
+<link rel="canonical" href="https://masiarek.github.io/election-search/studies.html">
+<link rel="icon" href="symbol.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script defer src="search-index.js"></script><script defer src="app.js"></script>
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame bar">
+<a class="brand" href="index.html"><img width="35" height="35" alt="" src="symbol.svg">Election Search</a>
+<nav class="major" aria-label="Main"><a href="pilot.html">Compare</a><a href="vse.html">VSE study</a>
+<a href="fsd.html">Requirements</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></nav>
+<button class="search" hidden id="search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg>Search <kbd>/</kbd></button>
+<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="vse.html">Checking VSE Sim</a><a href="research.html">Strategy and satisfaction</a><a href="studies.html" aria-current="page">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
+</div></header>
+<main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="vse.html">Checking VSE Sim</a><a href="research.html">Strategy and satisfaction</a><a href="studies.html" aria-current="page">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
+        <div class="meta"><span class="kicker">Research &nbsp; / &nbsp; Election Search</span>
+        <button type="button" data-print hidden>Print page</button></div><h1 id="how-often-does-it-happen">How often does it happen?</h1>
+<p>Finding a counterexample establishes that something <strong>can</strong> happen. A frequency needs a population, a way to draw from it and a denominator. This page proposes a first experiment and gives a tiny calculation that anyone can verify. The <a href="pilot.html">completed pilot</a> uses distinct scores to allow five-way comparisons.</p>
+<h2 id="four-outcomes">Four outcomes</h2>
+<p>Two voters choose between A and B. Each independently has a 50% chance of scoring A 5 stars and B 4, or the reverse. Write A or B for the favorite. All four ordered outcomes below are equally likely.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Favorites</th>
+<th>Stars A, B</th>
+<th>STAR runoff</th>
+<th>Approve 4+</th>
+<th>Approve 5 only</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AA</td>
+<td>10, 8</td>
+<td>A wins 2–0</td>
+<td>2–2</td>
+<td>A wins 2–0</td>
+</tr>
+<tr>
+<td>AB</td>
+<td>9, 9</td>
+<td>1–1</td>
+<td>2–2</td>
+<td>1–1</td>
+</tr>
+<tr>
+<td>BA</td>
+<td>9, 9</td>
+<td>1–1</td>
+<td>2–2</td>
+<td>1–1</td>
+</tr>
+<tr>
+<td>BB</td>
+<td>8, 10</td>
+<td>B wins 2–0</td>
+<td>2–2</td>
+<td>B wins 2–0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Approval ties for the lead in 4 of 4 trials at the lower cutoff and 2 of 4 at the higher one.</strong> STAR has a tied runoff in 2 of 4. In both split outcomes, the totals tie 9–9 and both candidates have one five-star rating. A last-resort decision would be needed. No lot was used in this exercise.</p>
+<p>Two tied score leaders in a two-candidate contest both advance. <strong>Zero of four</strong> trials need a finalist selection tiebreak. Two trials have a unique score leader and an untied runoff. Neither reverses, so the conditional reversal rate is <strong>0/2</strong>. With Approval at 4+, there are zero jointly decided trials. Its winner disagreement rate with STAR is <strong>undefined</strong>.</p>
+<p>These are exact probabilities for an invented two-voter model. The table is an answer key for the future program. It provides no estimate for public elections.</p>
+<h2 id="a-proposed-first-study">A proposed first study</h2>
+<p><strong>Question.</strong> On the same synthetic electorates, how frequently do STAR and Approval need a tie decision, and how often do their winners differ?</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Proposed starting setting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Population</td>
+<td>Three candidates. Separate runs with 9 and 10 voters to expose odd and even voter effects.</td>
+</tr>
+<tr>
+<td>Model</td>
+<td>Each voter independently assigns each candidate an integer from 0 to 5, with all six values equally likely. Keep equal scores, all-zero rows and all-five rows.</td>
+</tr>
+<tr>
+<td>Methods</td>
+<td>Give STAR those exact stars. Derive two Approval ballots from each row using cutoffs of 3+ and 4+. Keep the electorate identical for each comparison.</td>
+</tr>
+<tr>
+<td>Budget</td>
+<td>10,000 independent electorates per voter count. Save up to 10 examples per event while completing the whole run.</td>
+</tr>
+<tr>
+<td>Reproduction</td>
+<td>Record a generator name, version, seed, trial indexing and conversion rules before starting. The proposed seed is 42. A seed by itself cannot specify a generator.</td>
+</tr>
+<tr>
+<td>Outcomes</td>
+<td>STAR selection ties, runoff ties, use of each tiebreak step, Approval top ties, E2 reversals and E6 disagreements. Compare each Approval cutoff separately.</td>
+</tr>
+<tr>
+<td>Unresolved cases</td>
+<td>Stop before drawing lots. Retain tied trials in tie rates, exclude undecided results from winner comparisons and publish their counts.</td>
+</tr>
+</tbody>
+</table></div>
+<p>This is a stress test of the counting rules. Independent uniform scores are a deliberately simple assumption. They do not model campaign dynamics, preferences in a particular city or the chance that actual voters use a scale in a particular way.</p>
+<p>For the ranked comparison, start a <strong>separate</strong> study. Draw a complete ranking uniformly from all six permutations for each voter. Send the identical rankings to RCV-IRV and Ranked Robin. State how many trial counts end in ties. Mixing strict ballots and tie-permitting ballots changes the experiment.</p>
+<p>A later study could generate underlying preferences and apply different scoring or approval strategies. Report each model separately. <a href="https://masiarek.github.io/star-voting-library/07_Concepts/topics/election_simulation_models.html">The Library’s model guide</a> describes alternatives.</p>
+<h2 id="ties">Ties</h2>
+<p>We ran a separate check allowing equal scores. With three names, ten voters, 5,000 independent uniform score elections and seed 42, <strong>387</strong> STAR counts needed a decision for finalist selection. Head-to-head settled 274. Of the 113 reaching five-star counts, 73 were settled there and 40 stayed tied. Of the 4,960 counts reaching the runoff, 834 tied. Total stars decided 720 of these, five-star counts decided 79 and 35 needed a lot. No lot was drawn.</p>
+<pre><code class="language-sh">cargo run --release -- simulate --model stars --method star --event tie --trials 5000 --voters 10 --examples 0
+</code></pre>
+<p><strong>Report the decision first.</strong> A STAR tie for a finalist slot, a tied runoff, an Approval top tie and a tie for elimination in RCV-IRV are four different events. Compare the same question across methods by also reporting “any decision tie per election” and “unable to finish without an external choice.”</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Numerator</th>
+<th>Denominator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Any decision tie</td>
+<td>Trials with at least one decision tie for the method</td>
+<td>All valid trials counted for that method</td>
+</tr>
+<tr>
+<td>Stage tie</td>
+<td>Trials with a decision tie at this stage</td>
+<td>Trials reaching this stage</td>
+</tr>
+<tr>
+<td>Step reached</td>
+<td>Tied decisions where the named measure was evaluated</td>
+<td>Tied decisions at this stage</td>
+</tr>
+<tr>
+<td>Step narrowed</td>
+<td>Evaluations reducing the group while leaving an open decision</td>
+<td>Evaluations of that step</td>
+</tr>
+<tr>
+<td>Step decisive</td>
+<td>Tied decisions completed by that step</td>
+<td>Tied decisions at this stage</td>
+</tr>
+<tr>
+<td>Success when attempted</td>
+<td>Decisions completed by that step</td>
+<td>Evaluations of that step</td>
+</tr>
+<tr>
+<td>Lot needed</td>
+<td>Decisions still tied after numerical checks</td>
+<td>Tied decisions at this stage</td>
+</tr>
+<tr>
+<td>Lot applied</td>
+<td>Decisions actually settled by a recorded order</td>
+<td>Tied decisions at this stage</td>
+</tr>
+</tbody>
+</table></div>
+<p>An RCV-IRV election can have several elimination decisions. Count it once in the election-level rate and keep each decision in the stage report. A single STAR election can have ties at both stages. Reached counts can overlap. Decisive steps plus unresolved decisions must partition the tied decisions within each stage.</p>
+<p>The <a href="cases.html#c11">ice cream case</a> needs a five-star comparison to choose a finalist and total stars to decide a tied runoff. That is one election with two decisions.</p>
+<h2 id="counting-the-right-things">Counting the right things</h2>
+<p>A <strong>profile</strong> groups voters with the same ballot. For three names there are six possible strict rankings. Seven voters yield <strong>792</strong> grouped profiles, but <strong>279,936</strong> ordered lists of ballots. If each voter independently chooses one of six orders, a unanimous profile occurs in one list, while a profile splitting 4 and 3 between two particular rankings occurs in 35 lists. Giving each profile one vote answers a different question.</p>
+<p>For a full grouped enumeration with independent uniform voters, weight each profile by the number of ways to arrange it, given by the factorial of voter count divided by the product of factorials of each group size. Report unweighted profile shares separately. Keep candidate labels fixed unless a symmetry argument also preserves every tie policy. A published priority order can break this symmetry.</p>
+<p>The first ranked search over 3 through 9 voters has <strong>4,977</strong> grouped profiles with three labeled candidates and no omitted names. Check the size before running. Three candidates on a 0–5 ballot already give 216 possible score rows. Exhaustive search becomes expensive quickly.</p>
+<h2 id="what-each-report-must-disclose">What each report must disclose</h2>
+<ol>
+<li><strong>Plan.</strong> Record the event definitions, population, paired inputs, budgets, policy IDs, seed, generator, software version and unit of analysis.</li>
+<li><strong>Flow.</strong> For each metric, attempted = invalid + eligible + ineligible. Use a single primary exclusion reason per trial in that calculation. Track secondary reasons separately. If the generator violates its contract, stop and mark the run incomplete.</li>
+<li><strong>Counts.</strong> Print hits, eligible trials and their fraction together. Also report the unconditional share of all valid trials when it answers a different question. A zero denominator has no rate.</li>
+<li><strong>Paired comparison.</strong> For a yes/no event on eligible paired trials report both, STAR only, Approval only and neither. Their sum equals the paired denominator. The difference in rates is (STAR only − Approval only) divided by paired trials. Give a separate row for the share with different winners.</li>
+<li><strong>Uncertainty.</strong> For independent random trials use a 95% Wilson interval per proportion. For paired differences resample whole electorates together, recording the bootstrap seed and repetition count. Label intervals descriptive during exploratory searches. Exact enumerations do not need sampling intervals.</li>
+<li><strong>Examples.</strong> Include replay records, the first few selected by stable trial ID, and any reduced copies separately. Never treat a collection of rare finds or handpicked test cases as a random sample.</li>
+</ol>
+<p>A run that stops on its first discovery, adaptively searches for rare cases or uses an incomplete enumeration cannot supply an ordinary frequency estimate. Discover a pattern first, freeze its definition and test it again on fresh trials.</p>
+<p><a href="decisions.html#d4">Review the assumptions</a> · <a href="tests.html#acceptance-tests">See the rate tests</a></p>
+        <p class="end"><a href="https://github.com/masiarek/election-search/blob/main/STUDIES.md">Read source on GitHub ↗</a></p></article></div></main>
+<footer><div class="frame"><span>Election Search · Synthetic research examples</span><a href="guide.html">Rust guide</a><a href="decisions.html">Decisions</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></footer>
+<dialog aria-label="Search this library"><form method="dialog">
+<label for="query">Search Election Search</label><button aria-label="Close search">Close</button></form>
+<input type="search" id="query" placeholder="Try runoff, majority, C03 or FR-16" autocomplete="off">
+<div id="matches" aria-live="polite"></div></dialog>
+</body></html>

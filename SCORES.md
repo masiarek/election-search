@@ -36,7 +36,7 @@ The rankings alone are consistent with both agreement and disagreement. The four
 
 ## When sorting fails
 
-**Equal scores.** If Avi and Brook both get 5 stars and Cole gets 1, the ballot says Avi = Brook > Cole. Both Avi > Brook > Cole and Brook > Avi > Cole respect the strict comparisons. Choosing the first name in a file would inject a preference. The primary comparison excludes this election and reports why. A future sensitivity study could examine both orders.
+**Equal scores.** If Avi and Brook both get 5 stars and Cole gets 1, the ballot says Avi = Brook > Cole. Both Avi > Brook > Cole and Brook > Avi > Cole respect the strict comparisons. Choosing the first name in a file would inject a preference. A strict comparison excludes this election and reports why. A future sensitivity study could examine both orders.
 
 **More candidates than scores.** There are six whole-star levels from 0 through 5. With seven candidates every complete score row must have an equal pair. A strict projection of such a field is impossible without more information. Conversely, a strict three-candidate ranking fits **20** different score rows, one per choice of three distinct levels from six.
 

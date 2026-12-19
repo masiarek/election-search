@@ -1,0 +1,25 @@
+name: Verify election research
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - run: python3 -m pip install -r requirements.txt
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked --all-targets
+      - run: python3 -B tools/check_nine.py
+      - run: python3 -B tools/check_monotonicity.py
+      - run: python3 -B tools/pilot.py
+      - run: python3 -B tools/build.py
+      - run: python3 -B tools/check_docs.py
+      - run: git diff --exit-code -- reference/pilot.json docs CASES.md

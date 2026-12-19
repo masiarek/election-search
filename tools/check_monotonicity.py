@@ -75,7 +75,8 @@ def tally(n):
 
 
 if __name__ == "__main__":
-    tally(9)
-    tally(17)
+    assert tally(9) == {"neither": 9217536, "tie": 860160}
+    assert tally(17) == {"neither": 14154065748864, "down": 72631278720,
+                         "up": 772851695616, "tie": 1927110721536}
     assert winner((6, 0, 2, 4, 5, 0)) == "A"
     assert winner((8, 0, 0, 4, 5, 0)) == "C"

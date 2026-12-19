@@ -1,0 +1,78 @@
+"use strict";
+const get = id => document.getElementById(id);
+const search = get("search"), box = document.querySelector("dialog"), q = get("query");
+const norm = s => s.normalize("NFKD").toLowerCase().replace(/[-_–—/.,:!?·]+/g, " ");
+const data = window.SECTIONS.map(d => ({...d, key:norm(d.title), part:norm(d.page), body:norm(d.text)}));
+function matches(){
+  const words = norm(q.value.trim()).split(/\s+/).filter(Boolean);
+  const results = data.filter(r=>words.length ? words.every(w=>r.key.includes(w)||r.part.includes(w)||r.body.includes(w)) : !r.link.includes("#"));
+  const weight = r => (r.body.includes(norm(q.value.trim())) ? 25 : 0) + (r.key.startsWith(norm(q.value.trim())) ? 50 : 0) + words.reduce((sum,w)=>sum + (r.key.includes(w)?8:0) + (r.part.includes(w)?3:0),0);
+  results.sort((a,b)=>weight(b)-weight(a));
+  const target = get("matches");
+  target.replaceChildren();
+  const summary = document.createElement("p");
+  summary.textContent = !words.length ? "Browse the pages" : results.length ? results.length + " matching sections" : "No matches. Try fewer words.";
+  target.append(summary);
+  for (const r of results) {
+    const link=document.createElement("a"), title=document.createElement("b"), desc=document.createElement("span");
+    link.href=r.link;
+    title.textContent = r.title === r.page ? r.title : r.page+" · "+r.title;
+    const pos = Math.max(0, r.body.indexOf(words[0]||"")-38);
+    desc.textContent = (pos?"…":"")+r.text.slice(pos,pos+137)+(r.text.length>pos+137?"…":"");
+    link.append(title,desc);
+    link.addEventListener("click",()=>box.close());
+    target.append(link);
+  }
+}
+function openSearch(){
+  q.value="";
+  matches();
+  box.showModal();
+  q.focus();
+}
+search.hidden=false;
+search.onclick=openSearch;
+document.addEventListener("keydown",e=>{
+  if (!box.open && (e.key==="/" || ((e.metaKey||e.ctrlKey)&&e.key==="k")) &&
+      !e.target.matches("input,textarea,select,[contenteditable]")) {
+    e.preventDefault();openSearch();
+  }
+});
+q.oninput=matches;
+q.onkeydown=e=>{if(e.key==="Enter")get("matches").querySelector("a")?.click();};
+const tabs=Array.from(document.querySelectorAll('[role="tab"]'));
+function activate(selected){
+  tabs.forEach(tab=>{
+    const active = selected===tab;
+    tab.setAttribute("aria-selected",String(active));
+    tab.tabIndex=active ? 0 : -1;
+    get(tab.getAttribute("aria-controls")).hidden=!active;
+  });
+}
+if(tabs.length){
+  tabs[0].parentElement.hidden=false;
+  tabs.forEach((tab,i)=>{
+    tab.onclick=()=>activate(tab);
+    tab.onkeydown=e=>{
+      const k={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:tabs.length-1}[e.key];
+      if(k===undefined)return;
+      e.preventDefault();
+      const next=tabs[(k+tabs.length)%tabs.length];activate(next);next.focus();
+    };
+  });
+  activate(tabs[0]);
+}
+for(const b of document.querySelectorAll("[data-print]")){
+  b.hidden=false;
+  b.onclick=()=>window.print();
+}
+const choice=get("star-choice");
+if(choice){
+  choice.parentElement.hidden=false;
+  choice.onchange=()=>{
+    const n=Number(choice.value);
+    get("score-result").textContent="Brook has "+(10+7*n)+" stars. STAR elects "+(n===1?"Avi":"Brook")+
+      " 5–4. RCV-IRV elects Avi 5–4. The rankings stay the same.";
+  };
+  choice.onchange();
+}

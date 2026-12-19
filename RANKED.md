@@ -1,10 +1,10 @@
 # How often do the ranked methods disagree?
 
-**Printed example of the proposed report · Three candidates · Nine voters**
+**Exact Rust benchmark · Three candidates · Nine voters**
 
 In this model, [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html), or instant runoff, and Ranked Robin (RR) elect different candidates in **446,040 of 9,013,416 decided elections (4.95%)**. With all decision tiebreaks excluded, the result is **154,980 of 8,646,756 (1.79%)**. The difference shows why the report must identify its tie policy.
 
-Every voter independently picks one of the six strict rankings with equal probability. Every voter ranks all three names. These are exact counts for that invented model. The rate depends on the assumptions above. This fixed example was calculated during requirements review. The proposed Rust report must reproduce it.
+Every voter independently picks one of the six strict rankings with equal probability. Every voter ranks all three names. These are exact counts for that invented model. The rate depends on the assumptions above. The Rust report reproduces this fixed example. Run `cargo run --release -- exact --voters 9`.
 
 ## What went into the denominator?
 
@@ -43,4 +43,4 @@ There are **2,002** ways to group nine voters by the six possible rankings. For 
 
 Giving every grouped pattern the same weight answers another question. The methods differ in **102 of 1,914** eligible patterns with numerical tiebreaks, or **42 of 1,842** without them. Never mix those numerators with the ordered-election denominators.
 
-The proposed report accepts a requested number of examples, defaults to three, and prints the chosen ballots, counts and replay IDs after the totals. A full frequency run continues after it has enough examples. [See the requirements](FSD.md#fr-16) and [study design](STUDIES.md).
+The simulation report accepts a requested number of examples, defaults to three, and prints the chosen ballots, counts and replay IDs after the totals. A full frequency run continues after it has enough examples. [See the requirements](FSD.md#fr-16) and [study design](STUDIES.md).

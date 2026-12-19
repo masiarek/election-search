@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strategy and satisfaction · Election Search</title>
+<meta name="description" content="How should we compare voting methods? Start with one question, such as “How often do STAR and instant runoff elect different candidates?” Keep the ballot model and the tie…">
+<meta name="theme-color" content="#073e39">
+<meta property="og:title" content="Strategy and satisfaction · Election Search">
+<meta property="og:description" content="How should we compare voting methods? Start with one question, such as “How often do STAR and instant runoff elect different candidates?” Keep the ballot model and the tie…">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://masiarek.github.io/election-search/research.html">
+<link rel="canonical" href="https://masiarek.github.io/election-search/research.html">
+<link rel="icon" href="symbol.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script defer src="search-index.js"></script><script defer src="app.js"></script>
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame bar">
+<a class="brand" href="index.html"><img width="35" height="35" alt="" src="symbol.svg">Election Search</a>
+<nav class="major" aria-label="Main"><a href="pilot.html">Compare</a><a href="vse.html">VSE study</a>
+<a href="fsd.html">Requirements</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></nav>
+<button class="search" hidden id="search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg>Search <kbd>/</kbd></button>
+<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="vse.html">Checking VSE Sim</a><a href="research.html" aria-current="page">Strategy and satisfaction</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
+</div></header>
+<main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="vse.html">Checking VSE Sim</a><a href="research.html" aria-current="page">Strategy and satisfaction</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
+        <div class="meta"><span class="kicker">Research &nbsp; / &nbsp; Election Search</span>
+        <button type="button" data-print hidden>Print page</button></div><h1 id="how-should-we-compare-voting-methods">How should we compare voting methods?</h1>
+<p>Start with one question, such as “How often do STAR and instant runoff elect different candidates?” Keep the ballot model and the tie rules visible when changing the chart. Use the same voters across all methods. <a href="pilot.html">Try the five-method comparison</a>.</p>
+<h2 id="useful-starting-points">Useful starting points</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Project</th>
+<th>Idea to borrow</th>
+<th>Independent check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://palmer.wellesley.edu/~aschultz/rcv_website/website/overview.html">Wellesley voting visualization</a></td>
+<td>Compare methods in a matrix of pairwise agreement.</td>
+<td>Our matrix shows disagreement with counts, exclusions and ballots for each cell.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/electionscience/vse-sim">VSE Sim</a></td>
+<td>Measure modeled satisfaction and vary how people vote.</td>
+<td><a href="vse.html">Recount a pinned study</a> and show how changing the averaging rule moves the answer.</td>
+</tr>
+<tr>
+<td><a href="https://pref-voting.readthedocs.io/en/stable/">Preferential Voting Tools</a></td>
+<td>Test axioms including monotonicity, and separate a utility profile from a ballot.</td>
+<td>Match tie and ballot conventions before using it as a second implementation.</td>
+</tr>
+<tr>
+<td><a href="https://comsoc-community.github.io/prefsampling/">PrefSampling</a></td>
+<td>Draw preference profiles from alternative models.</td>
+<td>Save identical inputs so independent counters can be compared without sharing a generator.</td>
+</tr>
+<tr>
+<td><a href="https://votingmethods.net/yee/">Yee diagram generator</a></td>
+<td>Show how a winner changes as a cluster of voters moves between candidates.</td>
+<td>Hold candidates and voter spread fixed. Mark ties separately. A colored area needs a probability distribution before it can give a frequency.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/masiarek/star-voting-library">STAR Voting Library</a> and <a href="https://github.com/masiarek/star-tabulation">star-tabulation</a></td>
+<td>Reuse small, worked cases and the existing Rust STAR count.</td>
+<td>Compare winner, intermediate totals and the exact decision step. <a href="cases.html">See 20 examples</a>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are design references. Only the STAR crate is a dependency of the Rust counting library. The Python pilot check and the VSE Sim replication are separate tools.</p>
+<h2 id="what-to-show-with-every-result">What to show with every result</h2>
+<ol>
+<li><strong>A question with a number.</strong> Show hits, eligible cases, percentage and uncertainty together. Let the reader switch to the view excluding tiebreaks.</li>
+<li><strong>An explanation of the sample.</strong> Show candidate count, voter count, preference model, strategy, seed, unresolved cases and why a ballot was excluded.</li>
+<li><strong>A small case.</strong> Print the fewest distinct rankings first within a fixed field. Include the original marks, any derived ranking, and both winners. Keep the full statistical run unchanged.</li>
+<li><strong>A sensitivity check.</strong> Change one assumption at a time. Show the shift in percentage points, the new denominator and a paired interval on the common sample. For strategy use a separate column for backfires. For welfare show the distribution of utility losses as well as the mean.</li>
+<li><strong>A way to verify.</strong> Pin the input, rule versions and aggregation. Link to the smallest case that explains a discrepancy. Separate model choices from bugs in software.</li>
+</ol>
+<h2 id="how-often-would-a-strategy-work">How often would a strategy work?</h2>
+<p>A voter benefits when the new winner is better according to the voter’s <strong>original preferences</strong>. A different winner alone is inconclusive. A strategy that helps one group can lower average satisfaction.</p>
+<p>Take four voters ranking A &gt; C &gt; B, three ranking B &gt; C &gt; A and two ranking C &gt; B &gt; A. <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a> eliminates C. B beats A 5–4. If two A supporters report C &gt; A &gt; B, A drops out with two votes. C wins 6–3. Those two voters prefer C to B. This is a successful coordinated compromise in this example. It offers no information about how predictable that outcome would be.</p>
+<p><strong>Study 1 would test opportunity.</strong> Freeze an electorate, its underlying preferences and every other ballot. For one designated voter, enumerate every legal ballot within a small field. With three candidates there are 216 ways to assign 0–5 stars, 6 complete strict orders for each ranked method, 8 approval subsets including the empty set, and 3 Plurality choices. Record the best attainable gain. An exhaustive search assumes perfect knowledge. Track the share of voters who could gain separately from the share of elections in which anyone could.</p>
+<p><strong>Study 2 would test a tactic.</strong> Before looking at outcomes, choose rules for sincere ballots, a polling error distribution and a strategy. Compare a baseline with one altered ballot, then separately with groups of stated sizes. Explicitly define how STAR scores and Approval thresholds represent sincere support. For every trial save the original preferences, information available at decision time, submitted marks and winners. Keep all other inputs fixed.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>Calculation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Benefit</td>
+<td>Acting voter prefers the new winner to the original winner.</td>
+</tr>
+<tr>
+<td>Backfire</td>
+<td>Acting voter prefers the original winner.</td>
+</tr>
+<tr>
+<td>No gain or loss</td>
+<td>Same winner or equal utility for the two winners. Report these separately.</td>
+</tr>
+<tr>
+<td>Inconclusive</td>
+<td>An unresolved decision or an incomplete search prevents a verdict. Report counts and reasons.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Report successes per eligible <strong>attempt</strong>, attempts per eligible <strong>voter</strong>, any-benefit per <strong>election</strong>, and changes in social utility. A group needs an explicit definition such as “all weakly gain and at least one strictly gains.” Resample entire elections for uncertainty when observations share voters. These two general strategy experiments are proposals. The <a href="vse.html">VSE comparison</a> checks an existing simulator’s specific scenarios.</p>
+        <p class="end"><a href="https://github.com/masiarek/election-search/blob/main/RESEARCH.md">Read source on GitHub ↗</a></p></article></div></main>
+<footer><div class="frame"><span>Election Search · Synthetic research examples</span><a href="guide.html">Rust guide</a><a href="decisions.html">Decisions</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></footer>
+<dialog aria-label="Search this library"><form method="dialog">
+<label for="query">Search Election Search</label><button aria-label="Close search">Close</button></form>
+<input type="search" id="query" placeholder="Try runoff, majority, C03 or FR-16" autocomplete="off">
+<div id="matches" aria-live="polite"></div></dialog>
+</body></html>

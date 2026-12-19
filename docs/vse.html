@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checking VSE Sim · Election Search</title>
+<meta name="description" content="Can we reproduce VSE Sim’s chart? Yes, with the revision that produced the chart. The current code we tested gives a different result. The biggest gap is the fully strategic…">
+<meta name="theme-color" content="#073e39">
+<meta property="og:title" content="Checking VSE Sim · Election Search">
+<meta property="og:description" content="Can we reproduce VSE Sim’s chart? Yes, with the revision that produced the chart. The current code we tested gives a different result. The biggest gap is the fully strategic…">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://masiarek.github.io/election-search/vse.html">
+<link rel="canonical" href="https://masiarek.github.io/election-search/vse.html">
+<link rel="icon" href="symbol.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script defer src="search-index.js"></script><script defer src="app.js"></script>
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame bar">
+<a class="brand" href="index.html"><img width="35" height="35" alt="" src="symbol.svg">Election Search</a>
+<nav class="major" aria-label="Main"><a href="pilot.html">Compare</a><a href="vse.html">VSE study</a>
+<a href="fsd.html">Requirements</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></nav>
+<button class="search" hidden id="search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg>Search <kbd>/</kbd></button>
+<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="vse.html" aria-current="page">Checking VSE Sim</a><a href="research.html">Strategy and satisfaction</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
+</div></header>
+<main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="vse.html" aria-current="page">Checking VSE Sim</a><a href="research.html">Strategy and satisfaction</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
+        <div class="meta"><span class="kicker">Research &nbsp; / &nbsp; Election Search</span>
+        <button type="button" data-print hidden>Print page</button></div><h1 id="can-we-reproduce-vse-sims-chart">Can we reproduce VSE Sim’s chart?</h1>
+<p><strong>Yes, with the revision that produced the chart.</strong> The current code we tested gives a different result. The biggest gap is the fully strategic scenario. Its published voter satisfaction efficiency is <strong>60.50%</strong>. The later code gives <strong>77.28%</strong>. The gap is 16.78 percentage points using the displayed values.</p>
+<p>This checks one <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a> study from <a href="https://github.com/electionscience/vse-sim">VSE Sim</a>, which models instant runoff voting under different strategies. It does not validate every chart or tell us how actual voters behave.</p>
+<h2 id="which-results-changed">Which results changed?</h2>
+<p>The <a href="https://github.com/electionscience/vse-sim/blob/558e6568f0aa2abe6d76234e4916b31d8abc9669/docs/irv-simulation.md">published configuration</a> uses the KS voter model, 40 voters, six candidates, noisy polling information, seed <code>target15000</code> and ten seeded chunks of 1,500 elections. Each electorate is counted under five ballot strategies. A strategy percentage describes how ballots are generated. It is separate from the percentage of voters who benefit.</p>
+<figure class="chart"><figcaption>Mean satisfaction efficiency by strategic share</figcaption><p><span>Chart version</span> <span>Later version</span></p><div><b>0%</b><div><div class="track"><span style="width:86.58%"></span><strong>86.58%</strong></div><div class="track"><span style="width:86.81%"></span><strong>86.81%</strong></div></div></div><div><b>25%</b><div><div class="track"><span style="width:82.15%"></span><strong>82.15%</strong></div><div class="track"><span style="width:86.29%"></span><strong>86.29%</strong></div></div></div><div><b>50%</b><div><div class="track"><span style="width:72.97%"></span><strong>72.97%</strong></div><div class="track"><span style="width:82.34%"></span><strong>82.34%</strong></div></div></div><div><b>75%</b><div><div class="track"><span style="width:65.43%"></span><strong>65.43%</strong></div><div class="track"><span style="width:78.87%"></span><strong>78.87%</strong></div></div></div><div><b>100%</b><div><div class="track"><span style="width:60.50%"></span><strong>60.50%</strong></div><div class="track"><span style="width:77.28%"></span><strong>77.28%</strong></div></div></div></figure>
+
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Strategic share</th>
+<th style="text-align: right;">Published</th>
+<th style="text-align: right;">Chart code rerun</th>
+<th style="text-align: right;">After polling fix</th>
+<th style="text-align: right;">Later checkout</th>
+<th style="text-align: right;">Later 95% interval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">86.58%</td>
+<td style="text-align: right;">86.58%</td>
+<td style="text-align: right;">86.81%</td>
+<td style="text-align: right;">86.81%</td>
+<td style="text-align: right;">86.33–87.30%</td>
+</tr>
+<tr>
+<td style="text-align: right;">25%</td>
+<td style="text-align: right;">82.15%</td>
+<td style="text-align: right;">82.15%</td>
+<td style="text-align: right;">86.29%</td>
+<td style="text-align: right;">86.29%</td>
+<td style="text-align: right;">85.80–86.78%</td>
+</tr>
+<tr>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">72.97%</td>
+<td style="text-align: right;">72.97%</td>
+<td style="text-align: right;">82.34%</td>
+<td style="text-align: right;">82.34%</td>
+<td style="text-align: right;">81.78–82.91%</td>
+</tr>
+<tr>
+<td style="text-align: right;">75%</td>
+<td style="text-align: right;">65.43%</td>
+<td style="text-align: right;">65.43%</td>
+<td style="text-align: right;">78.87%</td>
+<td style="text-align: right;">78.87%</td>
+<td style="text-align: right;">78.21–79.52%</td>
+</tr>
+<tr>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">60.50%</td>
+<td style="text-align: right;">60.50%</td>
+<td style="text-align: right;">77.28%</td>
+<td style="text-align: right;">77.28%</td>
+<td style="text-align: right;">76.58–77.97%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The chart and later estimates each average 15,000 election-level values per scenario. The intervals use 1.96 standard errors as in the upstream script. They measure simulation noise within a particular model. They do not include model uncertainty. <a href="vse.csv">Download the full-precision table</a>.</p>
+<h2 id="why-the-version-matters">Why the version matters</h2>
+<p>The <a href="https://github.com/electionscience/vse-sim/tree/38516893a05d566c1eb4a307c19fd993f9e5ff71">chart revision</a> passed a list of candidates in finishing order into a polling step that expected one result per candidate. Imagine B wins, C is second and A is third. The finish list is B, C, A. A poll expecting a value for A, then B, then C needs 0, 2, 1. Reading one format as the other can change which candidates a strategy treats as front-runners.</p>
+<p>The <a href="https://github.com/electionscience/vse-sim/commit/ac1a532a9ed1c05c23143c47e85b4b06aabca2d5">polling fix</a> converted the results to candidate-aligned values. Its parent has the same source tree as the chart revision. The fix and the <a href="https://github.com/electionscience/vse-sim/tree/558e6568f0aa2abe6d76234e4916b31d8abc9669">later checkout</a> gave identical output CSVs in our runs.</p>
+<p><strong>Same seed does not guarantee identical voters across code revisions.</strong> Only 10 of the 15,000 utility matrices matched at corresponding positions, the first election of each chunk. That also gives a reason to expect small differences in the honest result. This comparison measures what the two versions produce. To isolate a polling change on exactly the same voters, freeze the electorates and random choices before applying either strategy.</p>
+<h2 id="what-rust-checked-independently">What Rust checked independently</h2>
+<p>We exported the synthetic candidate utilities, the ballots presented to the counter and the expected outputs from each revision. A separate <a href="https://github.com/masiarek/election-search/blob/main/examples/recount_vse.rs">Rust counter</a> converted the appropriate representation, recounted every round, computed mean utility from each voter’s values, and compared winner IDs and satisfaction scores. The comparison checked <strong>75,000 results per revision</strong>. Every winner matched and each normalized value agreed within an absolute tolerance of 0.000000001.</p>
+<p>The recount follows VSE Sim’s tie convention for this replication. At a positive tie for last it eliminates the smallest candidate index. Zero-vote eliminations cannot change the winner on these complete rankings. The <a href="pilot.html">five-method pilot</a> stops at a tied elimination instead.</p>
+<p>VSE Sim still generated the voters, polling information and tactical ballots. A recount cannot check whether those behavioral assumptions are realistic. The strategic share is a scenario parameter. A VSE score of 77% does not mean that 77% of voters are happy or that 77% of attempts at strategy succeeded.</p>
+<h2 id="two-ways-to-average-satisfaction">Two ways to average satisfaction</h2>
+<p><strong>Utility</strong> is the model’s numerical value for getting a particular candidate. Let W be the winner’s average utility across voters, B the highest average among the candidates and R the average of all candidates’ averages. Choosing a candidate uniformly at random has expected utility R.</p>
+<p>The <a href="https://github.com/electionscience/vse-sim/blob/558e6568f0aa2abe6d76234e4916b31d8abc9669/scripts/recalculate_irv_pages.py">published runner</a> averages <strong>(W − R) / (B − R)</strong> across elections, using zero for a fully flat field. The <a href="https://github.com/electionscience/vse-sim/blob/558e6568f0aa2abe6d76234e4916b31d8abc9669/analysis/vse_check.R">historical R analysis</a> instead divides <strong>sum(W − R) by sum(B − R)</strong>. The latter weights elections with bigger potential gains more heavily. If the total potential gain is zero, the pooled ratio is undefined. Both approaches can yield a negative value.</p>
+<p>Suppose two elections have potential gains of 1 and 9. The method gains 1 in the first and 0 in the second. Averaging 100% and 0% gives <strong>50%</strong>. Pooling the gains gives <strong>1/10 = 10%</strong>. Using the later fully strategic run, the two choices give <strong>77.28%</strong> and <strong>81.15%</strong>, respectively. Specify the statistic before comparing studies. <a href="https://electionscience.github.io/vse-sim/">VSE Sim’s FAQ</a> explains the random and best-candidate baselines.</p>
+<h2 id="repeat-the-check">Repeat the check</h2>
+<p>Use Rust, Git and uv. These commands keep the synthetic exports in a temporary directory. Run them from the Election Search root. Our upstream runs used CPython 3.14.2, NumPy 2.5.1 and SciPy 1.18.0 in locked environments. The chart and later runs use about 400 MB of temporary data together.</p>
+<pre><code class="language-sh">work=&quot;$(mktemp -d)&quot;
+git clone https://github.com/electionscience/vse-sim.git &quot;$work/vse&quot;
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+for revision in 38516893a05d566c1eb4a307c19fd993f9e5ff71 ac1a532a9ed1c05c23143c47e85b4b06aabca2d5 558e6568f0aa2abe6d76234e4916b31d8abc9669
+do
+  git -C &quot;$work/vse&quot; checkout --detach &quot;$revision&quot;
+  (cd &quot;$work/vse&quot; &amp;&amp; uv run --frozen --no-dev python scripts/recalculate_irv_pages.py --elections 15000 --workers 10 --output &quot;$work/$revision.csv&quot;)
+  if [ &quot;$revision&quot; != &quot;ac1a532a9ed1c05c23143c47e85b4b06aabca2d5&quot; ]
+  then
+    &quot;$work/vse/.venv/bin/python&quot; -B tools/export_vse.py &quot;$work/vse&quot; &quot;$work/$revision&quot;
+    cargo run --locked --release --example recount_vse -- &quot;$work/$revision&quot;
+  fi
+done
+</code></pre>
+<p><a href="https://github.com/masiarek/election-search/blob/main/tools/export_vse.py">Export adapter</a> · <a href="research.html">Strategy research plan</a> · <a href="studies.html">Study design</a></p>
+        <p class="end"><a href="https://github.com/masiarek/election-search/blob/main/VSE.md">Read source on GitHub ↗</a></p></article></div></main>
+<footer><div class="frame"><span>Election Search · Synthetic research examples</span><a href="guide.html">Rust guide</a><a href="decisions.html">Decisions</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></footer>
+<dialog aria-label="Search this library"><form method="dialog">
+<label for="query">Search Election Search</label><button aria-label="Close search">Close</button></form>
+<input type="search" id="query" placeholder="Try runoff, majority, C03 or FR-16" autocomplete="off">
+<div id="matches" aria-live="polite"></div></dialog>
+</body></html>

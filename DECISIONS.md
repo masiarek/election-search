@@ -49,6 +49,6 @@ A browser application would make exploration easier for a classroom. It also add
 - **C · Investigate.** Approve formal definitions for changes to ballots and candidate sets. Add reduction of examples and independent confirmation.
 - **Later.** Alternative voter models, [strategy and satisfaction studies](RESEARCH.md), multi-seat methods and a live graphical simulator require separate goals and tests.
 
-The owner can accept, amend or defer each decision. Record a date, reviewer, chosen option, reason and affected requirements before changing its status. Open engineering choices include supported integer limits, the random generator and its version, output schema, crate name, licensing and performance targets.
+The prototype already samples complete rankings and two kinds of score ballots. The owner can accept, amend or defer each release decision. Record a date, reviewer, chosen option, reason and affected requirements before changing its status. Open engineering choices include supported integer limits, the random generator and its version, output schema, crate name, licensing and performance targets.
 
 [Read the functional specification](FSD.md) · [See the tests](TESTS.md) · [Suggest a change on GitHub](https://github.com/masiarek/election-search/issues)

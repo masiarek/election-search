@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://masiarek.github.io/election-search/sitemap.xml

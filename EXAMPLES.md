@@ -17,7 +17,7 @@ These worked examples describe what a useful result would look like. All use inv
 
 **Ranked Robin** compares candidates two at a time. Brook beats Avi 5–4 and Cole 6–3. Avi beats Cole 5–4. **Brook wins both matchups** and is the Condorcet winner, the candidate who beats every opponent. Neither count needs a tiebreak.
 
-The proposed search should find an example like this with filters for three candidates, at most nine voters, different winners and no tiebreaks. This example makes no claim to be the smallest possible.
+The [simulation](PILOT.md) can find an example like this with filters for three candidates, at most nine voters, different winners and no tiebreaks. This example makes no claim to be the smallest possible.
 
 ## How a ballot assumption changes the answer
 
@@ -25,6 +25,7 @@ Keep the same nine sets of scores. STAR Voting means **Score Then Automatic Runo
 
 | Rule | Avi | Brook | Cole | Result |
 | --- | ---: | ---: | ---: | --- |
+| Plurality first choices | 4 | 2 | 3 | Avi wins |
 | STAR total stars | 23 | 31 | 18 | Brook defeats Avi 5–4 |
 | Approve at 3 stars or above | 5 | 9 | 4 | Brook wins |
 | Approve at 4 stars or above | 4 | 2 | 3 | Avi wins |

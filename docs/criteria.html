@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voting criteria · Election Search</title>
+<meta name="description" content="Which voting criteria can fail? Keep a counterexample and a control. A valid failure disproves a guarantee for the specified rule. A passing control checks that the test can…">
+<meta name="theme-color" content="#073e39">
+<meta property="og:title" content="Voting criteria · Election Search">
+<meta property="og:description" content="Which voting criteria can fail? Keep a counterexample and a control. A valid failure disproves a guarantee for the specified rule. A passing control checks that the test can…">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://masiarek.github.io/election-search/criteria.html">
+<link rel="canonical" href="https://masiarek.github.io/election-search/criteria.html">
+<link rel="icon" href="symbol.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script defer src="search-index.js"></script><script defer src="app.js"></script>
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame bar">
+<a class="brand" href="index.html"><img width="35" height="35" alt="" src="symbol.svg">Election Search</a>
+<nav class="major" aria-label="Main"><a href="pilot.html">Compare</a><a href="vse.html">VSE study</a>
+<a href="fsd.html">Requirements</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></nav>
+<button class="search" hidden id="search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg>Search <kbd>/</kbd></button>
+<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html" aria-current="page">Voting criteria</a><h2>Research</h2><a href="vse.html">Checking VSE Sim</a><a href="research.html">Strategy and satisfaction</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
+</div></header>
+<main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html" aria-current="page">Voting criteria</a><h2>Research</h2><a href="vse.html">Checking VSE Sim</a><a href="research.html">Strategy and satisfaction</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
+        <div class="meta"><span class="kicker">Explore &nbsp; / &nbsp; Election Search</span>
+        <button type="button" data-print hidden>Print page</button></div><h1 id="which-voting-criteria-can-fail">Which voting criteria can fail?</h1>
+<p><strong>Keep a counterexample and a control.</strong> A valid failure disproves a guarantee for the specified rule. A passing control checks that the test can recognize an ordinary case. One success, or a million random successes, cannot prove the guarantee.</p>
+<p>Consider the <a href="examples.html#a-star-result-worth-investigating">five ballots in C03</a>. A criterion is a question about what the rule should do. Correct software can produce a result that fails a criterion.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Voters</th>
+<th style="text-align: right;">Ann</th>
+<th style="text-align: right;">Bob</th>
+<th style="text-align: right;">Carl</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="one-dataset-for-five-methods">One dataset for five methods</h2>
+<p>Ann is first on three ballots and beats each other candidate 3–2. Test two criteria. Does a <strong>first-choice majority</strong> win? Does the candidate who beats <strong>every rival head-to-head</strong> win? Both tests require Ann here.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Calculation</th>
+<th>Result on these ballots</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>STAR</td>
+<td>Totals are Ann 15, Bob 18, Carl 19. Bob wins the runoff against Carl 3–2.</td>
+<td>Fails both tests</td>
+</tr>
+<tr>
+<td><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a></td>
+<td>Ann has an immediate majority in instant runoff voting.</td>
+<td>Passes both here</td>
+</tr>
+<tr>
+<td>Ranked Robin</td>
+<td>Ann wins both head-to-head comparisons.</td>
+<td>Passes both here</td>
+</tr>
+<tr>
+<td>Approval at 4+</td>
+<td>Ann 3, Bob 3, Carl 2.</td>
+<td>Unresolved. Neither pass nor failure</td>
+</tr>
+<tr>
+<td>Plurality</td>
+<td>Ann 3, Bob 0, Carl 2.</td>
+<td>Passes both here</td>
+</tr>
+</tbody>
+</table></div>
+<p>Approval at 3+ ties Bob and Carl with five each. Approval at 5 elects Ann. The complete scores supply the independent preferences for these tests. Approval marks alone would leave the order within the approved set unknown.</p>
+<h2 id="controls-that-make-failures-easier-to-check">Controls that make failures easier to check</h2>
+<ul>
+<li><strong>First-choice majority and head-to-head tests.</strong> Give three voters 5, 2, 0 stars for A, B, C and two voters 0, 2, 5. A wins 3–2 against C. A also wins under each other method at an Approval threshold of 3. All five pass here.</li>
+<li><strong>Approval can miss a majority.</strong> Use three rows of 5, 4, 0 and two of 0, 5, 1 with cutoff 4. A is first on three and beats both rivals. B receives five approvals and A three.</li>
+<li><strong>RCV-IRV and Plurality can miss a head-to-head winner.</strong> <a href="scores.html">C01</a> gives Brook two first choices and wins over both rivals. Both methods pick Avi. Ranked Robin must elect a strict head-to-head winner whenever one exists, since that candidate alone wins every matchup.</li>
+<li><strong>Removing one loser.</strong> Delete Carl from C03 and Bob loses to Ann. Delete Ann instead and Bob still beats Carl. These are opposite outcomes under the same fixed-score test. It assumes remaining marks stay fixed.</li>
+<li><strong>Raising a winner.</strong> Compare the <a href="monotonicity.html">17-voter pair</a> in either direction. Moving a winner up differs from adding a backup choice. For a score test change only the target’s stars.</li>
+</ul>
+<p>A STAR score leader losing a runoff is an intended possibility of the rule. Call it a reversal. Calling it a failure requires a separate criterion.</p>
+<h2 id="what-the-pilot-found">What the pilot found</h2>
+<p>Each fraction counts a different winner among elections where the relevant target exists and that method decided the contest. These are three-candidate results for the <a href="pilot.html">17-voter simulation</a>. Different tie rates change the denominators.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th style="text-align: right;">Missed a strict first-choice majority</th>
+<th style="text-align: right;">Missed a head-to-head winner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>STAR</td>
+<td style="text-align: right;">0 / 2,268</td>
+<td style="text-align: right;">84 / 9,216</td>
+</tr>
+<tr>
+<td>RCV-IRV</td>
+<td style="text-align: right;">0 / 2,268</td>
+<td style="text-align: right;">227 / 8,257</td>
+</tr>
+<tr>
+<td>Ranked Robin</td>
+<td style="text-align: right;">0 / 2,268</td>
+<td style="text-align: right;">0 / 9,216</td>
+</tr>
+<tr>
+<td>Approval at 3+</td>
+<td style="text-align: right;">149 / 2,116</td>
+<td style="text-align: right;">1,736 / 7,715</td>
+</tr>
+<tr>
+<td>Plurality</td>
+<td style="text-align: right;">0 / 2,268</td>
+<td style="text-align: right;">985 / 7,605</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The zero in STAR’s first column is a useful surprise.</strong> This run found no majority failure for STAR. C03 proves one is possible. A separate five-voter run with seed 42 found <strong>85 misses among 31,629 eligible trials</strong> out of 50,000 attempts. Look at how many voters, stars and ballot patterns the study permits before drawing a conclusion from zero.</p>
+<h2 id="find-more-examples">Find more examples</h2>
+<pre><code class="language-sh">cargo run --release -- simulate --event majority-miss --method star --voters 5 --trials 50000
+cargo run --release -- simulate --event condorcet-miss --method plurality --model rankings
+cargo run --release -- simulate --event removal --method star --examples 2
+cargo run --release -- count reference/ann.json
+</code></pre>
+<p>The Rust search currently finds misses and prints examples. The passing controls above are fixed cases. Automatic minimization, proof of global impossibility and a general criteria language remain future work. <a href="fsd.html#events">Read the specification</a>.</p>
+        <p class="end"><a href="https://github.com/masiarek/election-search/blob/main/CRITERIA.md">Read source on GitHub ↗</a></p></article></div></main>
+<footer><div class="frame"><span>Election Search · Synthetic research examples</span><a href="guide.html">Rust guide</a><a href="decisions.html">Decisions</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></footer>
+<dialog aria-label="Search this library"><form method="dialog">
+<label for="query">Search Election Search</label><button aria-label="Close search">Close</button></form>
+<input type="search" id="query" placeholder="Try runoff, majority, C03 or FR-16" autocomplete="off">
+<div id="matches" aria-live="polite"></div></dialog>
+</body></html>

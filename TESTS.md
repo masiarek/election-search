@@ -4,14 +4,18 @@ A correct winner can hide a wrong count. [C12](CASES.md#c12) elects Ada even und
 
 ## Evidence
 
-On 19 December 2026, we ran **24 selected checks against the existing Rust STAR counter**. All passed. We also ran its command-line report for each of the 12 cases and inspected the decision paths. The selected input files correspond to the pinned Library YAML sources. This is evidence about the existing counter on those inputs. The proposed Election Search software has no executed acceptance tests.
+On 19 December 2026, we ran **24 selected checks against the existing Rust STAR counter**. All passed. We also ran its command-line report for each of the 12 cases and inspected the decision paths. The selected input files correspond to the pinned Library YAML sources. This is evidence about the existing counter on those inputs. The prototype has its own [Rust integration tests](tests/research.rs). This is partial evidence for the proposed acceptance suite.
 
 | Item | Status | Scope |
 | --- | --- | --- |
 | [C01–C12](CASES.md#c01) · STAR | 12 of 12 winner checks passed | Existing Rust results compared with the answer keys |
 | [C01–C12](CASES.md#c01) · reference counts | 12 of 12 count checks passed | Candidate totals, finalist membership, runoff votes, Equal Support and the tied group and deciding measure reported for each tied stage |
-| [C13–C20](CASES.md#c13) · other methods | Reference examples only | Check Approval, Plurality, RCV-IRV and Ranked Robin separately |
-| Election Search · FT-01 through FT-19 | Proposed acceptance suite | New adapters, tie traces, discovery, simulation, output and replay are unbuilt |
+| [C13–C20](CASES.md#c13) · other methods | Adapted examples checked in Rust | C14 and C15 complete the last unranked name. C18 uses single elimination. C19 and C20 stop at a tie. |
+| Election Search · FT-01 through FT-19 | Proposed acceptance suite | Partial coverage. Reporting, filtering, profile limits and replay remain under review |
+
+The Rust prototype uses the same pinned STAR crate. It checks [derived score rows and totals](reference/star.json) for all 12 cases. C08, C09 and C12 stop before an external lot and C11 uses the source’s blank-as-zero convention. The other nine select the expected winner. Applying the Library lot order is tested in the upstream suite. The [30,000-trial pilot](PILOT.md), [exact nine-voter arithmetic](RANKED.md), [monotonicity counts](MONOTONICITY.md) and [independent VSE recount](VSE.md) have separate verification paths.
+
+**Open work** includes direct weighted profile input, named lot-order replay in the client, general reduction, cross-version replay migrations, alternative preference models and a broader strategy search. The current replay verifies selected examples and the selected rate by rerunning the original plan. It does not certify every field in a report.
 
 The reference count comparison does not check every intermediate tiebreak value. FT-05 adds this obligation. The selected cases deliberately exercise unusual behavior. Their proportions are unsuitable for estimating frequencies.
 

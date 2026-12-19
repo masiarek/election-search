@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two ranked methods · Election Search</title>
+<meta name="description" content="How often do the ranked methods disagree? Exact Rust benchmark · Three candidates · Nine voters In this model, RCV-IRV , or instant runoff, and Ranked Robin (RR) elect…">
+<meta name="theme-color" content="#073e39">
+<meta property="og:title" content="Two ranked methods · Election Search">
+<meta property="og:description" content="How often do the ranked methods disagree? Exact Rust benchmark · Three candidates · Nine voters In this model, RCV-IRV , or instant runoff, and Ranked Robin (RR) elect…">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://masiarek.github.io/election-search/ranked.html">
+<link rel="canonical" href="https://masiarek.github.io/election-search/ranked.html">
+<link rel="icon" href="symbol.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script defer src="search-index.js"></script><script defer src="app.js"></script>
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame bar">
+<a class="brand" href="index.html"><img width="35" height="35" alt="" src="symbol.svg">Election Search</a>
+<nav class="major" aria-label="Main"><a href="pilot.html">Compare</a><a href="vse.html">VSE study</a>
+<a href="fsd.html">Requirements</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></nav>
+<button class="search" hidden id="search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg>Search <kbd>/</kbd></button>
+<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html" aria-current="page">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="vse.html">Checking VSE Sim</a><a href="research.html">Strategy and satisfaction</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
+</div></header>
+<main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html" aria-current="page">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="vse.html">Checking VSE Sim</a><a href="research.html">Strategy and satisfaction</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
+        <div class="meta"><span class="kicker">Explore &nbsp; / &nbsp; Election Search</span>
+        <button type="button" data-print hidden>Print page</button></div><h1 id="how-often-do-the-ranked-methods-disagree">How often do the ranked methods disagree?</h1>
+<p><strong>Exact Rust benchmark · Three candidates · Nine voters</strong></p>
+<p>In this model, <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a>, or instant runoff, and Ranked Robin (RR) elect different candidates in <strong>446,040 of 9,013,416 decided elections (4.95%)</strong>. With all decision tiebreaks excluded, the result is <strong>154,980 of 8,646,756 (1.79%)</strong>. The difference shows why the report must identify its tie policy.</p>
+<p>Every voter independently picks one of the six strict rankings with equal probability. Every voter ranks all three names. These are exact counts for that invented model. The rate depends on the assumptions above. The Rust report reproduces this fixed example. Run <code>cargo run --release -- exact --voters 9</code>.</p>
+<h2 id="what-went-into-the-denominator">What went into the denominator?</h2>
+<p>There are 6⁹ = <strong>10,077,696</strong> equally likely ordered elections. RCV-IRV eliminates one last-place candidate at a time. A three-way first-round tie stops this count. RR compares each pair. If the win count ties, compare the sum of each leader’s head-to-head margins. With three candidates and an odd voter count, a tie for most wins requires a three-way cycle, so comparing the entire field again cannot separate a remaining tie. No lot order is supplied.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th style="text-align: right;">Allow numerical tiebreaks</th>
+<th style="text-align: right;">Exclude decision tiebreaks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Same winner</td>
+<td style="text-align: right;">8,567,376</td>
+<td style="text-align: right;">8,491,776</td>
+</tr>
+<tr>
+<td>Different winners</td>
+<td style="text-align: right;">446,040</td>
+<td style="text-align: right;">154,980</td>
+</tr>
+<tr>
+<td>Eligible elections</td>
+<td style="text-align: right;">9,013,416</td>
+<td style="text-align: right;">8,646,756</td>
+</tr>
+<tr>
+<td>Excluded at the RCV-IRV step</td>
+<td style="text-align: right;">860,160</td>
+<td style="text-align: right;">860,160</td>
+</tr>
+<tr>
+<td>Further exclusions at the RR step</td>
+<td style="text-align: right;">204,120</td>
+<td style="text-align: right;">570,780</td>
+</tr>
+<tr>
+<td>Disagreement among eligible elections</td>
+<td style="text-align: right;">4.95%</td>
+<td style="text-align: right;">1.79%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Exclusions are assigned once, checking RCV-IRV first. Of the <strong>366,660</strong> elections added by allowing the RR margin comparison, the methods disagree in <strong>291,060</strong>. No voter changed a ranking. The inclusion rule changes which elections enter the fraction. A tie for first when another candidate is uniquely last requires no elimination tiebreak.</p>
+<h2 id="three-examples-to-print">Three examples to print</h2>
+<p>These examples were selected for different patterns. A, B and C stand for Avi, Brook and Cole. Read A &gt; B &gt; C as “Avi first, Brook second, Cole third.” In all three examples RCV-IRV elects Avi, while Ranked Robin elects Brook without using a tiebreak.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Example</th>
+<th>Ballots grouped by ranking</th>
+<th>RCV-IRV</th>
+<th>Ranked Robin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · Split transfers</td>
+<td>4 A&gt;B&gt;C, 3 C&gt;B&gt;A, 1 B&gt;A&gt;C, 1 B&gt;C&gt;A</td>
+<td>First choices 4, 2, 3. Each survivor gains one vote. Avi beats Cole 5–4.</td>
+<td>Brook beats Avi 5–4 and Cole 6–3.</td>
+</tr>
+<tr>
+<td>2 · One first choice</td>
+<td>4 A&gt;B&gt;C, 4 C&gt;B&gt;A, 1 B&gt;A&gt;C</td>
+<td>First choices 4, 1, 4. Brook’s sole ballot moves to Avi. Avi beats Cole 5–4.</td>
+<td>Brook beats both rivals 5–4.</td>
+</tr>
+<tr>
+<td>3 · The leader loses</td>
+<td>3 A&gt;B&gt;C, 2 B&gt;A&gt;C, 4 C&gt;B&gt;A</td>
+<td>First choices 3, 2, 4. Both Brook ballots move to Avi. Avi beats Cole 5–4.</td>
+<td>Brook beats Avi 6–3 and Cole 5–4.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Example 1 is <a href="cases.html#c01">the Library’s nine-voter exercise</a>. Examples 2 and 3 are additional constructed profiles. In each, Brook has the fewest first choices and beats both opponents directly.</p>
+<h2 id="what-changes-when-a-tiebreak-is-allowed">What changes when a tiebreak is allowed?</h2>
+<p>With <strong>4 A&gt;B&gt;C, 4 B&gt;C&gt;A and 1 C&gt;A&gt;B</strong>, RCV-IRV eliminates Cole and Avi wins 5–4. Avi beats Brook 5–4, Brook beats Cole 8–1 and Cole beats Avi 5–4. Everyone has one win. Brook’s margins add to +6, ahead of Avi at 0 and Cole at −6. RR elects Brook. Only the first report includes this example.</p>
+<h2 id="how-to-check-the-calculation">How to check the calculation</h2>
+<p>There are <strong>2,002</strong> ways to group nine voters by the six possible rankings. For each group pattern, count both methods and weight the result by the number of ordered lists that have those counts. <a href="https://github.com/masiarek/election-search/blob/main/tools/check_nine.py">The fixed arithmetic check</a> reproduces both columns. A separate enumeration of all 10,077,696 ordered elections gave the same totals. These checks concern this example only.</p>
+<p>Giving every grouped pattern the same weight answers another question. The methods differ in <strong>102 of 1,914</strong> eligible patterns with numerical tiebreaks, or <strong>42 of 1,842</strong> without them. Never mix those numerators with the ordered-election denominators.</p>
+<p>The simulation report accepts a requested number of examples, defaults to three, and prints the chosen ballots, counts and replay IDs after the totals. A full frequency run continues after it has enough examples. <a href="fsd.html#fr-16">See the requirements</a> and <a href="studies.html">study design</a>.</p>
+        <p class="end"><a href="https://github.com/masiarek/election-search/blob/main/RANKED.md">Read source on GitHub ↗</a></p></article></div></main>
+<footer><div class="frame"><span>Election Search · Synthetic research examples</span><a href="guide.html">Rust guide</a><a href="decisions.html">Decisions</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></footer>
+<dialog aria-label="Search this library"><form method="dialog">
+<label for="query">Search Election Search</label><button aria-label="Close search">Close</button></form>
+<input type="search" id="query" placeholder="Try runoff, majority, C03 or FR-16" autocomplete="off">
+<div id="matches" aria-live="polite"></div></dialog>
+</body></html>
