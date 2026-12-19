@@ -1,9 +1,17 @@
 # Election Search
 
 **Rust research prototype · 19 December 2026**
-[Open the searchable website](https://masiarek.github.io/election-search/) · [Compare five methods](https://masiarek.github.io/election-search/pilot.html) · [Review the requirements](FSD.md) · [Five decisions](DECISIONS.md)
+[Start here](LEARN.md) · [Run a simulation in your browser](https://masiarek.github.io/election-search/simulate.html) · [Open the searchable website](https://masiarek.github.io/election-search/) · [Compare five methods](https://masiarek.github.io/election-search/pilot.html) · [Review the requirements](FSD.md) · [Five decisions](DECISIONS.md)
 
-Find small elections where the winner changes. Count the same simulated voters under STAR, [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html) (instant runoff), Ranked Robin, Approval and Plurality. Print the ballots and check the result. RCV is the broader family of ranked choice methods.
+The same voters can elect different winners under different counting rules. Election Search invents voters and counts their ballots under STAR Voting, [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html) (instant runoff), Ranked Robin, Approval and Plurality. It finds small elections where the winner changes, prints the ballots so you can check them by hand, and measures how often each surprise happens. RCV is the broader family of ranked choice methods.
+
+**New to election simulations?** [Start here](LEARN.md) explains the goals, the science behind the numbers (voter models, samples, 95% intervals and seeds) and the research questions worth asking. Nothing to install: the [browser simulator](https://masiarek.github.io/election-search/simulate.html) runs this Rust library compiled to WebAssembly and shows the `cargo run` command that reproduces each run.
+
+| | [In the browser](SIMULATE.md) | With Rust, from this repository |
+| --- | --- | --- |
+| Good for | Learning and quick questions | Long runs, large fields, exact counts and saved evidence |
+| Limits | 3–6 candidates, 1,001 voters, 10,000 elections | 26 candidates, 100,000 voters, 10,000,000 elections |
+| Same answers? | Yes. An automated check compares the two on every change. | |
 
 ## Start with one command
 
@@ -58,6 +66,8 @@ The command-line program and library share [the same counting functions](src/lib
 
 | Report | Question |
 | --- | --- |
+| [Start here](LEARN.md) | What can a simulation teach, and what can’t it? |
+| [Run a simulation](SIMULATE.md) | Six experiments to try in the browser |
 | [Ranked comparison](RANKED.md) | How do tiebreaks affect the disagreement rate? |
 | [Scores and ranks](SCORES.md) | Can identical orders yield different STAR results? |
 | [Criteria](CRITERIA.md) and [examples](EXAMPLES.md) | Which cases demonstrate a failure? Which act as controls? |
@@ -70,6 +80,6 @@ The command-line program and library share [the same counting functions](src/lib
 
 ## Scope
 
-The default is to stop on unresolved ties. Numerical tiebreaks are recorded. `--no-tiebreaks` filters decided event counts. A tied score row prevents a strict RCV-IRV comparison. Independent whole-star draws in `stars` permit ties. The `strict-stars` model samples without replacement within each ballot and allows up to six names. Uniform complete `rankings` support up to 26. Exact enumeration and the two monotonicity searches cover three complete ranks. Generated simulation runs use one fixed field size at a time. Version 1 derives each stream from the seed plus the trial number. For independent batches of the same size, separate seeds by at least the trial count to avoid overlapping streams. Preference profiles are synthetic. No personal voter data or operational use.
+The default is to stop on unresolved ties. Numerical tiebreaks are recorded. `--no-tiebreaks` filters decided event counts. A tied score row prevents a strict RCV-IRV comparison. Independent whole-star draws in `stars` permit ties. The `strict-stars` model samples without replacement within each ballot and allows up to six names. Uniform complete `rankings` support up to 26. Exact enumeration and the two monotonicity searches cover three complete ranks. Generated simulation runs use one fixed field size at a time. The browser simulator accepts smaller plans than the command line. Version 1 derives each stream from the seed plus the trial number. For independent batches of the same size, separate seeds by at least the trial count to avoid overlapping streams. Preference profiles are synthetic. No personal voter data or operational use.
 
 This prototype is available from GitHub. Release defaults, crate licensing and the remaining [specification](FSD.md) are open for review. The separate [STAR Voting Library simulation requirements](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/06_Other/simulations/SIMULATOR_REQUIREMENTS.md) informed the design.

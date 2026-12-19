@@ -13,6 +13,7 @@ WEB = ROOT / "web"
 SITE = "https://masiarek.github.io/election-search/"
 GH = "https://github.com/masiarek/election-search"
 GROUPS = {
+    "Start": {"LEARN": "Start here", "SIMULATE": "Run a simulation"},
     "Explore": {"PILOT": "Compare five methods", "EXAMPLES": "Worked examples",
                 "RANKED": "Two ranked methods", "SCORES": "Stars and rankings",
                 "MONOTONICITY": "Monotonicity", "CRITERIA": "Voting criteria"},
@@ -122,6 +123,7 @@ def page(name, title, content, group="Overview"):
     content = re.sub(r'<table>.*?</table>', lambda m: '<div class="scroll" tabindex="0">'+m[0]+'</div>', content, flags=re.S)
     if not home:
         content = content.replace("<!-- pilot -->", (WEB / "pilot.html").read_text())
+        content = content.replace("<!-- simulator -->", (WEB / "simulator.html").read_text())
         if name == "PILOT":
             content = content.replace("<!-- trial-profile -->", trial_profile("3-03189"))
             content = content.replace("<!-- cycle-profile -->", trial_profile("3-03885"))
@@ -135,7 +137,8 @@ def page(name, title, content, group="Overview"):
         <div class="meta"><span class="kicker">{group} &nbsp; / &nbsp; Election Search</span>
         <button type="button" data-print hidden>Print page</button></div>{content}
         <p class="end"><a href="{GH}/blob/main/{name}.md">Read source on GitHub ↗</a></p></article></div>"""
-    extra = '<script defer src="pilot.js"></script>' if name == "PILOT" else ""
+    extra = {"PILOT": '<script defer src="pilot.js"></script>',
+             "SIMULATE": '<script type="module" src="simulator.js"></script>'}.get(name, "")
     html = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -157,13 +160,13 @@ def page(name, title, content, group="Overview"):
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="frame bar">
 <a class="brand" href="index.html"><img width="35" height="35" alt="" src="symbol.svg">Election Search</a>
-<nav class="major" aria-label="Main"><a href="pilot.html">Compare</a><a href="vse.html">VSE study</a>
-<a href="fsd.html">Requirements</a><a href="{GH}">GitHub ↗</a></nav>
+<nav class="major" aria-label="Main"><a href="learn.html">Start here</a><a href="simulate.html">Simulate</a>
+<a href="pilot.html">Compare</a><a href="fsd.html">Requirements</a><a href="{GH}">GitHub ↗</a></nav>
 <button class="search" hidden id="search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg>Search <kbd>/</kbd></button>
 <details class="small"><summary>Menu</summary><div>{navigation(name)}<a href="{GH}">GitHub ↗</a></div></details>
 </div></header>
 <main id="main">{content}</main>
-<footer><div class="frame"><span>Election Search · Synthetic research examples</span><a href="guide.html">Rust guide</a><a href="decisions.html">Decisions</a><a href="{GH}">GitHub ↗</a></div></footer>
+<footer><div class="frame"><span>Election Search · Synthetic research examples</span><a href="learn.html">Start here</a><a href="guide.html">Rust guide</a><a href="decisions.html">Decisions</a><a href="{GH}">GitHub ↗</a></div></footer>
 <dialog aria-label="Search this library"><form method="dialog">
 <label for="query">Search Election Search</label><button aria-label="Close search">Close</button></form>
 <input type="search" id="query" placeholder="Try runoff, majority, C03 or FR-16" autocomplete="off">
@@ -178,9 +181,9 @@ page("HOME", "Five voting methods, one electorate", (WEB / "home.html").read_tex
 for group, entries in GROUPS.items():
     for name, label in entries.items():
         html = markdown.markdown((ROOT / (name + ".md")).read_text(), extensions=["tables","toc","fenced_code","sane_lists"])
-        html = re.sub(r'href="([A-Z_]+\.md|(?:src|examples|reference|tests|tools)/[a-z0-9_./]+)', relink, html)
+        html = re.sub(r'href="([A-Z_]+\.md|(?:src|examples|reference|tests|tools|web|wasm)/[a-z0-9_./]+)', relink, html)
         page(name, label, html, group)
-for asset in ["styles.css", "symbol.svg", "app.js"]:
+for asset in ["styles.css", "symbol.svg", "app.js", "engine.mjs", "simulator.js"]:
     copyfile(WEB / asset, DOCS / asset)
 for item in (ROOT / "reference").iterdir():
     if item.suffix in (".csv", ".json"):

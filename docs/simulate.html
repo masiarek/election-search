@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Run a simulation · Election Search</title>
+<meta name="description" content="Run a simulation in your browser Pick a question, press Run and watch the estimate settle. Each election gets new invented voters, who are counted under five methods. Nothing…">
+<meta name="theme-color" content="#073e39">
+<meta property="og:title" content="Run a simulation · Election Search">
+<meta property="og:description" content="Run a simulation in your browser Pick a question, press Run and watch the estimate settle. Each election gets new invented voters, who are counted under five methods. Nothing…">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://masiarek.github.io/election-search/simulate.html">
+<link rel="canonical" href="https://masiarek.github.io/election-search/simulate.html">
+<link rel="icon" href="symbol.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script defer src="search-index.js"></script><script type="module" src="simulator.js"></script><script defer src="app.js"></script>
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame bar">
+<a class="brand" href="index.html"><img width="35" height="35" alt="" src="symbol.svg">Election Search</a>
+<nav class="major" aria-label="Main"><a href="learn.html">Start here</a><a href="simulate.html">Simulate</a>
+<a href="pilot.html">Compare</a><a href="fsd.html">Requirements</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></nav>
+<button class="search" hidden id="search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg>Search <kbd>/</kbd></button>
+<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html" aria-current="page">Run a simulation</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
+</div></header>
+<main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html" aria-current="page">Run a simulation</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
+        <div class="meta"><span class="kicker">Start &nbsp; / &nbsp; Election Search</span>
+        <button type="button" data-print hidden>Print page</button></div><h1 id="run-a-simulation-in-your-browser">Run a simulation in your browser</h1>
+<p>Pick a question, press <strong>Run</strong> and watch the estimate settle. Each election gets new invented voters, who are counted under five methods. Nothing is installed and nothing leaves your computer. New to this? <a href="learn.html">Start with the basics</a>.</p>
+<p>The simulator runs on the <a href="https://masiarek.github.io/election-search/simulate.html">project website</a>. It uses the same Rust counting code as the <a href="guide.html">command-line client</a>, compiled to WebAssembly. Every run shows the <code>cargo run</code> command that reproduces it.</p>
+<section class="lab sim" id="simulator" aria-label="Election simulator">
+  <p class="key" id="sim-status">The simulator needs JavaScript and WebAssembly. Without them, use the Rust commands below.</p>
+  <form id="sim-form" hidden>
+    <label class="wide">Question <select id="sim-event">
+      <option value="reversal">How often does STAR’s runoff overturn the star leader?</option>
+      <option value="condorcet-miss">How often does a method miss the Condorcet winner?</option>
+      <option value="different">How often do two methods elect different winners?</option>
+      <option value="tie">How often does a method need a tiebreak?</option>
+      <option value="majority-miss">How often does a method miss a first-choice majority?</option>
+      <option value="removal">How often does dropping a loser change the winner?</option>
+      <option value="upward">Can ranking the RCV-IRV winner higher make them lose?</option>
+      <option value="downward">Can ranking a loser lower make them win RCV-IRV?</option>
+    </select></label>
+    <label id="sim-a-label">Method <select id="sim-a"></select></label>
+    <label id="sim-b-label">Compared with <select id="sim-b"></select></label>
+    <label>Ballots <select id="sim-model">
+      <option value="strict-stars">0–5 stars, no equal scores</option>
+      <option value="stars">0–5 stars, equal scores allowed</option>
+      <option value="rankings">Rankings only</option>
+    </select></label>
+    <label>Candidates <select id="sim-candidates"><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+    <label>Voters <input id="sim-voters" type="number" min="2" max="1001" value="17" inputmode="numeric"></label>
+    <label>Elections <select id="sim-trials"><option value="100">100</option><option value="1000" selected>1,000</option><option value="5000">5,000</option><option value="10000">10,000</option></select></label>
+    <label>Seed <input id="sim-seed" type="number" min="0" max="9007199254740991" value="42" inputmode="numeric"></label>
+    <label>Approval counts <select id="sim-cutoff"><option value="1">1+ stars</option><option value="2">2+ stars</option><option value="3" selected>3+ stars</option><option value="4">4+ stars</option><option value="5">5 stars</option></select></label>
+    <label class="check"><input type="checkbox" id="sim-plain"> Leave out elections decided by a tiebreak</label>
+    <div class="buttons"><button type="submit" class="go">Run</button><button type="button" id="sim-reseed">Run again with a new seed</button></div>
+  </form>
+  <div id="sim-answer" aria-live="polite"></div>
+  <figure id="sim-figure" hidden><figcaption>Running estimate as elections are added, with its 95% interval</figcaption><svg id="sim-chart" viewBox="0 0 640 220" role="img" aria-label="Running estimate"></svg></figure>
+  <div id="sim-history"></div>
+  <div id="sim-examples"></div>
+  <div id="sim-election"></div>
+  <div id="sim-cli"></div>
+</section>
+
+
+<h2 id="six-experiments-to-try">Six experiments to try</h2>
+<p>Each link sets up the simulator and runs it. Predict the answer before you look.</p>
+<h3 id="1-does-stars-runoff-matter">1. Does STAR’s runoff matter?</h3>
+<p><a href="simulate.html?event=reversal&amp;model=strict-stars&amp;candidates=3&amp;voters=17&amp;trials=1000&amp;seed=42#simulator">Set up experiment 1</a>. With 17 voters and three candidates, the runoff overturns the star leader in <strong>165 of 947</strong> eligible elections (17.4%). Now change <strong>Candidates</strong> to 6. The rate rises to about 25%. Open an example and check the runoff in the table.</p>
+<h3 id="2-small-samples-are-noisy">2. Small samples are noisy</h3>
+<p><a href="simulate.html?event=reversal&amp;trials=100&amp;seed=42#simulator">Set up experiment 2</a>. With 100 elections the 95% interval runs from about 10% to 25%. Change <strong>Elections</strong> to 10,000. The interval shrinks to about 16.5% to 18%. Ten times more elections make the interval about three times narrower.</p>
+<h3 id="3-new-voters-new-answer">3. New voters, new answer</h3>
+<p><a href="simulate.html?event=reversal&amp;trials=1000&amp;seed=42#simulator">Set up experiment 3</a>. Press <strong>Run again with a new seed</strong> five times. Each run draws fresh voters. Watch the bars in <strong>Your runs of this question</strong>: the results scatter, but most intervals overlap the same central value. About one in 20 will miss it.</p>
+<h3 id="4-check-the-simulator-against-exact-mathematics">4. Check the simulator against exact mathematics</h3>
+<p><a href="simulate.html?event=different&amp;a=1&amp;b=2&amp;model=rankings&amp;candidates=3&amp;voters=17&amp;trials=10000&amp;seed=42#simulator">Set up experiment 4</a>. How often do RCV-IRV and Ranked Robin disagree? For this model the <a href="ranked.html">exact answer</a> is known: <strong>6.69%</strong>. The dashed line marks it. Seed 42 gives 6.84%, with an interval of 6.33% to 7.39% that contains the exact answer.</p>
+<h3 id="5-who-elects-the-condorcet-winner">5. Who elects the Condorcet winner?</h3>
+<p><a href="simulate.html?event=condorcet-miss&amp;a=0&amp;model=strict-stars&amp;candidates=3&amp;voters=17&amp;trials=1000&amp;seed=42#simulator">Set up experiment 5</a>. A Condorcet winner beats every rival one-on-one. STAR misses one in <strong>7 of 922</strong> elections (0.76%). Switch <strong>Method</strong> to RCV-IRV (2.93%), Plurality and Ranked Robin. Ranked Robin never misses, because it is built to elect the Condorcet winner whenever there is one.</p>
+<h3 id="6-spoilers-and-ties">6. Spoilers and ties</h3>
+<p><a href="simulate.html?event=removal&amp;a=0&amp;model=strict-stars&amp;candidates=4&amp;voters=17&amp;trials=1000&amp;seed=42#simulator">Set up experiment 6</a>. Remove one losing candidate and recount. Does the STAR winner change? It does in 15.3% of eligible elections, against 18.6% for RCV-IRV and 21.9% for Plurality. Approval never changes, because removing a candidate leaves everyone else’s approvals as they were.</p>
+<p>Then <a href="simulate.html?event=tie&amp;a=0&amp;model=stars&amp;candidates=3&amp;voters=17&amp;trials=10000&amp;seed=42#simulator">try ties</a> with <strong>0–5 stars, equal scores allowed</strong>. STAR needs a tiebreak in 18.5% of elections with 17 voters. Change <strong>Voters</strong> to 18. Is an even number worse? Here it barely matters: 17.9%, with overlapping intervals. One reason is that a ballot with equal scores for both finalists gives no runoff preference, so even 17 voters can split evenly.</p>
+<h2 id="scale-it-up-in-rust">Scale it up in Rust</h2>
+<p>The browser keeps runs small so the page answers within a second or two. The command-line client counts the same way with no size limits beyond the library’s: up to 26 candidates, 100,000 voters and 10,000,000 elections. It also saves a JSON report that <code>replay</code> can check later.</p>
+<pre><code class="language-sh">git clone https://github.com/masiarek/election-search.git
+cd election-search
+cargo run --release -- simulate --event reversal --candidates 6 --trials 1000000 --examples 0
+</code></pre>
+<p>Your browser results are not saved. Copy the page address to share a setup: it records every setting and the seed.</p>
+<p><a href="learn.html#the-science-behind-the-numbers">Read the science behind the numbers</a> · <a href="pilot.html">Compare five methods on 30,000 elections</a> · <a href="contributing.html">Rebuild and verify</a></p>
+        <p class="end"><a href="https://github.com/masiarek/election-search/blob/main/SIMULATE.md">Read source on GitHub ↗</a></p></article></div></main>
+<footer><div class="frame"><span>Election Search · Synthetic research examples</span><a href="learn.html">Start here</a><a href="guide.html">Rust guide</a><a href="decisions.html">Decisions</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></footer>
+<dialog aria-label="Search this library"><form method="dialog">
+<label for="query">Search Election Search</label><button aria-label="Close search">Close</button></form>
+<input type="search" id="query" placeholder="Try runoff, majority, C03 or FR-16" autocomplete="off">
+<div id="matches" aria-live="polite"></div></dialog>
+</body></html>

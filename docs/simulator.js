@@ -1,0 +1,228 @@
+// Small simulations in the browser. Every count runs the Rust library compiled to
+// WebAssembly; this file only reads the form, adds up chunk totals and draws them.
+import { METHODS, cliArgs, engine, methodsUsed, simulate, wilson } from "./engine.mjs";
+
+const el = id => document.getElementById(id);
+const form = el("sim-form"), status = el("sim-status");
+const fields = ["event", "a", "b", "model", "candidates", "voters", "trials", "seed", "cutoff"];
+const input = Object.fromEntries(fields.map(f => [f, el("sim-" + f)]));
+const plainBox = el("sim-plain");
+const letter = i => String.fromCharCode(65 + i);
+const num = x => x.toLocaleString("en-US");
+const pct = (x, digits = 2) => (100 * x).toFixed(digits) + "%";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+// The library names candidates by ID, as in "tied [0, 2]". Show letters, but keep
+// the measured values after "=" in a tiebreak trace such as "[0, 1] = [12, 12]".
+const named = s => esc(s).replace(/(?<!= )\[(\d+(?:, \d+)*)\]/g, (_, ids) => ids.split(", ").map(i => letter(Number(i))).join(" and "));
+const QUESTION = {
+  reversal: () => "STAR’s runoff overturned the star leader",
+  "condorcet-miss": ([a]) => METHODS[a] + " missed the Condorcet winner",
+  different: ([a, b]) => METHODS[a] + " and " + METHODS[b] + " elected different winners",
+  tie: ([a]) => METHODS[a] + " needed a tiebreak",
+  "majority-miss": ([a]) => METHODS[a] + " missed a first-choice majority",
+  removal: ([a]) => "Dropping one losing candidate changed the " + METHODS[a] + " winner",
+  upward: () => "Ranking the RCV-IRV winner higher made them lose",
+  downward: () => "Ranking a loser lower made them win RCV-IRV",
+};
+let call, token = 0, runs = [], setupKey = "";
+const exactCache = new Map();
+
+for (const select of [input.a, input.b]) select.innerHTML = METHODS.map((m, i) => `<option value="${i}">${m}</option>`).join("");
+input.b.value = "1";
+
+/** Keep the form to combinations the library accepts. */
+function sync() {
+  const event = input.event.value;
+  if (event === "upward" || event === "downward") {
+    input.model.value = "rankings";
+    input.candidates.value = "3";
+  } else if (event === "reversal" && input.model.value === "rankings") {
+    input.model.value = "strict-stars";
+  }
+  const ranks = input.model.value === "rankings";
+  for (const select of [input.a, input.b]) {
+    for (const o of select.options) o.disabled = ranks && (o.value === "0" || o.value === "3");
+    if (select.selectedOptions[0].disabled) select.value = select === input.a ? "1" : "2";
+  }
+  if (input.a.value === input.b.value) input.b.value = [...input.b.options].find(o => !o.disabled && o.value !== input.a.value).value;
+  el("sim-a-label").hidden = ["reversal", "upward", "downward"].includes(event);
+  el("sim-b-label").hidden = event !== "different";
+  for (const o of input.candidates.options) o.disabled = event === "upward" || event === "downward" ? o.value !== "3" : false;
+}
+
+function readPlan() {
+  const whole = (x, lo, hi) => Number.isSafeInteger(x) && x >= lo && x <= hi;
+  const voters = Number(input.voters.value), seed = Number(input.seed.value);
+  if (!whole(voters, 2, 1001)) throw new Error("Choose 2 to 1,001 voters here. The Rust client accepts up to 100,000.");
+  if (!whole(seed, 0, Number.MAX_SAFE_INTEGER)) throw new Error("The seed must be a whole number of at least 0.");
+  return {
+    model: input.model.value, candidates: Number(input.candidates.value), voters, cutoff: Number(input.cutoff.value),
+    trials: Number(input.trials.value), seed, pair: [Number(input.a.value), Number(input.b.value)],
+    event: input.event.value, examples: 0, no_tiebreaks: plainBox.checked,
+  };
+}
+
+/** The exact RCV-IRV / Ranked Robin rate, when this plan matches the exact model. */
+function exactRate(plan) {
+  const pair = [...plan.pair].sort().join();
+  if (plan.event !== "different" || pair !== "1,2" || plan.candidates !== 3 || plan.model === "stars" || plan.voters > 24) return null;
+  if (!exactCache.has(plan.voters)) exactCache.set(plan.voters, call({ op: "exact", voters: plan.voters }));
+  const t = exactCache.get(plan.voters);
+  return plan.no_tiebreaks ? t.different_plain / t.both_plain : t.different / t.both_decided;
+}
+
+function answer(total, exact) {
+  const p = total.plan, ci = wilson(total.hits, total.eligible);
+  const left = Object.entries(total.reasons).map(([why, n]) => num(n) + " " + esc(why)).join(" · ");
+  const share = total.eligible ? pct(total.hits / total.eligible) : "No eligible elections";
+  el("sim-answer").innerHTML = `<h3>${QUESTION[p.event](methodsUsed(p))}</h3>
+    <div><strong>${share}</strong> <b>${num(total.hits)} of ${num(total.eligible)} eligible elections</b></div>
+    <p>${ci ? "95% interval " + pct(ci[0]) + " to " + pct(ci[1]) + ". " : ""}Counted ${num(total.done)} of ${num(p.trials)} elections` +
+    ` with ${p.candidates} candidates and ${num(p.voters)} voters, seed ${p.seed}.</p>` +
+    (left ? `<p>Left out of the denominator: ${left}.</p>` : "") +
+    (exact === null ? "" : `<p>Exact answer for this model: <b>${pct(exact)}</b>. ` +
+      (ci && exact >= ci[0] && exact <= ci[1] ? "It lies inside the interval." : "It lies outside the interval, which happens in about 1 run in 20.") + "</p>");
+}
+
+function chart(points, trials, exact) {
+  const W = 640, H = 220, L = 46, R = 12, T = 10, B = 30;
+  const bands = points.map(([done, hits, n]) => [done, n ? hits / n : null, wilson(hits, n)]).filter(d => d[2]);
+  el("sim-figure").hidden = !bands.length;
+  if (!bands.length) return;
+  const top = Math.max(0.01, exact || 0, ...bands.map(d => d[2][1])) * 1.1;
+  const ymax = Math.min(1, Math.ceil(top * 20) / 20 || 0.05);
+  const x = d => L + (W - L - R) * d / trials, y = v => T + (H - T - B) * (1 - v / ymax);
+  const band = bands.map(d => `${x(d[0])},${y(d[2][1])}`).concat(bands.slice().reverse().map(d => `${x(d[0])},${y(d[2][0])}`)).join(" ");
+  const line = bands.map(d => `${x(d[0])},${y(d[1])}`).join(" ");
+  const ticks = [0, ymax / 2, ymax].map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="grid"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${Math.round(v * 1000) / 10}%</text>`).join("");
+  const xt = [[0, "start"], [trials / 2, "middle"], [trials, "end"]]
+    .map(([v, a]) => `<text x="${x(v)}" y="${H - 8}" text-anchor="${a}">${num(v)}</text>`).join("");
+  const ex = exact === null ? "" : `<line x1="${L}" x2="${W - R}" y1="${y(exact)}" y2="${y(exact)}" class="exact"/><text x="${W - R}" y="${y(exact) - 6}" text-anchor="end" class="exact-label">exact ${pct(exact)}</text>`;
+  el("sim-chart").innerHTML = ticks + xt + `<polygon points="${band}" class="band"/><polyline points="${line}" class="line"/>` + ex;
+}
+
+function showHistory() {
+  if (!runs.length) return (el("sim-history").innerHTML = "");
+  const scale = 1.15 * Math.max(...runs.map(h => h.ci ? h.ci[1] : 0), 0.01);
+  const rows = runs.map((h, i) => {
+    const bar = h.ci ? `<span class="ci" style="left:${100 * h.ci[0] / scale}%;width:${100 * (h.ci[1] - h.ci[0]) / scale}%"></span>` +
+      `<span class="dot" style="left:${100 * h.rate / scale}%"></span>` : "";
+    return `<tr><td>${i + 1}</td><td>${h.seed}</td><td>${num(h.trials)}</td><td>${h.ci ? pct(h.rate) : "—"}</td>` +
+      `<td>${h.ci ? pct(h.ci[0]) + " to " + pct(h.ci[1]) : "—"}</td><td class="track-cell"><div class="range">${bar}</div></td></tr>`;
+  }).join("");
+  el("sim-history").innerHTML = `<h3>Your runs of this question</h3><div class="scroll"><table><thead><tr><th>Run</th><th>Seed</th>` +
+    `<th>Elections</th><th>Result</th><th>95% interval</th><th>Interval</th></tr></thead><tbody>${rows}</tbody></table></div>` +
+    `<p class="key">Each bar is one run’s 95% interval. New seeds draw new voters. More elections give narrower bars.</p>`;
+}
+
+function election(plan, trial) {
+  const { profile: p, result: r } = call({ op: "election", plan, trial });
+  const n = p.candidates, names = [...Array(n).keys()].map(letter);
+  const groups = new Map();
+  for (const row of p.rows) groups.set(JSON.stringify(row), (groups.get(JSON.stringify(row)) || 0) + 1);
+  const ballots = [...groups].sort((a, b) => b[1] - a[1]).map(([row, k]) => {
+    const v = JSON.parse(row);
+    return `<tr><td>${k}</td>` + (p.kind === "rankings" ? `<td>${v.map(letter).join(" > ")}</td>` : v.map(s => `<td>${s}</td>`).join("")) + "</tr>";
+  }).join("");
+  const head = p.kind === "rankings" ? "<th>Ranking</th>" : names.map(c => `<th>${c}</th>`).join("");
+  const list = (values, f = x => x) => values.map((v, i) => v === null ? null : letter(i) + " " + f(v)).filter(Boolean).join(", ");
+  const how = [
+    r.stars.length ? `Stars ${list(r.stars)}.` + (r.finalists ? ` Finalists ${letter(r.finalists[0])} and ${letter(r.finalists[1])}.` +
+      ` Runoff ${letter(r.finalists[0])} ${r.runoff[0]}, ${letter(r.finalists[1])} ${r.runoff[1]}, no preference ${r.runoff[2]}.` : "") : "",
+    r.rounds.map((round, i) => `Round ${i + 1}: ${list(round)}`).join(". "),
+    r.robin.length ? `Matchups won ${list(r.robin[0], v => v / 2)}.` : "",
+    r.approvals.length ? `Approvals at ${plan.cutoff}+ stars ${list(r.approvals)}.` : "",
+    r.first.length ? `First choices ${list(r.first)}.` : "",
+  ];
+  const rows = METHODS.map((m, i) => {
+    const d = r.decisions[i];
+    const who = d.winner !== null ? `<b>${letter(d.winner)}</b>` : named(d.reason || "unresolved");
+    const steps = d.tiebreaks.length ? " Tiebreak: " + named(d.tiebreaks.join(", ")) + "." : "";
+    return `<tr><th scope="row">${m}</th><td>${who}</td><td>${how[i] || ""}${steps}</td></tr>`;
+  }).join("");
+  const leader = r.stars.length ? r.stars.indexOf(Math.max(...r.stars)) : -1;
+  const unique = leader >= 0 && r.stars.filter(s => s === r.stars[leader]).length === 1;
+  el("sim-election").innerHTML = `<h3>Trial ${num(trial)}</h3><div class="scroll"><table class="ballots"><thead><tr><th>Voters</th>${head}</tr></thead><tbody>${ballots}</tbody></table></div>` +
+    `<div class="scroll"><table><thead><tr><th>Method</th><th>Winner</th><th>How to check</th></tr></thead><tbody>${rows}</tbody></table></div>` +
+    `<p class="key">Condorcet winner: ${r.condorcet === null ? "none" : letter(r.condorcet)}.` +
+    (r.stars.length ? ` Highest star total (Score voting): ${unique ? letter(leader) : "tied"}.` : "") +
+    ` Reproduce: <code>cargo run --release -- ${esc(cliArgs(plan).join(" "))} --trial ${trial}</code></p>`;
+}
+
+async function run(plan) {
+  const mine = ++token;
+  const key = JSON.stringify({ ...plan, seed: 0, trials: 0 });
+  if (key !== setupKey) [runs, setupKey] = [[], key];
+  el("sim-answer").setAttribute("aria-busy", "true");
+  el("sim-election").innerHTML = el("sim-examples").innerHTML = "";
+  const exact = exactRate(plan), points = [];
+  const chunk = Math.max(1, Math.ceil(plan.trials / 100));
+  let total;
+  try {
+    for (total of simulate(call, plan, chunk)) {
+      points.push([total.done, total.hits, total.eligible]);
+      if (points.length % 5 === 0 || total.done === plan.trials) {
+        answer(total, exact);
+        chart(points, plan.trials, exact);
+        await new Promise(r => setTimeout(r, 0));
+        if (mine !== token) return;
+      }
+    }
+  } catch (e) {
+    el("sim-answer").innerHTML = `<p>${esc(e.message)}</p>`;
+    el("sim-answer").setAttribute("aria-busy", "false");
+    return;
+  }
+  el("sim-answer").setAttribute("aria-busy", "false");
+  const ci = wilson(total.hits, total.eligible);
+  runs.push({ seed: plan.seed, trials: plan.trials, rate: total.eligible ? total.hits / total.eligible : 0, ci });
+  showHistory();
+  el("sim-examples").innerHTML = total.examples.length ? "<h3>Open an example</h3><p class='key'>The first elections where it happened.</p>" +
+    total.examples.map(id => `<button type="button" data-trial="${id}">Trial ${num(id)}</button>`).join(" ") : "";
+  el("sim-cli").innerHTML = `<h3>Repeat it and scale it up in Rust</h3><pre><code>cargo run --release -- ${esc(cliArgs(plan).join(" "))}</code></pre>` +
+    `<p class="key">The <a href="guide.html">Rust client</a> gives the same numbers. Raise <code>--trials</code> to 1000000 or use up to 26 candidates ` +
+    `and 100,000 voters. Add <code>--json &gt; study.json</code> to save the run and <code>replay study.json</code> to check it.</p>`;
+  if (location.protocol !== "file:") shareUrl(plan);
+}
+
+function shareUrl(plan) {
+  const q = new URLSearchParams({ event: plan.event, a: plan.pair[0], b: plan.pair[1], model: plan.model, candidates: plan.candidates,
+    voters: plan.voters, trials: plan.trials, seed: plan.seed, cutoff: plan.cutoff, plain: Number(plan.no_tiebreaks) });
+  window.history.replaceState(null, "", "?" + q + "#simulator");
+}
+
+function start() {
+  sync();
+  try {
+    run(readPlan());
+  } catch (e) {
+    el("sim-answer").innerHTML = `<p>${esc(e.message)}</p>`;
+  }
+}
+
+form.onsubmit = e => { e.preventDefault(); start(); };
+form.onchange = () => start();
+el("sim-reseed").onclick = () => {
+  input.seed.value = String(Math.floor(Math.random() * 1e9) * 1e6);
+  start();
+};
+el("sim-examples").onclick = e => {
+  const b = e.target.closest("button[data-trial]");
+  if (b) election(readPlan(), Number(b.dataset.trial));
+};
+
+try {
+  const bytes = await (await fetch(new URL("simulator.wasm", import.meta.url))).arrayBuffer();
+  call = await engine(bytes);
+  const q = new URLSearchParams(location.search);
+  for (const f of fields) {
+    const v = q.get(f);
+    if (v !== null && (input[f].tagName !== "SELECT" || [...input[f].options].some(o => o.value === v))) input[f].value = v;
+  }
+  plainBox.checked = q.get("plain") === "1";
+  form.hidden = false;
+  status.hidden = true;
+  start();
+} catch (e) {
+  status.textContent = "The simulator could not start (" + e.message + "). Open the page from a web server, or use the Rust commands below.";
+}

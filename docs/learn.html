@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Start here · Election Search</title>
+<meta name="description" content="Start here: what can a simulation teach? No installation and no maths background needed. This page explains what Election Search is for, the science behind its numbers and…">
+<meta name="theme-color" content="#073e39">
+<meta property="og:title" content="Start here · Election Search">
+<meta property="og:description" content="Start here: what can a simulation teach? No installation and no maths background needed. This page explains what Election Search is for, the science behind its numbers and…">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://masiarek.github.io/election-search/learn.html">
+<link rel="canonical" href="https://masiarek.github.io/election-search/learn.html">
+<link rel="icon" href="symbol.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script defer src="search-index.js"></script><script defer src="app.js"></script>
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame bar">
+<a class="brand" href="index.html"><img width="35" height="35" alt="" src="symbol.svg">Election Search</a>
+<nav class="major" aria-label="Main"><a href="learn.html">Start here</a><a href="simulate.html">Simulate</a>
+<a href="pilot.html">Compare</a><a href="fsd.html">Requirements</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></nav>
+<button class="search" hidden id="search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg>Search <kbd>/</kbd></button>
+<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Start</h2><a href="learn.html" aria-current="page">Start here</a><a href="simulate.html">Run a simulation</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
+</div></header>
+<main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Start</h2><a href="learn.html" aria-current="page">Start here</a><a href="simulate.html">Run a simulation</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
+        <div class="meta"><span class="kicker">Start &nbsp; / &nbsp; Election Search</span>
+        <button type="button" data-print hidden>Print page</button></div><h1 id="start-here-what-can-a-simulation-teach">Start here: what can a simulation teach?</h1>
+<p><strong>No installation and no maths background needed.</strong> This page explains what Election Search is for, the science behind its numbers and the questions worth asking next. You can <a href="simulate.html">run a simulation in your browser</a> while you read.</p>
+<h2 id="what-is-this-project-for">What is this project for?</h2>
+<p>A voting method is a rule for turning ballots into a winner. Different rules can turn <strong>the same ballots</strong> into <strong>different winners</strong>. Election Search makes up voters, counts their ballots under five rules, then asks two questions.</p>
+<ol>
+<li><strong>Can it happen?</strong> Find a small election where something surprising occurs, such as the candidate with the most stars losing. Print the ballots so anyone can check the count by hand.</li>
+<li><strong>How often does it happen?</strong> Repeat the experiment thousands or millions of times with fresh made-up voters and count how often the surprise occurs.</li>
+</ol>
+<p>The main subject is <strong><a href="https://www.starvoting.org/">STAR Voting</a></strong>, a score-based method with a runoff. The other four methods are there to compare against it.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>The ballot</th>
+<th>How the winner is found</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>STAR Voting</strong></td>
+<td>Give each candidate 0 to 5 stars</td>
+<td>Add up the stars. The two highest go to an automatic runoff. Each ballot counts for the finalist it scored higher.</td>
+</tr>
+<tr>
+<td>Approval</td>
+<td>Mark every candidate you approve of</td>
+<td>Most approvals wins. Here a score of 3 stars or more counts as approval.</td>
+</tr>
+<tr>
+<td>Plurality</td>
+<td>Pick one candidate</td>
+<td>Most votes wins. Here each voter’s highest score counts as their pick.</td>
+</tr>
+<tr>
+<td><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a></td>
+<td>Rank the candidates</td>
+<td>Count first choices. Eliminate the last candidate and move those ballots to their next choice. Repeat until someone has a majority.</td>
+</tr>
+<tr>
+<td>Ranked Robin</td>
+<td>Rank the candidates</td>
+<td>Compare every pair of candidates. Whoever wins the most one-on-one matchups wins.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong><a href="https://en.wikipedia.org/wiki/Score_voting">Score voting</a></strong> is STAR without the runoff: the highest star total wins. Election Search reports the star totals for every STAR count, so you can see when the runoff overturns the <strong>star leader</strong>.</p>
+<h3 id="a-three-voter-example">A three-voter example</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Voter</th>
+<th style="text-align: right;">Almond</th>
+<th style="text-align: right;">Brownie</th>
+<th style="text-align: right;">Cocoa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><strong>Total stars</strong></td>
+<td style="text-align: right;"><strong>13</strong></td>
+<td style="text-align: right;"><strong>11</strong></td>
+<td style="text-align: right;"><strong>2</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Almond leads with 13 stars, so Score voting would elect Almond. STAR sends Almond and Brownie to the runoff. Voters 2 and 3 score Brownie higher, so <strong>Brownie wins the runoff 2–1</strong>. Neither answer is a mistake. The two rules value different things: total enthusiasm, or what most voters prefer between the top two. <a href="examples.html#runoff-reversal">Read the full example</a>.</p>
+<h2 id="why-simulate-elections-at-all">Why simulate elections at all?</h2>
+<p>Real elections are scarce, and each one happens only once. We can never rerun an election with the same voters under another rule. Real ballot records are also rarely published in full.</p>
+<p>A simulation works like a wind tunnel. We build a model, here a population of invented voters, and test every rule on <strong>exactly the same ballots</strong>. Any difference in the winner then comes from the rule alone. Repeating this with random inputs is called a <a href="https://en.wikipedia.org/wiki/Monte_Carlo_method">Monte Carlo method</a>.</p>
+<p>The trade-off is that a wind tunnel is not the sky. Everything a simulation says is true <strong>for its model</strong>. The next section explains what that means.</p>
+<h2 id="the-science-behind-the-numbers">The science behind the numbers</h2>
+<h3 id="a-model-is-an-assumption">A model is an assumption</h3>
+<p>Our standard voters are deliberately simple. Picture six cards marked 0 to 5 stars. Each voter shuffles the cards and deals one to each candidate. Every voter does this independently, and every way of dealing is equally likely. Researchers call the ranking version of this model <strong><a href="https://en.wikipedia.org/wiki/Impartial_culture">impartial culture</a></strong>.</p>
+<p>Real voters are not like that. They belong to parties, share views and cluster around popular candidates. Studies that fit models to real ballots usually find surprising outcomes such as voting cycles much rarer than impartial culture predicts. So read our rates as a <strong>stress test</strong> of the rules, not as a forecast for any city or country. <a href="https://masiarek.github.io/star-voting-library/07_Concepts/topics/election_simulation_models.html">Compare other voter models</a>.</p>
+<h3 id="one-example-is-not-a-frequency">One example is not a frequency</h3>
+<p>Finding one election where the star leader loses proves that it <strong>can</strong> happen. It says nothing about how <strong>often</strong>. A frequency needs three things: a model to draw voters from, many independent draws, and a clear count of which elections qualify.</p>
+<h3 id="watch-the-denominator">Watch the denominator</h3>
+<p>In 1,000 simulated elections with 17 voters and three candidates, STAR’s runoff overturned the star leader <strong>165 times</strong>. But the result is 165 out of <strong>947</strong>, not out of 1,000. In 53 elections two candidates tied for the most stars, so there was no single leader to overturn. Those elections leave the denominator. Every rate on this site states its numerator, its denominator and the reasons for leaving elections out.</p>
+<h3 id="more-elections-smaller-error">More elections, smaller error</h3>
+<p>A simulation is a sample, like a poll. A different sample gives a slightly different answer. The <strong>95% interval</strong> shows the range of rates consistent with what we saw. We use the <a href="https://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval#Wilson_score_interval">Wilson score interval</a>, which behaves well even for rates near 0%.</p>
+<p>Here is the same STAR question with seed 42 and more and more elections.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Elections</th>
+<th style="text-align: right;">Star leader overturned</th>
+<th style="text-align: right;">Rate</th>
+<th>95% interval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">15 of 91</td>
+<td style="text-align: right;">16.48%</td>
+<td>10.25% to 25.43%</td>
+</tr>
+<tr>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">165 of 947</td>
+<td style="text-align: right;">17.42%</td>
+<td>15.14% to 19.97%</td>
+</tr>
+<tr>
+<td style="text-align: right;">10,000</td>
+<td style="text-align: right;">1,629 of 9,432</td>
+<td style="text-align: right;">17.27%</td>
+<td>16.52% to 18.05%</td>
+</tr>
+<tr>
+<td style="text-align: right;">100,000</td>
+<td style="text-align: right;">16,645 of 94,739</td>
+<td style="text-align: right;">17.57%</td>
+<td>17.33% to 17.81%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The estimate settles down as the sample grows. This is the <a href="https://en.wikipedia.org/wiki/Law_of_large_numbers">law of large numbers</a>. Each tenfold increase makes the interval about three times narrower, because the error shrinks with the square root of the sample size.</p>
+<h3 id="a-seed-makes-a-run-repeatable">A seed makes a run repeatable</h3>
+<p>Computers make “random” numbers with a formula that starts from a number called the <strong>seed</strong>. The same seed always produces the same voters, so anyone can repeat a run exactly. A different seed gives a fresh, independent sample. These are five runs of 1,000 elections with different seeds.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Seed</th>
+<th style="text-align: right;">Rate</th>
+<th>95% interval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1,000,000</td>
+<td style="text-align: right;">18.10%</td>
+<td>15.77% to 20.70%</td>
+</tr>
+<tr>
+<td style="text-align: right;">2,000,000</td>
+<td style="text-align: right;">19.77%</td>
+<td>17.35% to 22.43%</td>
+</tr>
+<tr>
+<td style="text-align: right;">3,000,000</td>
+<td style="text-align: right;">16.51%</td>
+<td>14.29% to 19.00%</td>
+</tr>
+<tr>
+<td style="text-align: right;">4,000,000</td>
+<td style="text-align: right;">16.77%</td>
+<td>14.54% to 19.28%</td>
+</tr>
+<tr>
+<td style="text-align: right;">5,000,000</td>
+<td style="text-align: right;">18.10%</td>
+<td>15.77% to 20.68%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The answers scatter between 16.5% and 19.8%. All five intervals contain 17.57%, the much more precise 100,000-election estimate. Roughly one run in 20 will miss the true rate. That is what “95%” means. <a href="simulate.html#simulator">Try it yourself</a> with the <strong>Run again with a new seed</strong> button.</p>
+<h3 id="check-the-simulator-against-known-answers">Check the simulator against known answers</h3>
+<p>How do we know the program counts correctly? We test it against answers worked out by mathematics instead of by sampling.</p>
+<p><strong>Exact counting.</strong> With three candidates and 17 voters there are 6¹⁷, about 16.9 trillion, equally likely ways for the voters to rank the candidates. Too many to count one by one, but they fall into only 26,334 groups. The <a href="ranked.html">exact calculation</a> counts each group once and multiplies by its size. It finds that RCV-IRV and Ranked Robin disagree in <strong>6.69%</strong> of decided elections. The simulation gives 6.58% (6.08% to 7.12%) from 10,000 elections and <strong>6.68%</strong> from 100,000. The exact answer lies inside both intervals.</p>
+<p><strong>A result from 1952.</strong> Sometimes no candidate beats every rival one-on-one. A beats B, B beats C and C beats A. This is a <a href="https://en.wikipedia.org/wiki/Condorcet_paradox#Likelihood">Condorcet cycle</a>. For three candidates under impartial culture, mathematicians showed that cycles occur in exactly 1 of 18 elections with three voters, and in <strong>8.77%</strong> as the electorate grows very large. Our simulator, with 100,000 elections at each size:</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Voters</th>
+<th style="text-align: right;">Elections with a cycle</th>
+<th style="text-align: right;">Known answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5.54%</td>
+<td style="text-align: right;">5.56% (1 in 18)</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">8.22%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">8.73%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td style="text-align: right;">1,001</td>
+<td style="text-align: right;">8.74%</td>
+<td style="text-align: right;">8.77% in the limit</td>
+</tr>
+</tbody>
+</table></div>
+<p>Agreement with known results does not prove the program is bug-free. It makes a hidden counting error much less likely. The project also checks each method against an <a href="pilot.html#check-a-run">independent Python count</a> and the <a href="cases.html">STAR Voting Library’s worked cases</a>.</p>
+<h3 id="why-ties-are-reported-not-flipped">Why ties are reported, not flipped</h3>
+<p>Real election law often settles a final tie by drawing lots. A simulation could flip a coin too, but then part of every rate would come from coin flips instead of the voting rule. Election Search runs each method’s own tiebreak steps. If a tie survives, it stops and reports it. You can then decide whether to include those elections.</p>
+<h2 id="what-simulations-can-and-cannot-tell-you">What simulations can and cannot tell you</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Simulations can…</th>
+<th>Simulations cannot…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Show that a surprising result is possible, with ballots you can check</td>
+<td>Say how often it happens in real public elections</td>
+</tr>
+<tr>
+<td>Compare rules fairly on the same voters</td>
+<td>Say which rule is best. That depends on what you value</td>
+</tr>
+<tr>
+<td>Show how a rate changes with the number of candidates, voters or tie rules</td>
+<td>Predict how real people would fill in a new kind of ballot</td>
+</tr>
+<tr>
+<td>Test whether software counts correctly</td>
+<td>Replace a pilot election with real voters</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="beyond-accuracy-what-an-election-office-needs">Beyond accuracy: what an election office needs</h2>
+<p>Picking a method also involves practical questions. Can each polling place count locally and send a small summary that adds up centrally? This property is called <a href="https://en.wikipedia.org/wiki/Summability_criterion">precinct summability</a>. It makes counting faster and audits easier.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What each precinct reports</th>
+<th>Adds up centrally?</th>
+<th>Explained in one sentence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>STAR Voting</strong></td>
+<td>Star totals, plus how many voters preferred each candidate over each other one</td>
+<td>Yes</td>
+<td>Add the stars. The top two go to a runoff, won by whoever more voters scored higher.</td>
+</tr>
+<tr>
+<td>Score voting</td>
+<td>Star totals</td>
+<td>Yes</td>
+<td>Most stars wins.</td>
+</tr>
+<tr>
+<td>Approval</td>
+<td>Approval totals</td>
+<td>Yes</td>
+<td>Most approvals wins.</td>
+</tr>
+<tr>
+<td>Plurality</td>
+<td>Vote totals</td>
+<td>Yes</td>
+<td>Most votes wins.</td>
+</tr>
+<tr>
+<td>Ranked Robin</td>
+<td>How many voters preferred each candidate over each other one</td>
+<td>Yes</td>
+<td>Whoever wins the most one-on-one matchups wins.</td>
+</tr>
+<tr>
+<td><a href="https://en.wikipedia.org/wiki/Schulze_method">Schulze</a></td>
+<td>Same pairwise table</td>
+<td>Yes</td>
+<td>Hard to explain without strongest-path diagrams.</td>
+</tr>
+<tr>
+<td>RCV-IRV</td>
+<td>Every ballot, or a count of every distinct ranking</td>
+<td>No</td>
+<td>Eliminate the last candidate and transfer ballots until someone has a majority.</td>
+</tr>
+</tbody>
+</table></div>
+<p>RCV-IRV is not summable because the transfers depend on which candidates are eliminated, and that is only known once all ballots are combined. STAR’s pairwise table grows with the square of the number of candidates. With six candidates that is 30 numbers per precinct.</p>
+<h3 id="which-criteria-can-a-simulation-measure">Which criteria can a simulation measure?</h3>
+<p>The <a href="https://www.starvoting.org/">Equal Vote Coalition</a>, which promotes STAR, judges methods on five goals: equality, honesty, accuracy, expressiveness and simplicity. They come from an advocacy group, so treat them as one framework among several. Some of them can be measured, and a measurement applies to every method alike.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>A question a simulation can answer</th>
+<th>Status here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accuracy</td>
+<td>How often does each method elect the <a href="https://en.wikipedia.org/wiki/Condorcet_winner_criterion">Condorcet winner</a>, the candidate who beats every rival one-on-one?</td>
+<td>Measured: <code>--event condorcet-miss</code></td>
+</tr>
+<tr>
+<td>Honesty</td>
+<td>How often can one voter gain by exaggerating, and how often does it backfire?</td>
+<td>First experiment in <a href="strategy.html">Strategy</a></td>
+</tr>
+<tr>
+<td>Spoilers</td>
+<td>How often does removing a losing candidate change the winner?</td>
+<td>Measured: <code>--event removal</code></td>
+</tr>
+<tr>
+<td>Equality, in part</td>
+<td>Does ranking a candidate higher ever make them lose?</td>
+<td>Measured for RCV-IRV: <a href="monotonicity.html">Monotonicity</a></td>
+</tr>
+<tr>
+<td>Expressiveness and simplicity</td>
+<td>How do real voters use the ballot? Is the count easy to audit?</td>
+<td>Needs real voters and election offices, not simulation</td>
+</tr>
+</tbody>
+</table></div>
+<p>With 17 voters, three candidates and 10,000 uniform elections, the methods missed an existing Condorcet winner this often: STAR <strong>0.91%</strong>, RCV-IRV <strong>2.75%</strong>, Ranked Robin <strong>0%</strong> (it always elects one by design), Plurality <strong>12.95%</strong> and Approval <strong>22.50%</strong>. Approval’s rate depends heavily on the 3-star cutoff and on uniform voters. The denominators differ because each method leaves out its own unresolved ties.</p>
+<h2 id="research-questions-worth-asking">Research questions worth asking</h2>
+<p><strong>Lead question.</strong> <em>Under a one-dimensional spatial voter model rather than the uniform one, how often does each method fail to elect the Condorcet winner, and how does that failure rate grow as the field goes from 3 to 10 or more candidates?</em> In a <a href="https://en.wikipedia.org/wiki/Spatial_model_of_voting">spatial model</a> voters and candidates sit on a left–right line and voters prefer nearby candidates. The hypothesis is that RCV-IRV’s rate rises sharply through <a href="https://en.wikipedia.org/wiki/Center_squeeze">center squeeze</a>, where a broadly liked middle candidate is eliminated early, while STAR and Ranked Robin stay close to zero. Answering it needs a new voter model and million-election runs in Rust.</p>
+<p>Other questions, STAR first:</p>
+<ol>
+<li><strong>When does STAR’s runoff overturn the star leader, and who is better off?</strong> Under uniform voters it happens in about 17.6% of three-candidate elections. Does the rate fall under realistic voters? When it happens, how much average satisfaction is gained or lost? This needs voter satisfaction modeled separately from the ballots, as in the <a href="vse.html">VSE comparison</a>.</li>
+<li><strong>Does STAR reward honest scores?</strong> Compare honest ballots with exaggerated ones (only 0s and 5s) in STAR, Score voting and Approval. Count how often one voter gains and how often it backfires.</li>
+<li><strong>How often do STAR’s tiebreak steps matter?</strong> Compare odd and even numbers of voters, and voters who use the full 0–5 scale with voters who mostly give 0 or 5.</li>
+<li><strong>How often does a spoiler change the STAR winner?</strong> Remove each losing candidate in turn and recount. Compare with RCV-IRV and Plurality.</li>
+<li><strong>Add Score voting as a sixth method.</strong> Today the star leader is reported inside the STAR count. A separate method would let every comparison include it.</li>
+</ol>
+<h2 id="try-it-two-ways">Try it two ways</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th><a href="simulate.html">In your browser</a></th>
+<th><a href="guide.html">With the Rust library</a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td>None</td>
+<td>Install Rust, then <code>cargo run</code></td>
+</tr>
+<tr>
+<td>Size</td>
+<td>3–6 candidates, up to 1,001 voters and 10,000 elections</td>
+<td>Up to 26 candidates (6 with distinct scores), 100,000 voters and 10,000,000 elections</td>
+</tr>
+<tr>
+<td>Exact answers</td>
+<td>Reference line for RCV-IRV vs. Ranked Robin</td>
+<td>Full <code>exact</code> report with printed examples</td>
+</tr>
+<tr>
+<td>Saving</td>
+<td>A shareable link</td>
+<td>A JSON report you can <code>replay</code> and check</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both use <strong>the same Rust code</strong>. The website runs it compiled to <a href="https://en.wikipedia.org/wiki/WebAssembly">WebAssembly</a>, which runs at close to native speed, and the automated checks confirm that the browser and the command line give identical results. The browser stays small so the page answers within a second or two. Use Rust for long runs, large fields and saved evidence.</p>
+<h2 id="words-used-on-this-site">Words used on this site</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Profile</td>
+<td>All the ballots in one election.</td>
+</tr>
+<tr>
+<td>Synthetic election</td>
+<td>An election with computer-generated ballots. No real voter is involved.</td>
+</tr>
+<tr>
+<td>Model</td>
+<td>The rule for inventing voters, such as uniform random scores.</td>
+</tr>
+<tr>
+<td>Trial</td>
+<td>One simulated election. Trials are numbered from 1.</td>
+</tr>
+<tr>
+<td>Seed</td>
+<td>The starting number for the random generator. The same seed gives the same voters.</td>
+</tr>
+<tr>
+<td>Eligible</td>
+<td>An election that qualifies for a question, for example one with a single star leader.</td>
+</tr>
+<tr>
+<td>95% interval</td>
+<td>The range of rates consistent with a sample. About 1 run in 20 misses the true rate.</td>
+</tr>
+<tr>
+<td>Exact count</td>
+<td>An answer found by counting every possible election instead of sampling.</td>
+</tr>
+<tr>
+<td>Star leader</td>
+<td>The candidate with the most stars, which is the Score voting winner.</td>
+</tr>
+<tr>
+<td>Runoff reversal</td>
+<td>STAR elects a finalist other than the star leader.</td>
+</tr>
+<tr>
+<td>Condorcet winner</td>
+<td>A candidate who beats every rival one-on-one. Sometimes there is none.</td>
+</tr>
+<tr>
+<td>Condorcet cycle</td>
+<td>A beats B, B beats C and C beats A.</td>
+</tr>
+<tr>
+<td>Spoiler</td>
+<td>A losing candidate whose presence changes who wins.</td>
+</tr>
+<tr>
+<td>Monotonicity</td>
+<td>Ranking or scoring a candidate higher should never make them lose.</td>
+</tr>
+<tr>
+<td>Tiebreak</td>
+<td>A rule’s own steps for settling a tie, such as STAR comparing five-star ratings.</td>
+</tr>
+<tr>
+<td>Lot</td>
+<td>A random draw or published order used when every tiebreak step fails. Election Search stops instead.</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="simulate.html">Run a simulation</a> · <a href="pilot.html">Compare five methods on 30,000 elections</a> · <a href="examples.html">Worked examples</a></p>
+        <p class="end"><a href="https://github.com/masiarek/election-search/blob/main/LEARN.md">Read source on GitHub ↗</a></p></article></div></main>
+<footer><div class="frame"><span>Election Search · Synthetic research examples</span><a href="learn.html">Start here</a><a href="guide.html">Rust guide</a><a href="decisions.html">Decisions</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></footer>
+<dialog aria-label="Search this library"><form method="dialog">
+<label for="query">Search Election Search</label><button aria-label="Close search">Close</button></form>
+<input type="search" id="query" placeholder="Try runoff, majority, C03 or FR-16" autocomplete="off">
+<div id="matches" aria-live="polite"></div></dialog>
+</body></html>
