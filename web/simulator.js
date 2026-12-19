@@ -24,7 +24,17 @@ const QUESTION = {
   upward: () => "Ranking the RCV-IRV winner higher made them lose",
   downward: () => "Ranking a loser lower made them win RCV-IRV",
 };
-let call, token = 0, runs = [], setupKey = "";
+const PROMPT = {
+  reversal: "How often does STAR elect someone other than the candidate with the most stars? We need a unique score leader and a decisive runoff.",
+  "condorcet-miss": "When one candidate beats every rival head-to-head, how often does someone else win?",
+  different: "Among elections where both methods pick a winner, how often do they disagree?",
+  tie: "How often does the method reach a tiebreak? This includes ties that still need a draw.",
+  "majority-miss": "When more than half of voters put one candidate first, how often does someone else win?",
+  removal: "Can removing a loser change the winner? We keep the other marks fixed and require both wins to be free of tiebreaks.",
+  upward: "Can moving the RCV-IRV winner up on some ballots make that candidate lose? The other candidates keep their relative order.",
+  downward: "Can moving a losing candidate down on some ballots make them win RCV-IRV? The other candidates keep their relative order.",
+};
+let call, token = 0, runs = [], setupKey = "", displayedPlan;
 const exactCache = new Map();
 
 for (const select of [input.a, input.b]) select.innerHTML = METHODS.map((m, i) => `<option value="${i}">${m}</option>`).join("");
@@ -33,13 +43,19 @@ input.b.value = "1";
 /** Keep the form to combinations the library accepts. */
 function sync() {
   const event = input.event.value;
-  if (event === "upward" || event === "downward") {
+  const monotonicity = event === "upward" || event === "downward";
+  el("sim-question").textContent = PROMPT[event];
+  if (monotonicity) {
     input.model.value = "rankings";
     input.candidates.value = "3";
   } else if (event === "reversal" && input.model.value === "rankings") {
     input.model.value = "strict-stars";
   }
   const ranks = input.model.value === "rankings";
+  input.model.disabled = input.candidates.disabled = monotonicity;
+  input.model.querySelector('[value="rankings"]').disabled = event === "reversal";
+  input.cutoff.closest("label").hidden = ranks;
+  plainBox.closest("label").hidden = monotonicity || event === "tie" || event === "removal";
   for (const select of [input.a, input.b]) {
     for (const o of select.options) o.disabled = ranks && (o.value === "0" || o.value === "3");
     if (select.selectedOptions[0].disabled) select.value = select === input.a ? "1" : "2";
@@ -47,18 +63,17 @@ function sync() {
   if (input.a.value === input.b.value) input.b.value = [...input.b.options].find(o => !o.disabled && o.value !== input.a.value).value;
   el("sim-a-label").hidden = ["reversal", "upward", "downward"].includes(event);
   el("sim-b-label").hidden = event !== "different";
-  for (const o of input.candidates.options) o.disabled = event === "upward" || event === "downward" ? o.value !== "3" : false;
 }
 
 function readPlan() {
   const whole = (x, lo, hi) => Number.isSafeInteger(x) && x >= lo && x <= hi;
   const voters = Number(input.voters.value), seed = Number(input.seed.value);
   if (!whole(voters, 2, 1001)) throw new Error("Choose 2 to 1,001 voters here. The Rust client accepts up to 100,000.");
-  if (!whole(seed, 0, Number.MAX_SAFE_INTEGER)) throw new Error("The seed must be a whole number of at least 0.");
+  if (!input.seed.value || !whole(seed, 0, Number.MAX_SAFE_INTEGER)) throw new Error("Choose a whole-number seed from 0 to 9,007,199,254,740,991.");
   return {
     model: input.model.value, candidates: Number(input.candidates.value), voters, cutoff: Number(input.cutoff.value),
     trials: Number(input.trials.value), seed, pair: [Number(input.a.value), Number(input.b.value)],
-    event: input.event.value, examples: 0, no_tiebreaks: plainBox.checked,
+    event: input.event.value, examples: 0, no_tiebreaks: !plainBox.closest("label").hidden && plainBox.checked,
   };
 }
 
@@ -79,13 +94,15 @@ function answer(total, exact) {
     <div><strong>${share}</strong> <b>${num(total.hits)} of ${num(total.eligible)} eligible elections</b></div>
     <p>${ci ? "95% interval " + pct(ci[0]) + " to " + pct(ci[1]) + ". " : ""}Counted ${num(total.done)} of ${num(p.trials)} elections` +
     ` with ${p.candidates} candidates and ${num(p.voters)} voters, seed ${p.seed}.</p>` +
-    (left ? `<p>Left out of the denominator: ${left}.</p>` : "") +
-    (exact === null ? "" : `<p>Exact answer for this model: <b>${pct(exact)}</b>. ` +
-      (ci && exact >= ci[0] && exact <= ci[1] ? "It lies inside the interval." : "It lies outside the interval, which happens in about 1 run in 20.") + "</p>");
+    (left ? `<p>Excluded from this rate · ${left}.</p>` : "") +
+    (p.model === "stars" && methodsUsed(p).some(i => i === 1 || i === 4) ?
+      "<p>RCV-IRV needs distinct scores on every ballot. Plurality needs one clear favorite per ballot. Try distinct scores to keep more elections.</p>" : "") +
+    (exact === null ? "" : `<p>The exact rate for this model is <b>${pct(exact)}</b>. ` +
+      (!ci ? "" : exact >= ci[0] && exact <= ci[1] ? "It lies inside the interval." : "It lies outside the interval.") + "</p>");
 }
 
 function chart(points, trials, exact) {
-  const W = 640, H = 220, L = 46, R = 12, T = 10, B = 30;
+  const W = 640, H = 220, L = 73, R = 12, T = 24, B = 36;
   const bands = points.map(([done, hits, n]) => [done, n ? hits / n : null, wilson(hits, n)]).filter(d => d[2]);
   el("sim-figure").hidden = !bands.length;
   if (!bands.length) return;
@@ -112,11 +129,49 @@ function showHistory() {
   }).join("");
   el("sim-history").innerHTML = `<h3>Your runs of this question</h3><div class="scroll"><table><thead><tr><th>Run</th><th>Seed</th>` +
     `<th>Elections</th><th>Result</th><th>95% interval</th><th>Interval</th></tr></thead><tbody>${rows}</tbody></table></div>` +
-    `<p class="key">Each bar is one run’s 95% interval. New seeds draw new voters. More elections give narrower bars.</p>`;
+    `<p class="key">These are 95% intervals. Use the new seed button for a fresh sample. Consecutive seeds reuse all but one election in equal-sized runs.</p>`;
+}
+
+function calculations(r, cutoff, name = letter) {
+  const list = (values, f = x => x) => values.map((v, i) => v === null ? null : name(i) + " " + f(v)).filter(Boolean).join(", ");
+  return [
+    r.stars.length ? `Stars ${list(r.stars)}.` + (r.finalists ? ` Finalists ${name(r.finalists[0])} and ${name(r.finalists[1])}.` +
+      ` Runoff ${name(r.finalists[0])} ${r.runoff[0]}, ${name(r.finalists[1])} ${r.runoff[1]}, no preference ${r.runoff[2]}.` : "") : "",
+    r.rounds.map((round, i) => `Round ${i + 1}: ${list(round)}`).join(". "),
+    r.robin.length ? `Matchups won ${list(r.robin[0], v => v / 2)}.` : "",
+    r.approvals.length ? `Approvals at ${cutoff}+ stars ${list(r.approvals)}.` : "",
+    r.first.length ? `First choices ${list(r.first)}.` : "",
+  ];
+}
+
+function explainChange(plan, { profile, result, change, removed, after }) {
+  if (!change) return "";
+  const [method] = methodsUsed(plan);
+  // The reduced profile uses consecutive IDs. Restore the original letters.
+  const name = i => letter(removed !== null && i >= removed ? i + 1 : i);
+  const from = letter(result.decisions[method].winner), to = name(after.decisions[method].winner);
+  let action;
+  if (removed !== null) {
+    action = `Remove ${letter(removed)} and keep all other marks in the same order.`;
+  } else {
+    const edits = new Map();
+    profile.rows.forEach((row, i) => {
+      const before = row.map(letter).join(" &gt; "), next = change.rows[i].map(letter).join(" &gt; ");
+      if (before === next) return;
+      const edit = `${before} → ${next}`;
+      edits.set(edit, (edits.get(edit) || 0) + 1);
+    });
+    action = `Move ${plan.event === "upward" ? from + " higher" : to + " lower"}. ` +
+      [...edits].map(([edit, count]) => `${count} ${count === 1 ? "ballot" : "ballots"} · ${edit}`).join("<br>");
+  }
+  return `<div class="change"><strong>${METHODS[method]} changes from ${from} to ${to}</strong><p>${action}</p>` +
+    `<p><b>Before</b> · ${calculations(result, plan.cutoff)[method]}</p>` +
+    `<p><b>After</b> · ${calculations(after, plan.cutoff, name)[method]}</p></div>`;
 }
 
 function election(plan, trial) {
-  const { profile: p, result: r } = call({ op: "election", plan, trial });
+  const example = call({ op: "election", plan, trial });
+  const { profile: p, result: r } = example;
   const n = p.candidates, names = [...Array(n).keys()].map(letter);
   const groups = new Map();
   for (const row of p.rows) groups.set(JSON.stringify(row), (groups.get(JSON.stringify(row)) || 0) + 1);
@@ -125,15 +180,7 @@ function election(plan, trial) {
     return `<tr><td>${k}</td>` + (p.kind === "rankings" ? `<td>${v.map(letter).join(" > ")}</td>` : v.map(s => `<td>${s}</td>`).join("")) + "</tr>";
   }).join("");
   const head = p.kind === "rankings" ? "<th>Ranking</th>" : names.map(c => `<th>${c}</th>`).join("");
-  const list = (values, f = x => x) => values.map((v, i) => v === null ? null : letter(i) + " " + f(v)).filter(Boolean).join(", ");
-  const how = [
-    r.stars.length ? `Stars ${list(r.stars)}.` + (r.finalists ? ` Finalists ${letter(r.finalists[0])} and ${letter(r.finalists[1])}.` +
-      ` Runoff ${letter(r.finalists[0])} ${r.runoff[0]}, ${letter(r.finalists[1])} ${r.runoff[1]}, no preference ${r.runoff[2]}.` : "") : "",
-    r.rounds.map((round, i) => `Round ${i + 1}: ${list(round)}`).join(". "),
-    r.robin.length ? `Matchups won ${list(r.robin[0], v => v / 2)}.` : "",
-    r.approvals.length ? `Approvals at ${plan.cutoff}+ stars ${list(r.approvals)}.` : "",
-    r.first.length ? `First choices ${list(r.first)}.` : "",
-  ];
+  const how = calculations(r, plan.cutoff);
   const rows = METHODS.map((m, i) => {
     const d = r.decisions[i];
     const who = d.winner !== null ? `<b>${letter(d.winner)}</b>` : named(d.reason || "unresolved");
@@ -142,26 +189,37 @@ function election(plan, trial) {
   }).join("");
   const leader = r.stars.length ? r.stars.indexOf(Math.max(...r.stars)) : -1;
   const unique = leader >= 0 && r.stars.filter(s => s === r.stars[leader]).length === 1;
-  el("sim-election").innerHTML = `<h3>Trial ${num(trial)}</h3><div class="scroll"><table class="ballots"><thead><tr><th>Voters</th>${head}</tr></thead><tbody>${ballots}</tbody></table></div>` +
+  el("sim-election").innerHTML = `<h3>Trial ${num(trial)}</h3>${explainChange(plan, example)}<div class="scroll"><table class="ballots"><caption>Original ballots</caption><thead><tr><th>Voters</th>${head}</tr></thead><tbody>${ballots}</tbody></table></div>` +
     `<div class="scroll"><table><thead><tr><th>Method</th><th>Winner</th><th>How to check</th></tr></thead><tbody>${rows}</tbody></table></div>` +
     `<p class="key">Condorcet winner: ${r.condorcet === null ? "none" : letter(r.condorcet)}.` +
     (r.stars.length ? ` Highest star total (Score voting): ${unique ? letter(leader) : "tied"}.` : "") +
-    ` Reproduce: <code>cargo run --release -- ${esc(cliArgs(plan).join(" "))} --trial ${trial}</code></p>`;
+    ` Recount the original ballots with <code>cargo run --release -- ${esc(cliArgs(plan).join(" "))} --trial ${trial}</code></p>`;
+}
+
+function clearRun() {
+  ++token;
+  displayedPlan = null;
+  el("sim-answer").setAttribute("aria-busy", "false");
+  el("sim-figure").hidden = true;
+  for (const section of ["answer", "examples", "election", "history", "cli"]) el("sim-" + section).replaceChildren();
 }
 
 async function run(plan) {
-  const mine = ++token;
+  const mine = token;
   const key = JSON.stringify({ ...plan, seed: 0, trials: 0 });
   if (key !== setupKey) [runs, setupKey] = [[], key];
   el("sim-answer").setAttribute("aria-busy", "true");
-  el("sim-election").innerHTML = el("sim-examples").innerHTML = "";
-  const exact = exactRate(plan), points = [];
-  const chunk = Math.max(1, Math.ceil(plan.trials / 100));
+  const points = [];
+  const chunk = Math.max(1, Math.min(Math.ceil(plan.trials / 100), Math.floor(12000 / plan.voters)));
   let total;
   try {
+    const exact = exactRate(plan);
+    let nextPaint = 0;
     for (total of simulate(call, plan, chunk)) {
-      points.push([total.done, total.hits, total.eligible]);
-      if (points.length % 5 === 0 || total.done === plan.trials) {
+      if (!points.length || total.done - points.at(-1)[0] >= plan.trials / 100 || total.done === plan.trials)
+        points.push([total.done, total.hits, total.eligible]);
+      if (performance.now() >= nextPaint || total.done === plan.trials) {
+        nextPaint = performance.now() + 50;
         answer(total, exact);
         chart(points, plan.trials, exact);
         await new Promise(r => setTimeout(r, 0));
@@ -169,19 +227,21 @@ async function run(plan) {
       }
     }
   } catch (e) {
+    clearRun();
     el("sim-answer").innerHTML = `<p>${esc(e.message)}</p>`;
-    el("sim-answer").setAttribute("aria-busy", "false");
     return;
   }
+  displayedPlan = plan;
   el("sim-answer").setAttribute("aria-busy", "false");
   const ci = wilson(total.hits, total.eligible);
   runs.push({ seed: plan.seed, trials: plan.trials, rate: total.eligible ? total.hits / total.eligible : 0, ci });
   showHistory();
   el("sim-examples").innerHTML = total.examples.length ? "<h3>Open an example</h3><p class='key'>The first elections where it happened.</p>" +
-    total.examples.map(id => `<button type="button" data-trial="${id}">Trial ${num(id)}</button>`).join(" ") : "";
+    total.examples.map(id => `<button type="button" data-trial="${id}">Trial ${num(id)}</button>`).join(" ") :
+    total.eligible ? '<p class="key">No matching examples in this sample. A zero count alone cannot prove the event is impossible.</p>' : "";
   el("sim-cli").innerHTML = `<h3>Repeat it and scale it up in Rust</h3><pre><code>cargo run --release -- ${esc(cliArgs(plan).join(" "))}</code></pre>` +
-    `<p class="key">The <a href="guide.html">Rust client</a> gives the same numbers. Raise <code>--trials</code> to 1000000 or use up to 26 candidates ` +
-    `and 100,000 voters. Add <code>--json &gt; study.json</code> to save the run and <code>replay study.json</code> to check it.</p>`;
+    `<p class="key">The <a href="guide.html">Rust client</a> gives the same rate. Raise <code>--trials</code> to 1000000 for a larger sample. ` +
+    `Add <code>--json &gt; study.json</code> to save the run and <code>replay study.json</code> to check it.</p>`;
   if (location.protocol !== "file:") shareUrl(plan);
 }
 
@@ -192,6 +252,7 @@ function shareUrl(plan) {
 }
 
 function start() {
+  clearRun();
   sync();
   try {
     run(readPlan());
@@ -208,7 +269,7 @@ el("sim-reseed").onclick = () => {
 };
 el("sim-examples").onclick = e => {
   const b = e.target.closest("button[data-trial]");
-  if (b) election(readPlan(), Number(b.dataset.trial));
+  if (b && displayedPlan) election(displayedPlan, Number(b.dataset.trial));
 };
 
 try {

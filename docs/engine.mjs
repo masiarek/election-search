@@ -11,9 +11,14 @@ export async function engine(bytes) {
   return request => {
     const input = encoder.encode(JSON.stringify(request));
     const ptr = w.reserve(input.length) >>> 0;
-    new Uint8Array(w.memory.buffer, ptr, input.length).set(input);
-    const len = w.call(ptr, input.length) >>> 0;
-    w.release(ptr, input.length);
+    if (!ptr) throw new Error("The simulator could not reserve memory for this run.");
+    let len;
+    try {
+      new Uint8Array(w.memory.buffer, ptr, input.length).set(input);
+      len = w.call(ptr, input.length) >>> 0;
+    } finally {
+      w.release(ptr, input.length);
+    }
     const reply = JSON.parse(decoder.decode(new Uint8Array(w.memory.buffer, w.reply() >>> 0, len)));
     if (reply.error) throw new Error(reply.error);
     return reply;

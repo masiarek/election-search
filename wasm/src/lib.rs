@@ -60,15 +60,21 @@ fn answer(input: &[u8]) -> Result<Value, String> {
             )
         }
         Request::Election { plan, trial } => {
-            let plan = study::prepare(plan)?;
-            let profile = study::sample(&plan, trial)?;
-            let result = count(&profile, plan.cutoff)?;
-            let verdict = match study::verdict(&plan, trial)? {
+            let (outcome, example) = study::inspect(&plan, trial)?;
+            let after = example
+                .change
+                .as_ref()
+                .map(|p| count(p, plan.cutoff))
+                .transpose()?;
+            let verdict = match outcome {
                 Verdict::Hit => json!("hit"),
                 Verdict::Miss => json!("miss"),
                 Verdict::Excluded(why) => json!(why),
             };
-            Ok(json!({"profile": profile, "result": result, "verdict": verdict}))
+            Ok(
+                json!({"profile": example.profile, "result": example.result, "verdict": verdict,
+                      "change": example.change, "removed": example.removed, "after": after}),
+            )
         }
         Request::Exact { voters } => {
             let t = exact::enumerate(voters, 0)?;

@@ -31,7 +31,7 @@ cargo build --release --locked
 node tools/check_wasm.mjs docs/simulator.wasm target/release/election-search
 ```
 
-[The build script](tools/build_wasm.sh) writes `docs/simulator.wasm` and replaces local folder names in it with neutral paths. [The check](tools/check_wasm.mjs) runs ten plans through the [browser engine](web/engine.mjs) and the client, and requires identical rates, exclusion reasons, example ballots, counts and exact totals. The workflow runs it on a fresh build and on the committed file. A newer Rust compiler may produce different bytes with the same results, so the file is compared by behavior rather than byte for byte. The [VSE recount](VSE.md#repeat-the-check) is a separate test requiring the pinned upstream source and its locked environment.
+[The build script](tools/build_wasm.sh) writes `docs/simulator.wasm` and replaces local folder names in it with neutral paths. [The check](tools/check_wasm.mjs) runs eleven plans through the [browser engine](web/engine.mjs) and the client, and requires identical rates, exclusion reasons, example ballots, counts before and after a change, and exact totals. The workflow runs it on a fresh build and on the committed file. A newer Rust compiler may produce different bytes with the same results, so the file is compared by behavior rather than byte for byte. The [VSE recount](VSE.md#repeat-the-check) is a separate test requiring the pinned upstream source and its locked environment.
 
 ## Review a decision
 

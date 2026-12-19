@@ -145,6 +145,13 @@ dialog input{width:100%;margin-top:14px;padding:12px 13px;border:1px solid #7196
 .sim label select,.sim label input{margin:0;width:100%;font-weight:500;color:var(--ink)}
 .sim input[type=number]{border:1px solid var(--line);border-radius:8px;padding:.42em .6em;font-size:15px;background:white}
 .sim .wide,.sim .buttons{grid-column:1/-1}
+#sim-question{margin:0;font-size:15px;line-height:1.45}
+.sim form label{min-width:0}
+.sim select:disabled{opacity:1;background:var(--pale)}
+.sim .change{border-left:3px solid var(--green);padding:0 14px;margin:16px 0;font-size:16px}
+.sim .change p{margin:6px 0}
+.sim .scroll{max-height:28rem}
+.sim .scroll thead th{position:sticky;top:0;z-index:1}
 .sim .check{flex-direction:row;align-items:center;gap:8px;grid-column:1/-1;font-weight:500;color:var(--ink)}
 .sim .check input{width:auto}
 .sim .buttons{display:flex;gap:10px;flex-wrap:wrap}
@@ -214,7 +221,11 @@ article table{font-size:14px}
 article ul,article ol{padding-left:21px}
 .meta span{font-size:11px}
 .guide,.lab,.chart{padding:13px;margin-inline:-4px}
-.sim form{grid-template-columns:1fr 1fr}
+.sim form{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sim .model{grid-column:1/-1}
+#sim-history .track-cell,#sim-history th:last-child{display:none}
+#sim-history td,#sim-history th{font-size:12px;padding:6px 4px;overflow-wrap:anywhere}
+#sim-chart{font-size:21px}
 #sim-answer strong{font-size:2em}
 .guide select{margin:6px 0}
 #matrix button{font-size:12px;padding:8px 2px}

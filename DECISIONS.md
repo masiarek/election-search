@@ -40,9 +40,7 @@ If the real question is how voters might behave in public elections, select a de
 
 **Recommendation — a reusable Rust library, a command-line client and a portable result.** A discovery should be easy to share as a Markdown explanation plus a machine-readable replay file. A small approved example could become a Library test case after a separate review.
 
-A browser application would make exploration easier for a classroom. It also adds design and deployment work. The website lets readers inspect the proposal, search the text, inspect a fixed comparison study and switch between known examples.
-
-**Decided 19 December 2026 by the owner: small simulations online, heavy lifting in Rust.** The [simulator page](SIMULATE.md) generates new elections in the browser with the Rust library compiled to WebAssembly, so there is no second implementation of the counting rules to keep in step. It is limited to small plans. Large runs, exact enumeration and saved replays stay in the command-line client. Reason: newcomers can learn from results without installing anything. Affects FR-08, FR-10 and FR-16.
+**Prototype update · 19 December 2026.** The [browser simulator](SIMULATE.md) runs the Rust library compiled to WebAssembly. Newcomers can run small experiments, compare their estimates with an exact reference for two ranked methods, inspect the ballots and share the settings. The command-line client supports larger runs, full exact reports and saved replays. The browser and command-line results are [checked together](CONTRIBUTING.md#rebuild-the-browser-simulator). This affects FR-08, FR-10 and FR-16.
 
 ## Release boundary
 

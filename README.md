@@ -5,12 +5,12 @@
 
 The same voters can elect different winners under different counting rules. Election Search invents voters and counts their ballots under STAR Voting, [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html) (instant runoff), Ranked Robin, Approval and Plurality. It finds small elections where the winner changes, prints the ballots so you can check them by hand, and measures how often each surprise happens. RCV is the broader family of ranked choice methods.
 
-**New to election simulations?** [Start here](LEARN.md) explains the goals, the science behind the numbers (voter models, samples, 95% intervals and seeds) and the research questions worth asking. Nothing to install: the [browser simulator](https://masiarek.github.io/election-search/simulate.html) runs this Rust library compiled to WebAssembly and shows the `cargo run` command that reproduces each run.
+**New to election simulations?** [Start here](LEARN.md) explains the goals, the science behind the numbers (voter models, samples, 95% intervals and seeds) and the research questions worth asking. The [browser simulator](https://masiarek.github.io/election-search/simulate.html) runs this Rust library compiled to WebAssembly and shows the `cargo run` command that reproduces each run.
 
 | | [In the browser](SIMULATE.md) | With Rust, from this repository |
 | --- | --- | --- |
 | Good for | Learning and quick questions | Long runs, large fields, exact counts and saved evidence |
-| Limits | 3–6 candidates, 1,001 voters, 10,000 elections | 26 candidates, 100,000 voters, 10,000,000 elections |
+| Limits | 3–6 candidates, 1,001 voters, 10,000 elections | 26 candidates (6 with distinct stars), 100,000 voters, 10,000,000 elections |
 | Same answers? | Yes. An automated check compares the two on every change. | |
 
 ## Start with one command
