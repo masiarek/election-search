@@ -71,6 +71,9 @@ if(choice){
   choice.parentElement.hidden=false;
   choice.onchange=()=>{
     const n=Number(choice.value);
+    for(const panel of choice.parentElement.querySelectorAll("[data-stars]")){
+      panel.hidden=panel.dataset.stars!==choice.value;
+    }
     get("score-result").textContent="Brook has "+(10+7*n)+" stars. STAR elects "+(n===1?"Avi":"Brook")+
       " 5–4. RCV-IRV elects Avi 5–4. The rankings stay the same.";
   };

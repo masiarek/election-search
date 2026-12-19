@@ -71,6 +71,16 @@ To read the original counter’s report for the three-voter reversal, run this c
 cargo run --locked -- tests/data/cases/01a_c3_b3_more-stars-fewer-voters.json
 ```
 
+## Refresh the STAR tabulations
+
+The [report exporter](tools/export_counts.py) reads the STAR Voting Library revision above and runs its Larry Hastings engine on the synthetic examples. Use an environment with the Library’s Python dependencies. From Election Search run the following, then rebuild the reader.
+
+```sh
+../reference-library/.venv/bin/python -B tools/export_counts.py ../reference-library
+```
+
+The exporter checks totals and winners, then saves the head-to-head table and STAR count in [the report file](https://github.com/masiarek/election-search/blob/main/reference/counts.json). Other methods in the upstream report can use different ballot conversions. Each pilot example links to its own text file. The reader can display Brook’s four scenarios without a network request.
+
 ## Changing a baseline
 
 Propose a revision change separately. Compare the ballot, method, tie rules and expected trace with the prior version. Document the reason for every changed result. Preserve the previous inputs in version history. Record the exact commands and observations in [Tests](TESTS.md#evidence). Updating the test answer to match a new result requires an independent explanation.

@@ -41,9 +41,13 @@ Letters A, B and C follow the column order. Only voter 1 changes a ballot.
 | 159 · helps | 0, 1, 4 | 5, 3, 1 | 5, 5, 0 | C wins originally. A wins after the change. |
 | 5 · backfires | 2, 1, 2 | 2, 4, 1 | 5, 4, 0 | B wins originally. A wins after the change. |
 
-**Trial 159.** The totals are 47, 41, 42. C beats A 9–8. The edit gives totals of 47, 43, 41. B replaces C in the runoff, and A and B tie 8–8 with one equal ballot. A wins on stars. The voter’s utility rises from 1 to 5.
+**Trial 159** · [STAR count before](docs/counts/strategy-159-before.txt) · [STAR count after](docs/counts/strategy-159-after.txt)
 
-**Trial 5.** The totals are 44, 45, 41 and B beats A 9–8. The poll misses B. The voter boosts A, producing 47, 45, 40. A now beats B 9–8. The voter’s utility falls from 4 to 2.
+The totals are 47, 41, 42. C beats A 9–8. The edit gives totals of 47, 43, 41. B replaces C in the runoff, and A and B tie 8–8 with one equal ballot. A wins on stars. The voter’s utility rises from 1 to 5.
+
+**Trial 5** · [STAR count before](docs/counts/strategy-5-before.txt) · [STAR count after](docs/counts/strategy-5-after.txt)
+
+The totals are 44, 45, 41 and B beats A 9–8. The poll misses B. The voter boosts A, producing 47, 45, 40. A now beats B 9–8. The voter’s utility falls from 4 to 2.
 
 ## Repeat the experiment
 

@@ -1,0 +1,65 @@
+Trial 4-09450
+STAR Voting Library · Larry Hastings engine
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+                 |       A      |    * B      |    * C      |      D      |
+---------------------------------------------------------------------------
+             A > |     ---      | 4 -  0 - 13 | 3 -  0 - 14 | 7 -  0 - 10 |
+           * B > | 13 -  0 -  4 |    ---      | 9 -  0 -  8 | 7 -  0 - 10 |
+           * C > | 14 -  0 -  3 | 8 -  0 -  9 |    ---      |10 -  0 -  7 |
+             D > | 10 -  0 -  7 |10 -  0 -  7 | 7 -  0 - 10 |    ---      |
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 17 ballots.
+Count × A,B,C,D
+    2 × 0,3,2,4
+    2 × 0,1,5,2
+    1 × 3,0,4,2
+    1 × 3,4,5,0
+    1 × 2,3,4,1
+    1 × 0,4,3,2
+    1 × 0,5,4,2
+    1 × 0,4,3,5
+    1 × 5,0,3,4
+    1 × 4,0,1,2
+    1 × 0,4,1,5
+    1 × 5,4,2,1
+    1 × 0,1,4,5
+    1 × 1,4,3,0
+    1 × 2,5,4,3
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+A          2  1  2  2  1  9  |    25   1.5
+B          2  6  3  0  3  3  |    46   2.7
+C          3  5  4  3  2  0  |    55   3.2
+D          3  3  1  6  2  2  |    44   2.6
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   C             -- 55 -- First place
+   B             -- 46 -- Second place
+   D             -- 44
+   A             -- 25
+ C and B advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   B             -- 9 -- First place
+   C             -- 8
+   Equal Support -- 0
+ B wins.
+   Runoff math:
+     17  ballots cast
+   −  0  Equal Support (no preference between the two finalists)
+     ──
+     17  voters with a preference  (majority = 9)
+           B 9 (53%)  ·  C 8 (47%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ B

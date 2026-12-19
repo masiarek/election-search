@@ -4,6 +4,8 @@ from html.parser import HTMLParser
 import json
 import re
 
+from export_counts import cases
+
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 
@@ -80,4 +82,21 @@ for d in data["studies"]:
                 if key == "simple":
                     assert 0 not in (a,b) or r["selection"] == "clear"
                     assert 2 not in (a,b) or len(r["robin"]) == 1
-print("Site links, anchors, search, 19 requirements, 10 events, 20 cases and 60 report views passed.")
+
+# Verify the printable STAR counts against their inputs, including the dynamically linked trials.
+reports = json.loads((ROOT / "reference/counts.json").read_text())
+assert set(reports) == {p.stem for p in (DOCS / "counts").glob("*.txt")}
+inputs = list(cases())
+assert {case[0] for case in inputs} == set(reports)
+for key, title, names, rows, winner in inputs:
+    report = (DOCS / "counts" / f"{key}.txt").read_text()
+    assert report == reports[key] and report.startswith(title + "\n") and report.endswith(f"\n {winner}\n"), key
+    assert f"Tabulating {len(rows)} ballots." in report, key
+    for name, votes in zip(names, zip(*rows), strict=True):
+        assert re.search(rf"^ +{name} +-- +{sum(votes)}\b", report, re.M), (key, name)
+
+for name in ("scores.html", "examples.html"):
+    assert {"star-ballot.png", "https://www.equalvote.org/star"} <= set(pages[name].refs)
+for n in range(1, 5):
+    assert f"counts/brook-{n}.txt" in pages["scores.html"].refs
+print(f"Site links, anchors, search, 19 requirements, 10 events, 20 cases, {len(inputs)} STAR counts and 60 report views passed.")

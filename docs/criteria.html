@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Voting criteria · Election Search</title>
-<meta name="description" content="Which voting criteria can fail? Keep a counterexample and a control. A valid failure disproves a guarantee for the specified rule. A passing control checks that the test can…">
+<meta name="description" content="Which voting criteria can fail? A voting criterion states what a method should guarantee. A counterexample shows one way that guarantee can fail. A control is an example with…">
 <meta name="theme-color" content="#073e39">
 <meta property="og:title" content="Voting criteria · Election Search">
-<meta property="og:description" content="Which voting criteria can fail? Keep a counterexample and a control. A valid failure disproves a guarantee for the specified rule. A passing control checks that the test can…">
+<meta property="og:description" content="Which voting criteria can fail? A voting criterion states what a method should guarantee. A counterexample shows one way that guarantee can fail. A control is an example with…">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://masiarek.github.io/election-search/criteria.html">
 <link rel="canonical" href="https://masiarek.github.io/election-search/criteria.html">
@@ -27,8 +27,8 @@
 <main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html" aria-current="page">Voting criteria</a><h2>Research</h2><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
         <div class="meta"><span class="kicker">Explore &nbsp; / &nbsp; Election Search</span>
         <button type="button" data-print hidden>Print page</button></div><h1 id="which-voting-criteria-can-fail">Which voting criteria can fail?</h1>
-<p><strong>Keep a counterexample and a control.</strong> A valid failure disproves a guarantee for the specified rule. A passing control checks that the test can recognize an ordinary case. One success, or a million random successes, cannot prove the guarantee.</p>
-<p>Consider the <a href="examples.html#a-star-result-worth-investigating">five ballots in C03</a>. A criterion is a question about what the rule should do. Correct software can produce a result that fails a criterion.</p>
+<p>A <strong>voting criterion</strong> states what a method should guarantee. A counterexample shows one way that guarantee can fail. A <strong>control</strong> is an example with a known outcome that lets us check whether the test works. Passing even a million examples cannot prove a guarantee.</p>
+<p>Consider the <a href="examples.html#a-star-result-worth-investigating">five ballots in C03</a>. Each number is a score from 0 to 5 stars. Correct software can produce a result that fails a criterion.</p>
 <div class="scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -54,7 +54,12 @@
 </tbody>
 </table></div>
 <h2 id="one-dataset-for-five-methods">One dataset for five methods</h2>
-<p>Ann is first on three ballots and beats each other candidate 3–2. Test two criteria. Does a <strong>first-choice majority</strong> win? Does the candidate who beats <strong>every rival head-to-head</strong> win? Both tests require Ann here.</p>
+<p>Two criteria point to Ann for different reasons.</p>
+<ul>
+<li>The <a href="https://masiarek.github.io/star-voting-library/07_Concepts/topics/majority_criterion/index.html">majority criterion</a> asks whether someone ranked first by <strong>more than half the voters</strong> wins. Ann is the unique favorite on three of five ballots.</li>
+<li>The <a href="https://masiarek.github.io/star-voting-library/07_Concepts/topics/condorcet/index.html">Condorcet criterion</a> asks whether someone who <strong>beats every rival one-on-one</strong> wins. Ann beats Bob 3–2 and Carl 3–2. Voters can prefer someone to every rival in separate matchups even when relatively few rank that candidate first.</li>
+</ul>
+<p><a href="https://masiarek.github.io/star-voting-library/07_Concepts/topics/majority_criterion/condorcet_implies_majority.html">Why a first-choice majority also wins every matchup</a> · <a href="https://masiarek.github.io/star-voting-library/01_STAR/02_Examples/cases/cases_pages/three_winners_cw_score_runoff.html#what-the-engine-says">See the tabulated STAR election</a></p>
 <div class="scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -65,7 +70,7 @@
 </thead>
 <tbody>
 <tr>
-<td>STAR</td>
+<td><a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html">STAR</a></td>
 <td>Totals are Ann 15, Bob 18, Carl 19. Bob wins the runoff against Carl 3–2.</td>
 <td>Fails both tests</td>
 </tr>
@@ -75,34 +80,45 @@
 <td>Passes both here</td>
 </tr>
 <tr>
-<td>Ranked Robin</td>
+<td><a href="https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html">Ranked Robin</a></td>
 <td>Ann wins both head-to-head comparisons.</td>
 <td>Passes both here</td>
 </tr>
 <tr>
-<td>Approval at 4+</td>
-<td>Ann 3, Bob 3, Carl 2.</td>
-<td>Unresolved. Neither pass nor failure</td>
+<td><a href="https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html">Approval at 4+</a></td>
+<td>Approve every score of 4 or 5. Ann and Bob tie with 3 each. Carl has 2.</td>
+<td>Unresolved under the study rules</td>
 </tr>
 <tr>
-<td>Plurality</td>
+<td><a href="https://masiarek.github.io/star-voting-library/06_Other/Plurality/index.html">Plurality</a></td>
 <td>Ann 3, Bob 0, Carl 2.</td>
 <td>Passes both here</td>
 </tr>
 </tbody>
 </table></div>
+<p><a href="https://bettervoting.com/rvp9tj/results">Compare all five counts on BetterVoting · BV2313</a>. BetterVoting drew Ann to resolve the Approval tie. The study leaves a tie unresolved when it needs a draw.</p>
 <p>Approval at 3+ ties Bob and Carl with five each. Approval at 5 elects Ann. The complete scores supply the independent preferences for these tests. Approval marks alone would leave the order within the approved set unknown.</p>
 <h2 id="controls-that-make-failures-easier-to-check">Controls that make failures easier to check</h2>
-<ul>
-<li><strong>First-choice majority and head-to-head tests.</strong> Give three voters 5, 2, 0 stars for A, B, C and two voters 0, 2, 5. A wins 3–2 against C. A also wins under each other method at an Approval threshold of 3. All five pass here.</li>
-<li><strong>Approval can miss a majority.</strong> Use three rows of 5, 4, 0 and two of 0, 5, 1 with cutoff 4. A is first on three and beats both rivals. B receives five approvals and A three.</li>
-<li><strong>RCV-IRV and Plurality can miss a head-to-head winner.</strong> <a href="scores.html">C01</a> gives Brook two first choices and wins over both rivals. Both methods pick Avi. Ranked Robin must elect a strict head-to-head winner whenever one exists, since that candidate alone wins every matchup.</li>
-<li><strong>Removing one loser.</strong> Delete Carl from C03 and Bob loses to Ann. Delete Ann instead and Bob still beats Carl. These are opposite outcomes under the same fixed-score test. It assumes remaining marks stay fixed.</li>
-<li><strong>Raising a winner.</strong> Compare the <a href="monotonicity.html">17-voter pair</a> in either direction. Moving a winner up differs from adding a backup choice. For a score test change only the target’s stars.</li>
-</ul>
-<p>A STAR score leader losing a runoff is an intended possibility of the rule. Call it a reversal. Calling it a failure requires a separate criterion.</p>
+<h3 id="does-the-method-elect-the-majority-favorite">Does the method elect the majority favorite?</h3>
+<p>The <a href="https://masiarek.github.io/star-voting-library/07_Concepts/topics/majority_criterion/index.html">first-choice majority test</a> counts voters who put a candidate <strong>alone at the top</strong>. The <a href="https://masiarek.github.io/star-voting-library/07_Concepts/topics/condorcet/index.html">head-to-head test</a> counts how many prefer that candidate to each opponent, one matchup at a time. A first-choice majority guarantees a win in every matchup. The reverse can fail.</p>
+<p><strong>All five methods pass this example.</strong> In A, B, C order, three voters give 5, 2, 0 stars and two give 0, 2, 5. A is first for three of five voters and beats both rivals 3–2. All five methods elect A when the Approval cutoff is 3 stars. <a href="counts/majority-control.txt">Check the STAR runoff</a>.</p>
+<p><strong><a href="https://masiarek.github.io/star-voting-library/method_comparisons/approval_majority_criterion/index.html">Approval can miss a majority.</a></strong> Now three voters give 5, 4, 0 stars and two give 0, 5, 1. With a cutoff of 4, all five approve B and three approve A. B wins even though the same three voters prefer A to B and A to C. The approval count measures how many voters accept a candidate. It cannot tell which of two approved candidates a voter prefers. <a href="counts/approval-control.txt">See why STAR elects A here</a>.</p>
+<h3 id="does-the-method-elect-the-head-to-head-winner">Does the method elect the head-to-head winner?</h3>
+<p>A <a href="https://masiarek.github.io/star-voting-library/07_Concepts/topics/condorcet/index.html">Condorcet winner</a> beats every rival in a separate contest. In <a href="scores.html#one-election-with-two-winners">C01</a>, just two of nine voters put Brook first. Yet Brook beats Avi 5–4 and Cole 6–3. <strong>No one has a first-choice majority</strong>, so only the head-to-head test applies. RCV-IRV and Plurality pick Avi. Ranked Robin elects Brook because Brook alone wins both matchups. <a href="https://bettervoting.com/6bry7c/results">See the ballots on BetterVoting · BV2192</a>.</p>
+<h3 id="can-removing-one-loser-change-the-winner">Can removing one loser change the winner?</h3>
+<p>The <a href="https://masiarek.github.io/star-voting-library/07_Concepts/topics/spoiler_effect.html">spoiler test</a> measures whether the result depends on a losing candidate being in the race. Remove one loser, leave everyone else’s scores unchanged and count again.</p>
+<p>In <a href="examples.html#a-star-result-worth-investigating">C03</a>, Bob wins STAR. <strong><a href="counts/c03-without-carl.txt">Remove Carl</a></strong> and Ann beats Bob 3–2. <strong><a href="counts/c03-without-ann.txt">Remove Ann</a></strong> and Bob still beats Carl 3–2. Only Carl’s removal changes the winner. The test holds scores fixed because rescoring would change two things at once.</p>
+<h3 id="can-raising-a-winner-make-that-candidate-lose">Can raising a winner make that candidate lose?</h3>
+<p><a href="monotonicity.html#what-is-monotonicity">Monotonicity</a> tests the effect of more support <strong>for the winner</strong>. Move the winner up on some ballots, preserving the order of the other names. On score ballots, raise only the winner’s score. A loss after that change is a failure.</p>
+<p><a href="monotonicity.html#one-small-example-both-directions">Follow 17 voters through both counts</a>. Two voters move the winner up. That changes who drops out first in RCV-IRV and who faces the winner in the final round.</p>
+<h3 id="can-adding-a-backup-hurt-your-favorite">Can adding a backup hurt your favorite?</h3>
+<p><a href="https://masiarek.github.io/star-voting-library/01_STAR/05_Practice/ex10_later_no_harm.html">Later-no-harm</a> tests what happens when you add support <strong>for a lower choice</strong> while keeping your earlier choices fixed.</p>
+<p>Four voters give Amir 5 stars each. When they give Bess zero, <a href="https://bettervoting.com/g6q42v/results">Amir beats Cato 6–3 · BV2195</a>. When they give Bess 3 stars each, she gains 12 stars, reaches the STAR runoff and <a href="https://bettervoting.com/yyhj9x/results">beats Amir 5–4 · BV2196</a>. Amir still has 24 stars. His opponent changed. <a href="https://masiarek.github.io/star-voting-library/01_STAR/05_Practice/cases/cases_tabulated/ex10_reticent_tabulated.txt">STAR count before</a> · <a href="https://masiarek.github.io/star-voting-library/01_STAR/05_Practice/cases/cases_tabulated/ex10_generous_tabulated.txt">STAR count after</a></p>
+<h3 id="is-a-runoff-reversal-a-criterion-failure">Is a runoff reversal a criterion failure?</h3>
+<p>A <a href="examples.html#runoff-reversal">STAR runoff reversal</a> means the candidate with the most stars lost the final head-to-head vote. The reversal alone tells us nothing about whether a majority or Condorcet winner existed.</p>
 <h2 id="what-the-pilot-found">What the pilot found</h2>
-<p>Each fraction counts a different winner among elections where the relevant target exists and that method decided the contest. These are three-candidate results for the <a href="pilot.html">17-voter simulation</a>. Different tie rates change the denominators.</p>
+<p>Read each fraction as <strong>misses divided by eligible elections</strong>. In the first column an election qualifies when someone has a first-choice majority. In the second, someone must beat every opponent head-to-head. Each method must also name a winner. Ties can therefore change the denominator. These are three-candidate results from the <a href="pilot.html#methodology">17-voter simulation</a>.</p>
+<p>For example, <strong>84 / 9,216 ≈ 0.91%</strong> means STAR elected someone else in 84 of the 9,216 elections with a head-to-head winner and a resolved STAR count. Each election counts once, even if the winner lost several matchups.</p>
 <div class="scroll" tabindex="0"><table>
 <thead>
 <tr>

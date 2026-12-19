@@ -22,7 +22,11 @@
       "page": "01_STAR/02_Examples/runoff_overturns_leader/cases/cases_pages/01a_c3_b3_more-stars-fewer-voters.md",
       "note": "Almond 13, Brownie 11, Cocoa 2. Brownie wins 2–1 with no tiebreak.",
       "method": "STAR",
-      "fixture": "01a_c3_b3_more-stars-fewer-voters"
+      "fixture": "01a_c3_b3_more-stars-fewer-voters",
+      "bettervoting": {
+        "id": "BV2312",
+        "election": "wf9729"
+      }
     },
     {
       "id": "C03",
@@ -31,7 +35,12 @@
       "page": "01_STAR/02_Examples/cases/cases_pages/three_winners_cw_score_runoff.md",
       "note": "Carl 19, Bob 18, Ann 15. Bob defeats Carl 3–2. Ann beats each rival 3–2.",
       "method": "STAR",
-      "fixture": "three_winners_cw_score_runoff"
+      "fixture": "three_winners_cw_score_runoff",
+      "bettervoting": {
+        "id": "BV2313",
+        "election": "rvp9tj",
+        "note": "Approval at 4 stars leaves Ann and Bob tied 3–3. BetterVoting drew Ann. The study records the tie as unresolved."
+      }
     },
     {
       "id": "C04",
@@ -79,7 +88,12 @@
       "page": "01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_pages/tie_break_01_scoring_five_star_breaks.md",
       "note": "Alice 10, Ben 6, Cara 6. Ben and Cara draw 1–1. Five-star ratings favor Ben 1–0. Alice wins 1–0 with one equal score.",
       "method": "STAR",
-      "fixture": "tie_break_01_scoring_five_star_breaks"
+      "fixture": "tie_break_01_scoring_five_star_breaks",
+      "bettervoting": {
+        "id": "BV2314",
+        "election": "dvwbfd",
+        "race": 1
+      }
     },
     {
       "id": "C08",
@@ -88,7 +102,12 @@
       "page": "01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_pages/tie_break_02_scoring_no_fives_to_lot.md",
       "note": "Alice 8, Ben 4, Cara 4. Ben and Cara draw 1–1 and have no five-star ratings. The recorded order selects Ben. Alice wins 1–0 with one equal score.",
       "method": "STAR",
-      "fixture": "tie_break_02_scoring_no_fives_to_lot"
+      "fixture": "tie_break_02_scoring_no_fives_to_lot",
+      "bettervoting": {
+        "id": "BV2314",
+        "election": "dvwbfd",
+        "race": 2
+      }
     },
     {
       "id": "C09",
@@ -97,7 +116,12 @@
       "page": "01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_pages/tie_break_03_runoff_no_fives_to_lot.md",
       "note": "Alice and Ben tie 1–1, then 4–4 in stars and 0–0 in five-star ratings. Both had automatic finalist slots. The recorded lot selects Alice.",
       "method": "STAR",
-      "fixture": "tie_break_03_runoff_no_fives_to_lot"
+      "fixture": "tie_break_03_runoff_no_fives_to_lot",
+      "bettervoting": {
+        "id": "BV2314",
+        "election": "dvwbfd",
+        "race": 3
+      }
     },
     {
       "id": "C10",
@@ -106,7 +130,12 @@
       "page": "01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_pages/tie_break_04_runoff_five_star_breaks.md",
       "note": "Alice and Ben tie 1–1 and 5–5 in stars. Alice has the only five-star rating.",
       "method": "STAR",
-      "fixture": "tie_break_04_runoff_five_star_breaks"
+      "fixture": "tie_break_04_runoff_five_star_breaks",
+      "bettervoting": {
+        "id": "BV2314",
+        "election": "dvwbfd",
+        "race": 4
+      }
     },
     {
       "id": "C11",
@@ -128,7 +157,12 @@
       "page": "01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/tie_break_ladder_matchups_eliminate_loser.md",
       "note": "All four score 11. Ada, Ben and Cara win two tied-group matchups apiece. Doug wins none and drops out. Each survivor has one five-star score. The recorded order advances Ada and Ben. Ada wins 2–1 with two equal scores.",
       "method": "STAR",
-      "fixture": "tie_break_ladder_matchups_eliminate_loser"
+      "fixture": "tie_break_ladder_matchups_eliminate_loser",
+      "bettervoting": {
+        "id": "BV2315",
+        "election": "gggv29",
+        "note": "**The tie rules diverge.** BetterVoting skipped the head-to-head step for this four-way tie. Doug’s two five-star scores earned the first slot. Cara won the draw for the second slot and beat Doug 3–2. The Library used the matchups first and its recorded order selected Ada and Ben. [Compare the steps](EXAMPLES.md#four-candidates-on-11-stars)."
+      }
     },
     {
       "id": "C13",
