@@ -40,8 +40,9 @@ def args(study, candidates, method):
             "--method", FLAGS[method], "--examples", "0"]
 
 
-def measure(binary, study, candidates, method):
-    out = subprocess.run([binary, *args(study, candidates, method), "--json"], check=True,
+def measure(binary, study, candidates, method, threads=0):
+    """threads=0 lets the client use every core."""
+    out = subprocess.run([binary, *args(study, candidates, method), "--threads", str(threads), "--json"], check=True,
                          capture_output=True, text=True).stdout
     r = json.loads(out)
     assert r["generator"] == "splitmix64-v1" and r["plan"]["pair"][0] == method
@@ -55,7 +56,8 @@ def collect(binary):
     # The slowest cells first, so the pool finishes together.
     order = sorted(jobs, key=lambda j: -STUDIES[j[0]]["voters"] * STUDIES[j[0]]["trials"] * j[1])
     with ThreadPoolExecutor(max_workers=os.cpu_count() or 2) as pool:
-        done = dict(zip(order, pool.map(lambda j: measure(binary, *j), order)))
+        # The pool already runs one cell per core, so each cell gets one thread.
+        done = dict(zip(order, pool.map(lambda j: measure(binary, *j, threads=1), order)))
     studies = {}
     for key, s in STUDIES.items():
         command = " ".join(args(key, "N", 0)).replace("--method star", "--method M")

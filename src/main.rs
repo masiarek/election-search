@@ -59,6 +59,9 @@ enum Cmd {
         /// Leave out elections where a method used a tiebreak.
         #[arg(long)]
         no_tiebreaks: bool,
+        /// Threads to share the trials; 0 uses every core. The report is the same either way.
+        #[arg(long, default_value_t = 0)]
+        threads: usize,
     },
     /// Enumerate every strict ranking profile for three candidates.
     Exact {
@@ -272,6 +275,7 @@ fn execute(cli: Cli) -> Result<(), String> {
             event,
             examples,
             no_tiebreaks,
+            threads,
         } => {
             let plan = Plan {
                 model,
@@ -294,7 +298,7 @@ fn execute(cli: Cli) -> Result<(), String> {
                 show(&p, &count(&p, cutoff)?);
                 return Ok(());
             }
-            let r = study::run(plan)?;
+            let r = study::run_on(plan, threads)?;
             if cli.json {
                 return json(&r);
             }

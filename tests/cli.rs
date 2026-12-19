@@ -146,3 +146,14 @@ fn bad_input_fails_with_a_reason() {
     assert!(!ok && err.contains("two different methods"), "{err}");
     assert!(!run(&["count", "no-such-file.json"]).0);
 }
+
+#[test]
+fn threads_option_keeps_the_report() {
+    let base = [
+        "simulate", "--event", "reversal", "--trials", "500", "--json",
+    ];
+    let all = json(&base);
+    for threads in ["1", "4"] {
+        assert_eq!(all, json(&[&base[..], &["--threads", threads]].concat()));
+    }
+}
