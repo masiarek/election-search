@@ -4,7 +4,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { cliArgs, engine, simulate, wilson } from "../web/engine.mjs";
+import { cliArgs, engine, simulate, simulateParallel, wilson } from "../web/engine.mjs";
 import assert from "node:assert/strict";
 
 const [wasmPath, binary] = process.argv.slice(2);
@@ -64,7 +64,37 @@ for (const change of plans) {
     }
   }
 }
+// Web Workers: four engines answer in a scrambled order, as busy workers do. Every running
+// total must still equal the one the single-thread path yields after the same chunk.
+const module = await WebAssembly.compile(readFileSync(wasmPath));
+let sent = 0;
+const workers = await Promise.all([0, 1, 2, 3].map(async k => {
+  const own = await engine(module);
+  return request => new Promise((ok, no) => {
+    sent++;
+    setTimeout(() => {
+      try { ok(own(request)); } catch (e) { no(e); }
+    }, (request.start * 7 + k * 5) % 13);
+  });
+}));
+const snapshots = async totals => {
+  const seen = [];
+  for await (const t of totals) seen.push(JSON.stringify(t));
+  return seen;
+};
+for (const change of plans) {
+  const plan = { ...base, ...change, examples: 3 };
+  assert.deepEqual(await snapshots(simulateParallel(workers, plan, 37)), await snapshots(simulate(call, plan, 37)),
+    "parallel " + JSON.stringify(change));
+}
+await assert.rejects(snapshots(simulateParallel(workers, { ...base, candidates: 30 }, 50)), /invalid bounds/);
+// A reader who changes the form stops the run: no new chunks go out after the first total.
+sent = 0;
+for await (const _ of simulateParallel(workers, base, 10)) break;
+await new Promise(done => setTimeout(done, 100));
+assert.ok(sent < 20, `${sent} of 100 chunks sent after stopping`);
+
 const exact = call({ op: "exact", voters: 9 }), direct = cli(["exact", "--voters", "9", "--examples", "0"]);
 for (const key of ["different", "both_decided", "different_plain", "both_plain"]) assert.equal(exact[key], direct[key], key);
 assert.throws(() => call({ op: "trials", plan: { ...base, candidates: 30 }, start: 1, end: 1 }), /invalid bounds/);
-console.log(`Browser simulator matched the command-line client on ${plans.length} plans, examples and the exact count.`);
+console.log(`Browser simulator matched the command-line client on ${plans.length} plans, examples and the exact count; parallel workers matched every running total.`);

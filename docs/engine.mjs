@@ -4,9 +4,10 @@
 export const METHODS = ["STAR", "RCV-IRV", "Ranked Robin", "Approval", "Plurality"];
 const FLAGS = ["star", "rcv-irv", "rr", "approval", "plurality"];
 
-/** Instantiate the module and return call(request) → reply object. */
-export async function engine(bytes) {
-  const { instance } = await WebAssembly.instantiate(bytes, {});
+/** Instantiate the module (bytes or a compiled WebAssembly.Module) and return call(request) → reply object. */
+export async function engine(source) {
+  const made = await WebAssembly.instantiate(source, {});
+  const instance = made.instance ?? made;
   const w = instance.exports, encoder = new TextEncoder(), decoder = new TextDecoder();
   return request => {
     const input = encoder.encode(JSON.stringify(request));
@@ -25,19 +26,55 @@ export async function engine(bytes) {
   };
 }
 
+/** Add one chunk's reply to the running totals. Chunks must be added in trial order. */
+function add(total, r, end) {
+  total.plan = r.plan;
+  total.hits += r.hits;
+  total.eligible += r.eligible;
+  total.done = end;
+  for (const [why, n] of Object.entries(r.reasons)) total.reasons[why] = (total.reasons[why] || 0) + n;
+  for (const id of r.examples) if (total.examples.length < 3) total.examples.push(id);
+}
+
+const request = (plan, i, chunk) => {
+  const start = 1 + i * chunk;
+  return { op: "trials", plan, start, end: Math.min(plan.trials, start + chunk - 1) };
+};
+
 /** Judge all trials of a plan in chunks. Yields the running totals after each chunk. */
 export function* simulate(call, plan, chunk = 250) {
   const total = { plan, hits: 0, eligible: 0, done: 0, reasons: {}, examples: [] };
-  for (let start = 1; start <= plan.trials; start += chunk) {
-    const end = Math.min(plan.trials, start + chunk - 1);
-    const r = call({ op: "trials", plan, start, end });
-    total.plan = r.plan;
-    total.hits += r.hits;
-    total.eligible += r.eligible;
-    total.done = end;
-    for (const [why, n] of Object.entries(r.reasons)) total.reasons[why] = (total.reasons[why] || 0) + n;
-    for (const id of r.examples) if (total.examples.length < 3) total.examples.push(id);
+  for (let i = 0; i * chunk < plan.trials; i++) {
+    const r = request(plan, i, chunk);
+    add(total, call(r), r.end);
     yield total;
+  }
+}
+
+/**
+ * The same totals as simulate(), from chunks judged at the same time by several async
+ * calls, one per Web Worker. Each idle call takes the next chunk; replies are added in
+ * trial order, so every total yielded here equals the one simulate() yields at that point.
+ */
+export async function* simulateParallel(calls, plan, chunk = 250) {
+  const total = { plan, hits: 0, eligible: 0, done: 0, reasons: {}, examples: [] };
+  const count = Math.ceil(plan.trials / chunk), replies = [], idle = [...calls];
+  let sent = 0, stopped = false;
+  const send = () => {
+    while (!stopped && idle.length && sent < count) {
+      const i = sent++, call = idle.pop(), free = () => { idle.push(call); send(); };
+      replies[i] = call(request(plan, i, chunk));
+      replies[i].then(free, free);
+    }
+  };
+  try {
+    send();
+    for (let i = 0; i < count; i++) {
+      add(total, await replies[i], request(plan, i, chunk).end);
+      yield total;
+    }
+  } finally {
+    stopped = true; // A reader who changes the form stops the run; no new chunks go out.
   }
 }
 
