@@ -116,7 +116,7 @@ if(reverse){
     const [a,b,c]=reverse.value.split(",").map(Number);
     const x=9+a, y=6+b;
     get("balance-result").textContent="Totals for A, B and C are "+[x,y,c].join(", ")+
-      ". A and B tie 2–2 in runoff votes. "+(x===y?"A wins on five-star ratings, 1–0.":
+      ". A and B tie 2–2 in runoff votes. "+(x===y?"One voter gave A five stars. Nobody gave B five stars, so A wins.":
       (x>y?"A":"B")+" wins on total stars.");
   };
   reverse.onchange();

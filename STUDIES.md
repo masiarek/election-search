@@ -13,7 +13,7 @@ Two voters choose between A and B. Each independently has a 50% chance of scorin
 | BA | 9, 9 | 1–1 | 2–2 | 1–1 |
 | BB | 8, 10 | B wins 2–0 | 2–2 | B wins 2–0 |
 
-**[Approval](https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html) ties for the lead in 4 of 4 trials at the lower cutoff and 2 of 4 at the higher one.** STAR has a tied runoff in 2 of 4. In both split outcomes, the totals tie 9–9 and both candidates have one five-star rating. A last-resort decision would be needed. No lot was used in this exercise.
+**[Approval](https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html) ties for the lead in 4 of 4 trials at the lower cutoff and 2 of 4 at the higher one.** STAR has a tied runoff in 2 of 4. In both split outcomes, the totals tie 9–9 and each candidate gets five stars from one voter. A last-resort decision would be needed. No lot was used in this exercise.
 
 Two tied score leaders in a two-candidate contest both advance. **Zero of four** trials need a finalist selection tiebreak. Two trials have a unique score leader and an untied runoff. Neither reverses, so the conditional reversal rate is **0/2**. With Approval at 4+, there are zero jointly decided trials. Its winner disagreement rate with STAR is **undefined**.
 

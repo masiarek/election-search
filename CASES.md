@@ -82,7 +82,7 @@ The existing STAR crate passed the winner and reference count checks. Election S
 
 ## C07 · Five-star count picks a finalist
 
-**STAR** · Alice 10, Ben 6, Cara 6. Ben and Cara draw 1–1. Five-star ratings favor Ben 1–0. Alice wins 1–0 with one equal score.
+**STAR** · Alice 10, Ben 6, Cara 6. Ben and Cara draw 1–1. One voter gives Ben five stars. Neither gives Cara five stars. Alice wins 1–0 with one equal score.
 
 The existing STAR crate passed the winner and reference count checks. Election Search stops if a lot is needed.
 
@@ -94,7 +94,7 @@ The existing STAR crate passed the winner and reference count checks. Election S
 
 ## C08 · A finalist needs the recorded lot
 
-**STAR** · Alice 8, Ben 4, Cara 4. Ben and Cara draw 1–1 and have no five-star ratings. The recorded order selects Ben. Alice wins 1–0 with one equal score.
+**STAR** · Alice 8, Ben 4, Cara 4. Ben and Cara draw 1–1 and receive no five-star scores. The recorded order selects Ben. Alice wins 1–0 with one equal score.
 
 The existing STAR crate passed the winner and reference count checks. Election Search stops if a lot is needed.
 
@@ -106,7 +106,7 @@ The existing STAR crate passed the winner and reference count checks. Election S
 
 ## C09 · A tied runoff needs the recorded lot
 
-**STAR** · Alice and Ben tie 1–1, then 4–4 in stars and 0–0 in five-star ratings. Both had automatic finalist slots. The recorded lot selects Alice.
+**STAR** · Alice and Ben tie 1–1, then 4–4 in stars and 0–0 in five-star scores. Both had automatic finalist slots. The recorded lot selects Alice.
 
 The existing STAR crate passed the winner and reference count checks. Election Search stops if a lot is needed.
 
@@ -118,7 +118,7 @@ The existing STAR crate passed the winner and reference count checks. Election S
 
 ## C10 · Five-star count settles the runoff
 
-**STAR** · Alice and Ben tie 1–1 and 5–5 in stars. Alice has the only five-star rating.
+**STAR** · Alice and Ben tie 1–1 and 5–5 in stars. Only Alice gets five stars on a ballot.
 
 The existing STAR crate passed the winner and reference count checks. Election Search stops if a lot is needed.
 
@@ -130,7 +130,7 @@ The existing STAR crate passed the winner and reference count checks. Election S
 
 ## C11 · Ties in both rounds
 
-**STAR** · Strawberry leads with 7. Three candidates have 5 each. No head-to-head win separates them. Chocolate Chip advances on five-star ratings. A 1–1 runoff goes to Strawberry by total stars, 7–5. A source blank counts as zero.
+**STAR** · Strawberry leads with 7. Three candidates have 5 each. No head-to-head win separates them. Chocolate Chip advances on the five-star count. A 1–1 runoff goes to Strawberry by total stars, 7–5. A source blank counts as zero.
 
 The existing STAR crate passed the winner and reference count checks. Election Search stops if a lot is needed.
 

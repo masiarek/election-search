@@ -28,7 +28,7 @@ Does a voter have to be able to break any tie in favor of their favorite? **No.*
 | [Approval](https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html) | Approve A and C, then approve only B. Each candidate gains one. Complementary sets always preserve approval margins when every subset is allowed. |
 | [Ranked Robin](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html) | Reverse the ranking. A > B > C and C > B > A add one vote on each side of every matchup. Rules based on pairwise wins and margins keep their results. |
 | [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html) | In instant runoff, that pair starts by adding one vote each to A and C, with none for B. That can change who drops out. |
-| [STAR](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/properties_and_limits/equally_weighted_vote.html) | Subtract each score from 5. Every total gains five stars and each head-to-head margin stays fixed. A tiebreak that counts five-star ratings needs its own check. |
+| [STAR](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/properties_and_limits/equally_weighted_vote.html) | Subtract each score from 5. Every total gains five stars and each head-to-head margin stays fixed. A tiebreak that counts five-star scores needs its own check. |
 
 Comet wins both elections.
 
@@ -37,22 +37,22 @@ Comet wins both elections.
 
 ### A STAR tie that changes
 
-Start with two ballots, **4, 0, 0** and **0, 4, 0**, in A, B, C order. A and B tie on stars, runoff votes and five-star ratings. Assume an equal draw, giving each finalist a 50% chance.
+Start with two ballots, **4, 0, 0** and **0, 4, 0**, in A, B, C order. A and B tie on stars, runoff votes and five-star scores. Assume an equal draw, giving each finalist a 50% chance.
 
 Add **5, 2, 0**. A now wins the runoff 2–1. Can a voter who prefers C to B to A restore the original draw?
 
-Try the mirror ballot **0, 3, 5**. Together, the two new ballots give each finalist five more stars and one more runoff vote. Only A gains a five-star rating among the finalists. The [tiebreak used in this study](EXAMPLES.md#which-tiebreak-mattered) counts those ratings when both runoff votes and total stars are tied.
+Try the mirror ballot **0, 3, 5**. Together, the two new ballots give each finalist five more stars and one more runoff vote. Of the two finalists, only A gets five stars on a ballot. The [tiebreak used in this study](EXAMPLES.md#which-tiebreak-mattered) counts how many voters gave each finalist five stars when both runoff votes and total stars are tied.
 
 | Check | Before | With both ballots |
 | --- | --- | --- |
 | Stars for A, B, C | 4, 4, 0 | 9, 9, 5 |
 | Runoff votes for A and B | 1–1 | 2–2 |
-| Five-star ratings for A and B | 0–0 | 1–0 |
+| Five-star scores for A and B | 0–0 | 1–0 |
 | Under the study’s tie rules | Draw needed | **A wins** |
 
 <!-- balance -->
 
-**Could another opposite ballot restore the draw?** There are 20 ways to score C above B above A using whole stars from 0 to 5. B can get at most 4 because C must score higher. A and B always reach the runoff and split it 2–2. If their totals tie, A alone has a five-star rating among the finalists. Every choice produces a definite winner.
+**Could another opposite ballot restore the draw?** There are 20 ways to score C above B above A using whole stars from 0 to 5. B can get at most 4 because C must score higher. A and B always reach the runoff and split it 2–2. If their totals tie, only A has a five-star score among the finalists. Every choice produces a definite winner.
 
 **Nineteen reverse ballots elect A. One elects B.** Give A, B and C 0, 4 and 5 stars to see B win on total stars. None of the 20 restores the draw.
 

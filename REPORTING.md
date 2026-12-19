@@ -12,7 +12,9 @@ Try **Brief result**, **Both rounds** and **Full tabulation** without changing t
 
 ## Why did C advance?
 
-Go back to [trial 73](REPORTING.md?mode=three&size=3-5&trial=73#finder) for this walkthrough. Read the columns to add the stars. Read across each row to see which candidate gets that ballot in each comparison.
+Go back to [trial 73](REPORTING.md?mode=three&size=3-5&trial=73#finder) for this walkthrough. A [score](SCORES.md) tells you how many stars a voter gave a candidate. A **rank** tells you where that candidate falls in the voter’s order. Voter 1 gives A **four stars** and puts A **second** because B gets five.
+
+Read down each candidate’s column to add the stars. Read across each voter’s row to compare two candidates.
 
 | Voter | A | B | C | Which of B and C advances? | Which of A and C wins? |
 | --- | ---: | ---: | ---: | --- | --- |
@@ -95,6 +97,7 @@ Copy this with the synthetic ballots or a link to a saved trial. If the only inp
 Produce a single-winner STAR tabulation I can check by hand.
 Start with the winner and the decisive comparison.
 Name the source, method version, tie rules and candidate order.
+Use stars or scores for the marks and ranks for places in an order.
 Show the original score rows, multiplicities and ballot total.
 Explain blanks, exclusions and how many ballots the counter used.
 For each candidate show counts at 5, 4, 3, 2, 1 and 0 stars,

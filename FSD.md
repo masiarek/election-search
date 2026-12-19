@@ -55,8 +55,8 @@ Step A includes counting and searching stored cases for all five methods. Its fi
 
 | Decision | Proposed order after the primary count ties |
 | --- | --- |
-| STAR finalist selection | Head-to-head matchups won within the tied group, then number of five-star ratings, then the configured final step. For a two-way comparison use preference votes. A drawn matchup adds no win. |
-| STAR runoff | Total stars, then five-star ratings, then the final step. |
+| STAR finalist selection | Head-to-head matchups won within the tied group, then number of five-star scores, then the configured final step. For a two-way comparison use preference votes. A drawn matchup adds no win. |
+| STAR runoff | Total stars, then five-star scores, then the final step. |
 | Ranked Robin | Sum signed head-to-head margins against the initial tied leaders, then against the full field for those still tied, then the final step. A signed margin is votes for minus votes against. |
 | RCV-IRV | For the proposed single-elimination rule, a tied minimum or a tied final uses the final step. Batch elimination and prior-round rules require separate profiles. |
 | Approval and Plurality | Tied top total goes directly to the final step. |

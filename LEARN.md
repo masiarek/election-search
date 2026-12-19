@@ -131,7 +131,7 @@ Can each precinct send a compact summary that can be added to the others to dete
 
 | Method | What each precinct can report |
 | --- | --- |
-| **STAR Voting** | Total stars, number of five-star ratings per candidate and the two preference counts for each pair of candidates. |
+| **STAR Voting** | Total stars, number of voters who gave each candidate five stars and the two preference counts for each pair of candidates. |
 | Score voting | Total stars per candidate. |
 | Approval | Approval count per candidate. |
 | Plurality | First-choice count per candidate. |
@@ -202,7 +202,7 @@ Select a term to read an explanation or see a worked example in the STAR Voting 
 | [Center squeeze](https://masiarek.github.io/star-voting-library/07_Concepts/topics/center_squeeze/index.html) | A broadly liked middle candidate is eliminated early for lack of first choices. |
 | [Spoiler](https://masiarek.github.io/star-voting-library/07_Concepts/topics/spoiler_effect.html#what-it-is) | A losing candidate whose presence changes who wins. |
 | [Monotonicity](https://masiarek.github.io/star-voting-library/07_Concepts/topics/monotonicity/index.html) | Raising a winner’s rank or score should never make them lose. Keep the other candidates in the same order or leave their scores unchanged. |
-| [Tiebreak](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.html#the-ladder-both-rounds) | A rule’s own steps for settling a tie, such as STAR comparing five-star ratings. |
+| [Tiebreak](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.html#the-ladder-both-rounds) | A rule’s own steps for settling a tie, such as STAR comparing how many voters gave each tied candidate five stars. |
 | [Lot](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.html#the-lot-order-the-floor-of-both-ladders) | A random draw or published order used when every tiebreak step fails. Election Search stops instead. |
 
 [Run a simulation](SIMULATE.md) · [Compare five methods on 30,000 elections](PILOT.md) · [Worked examples](EXAMPLES.md)

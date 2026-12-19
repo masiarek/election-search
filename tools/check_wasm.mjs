@@ -132,7 +132,10 @@ for (const [mode, methods] of Object.entries(comparisons)) {
         assert.ok(text.includes("[" + section), section);
       assert.equal(text.split("Eliminate ").length, r.rounds.length);
       assert.ok(!printReport(x, "brief", "find.html").includes("Score distribution"));
-      assert.ok(printReport(x, "rounds", "find.html").includes("Score distribution"));
+      for (const output of [text, printReport(x, "rounds", "find.html")]) {
+        assert.match(output, /\[Score distribution · [^\]]*star score\]/);
+        assert.doesNotMatch(output, /\bratings?\b/i);
+      }
       start = x.trial + 1;
     }
   }

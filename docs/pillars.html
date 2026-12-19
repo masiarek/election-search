@@ -96,7 +96,7 @@
 </tr>
 <tr>
 <td><a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/properties_and_limits/equally_weighted_vote.html">STAR</a></td>
-<td>Subtract each score from 5. Every total gains five stars and each head-to-head margin stays fixed. A tiebreak that counts five-star ratings needs its own check.</td>
+<td>Subtract each score from 5. Every total gains five stars and each head-to-head margin stays fixed. A tiebreak that counts five-star scores needs its own check.</td>
 </tr>
 </tbody>
 </table></div>
@@ -106,9 +106,9 @@
 <li><strong>With the opposite pair</strong> · <a href="https://bettervoting.com/q8q9m7/results">BetterVoting · BV2220</a> · <a aria-label="Full tabulation for BV2220" href="https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2220_q8q9m7_tabulated.txt">Full tabulation</a></li>
 </ul>
 <h3 id="a-star-tie-that-changes">A STAR tie that changes</h3>
-<p>Start with two ballots, <strong>4, 0, 0</strong> and <strong>0, 4, 0</strong>, in A, B, C order. A and B tie on stars, runoff votes and five-star ratings. Assume an equal draw, giving each finalist a 50% chance.</p>
+<p>Start with two ballots, <strong>4, 0, 0</strong> and <strong>0, 4, 0</strong>, in A, B, C order. A and B tie on stars, runoff votes and five-star scores. Assume an equal draw, giving each finalist a 50% chance.</p>
 <p>Add <strong>5, 2, 0</strong>. A now wins the runoff 2–1. Can a voter who prefers C to B to A restore the original draw?</p>
-<p>Try the mirror ballot <strong>0, 3, 5</strong>. Together, the two new ballots give each finalist five more stars and one more runoff vote. Only A gains a five-star rating among the finalists. The <a href="examples.html#which-tiebreak-mattered">tiebreak used in this study</a> counts those ratings when both runoff votes and total stars are tied.</p>
+<p>Try the mirror ballot <strong>0, 3, 5</strong>. Together, the two new ballots give each finalist five more stars and one more runoff vote. Of the two finalists, only A gets five stars on a ballot. The <a href="examples.html#which-tiebreak-mattered">tiebreak used in this study</a> counts how many voters gave each finalist five stars when both runoff votes and total stars are tied.</p>
 <div class="scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -129,7 +129,7 @@
 <td>2–2</td>
 </tr>
 <tr>
-<td>Five-star ratings for A and B</td>
+<td>Five-star scores for A and B</td>
 <td>0–0</td>
 <td>1–0</td>
 </tr>
@@ -147,7 +147,7 @@
 </section>
 
 
-<p><strong>Could another opposite ballot restore the draw?</strong> There are 20 ways to score C above B above A using whole stars from 0 to 5. B can get at most 4 because C must score higher. A and B always reach the runoff and split it 2–2. If their totals tie, A alone has a five-star rating among the finalists. Every choice produces a definite winner.</p>
+<p><strong>Could another opposite ballot restore the draw?</strong> There are 20 ways to score C above B above A using whole stars from 0 to 5. B can get at most 4 because C must score higher. A and B always reach the runoff and split it 2–2. If their totals tie, only A has a five-star score among the finalists. Every choice produces a definite winner.</p>
 <p><strong>Nineteen reverse ballots elect A. One elects B.</strong> Give A, B and C 0, 4 and 5 stars to see B win on total stars. None of the 20 restores the draw.</p>
 <p>That is a counterexample to full cancellation <strong>for this STAR tiebreak rule</strong>. The main counts balance exactly. A variant that settles the remaining tie by an independent draw after comparing total stars would preserve the draw in this example. <a href="counts/balance.txt">Read the STAR count</a> · <a href="https://github.com/masiarek/election-search/blob/main/tests/balance.rs">Check every reverse ballot in Rust</a></p>
 <h3 id="why-opposite-rankings-can-change-an-elimination">Why opposite rankings can change an elimination</h3>

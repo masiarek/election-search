@@ -107,7 +107,7 @@ function starText(x, short) {
     return "    " + letter(i) + "    " + counts.map(v => String(v).padStart(4)).join("") +
       "   |" + String(r.stars[i]).padStart(6) + (r.stars[i] / n).toFixed(2).padStart(8);
   });
-  lines.push("", "[Score distribution · voters at each rating]",
+  lines.push("", "[Score distribution · how many voters gave each star score]",
     "Candidate   5   4   3   2   1   0   | Total    Mean", ...distribution,
     "", "[Scoring round]", ...ids(r.stars).sort((i, j) => r.stars[j] - r.stars[i]).map(i =>
       `  ${letter(i)}   ${String(r.stars[i]).padStart(3)} stars${r.finalists.includes(i) ? "   advances" : ""}`));

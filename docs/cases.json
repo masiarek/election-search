@@ -86,7 +86,7 @@
       "title": "Five-star count picks a finalist",
       "source": "01_STAR/03_Criteria/tie_break_dead_rung/cases/tie_break_01_scoring_five_star_breaks.yaml",
       "page": "01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_pages/tie_break_01_scoring_five_star_breaks.md",
-      "note": "Alice 10, Ben 6, Cara 6. Ben and Cara draw 1–1. Five-star ratings favor Ben 1–0. Alice wins 1–0 with one equal score.",
+      "note": "Alice 10, Ben 6, Cara 6. Ben and Cara draw 1–1. One voter gives Ben five stars. Neither gives Cara five stars. Alice wins 1–0 with one equal score.",
       "method": "STAR",
       "fixture": "tie_break_01_scoring_five_star_breaks",
       "bettervoting": {
@@ -100,7 +100,7 @@
       "title": "A finalist needs the recorded lot",
       "source": "01_STAR/03_Criteria/tie_break_dead_rung/cases/tie_break_02_scoring_no_fives_to_lot.yaml",
       "page": "01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_pages/tie_break_02_scoring_no_fives_to_lot.md",
-      "note": "Alice 8, Ben 4, Cara 4. Ben and Cara draw 1–1 and have no five-star ratings. The recorded order selects Ben. Alice wins 1–0 with one equal score.",
+      "note": "Alice 8, Ben 4, Cara 4. Ben and Cara draw 1–1 and receive no five-star scores. The recorded order selects Ben. Alice wins 1–0 with one equal score.",
       "method": "STAR",
       "fixture": "tie_break_02_scoring_no_fives_to_lot",
       "bettervoting": {
@@ -114,7 +114,7 @@
       "title": "A tied runoff needs the recorded lot",
       "source": "01_STAR/03_Criteria/tie_break_dead_rung/cases/tie_break_03_runoff_no_fives_to_lot.yaml",
       "page": "01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_pages/tie_break_03_runoff_no_fives_to_lot.md",
-      "note": "Alice and Ben tie 1–1, then 4–4 in stars and 0–0 in five-star ratings. Both had automatic finalist slots. The recorded lot selects Alice.",
+      "note": "Alice and Ben tie 1–1, then 4–4 in stars and 0–0 in five-star scores. Both had automatic finalist slots. The recorded lot selects Alice.",
       "method": "STAR",
       "fixture": "tie_break_03_runoff_no_fives_to_lot",
       "bettervoting": {
@@ -128,7 +128,7 @@
       "title": "Five-star count settles the runoff",
       "source": "01_STAR/03_Criteria/tie_break_dead_rung/cases/tie_break_04_runoff_five_star_breaks.yaml",
       "page": "01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_pages/tie_break_04_runoff_five_star_breaks.md",
-      "note": "Alice and Ben tie 1–1 and 5–5 in stars. Alice has the only five-star rating.",
+      "note": "Alice and Ben tie 1–1 and 5–5 in stars. Only Alice gets five stars on a ballot.",
       "method": "STAR",
       "fixture": "tie_break_04_runoff_five_star_breaks",
       "bettervoting": {
@@ -142,7 +142,7 @@
       "title": "Ties in both rounds",
       "source": "01_STAR/03_Criteria/tie_break_ladder/cases/bv2180_fp62p2_ice_cream_ladder.yaml",
       "page": "01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/bv2180_fp62p2_ice_cream_ladder.md",
-      "note": "Strawberry leads with 7. Three candidates have 5 each. No head-to-head win separates them. Chocolate Chip advances on five-star ratings. A 1–1 runoff goes to Strawberry by total stars, 7–5. A source blank counts as zero.",
+      "note": "Strawberry leads with 7. Three candidates have 5 each. No head-to-head win separates them. Chocolate Chip advances on the five-star count. A 1–1 runoff goes to Strawberry by total stars, 7–5. A source blank counts as zero.",
       "method": "STAR",
       "fixture": "bv2180_fp62p2_ice_cream_ladder",
       "bettervoting": {
