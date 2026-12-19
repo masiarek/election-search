@@ -6,6 +6,8 @@
 
 [See four ways to fill out a STAR ballot](#how-to-read-a-star-ballot) · [Try changing Brook’s stars](#what-if-only-the-rankings-survived)
 
+[Generate another STAR vs RCV-IRV example](FIND.md?mode=star-irv#finder) · [Read a full STAR count](REPORTING.md)
+
 ## One election with two winners
 
 Nine voters give each candidate a score. [Case C01](CASES.md#c01) gives the source files.

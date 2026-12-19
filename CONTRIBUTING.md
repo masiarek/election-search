@@ -32,7 +32,7 @@ cargo build --release --locked
 node tools/check_wasm.mjs docs/simulator.wasm target/release/election-search
 ```
 
-[The build script](tools/build_wasm.sh) writes `docs/simulator.wasm` and replaces local folder names in it with neutral paths. [The check](tools/check_wasm.mjs) runs 14 plans through the [browser engine](web/engine.mjs) and the client, and requires identical rates, exclusion reasons, example ballots, counts before and after a change, and exact totals. It also feeds every plan to four engines that reply in a scrambled order, as the page's [Web Workers](web/worker.js) do, and requires each running total to match the single-thread path. The workflow runs it on a fresh build and on the committed file. A newer Rust compiler may produce different bytes with the same results, so the file is compared by behavior rather than byte for byte. The [VSE recount](VSE.md#repeat-the-check) is a separate test requiring the pinned upstream source and its locked environment.
+[The build script](tools/build_wasm.sh) writes `docs/simulator.wasm` and replaces local folder names in it with neutral paths. [The check](tools/check_wasm.mjs) runs 17 plans through the [browser engine](web/engine.mjs) and the client, and requires identical rates, exclusion reasons, example ballots, counts before and after a change, and exact totals. It also feeds every plan to four engines that reply in a scrambled order, as the page's [Web Workers](web/worker.js) do, and requires each running total to match the single-thread path. The workflow runs it on a fresh build and on the committed file. A newer Rust compiler may produce different bytes with the same results, so the file is compared by behavior rather than byte for byte. The [VSE recount](VSE.md#repeat-the-check) is a separate test requiring the pinned upstream source and its locked environment.
 
 ## Review a decision
 
@@ -83,6 +83,8 @@ Keep all races in one report, in BetterVoting order. Start with the recorded win
 Verify the BetterVoting ID, candidate order, ballots and recorded results. Add only synthetic inputs to [the report profiles](https://github.com/masiarek/election-search/blob/main/reference/bv/profiles.json). Each ranked row gives the number of ballots followed by the preference order. Each score or mark row follows the candidate names in the first row.
 
 In Markdown, place the results link first and a relative link to the report in `docs/cases_tabulated/` second. The site opens the report in GitHub’s file view. For a standalone example without a BetterVoting election, link the full count on its own.
+
+Use the [reporting guide](REPORTING.md) for new synthetic examples. [Generated elections](FIND.md) have a replay link, downloadable YAML and a full text count. Keep the generated inputs in the browser. For the optional independent recount, keep the pinned [worker sources and digests](web/hastings.js) in sync with the Library version used by the exporter. Check the Python output against the same local input, including a finalist tie and a reversal. The instant Rust count remains available while Python loads.
 
 ## Refresh the STAR tabulations
 

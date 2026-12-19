@@ -1,6 +1,7 @@
 // Small simulations in the browser. Every count runs the Rust library compiled to
 // WebAssembly; this file only reads the form, adds up chunk totals and draws them.
 import { METHODS, cliArgs, engine, methodsUsed, simulate, simulateParallel, wilson } from "./engine.mjs";
+import { finderLink } from "./reports.mjs";
 
 const el = id => document.getElementById(id);
 const form = el("sim-form"), status = el("sim-status");
@@ -15,6 +16,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 // the measured values after "=" in a tiebreak trace such as "[0, 1] = [12, 12]".
 const named = s => esc(s).replace(/(?<!= )\[(\d+(?:, \d+)*)\]/g, (_, ids) => ids.split(", ").map(i => letter(Number(i))).join(" and "));
 const QUESTION = {
+  "three-winners": () => "STAR, Ranked Robin and RCV-IRV elected three different winners",
   reversal: () => "STAR’s runoff overturned the star leader",
   "condorcet-miss": ([a]) => METHODS[a] + " missed the Condorcet winner",
   different: ([a, b]) => METHODS[a] + " and " + METHODS[b] + " elected different winners",
@@ -25,6 +27,7 @@ const QUESTION = {
   downward: () => "Ranking a loser lower made them win RCV-IRV",
 };
 const PROMPT = {
+  "three-winners": "Among elections where all three methods decide, how often does each pick a different candidate? With three candidates and distinct scores, keep tiebreaks on to see majority cycles.",
   reversal: "How often does STAR elect someone other than the candidate with the most stars? We need a unique score leader and a decisive runoff.",
   "condorcet-miss": "When one candidate beats every rival head-to-head, how often does someone else win?",
   different: "Among elections where both methods pick a winner, how often do they disagree?",
@@ -44,16 +47,17 @@ input.b.value = "1";
 function sync() {
   const event = input.event.value;
   const monotonicity = event === "upward" || event === "downward";
+  const needsStars = event === "reversal" || event === "three-winners";
   el("sim-question").textContent = PROMPT[event];
   if (monotonicity) {
     input.model.value = "rankings";
     input.candidates.value = "3";
-  } else if (event === "reversal" && input.model.value === "rankings") {
+  } else if (needsStars && input.model.value === "rankings") {
     input.model.value = "strict-stars";
   }
   const ranks = input.model.value === "rankings";
   input.model.disabled = input.candidates.disabled = monotonicity;
-  input.model.querySelector('[value="rankings"]').disabled = event === "reversal";
+  input.model.querySelector('[value="rankings"]').disabled = needsStars;
   input.cutoff.closest("label").hidden = ranks;
   plainBox.closest("label").hidden = monotonicity || event === "tie" || event === "removal";
   for (const select of [input.a, input.b]) {
@@ -61,7 +65,7 @@ function sync() {
     if (select.selectedOptions[0].disabled) select.value = select === input.a ? "1" : "2";
   }
   if (input.a.value === input.b.value) input.b.value = [...input.b.options].find(o => !o.disabled && o.value !== input.a.value).value;
-  el("sim-a-label").hidden = ["reversal", "upward", "downward"].includes(event);
+  el("sim-a-label").hidden = needsStars || monotonicity;
   el("sim-b-label").hidden = event !== "different";
   // Six distinct scores fit at most six candidates.
   const most = monotonicity ? 3 : input.model.value === "strict-stars" ? 6 : 10;
@@ -193,6 +197,7 @@ function election(plan, trial) {
   }).join("");
   const head = p.kind === "rankings" ? "<th>Ranking</th>" : names.map(c => `<th>${c}</th>`).join("") + (p.rankings ? "<th>Ranking</th>" : "");
   const how = calculations(r, plan.cutoff);
+  const full = finderLink(plan, trial, r);
   const rows = METHODS.map((m, i) => {
     const d = r.decisions[i];
     const who = d.winner !== null ? `<b>${letter(d.winner)}</b>` : named(d.reason || "unresolved");
@@ -205,7 +210,8 @@ function election(plan, trial) {
     `<div class="scroll"><table><thead><tr><th>Method</th><th>Winner</th><th>How to check</th></tr></thead><tbody>${rows}</tbody></table></div>` +
     `<p class="key">Condorcet winner: ${r.condorcet === null ? "none" : letter(r.condorcet)}.` +
     (r.stars.length ? ` Highest star total (Score voting): ${unique ? letter(leader) : "tied"}.` : "") +
-    ` Recount the original ballots with <code>cargo run --release -- ${esc(cliArgs(plan).join(" "))} --trial ${trial}</code></p>`;
+    ` Recount the original ballots with <code>cargo run --release -- ${esc(cliArgs(plan).join(" "))} --trial ${trial}</code></p>` +
+    (full ? `<p><a href="${esc(full)}">Full tabulation and next example →</a></p>` : "");
 }
 
 function clearRun() {

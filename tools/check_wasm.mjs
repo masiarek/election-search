@@ -15,6 +15,9 @@ const base = { model: "strict-stars", candidates: 3, voters: 17, cutoff: 3, tria
   pair: [0, 1], event: "reversal", examples: 0, no_tiebreaks: false };
 const plans = [
   {},
+  { event: "three-winners", voters: 9, trials: 2000 },
+  { event: "three-winners", candidates: 4, no_tiebreaks: true },
+  { event: "three-winners", model: "stars", voters: 5 },
   { event: "different", pair: [0, 1], candidates: 4 },
   { event: "different", pair: [0, 3], cutoff: 4, no_tiebreaks: true },
   { event: "condorcet-miss", pair: [0, 0], candidates: 5 },
@@ -98,3 +101,48 @@ const exact = call({ op: "exact", voters: 9 }), direct = cli(["exact", "--voters
 for (const key of ["different", "both_decided", "different_plain", "both_plain"]) assert.equal(exact[key], direct[key], key);
 assert.throws(() => call({ op: "trials", plan: { ...base, candidates: 30 }, start: 1, end: 1 }), /invalid bounds/);
 console.log(`Browser simulator matched the command-line client on ${plans.length} plans, examples and the exact count; parallel workers matched every running total.`);
+
+// Every finder preset must have a next hit, independent of how many pair
+// hits have to be skipped for an unresolved third method.
+const { comparisons, sizes, searchPlan, findNext, replay, report: printReport, yaml, grouped, checkHastings } =
+  await import("../web/reports.mjs");
+for (const [mode, methods] of Object.entries(comparisons)) {
+  for (const size of sizes) {
+    const plan = searchPlan(mode, size);
+    let start = 1;
+    for (let hit = 0; hit < 2; ++hit) {
+      let x;
+      for (const step of findNext(call, plan, start)) x = step.found;
+      assert.ok(x && x.trial >= start, [mode, size, start].join("/"));
+      const { rows } = x.profile, r = x.result;
+      assert.equal(new Set(methods.map(i => r.decisions[i].winner)).size, methods.length);
+      assert.ok(r.decisions.slice(0, 3).every(d => d.winner !== null && (!plan.no_tiebreaks || !d.tiebreaks.length)));
+      assert.deepEqual(x, replay(call, plan, x.trial));
+      assert.deepEqual(x.profile, cli([...cliArgs(plan), "--trial", String(x.trial)]));
+      assert.equal(grouped(rows).reduce((n, g) => n + g.count, 0), plan.voters);
+      assert.deepEqual(yaml(x).trim().split("\n").slice(5).map(s => s.trim().split(",").map(Number)), rows);
+      const [a, b] = r.finalists;
+      assert.equal(r.runoff[0], rows.filter(row => row[a] > row[b]).length);
+      assert.equal(r.runoff[1], rows.filter(row => row[b] > row[a]).length);
+      assert.equal(r.runoff[2], 0);
+      const text = printReport(x, "full", "find.html");
+      for (const section of ["Score distribution", "Pairwise matrix", "Ranked Robin", "RCV-IRV", "STAR input", "Replay"])
+        assert.ok(text.includes("[" + section), section);
+      assert.equal(text.split("Eliminate ").length, r.rounds.length);
+      assert.ok(!printReport(x, "brief", "find.html").includes("Score distribution"));
+      assert.ok(printReport(x, "rounds", "find.html").includes("Score distribution"));
+      start = x.trial + 1;
+    }
+  }
+}
+const small = searchPlan("three", "3-5");
+assert.equal(replay(call, small, 3), null);
+assert.throws(() => replay(call, small, 0), /outside plan/);
+const fixed = replay(call, small, 73);
+assert.deepEqual(fixed.result.stars, [16, 15, 15]);
+assert.match(printReport(fixed, "full", "find.html"), /Eliminate A\. Transfers +C \+1/);
+const stored = readFileSync(new URL("../docs/counts/3-02330.txt", import.meta.url), "utf8");
+const fixture = call({ op: "election", plan: { ...base, trials: 10000 }, trial: 2330 });
+assert.ok(checkHastings(stored, fixture.result));
+assert.ok(!checkHastings(stored, fixed.result));
+console.log("Verified two successive matches for all 20 finder presets, reports and replay inputs.");

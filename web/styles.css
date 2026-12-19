@@ -302,3 +302,59 @@ a{color:black}
   .split th,.split td,.split th:first-child{min-width:0;padding:8px 3px}
   .split td{white-space:nowrap}
 }
+
+/* Disagreement finder and the report comparison use one election. */
+.finder{scroll-margin-top:18px;padding:clamp(14px,2vw,24px)}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#find-form{display:grid;grid-template-columns:1.14fr 1fr auto;gap:12px;align-items:end}
+#find-form label{font-size:14px;font-weight:650;color:var(--green);min-width:0}
+#find-form select{margin:5px 0 0;width:100%;font-weight:500;color:var(--ink);height:45px;padding:6px}
+#find-next{height:45px;padding:8px 13px;white-space:nowrap}
+.find-line,.report-choices{display:flex;gap:10px 15px;align-items:center;flex-wrap:wrap}
+.find-line{font-size:15px;margin:18px 0 12px;color:var(--green)}
+.find-line>strong,.find-line>h3{margin:0 auto 0 0}
+.find-line button{font-size:14px}
+#winners{display:grid;grid-template-columns:repeat(3,1fr);background:var(--pale);border-radius:10px;padding:16px 0}
+#winners>div{padding:0 16px;color:var(--green)}
+#winners>div+div{border-left:1px solid #b7cec6}
+#winners span{display:block;font-size:15px;font-weight:650}
+#winners strong{display:block;font:normal 32px/1.25 Georgia,serif;letter-spacing:-.02em;color:var(--ink)}
+#winners p{font-size:14px;line-height:1.42;margin:5px 0 0;color:var(--muted)}
+#ballot-view{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:16px}
+#ballot-view summary{padding:10px 0;color:var(--green);font-size:16px;font-weight:650}
+#find-rows :is(td,th){min-width:0;padding:6px 9px;text-align:center;white-space:nowrap}
+#find-rows :is(td,th):last-child{text-align:left}
+#find-stars{font-weight:650;white-space:pre-wrap}
+#tabulation h3{font-size:21px}
+.report-choices{gap:4px;padding:4px;background:var(--pale);border-radius:10px;flex-wrap:nowrap}
+.report-choices button{flex:1;border:0;background:transparent;line-height:1.25;min-height:42px;padding:5px}
+.report-choices [aria-pressed=true]{background:var(--green);color:white}
+#recount{margin:14px 0;padding:12px 15px;background:#fff7ec;border-left:3px solid var(--rust)}
+#run-lh{color:var(--green);line-height:1.4}
+#lh-status{margin-bottom:0}
+#find-report{max-height:42rem;margin:12px 0 0;font-size:13px;line-height:1.55;white-space:pre}
+.finder button:disabled{opacity:.75;cursor:wait}
+@media(max-width:720px){
+#find-form{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#find-form select,.report-choices button,.find-line button{font-size:13px}
+#find-next{grid-column:1/-1}
+#winners{grid-template-columns:1fr;padding:2px 14px}
+#winners>div{display:grid;grid-template-columns:1fr auto;align-items:center;padding:8px 0}
+#winners>div+div{border:0;border-top:1px solid var(--line)}
+#winners strong{font-size:22px}
+#winners p{grid-column:1/-1;margin:2px 0 0}
+#find-rows :is(td,th){font-size:14px;padding:6px 4px}
+#find-report{font-size:12px;padding:12px}
+.find-line{gap:7px 10px;font-size:14px}
+.report-tools button{padding:7px}
+}
+@media(max-width:510px){
+#find-form{grid-template-columns:1fr}
+#find-form select{font-size:16px;height:40px}
+#trial-label{width:100%}
+}
+@media print{
+#find-form,.finder .find-line a,.report-choices,#recount,.report-tools,#format-help{display:none}
+#find-report{max-height:none;font-size:8pt;white-space:pre-wrap;overflow-wrap:anywhere;padding:0}
+.finder{border:none;padding:0}
+}

@@ -13,6 +13,8 @@ The same voters can elect different winners under different counting rules. Elec
 | Limits | 3, 4, 5, 6, 8 or 10 candidates (6 at most with distinct stars), 1,001 voters, 10,000 elections | 26 candidates (6 with distinct stars), 100,000 voters, 10,000,000 elections |
 | Same answers? | Yes. An automated check compares the two on every change. | |
 
+[Generate a disagreement and open its full count](https://masiarek.github.io/election-search/find.html) · [Review STAR reporting proposals](https://masiarek.github.io/election-search/reporting.html)
+
 ## Start with one command
 
 Use a Rust toolchain supporting the 2024 edition. The initial build fetches the pinned [STAR counter](https://github.com/masiarek/star-tabulation).
@@ -42,6 +44,10 @@ cargo run --release -- simulate --model spatial --candidates 10 --voters 101 --e
 
 # STAR versus instant runoff. Strict stars give an unambiguous order.
 cargo run --release -- simulate --method star --against rcv-irv --candidates 4
+
+# Three distinct winners. The second run excludes decision tiebreaks.
+cargo run --release -- simulate --event three-winners --candidates 3 --voters 5
+cargo run --release -- simulate --event three-winners --candidates 4 --voters 11 --no-tiebreaks
 
 # Study ties with equal scores allowed. Compare Approval and STAR.
 cargo run --release -- simulate --model stars --event tie --method star --voters 10

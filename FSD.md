@@ -81,6 +81,7 @@ At each step fill only the slots that can be settled. Pass just the group spanni
 | E8 · Raising a winner | Two valid counts with identical candidates, voters and weights. Only the original winner moves up, preserving everyone else’s order or scores | The original winner loses. Report the changed rows. A failed precondition invalidates the test. |
 | E9 · STAR versus RCV-IRV | One complete score profile with distinct stars within each row and two decided winners | STAR and the strict ranking count elect different IDs. Keep the scores. |
 | E10 · Lowering a loser | Two counts on the same voters and candidates. Move a single losing candidate down on one or more ballots without changing the order of others | That candidate wins the new count. Save the exact change. |
+| E11 · Three different winners | STAR, RCV-IRV and Ranked Robin all decide on a shared profile with scores and unambiguous rankings. Apply the decision tiebreak filter to all three. | All three winning IDs are distinct. Count the trial once. |
 
 A Condorcet winner is preferred to every rival head-to-head. Approval marks alone cannot establish a complete strict order. A study using a separate underlying preference order must identify that source. For E7, E8 and E10 require both counts to be free of decision tiebreaks in the initial study. Specify whether a trial is a pair of profiles or one baseline with several tested changes.
 
@@ -136,6 +137,8 @@ An example result includes the input above, a stable case ID, the matched ballot
 <a id="fr-16"></a>
 
 **FR-16 · Print examples beside the rate.** For each selected pair of the five methods, report differences over jointly decided elections, both unresolved, each side alone unresolved, and a second rate excluding all decision tiebreaks. Use the same simulated voters. Show counts, rules and exclusions. Default to three examples. Zero suppresses examples. If fewer exist, show how many were found. Sort by candidate count, voter count, distinct orders, distinct ballot rows and stable trial ID. Allow larger fields to be viewed separately. Print ballots with multiplicities, winner evidence, settings and replay IDs. Example selection must never stop a frequency run. Check [the nine-voter benchmark](RANKED.md).
+
+For E11, [find the next example](FIND.md) in trial order and let the reader replay it. A pair search can require the third method to decide for display. State that extra filter beside the result. Keep frequency denominators specific to each question. The [full report](REPORTING.md) must identify the two finalists, tie decisions, runoff totals, pairwise comparisons and every elimination. Preserve the input and indicate which counter produced each section.
 
 **FR-17 · Separate directions and search units.** The [monotonicity study](MONOTONICITY.md) shall report E8 and E10 over decided starting profiles. One original election may qualify in both directions. Test a single candidate at a time. Preserve voter weights, other names’ relative order and other candidates’ scores as appropriate. Count a baseline once per direction. Show the original and changed rows, number of voters changed, counts and which opponent changed. A tied endpoint is excluded in the decision-free study. A limited search means unknown unless a valid witness was found. Also report rates per attempted edit separately if requested.
 

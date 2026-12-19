@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STAR reporting · Election Search</title>
+<meta name="description" content="How should we report a STAR election? “A won 3–2” leaves a question. Why did A face C when B had just as many stars as C? A useful STAR Voting report lets you check both…">
+<meta name="theme-color" content="#073e39">
+<meta property="og:title" content="STAR reporting · Election Search">
+<meta property="og:description" content="How should we report a STAR election? “A won 3–2” leaves a question. Why did A face C when B had just as many stars as C? A useful STAR Voting report lets you check both…">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://masiarek.github.io/election-search/reporting.html">
+<link rel="canonical" href="https://masiarek.github.io/election-search/reporting.html">
+<link rel="icon" href="symbol.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="finder.js"></script><script defer src="app.js"></script>
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame bar">
+<a class="brand" href="index.html"><img width="35" height="35" alt="" src="symbol.svg">Election Search</a>
+<nav class="major" aria-label="Main"><a href="learn.html">Start here</a><a href="simulate.html">Simulate</a>
+<a href="pilot.html">Compare</a><a href="fsd.html">Requirements</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></nav>
+<button class="search" hidden id="search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg>Search <kbd>/</kbd></button>
+<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><a href="find.html">Find an example</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="reporting.html" aria-current="page">STAR reporting</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html">Five goals for voting</a><a href="split.html">Vote splitting</a><h2>Research</h2><a href="spatial.html">Voters on a line</a><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
+</div></header>
+<main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><a href="find.html">Find an example</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="reporting.html" aria-current="page">STAR reporting</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html">Five goals for voting</a><a href="split.html">Vote splitting</a><h2>Research</h2><a href="spatial.html">Voters on a line</a><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
+        <div class="meta"><span class="kicker">Explore &nbsp; / &nbsp; Election Search</span>
+        <button type="button" data-print hidden>Print page</button></div><h1 id="how-should-we-report-a-star-election">How should we report a STAR election?</h1>
+<p><strong>“A won 3–2” leaves a question. Why did A face C when B had just as many stars as C?</strong> A useful <a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html">STAR Voting</a> report lets you check both decisions. Add the stars to pick two finalists. Then count which finalist each voter scored higher.</p>
+<p><a href="#finder">Compare three formats</a> · <a href="#why-did-c-advance">Read a count by hand</a> · <a href="#which-report-would-you-publish">Review the proposals</a> · <a href="#a-reusable-request-for-a-person-or-an-ai">Copy a reporting request</a></p>
+<h2 id="one-election-three-reports">One election, three reports</h2>
+<p>Try <strong>Brief result</strong>, <strong>Both rounds</strong> and <strong>Full tabulation</strong> without changing the election. The full version also shows how <a href="https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html">Ranked Robin</a> compares every pair and how <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a> transfers votes in instant runoff. Choose <strong>Include Larry Hastings’s STAR report</strong> to check the count with a second engine.</p>
+<section class="lab finder" id="finder" aria-label="Election example generator">
+  <p role="status" class="key" id="find-status">Finding examples requires JavaScript and WebAssembly. A worked example follows below.</p>
+  <form id="find-form" hidden>
+    <label>Find a disagreement
+      <select id="find-mode">
+        <option value="three">Three different winners</option>
+        <option value="star-rr">STAR vs Ranked Robin</option>
+        <option value="star-irv">STAR vs RCV-IRV</option>
+        <option value="rr-irv">Ranked Robin vs RCV-IRV</option>
+      </select>
+    </label>
+    <label>Election size
+      <select id="find-size">
+        <option value="3-5">3 candidates · 5 voters</option>
+        <option value="3-9">3 candidates · 9 voters</option>
+        <option value="3-17">3 candidates · 17 voters</option>
+        <option value="4-11">4 candidates · 11 voters</option>
+        <option value="4-17">4 candidates · 17 voters</option>
+      </select>
+    </label>
+    <button class="primary" type="submit" id="find-next">Next example →</button>
+  </form>
+  <div id="found" hidden>
+    <div class="find-line">
+      <strong id="trial-label"></strong>
+      <button type="button" id="share-trial">Copy link</button>
+      <a href="#tabulation" id="open-full">Full tabulation</a>
+      <a id="frequency" href="simulate.html#simulator">How often?</a>
+    </div>
+    <div id="winners"></div>
+    <p class="key" id="find-filter"></p>
+    <details id="ballot-view" open>
+      <summary>Ballots and rankings</summary>
+      <div class="scroll" tabindex="0">
+        <table aria-label="Grouped ballots in stars, with rankings derived from highest to lowest score" id="find-rows"></table>
+      </div>
+      <p class="key" id="find-stars"></p>
+    </details>
+    <section id="tabulation" aria-label="Report for this election">
+      <div class="find-line">
+        <h3>Tabulation</h3>
+        <a id="review-link" href="reporting.html">Compare report formats</a>
+      </div>
+      <div class="report-choices" role="group" aria-label="Report format">
+        <button data-format="brief" aria-pressed="false">Brief result</button>
+        <button data-format="rounds" aria-pressed="false">Both rounds</button>
+        <button data-format="full" aria-pressed="true">Full tabulation</button>
+      </div>
+      <p class="key" id="format-help"></p>
+      <div id="recount">
+        <button type="button" id="run-lh">Include Larry Hastings’s STAR report</button>
+        <p class="key" role="status" id="lh-status"></p>
+      </div>
+      <div class="find-line report-tools">
+        <button type="button" id="copy-report">Copy report</button>
+        <button type="button" id="save-report">Download .txt</button>
+        <button type="button" id="save-input">STAR input .yaml</button>
+      </div>
+      <pre tabindex="0" aria-label="Tabulation text" id="find-report"></pre>
+    </section>
+  </div>
+</section>
+
+
+<h2 id="why-did-c-advance">Why did C advance?</h2>
+<p>Go back to <a href="reporting.html?mode=three&amp;size=3-5&amp;trial=73#finder">trial 73</a> for this walkthrough. Read the columns to add the stars. Read across each row to see which candidate gets that ballot in each comparison.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Voter</th>
+<th style="text-align: right;">A</th>
+<th style="text-align: right;">B</th>
+<th style="text-align: right;">C</th>
+<th>Which of B and C advances?</th>
+<th>Which of A and C wins?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+<td>B</td>
+<td>A</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td>B</td>
+<td>A</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4</td>
+<td>C</td>
+<td>A</td>
+</tr>
+<tr>
+<td>4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5</td>
+<td>C</td>
+<td>C</td>
+</tr>
+<tr>
+<td>5</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td>C</td>
+<td>C</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>16</strong></td>
+<td style="text-align: right;"><strong>15</strong></td>
+<td style="text-align: right;"><strong>15</strong></td>
+<td><strong>C wins 3–2</strong></td>
+<td><strong>A wins 3–2</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Scoring round.</strong> A qualifies with 16 stars. B and C both have 15. The first tiebreak compares just those two candidates. Voters 3, 4 and 5 prefer C, so C takes the second spot. The first two voters prefer B to <strong>both</strong> finalists. Their ballots still express a preference between A and C.</p>
+<p><strong>Automatic runoff.</strong> Voter 3 gives A one more star than C. Voter 2 gives A four more stars than C. Each contributes <strong>one</strong> preference for A. A gets three preferences and C gets two. Equal Support is zero.</p>
+<p><strong>Why the tiebreak belongs in the report.</strong> B would beat A 4–1. That matchup never decided this election. A reader who sees only the star totals could easily pick the wrong opponent for A. A report that identifies the tie, shows B’s two and C’s three votes, and names the rule makes the result reproducible.</p>
+<h2 id="which-report-would-you-publish">Which report would you publish?</h2>
+<p>These are proposals for presentation. Switching the format leaves the counting rules and marks fixed.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What the reader sees</th>
+<th>What the reader still needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1 · Brief result</strong></td>
+<td>A wins. Stars A 16, B 15, C 15. C wins the cutoff tie against B 3–2. A beats C 3–2 with zero Equal Support.</td>
+<td>The individual marks and supporting arithmetic. Useful for a short message with a link.</td>
+</tr>
+<tr>
+<td><strong>2 · Both rounds</strong></td>
+<td>Distributions, totals and averages for everyone, the advancement rule and both runoff shares.</td>
+<td>Ballots to verify the comparisons. A good first view for general readers.</td>
+</tr>
+<tr>
+<td><strong>3 · Full tabulation</strong></td>
+<td>Both rounds, grouped ballots, pairwise matrix, every tie decision, other methods and a replayable input.</td>
+<td>The exact engine version and source data for an independent recount. Include both when publishing.</td>
+</tr>
+<tr>
+<td><strong>4 · Public results plus full record</strong></td>
+<td>The published election next to a downloadable count of the same races.</td>
+<td>A note explaining any change in inputs, tie rules or recorded draw. The preferred pairing for library examples.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>My recommendation for review</strong> is to lead with the result, give both rounds on the page, and keep one complete text file within a click. The generator opens on the full report for readers checking the calculations. A quick answer can still link to the full count.</p>
+<p><strong>Try the paired links.</strong> In this synthetic election A leads 45 stars to B’s 33, while C misses the runoff by one star. B wins the runoff 9–8. Compare the results screen with the detailed record. <a href="https://bettervoting.com/wbg9jm/results">BetterVoting · BV2309</a> · <a aria-label="Full tabulation for BV2309" href="https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2309_wbg9jm_tabulated.txt">Full tabulation</a></p>
+<h2 id="what-can-each-table-prove">What can each table prove?</h2>
+<p><strong>Ballot table.</strong> State the candidate order once. A row marked “3 × 5, 1, 4” means three ballots, each giving A five stars, B one and C four. Multiply by three in every total and comparison. Keep the original marks, including zeroes. Explain how the counter treats blanks before grouping rows.</p>
+<p><strong>Score distribution.</strong> Use one row per candidate and columns from five stars down to zero. For A in trial 73 the six counts are <strong>1, 2, 1, 0, 0, 1</strong>. They add to five voters. The weighted sum is <strong>5 × 1 + 4 × 2 + 3 × 1 = 16</strong> and the mean is <strong>16 ÷ 5 = 3.20 stars</strong>. Sort by unrounded totals. B and C have identical distributions, yet C beats B. The distribution loses the information about which marks appeared together on each ballot.</p>
+<p><strong>Pairwise matrix.</strong> Each cell compares the candidate on the left with the one above it. Read the three numbers as votes for the row candidate, Equal Support and votes against. Here is trial 73.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Row vs column</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>—</td>
+<td>1 / 0 / 4</td>
+<td><strong>3 / 0 / 2</strong></td>
+</tr>
+<tr>
+<td>B</td>
+<td>4 / 0 / 1</td>
+<td>—</td>
+<td>2 / 0 / 3</td>
+</tr>
+<tr>
+<td>C</td>
+<td>2 / 0 / 3</td>
+<td><strong>3 / 0 / 2</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Read <strong>C against B</strong> for the finalist tiebreak and <strong>A against C</strong> for the runoff. Each cell sums to five. Reversing a comparison swaps the outer numbers and preserves the middle one. The matrix by itself cannot tell you the score totals. <a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/reporting/score_matrix_two_views.html">Compare the two ways of reading scores</a></p>
+<h2 id="which-voters-count-in-a-percentage">Which voters count in a percentage?</h2>
+<p>Suppose 100 valid ballots reach the runoff. On 46 of them A scores higher, on 34 B scores higher and on 20 the two finalists score equally. Those 20 ballots helped determine the finalists. In the runoff they express <strong>Equal Support</strong>.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Calculation</th>
+<th style="text-align: right;">Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How many voters expressed a preference between the finalists?</td>
+<td>100 − 20</td>
+<td style="text-align: right;">80</td>
+</tr>
+<tr>
+<td>What share of expressed preferences went to A?</td>
+<td>46 ÷ 80</td>
+<td style="text-align: right;">57.5%</td>
+</tr>
+<tr>
+<td>What share of all 100 ballots preferred A?</td>
+<td>46 ÷ 100</td>
+<td style="text-align: right;">46%</td>
+</tr>
+<tr>
+<td>How many preferred A over B beyond the number preferring B over A?</td>
+<td>46 − 34</td>
+<td style="text-align: right;">12</td>
+</tr>
+</tbody>
+</table></div>
+<p>A wins. Write <strong>“46 preferred A, 34 preferred B and 20 scored them equally.”</strong> The statement “57.5% of voters preferred A” needs the denominator. If nobody expresses a preference, show the tied count and applicable tiebreak. Leave the share of expressed preferences undefined.</p>
+<p>Equal scores for just the finalists can appear on a ballot that strongly favors a third candidate. A flat ballot gives every candidate the same score. A blank contest contains no marks. When comparing software, check which of these the report includes in its ballot total. The <a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/reporting/reporting_diff_BV_LH.html">Library’s BetterVoting comparison</a> shows why totals can differ even when the runoff margin agrees.</p>
+<h2 id="stress-tests-for-a-reporting-proposal">Stress tests for a reporting proposal</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Try this example</th>
+<th>What a reader should be able to explain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="find.html?mode=three&amp;size=3-5&amp;trial=4439#finder">Shared score lead</a></td>
+<td>A and B each have 14 stars. There are two places, so no tiebreak is needed. B wins 3–2.</td>
+</tr>
+<tr>
+<td><a href="find.html?mode=three&amp;size=3-5&amp;trial=73#finder">Finalist tie</a></td>
+<td>One remaining place and two tied candidates require an actual decision.</td>
+</tr>
+<tr>
+<td><a href="find.html?mode=three&amp;size=3-9&amp;trial=1420#finder">Runoff reversal</a></td>
+<td>C leads A 30 stars to 29. A wins the runoff 5–4. State both results.</td>
+</tr>
+<tr>
+<td><a href="counts/strategy-159-after.txt">Equal Support and a tied runoff</a></td>
+<td>Eight prefer A, eight prefer B and one scores both equally. A’s 47 stars beat B’s 43 under the score tiebreak.</td>
+</tr>
+<tr>
+<td><a href="counts/balance.txt">The next tiebreak</a></td>
+<td>A and B tie 2–2 in the runoff and 9–9 on stars. A wins the five-star count 1–0.</td>
+</tr>
+<tr>
+<td><a href="cases.html#c12">A draw is required</a></td>
+<td>Distinguish a published draw from a counter that stops unresolved. Record the tied names, remaining places and supplied draw order.</td>
+</tr>
+<tr>
+<td><a href="find.html?mode=three&amp;size=4-11&amp;trial=3844#finder">Four candidates and three winners</a></td>
+<td>Show every head-to-head result and the elimination order. The three rules use the same voters in different ways.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-reusable-request-for-a-person-or-an-ai">A reusable request for a person or an AI</h2>
+<p>Copy this with the synthetic ballots or a link to a saved trial. If the only input is a ranking, ask for scores or label any invented scores as a separate hypothetical election.</p>
+<pre><code class="language-text">Produce a single-winner STAR tabulation I can check by hand.
+Start with the winner and the decisive comparison.
+Name the source, method version, tie rules and candidate order.
+Show the original score rows, multiplicities and ballot total.
+Explain blanks, exclusions and how many ballots the counter used.
+For each candidate show counts at 5, 4, 3, 2, 1 and 0 stars,
+the weighted total and mean. Name both finalists and explain why.
+Show every tiebreak in order, with the tied names and actual values.
+Give the full For / Equal Support / Against matrix.
+Report both runoff counts, Equal Support and the denominator
+for each percentage. Check that the counts balance.
+Include Larry Hastings’s STAR report when the engine can run.
+Label any independent reconstruction and identify missing evidence.
+Keep an unresolved draw open unless a recorded decision is supplied.
+For comparisons, add Ranked Robin matchups and margin tiebreaks,
+then each RCV-IRV round, elimination, transfer and exhaustion count.
+Provide one full text report and replayable input. If there is a
+BetterVoting election, pair its results link with the full report.
+</code></pre>
+<h2 id="what-to-check-before-publishing">What to check before publishing</h2>
+<ol>
+<li><strong>Can I recreate the input?</strong> Match the candidate order, voter count and score scale. Compare grouped weights with the number of original ballots. Keep real voter information out of public examples.</li>
+<li><strong>Can I recover both finalists?</strong> Recalculate the score totals and each deciding comparison. Getting the winner right can mask a wrong second finalist.</li>
+<li><strong>Does the runoff balance?</strong> The two preference counts plus Equal Support must equal the ballots counted. Identify any excluded ballots separately.</li>
+<li><strong>Can I repeat the calculation?</strong> Keep the seed and trial for a simulation, or the source file and exact counter version for a saved example. Preserve any outside draw.</li>
+<li><strong>Can I tell why two reports differ?</strong> Compare inputs, treatment of blanks, tied scores and tie policy before comparing winners. Explain discrepancies beside the reports.</li>
+</ol>
+<h2 id="where-the-numbers-come-from">Where the numbers come from</h2>
+<p>The generator runs the <a href="tests.html#what-is-the-pinned-star-crate">Election Search counter</a> in your browser. The instant text is formatted from Rust results. The optional recount downloads Python, PyYAML and the <a href="https://github.com/masiarek/star-voting-library/tree/f6e6993bc7d3c22493e06c96930e737b0253a97a/STARVote_LH_tabulation_engine">pinned Library version of Larry Hastings’s STAR engine</a>. It feeds that engine the same ungrouped stars and inserts its STAR section. It checks totals, finalist identities, both runoff counts, Equal Support and the winner. The surrounding rankings, matrix and transfers come from Election Search. You can download the YAML input to run the count yourself.</p>
+<p>The optional engine needs network access to jsDelivr and GitHub. The ballots stay in your browser. Choosing the recount keeps it on for the next example in this page. A saved trial reopens with the instant Rust report. These generated cases use distinct stars and odd voter counts, so the saved examples above cover other tie and Equal Support cases.</p>
+<p><a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/reporting/index.html">STAR Reporting in the Library</a> · <a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/reporting/reporting_LH/index.html">Larry Hastings’s format</a> · <a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/reporting/reporting_BV/index.html">BetterVoting’s format</a> · <a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/reporting/reporting_ties.html">Reporting true ties</a></p>
+        <p class="end"><a href="https://github.com/masiarek/election-search/blob/main/REPORTING.md">Read source on GitHub ↗</a></p></article></div></main>
+<footer><div class="frame"><span>Election Search · Synthetic research examples</span><a href="learn.html">Start here</a><a href="guide.html">Rust guide</a><a href="decisions.html">Decisions</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></footer>
+<dialog aria-label="Search this library"><form method="dialog">
+<label for="query">Search Election Search</label><button aria-label="Close search">Close</button></form>
+<input type="search" id="query" placeholder="Try runoff, majority, C03 or FR-16" autocomplete="off">
+<div id="matches" aria-live="polite"></div></dialog>
+</body></html>

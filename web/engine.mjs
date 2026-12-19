@@ -87,8 +87,9 @@ export function wilson(hits, n, z = 1.959963984540054) {
   return [Math.max(0, center - half), Math.min(1, center + half)];
 }
 
-/** Which methods a question uses: [first, second] or fewer. */
+/** Method IDs in the question, in the order used for exclusions. */
 export function methodsUsed(plan) {
+  if (plan.event === "three-winners") return [0, 1, 2];
   if (plan.event === "reversal") return [0];
   if (plan.event === "upward" || plan.event === "downward") return [1];
   return plan.event === "different" ? plan.pair : [plan.pair[0]];
@@ -99,7 +100,7 @@ export function cliArgs(plan) {
   const args = ["simulate", "--model", plan.model, "--candidates", plan.candidates, "--voters", plan.voters,
     "--trials", plan.trials, "--seed", plan.seed, "--event", plan.event];
   const used = methodsUsed(plan);
-  if (!["reversal", "upward", "downward"].includes(plan.event)) args.push("--method", FLAGS[plan.pair[0]]);
+  if (!["three-winners", "reversal", "upward", "downward"].includes(plan.event)) args.push("--method", FLAGS[plan.pair[0]]);
   if (plan.event === "different") args.push("--against", FLAGS[plan.pair[1]]);
   if (plan.cutoff !== 3 || used.includes(3)) args.push("--cutoff", plan.cutoff);
   if (plan.no_tiebreaks) args.push("--no-tiebreaks");

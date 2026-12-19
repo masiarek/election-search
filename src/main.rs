@@ -305,7 +305,9 @@ fn execute(cli: Cli) -> Result<(), String> {
             println!(
                 "{model:?} · {candidates} candidates · {voters} voters · {trials} trials · seed {seed} · Approval cutoff {cutoff}"
             );
-            let method_label = if event == Event::Different {
+            let method_label = if event == Event::ThreeWinners {
+                METHODS[..3].join(" / ")
+            } else if event == Event::Different {
                 format!("{} / {}", METHODS[r.plan.pair[0]], METHODS[r.plan.pair[1]])
             } else {
                 METHODS[r.plan.pair[0]].to_owned()

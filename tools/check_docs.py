@@ -61,7 +61,10 @@ class Audit(HTMLParser):
 pages = {p.name: Audit(p) for p in DOCS.glob("*.html")}
 search = json.loads((DOCS / "search-index.js").read_text().split("=", 1)[1].strip()[:-1])
 pages["index.html"].refs.extend(s["link"] for s in search)
-assert len(pages) == 22 and len(search) >= 100
+assert len(pages) == 24 and len(search) >= 100
+for name in ("find.html", "reporting.html"):
+    assert {"finder", "find-next", "find-report", "run-lh"} <= pages[name].ids
+    assert "finder.js" in pages[name].refs
 assert {"balance-try", "balance-result", "reverse"} <= pages["pillars.html"].ids
 assert {"switchers", "chance", "split-verdict", "results-body"} <= pages["split.html"].ids
 assert "split.js" in pages["split.html"].refs
@@ -86,7 +89,7 @@ reqs = re.findall(r"\*\*FR-(\d+)", spec)
 assert reqs == [f"{i:02}" for i in range(1, 20)]
 for key in reqs:
     assert re.search(rf"\| FT-{key} \| US-\d+ · FR-{key} \|", tests)
-assert re.findall(r"\| E(\d+) ·", spec) == list(map(str, range(1, 11)))
+assert re.findall(r"\| E(\d+) ·", spec) == list(map(str, range(1, 12)))
 for i in range(1, 21):
     assert f"c{i:02}" in pages["cases.html"].ids
 catalog = json.loads((DOCS / "cases.json").read_text())
@@ -164,5 +167,5 @@ for name in ("scores.html", "examples.html"):
     assert {"star-ballot.png", "https://www.equalvote.org/star"} <= set(pages[name].refs)
 for n in range(1, 5):
     assert f"counts/brook-{n}.txt" in pages["scores.html"].refs
-print(f"Site links, anchors, search, 19 requirements, 10 events, 20 cases and {len(inputs)} STAR counts passed.")
+print(f"Site links, anchors, search, 19 requirements, 11 events, 20 cases and {len(inputs)} STAR counts passed.")
 print(f"{link_count} BetterVoting links verified across {len(expected)} complete election reports.")

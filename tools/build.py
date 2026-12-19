@@ -15,9 +15,9 @@ WEB = ROOT / "web"
 SITE = "https://masiarek.github.io/election-search/"
 GH = "https://github.com/masiarek/election-search"
 GROUPS = {
-    "Start": {"LEARN": "Start here", "SIMULATE": "Run a simulation"},
+    "Start": {"LEARN": "Start here", "SIMULATE": "Run a simulation", "FIND": "Find an example"},
     "Explore": {"PILOT": "Compare five methods", "EXAMPLES": "Worked examples",
-                "RANKED": "Two ranked methods", "SCORES": "Stars and rankings",
+                "REPORTING": "STAR reporting", "RANKED": "Two ranked methods", "SCORES": "Stars and rankings",
                 "MONOTONICITY": "Monotonicity", "CRITERIA": "Voting criteria",
                 "PILLARS": "Five goals for voting", "SPLIT": "Vote splitting"},
     "Research": {"SPATIAL": "Voters on a line", "STRATEGY": "Does strategy work?", "VSE": "Checking VSE Sim", "RESEARCH": "Study ideas",
@@ -190,6 +190,8 @@ def page(name, title, content, group="Overview"):
     if not home:
         content = content.replace("<!-- pilot -->", (WEB / "pilot.html").read_text())
         content = content.replace("<!-- simulator -->", (WEB / "simulator.html").read_text())
+        if name in ("FIND", "REPORTING"):
+            content = content.replace("<!-- finder -->", (WEB / "finder.html").read_text())
         if name == "PILLARS":
             content = content.replace("<!-- balance -->", (WEB / "balance.html").read_text())
         if name == "SPLIT":
@@ -210,6 +212,8 @@ def page(name, title, content, group="Overview"):
     extra = {"PILOT": '<script defer src="pilot.js"></script>',
              "SPLIT": '<script defer src="split.js"></script>',
              "SIMULATE": '<script type="module" src="simulator.js"></script>'}.get(name, "")
+    if name in ("FIND", "REPORTING"):
+        extra = '<script type="module" src="finder.js"></script>'
     html = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -254,7 +258,8 @@ for group, entries in GROUPS.items():
         html = markdown.markdown((ROOT / (name + ".md")).read_text(), extensions=["tables","toc","fenced_code","sane_lists"])
         html = re.sub(r'href="([A-Z_]+\.md|(?:src|examples|reference|tests|tools|web|wasm|docs/counts|docs/cases_tabulated)/[a-z0-9_./-]+)', relink, html)
         page(name, label, html, group)
-for asset in ["styles.css", "symbol.svg", "app.js", "star-ballot.png", "star-ballot.webp", "engine.mjs", "simulator.js", "worker.js"]:
+for asset in ["styles.css", "symbol.svg", "app.js", "star-ballot.png", "star-ballot.webp", "engine.mjs", "simulator.js",
+              "worker.js", "finder.js", "reports.mjs", "hastings.js"]:
     copyfile(WEB / asset, DOCS / asset)
 for item in (ROOT / "reference").iterdir():
     if item.suffix in (".csv", ".json", ".tsv") and item.name != "counts.json":

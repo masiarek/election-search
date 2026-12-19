@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find an example · Election Search</title>
+<meta name="description" content="Same ballots, three winners Can STAR , Ranked Robin and RCV-IRV all disagree? Yes, even with five voters. Choose a comparison, then use Next example to find another election.…">
+<meta name="theme-color" content="#073e39">
+<meta property="og:title" content="Find an example · Election Search">
+<meta property="og:description" content="Same ballots, three winners Can STAR , Ranked Robin and RCV-IRV all disagree? Yes, even with five voters. Choose a comparison, then use Next example to find another election.…">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://masiarek.github.io/election-search/find.html">
+<link rel="canonical" href="https://masiarek.github.io/election-search/find.html">
+<link rel="icon" href="symbol.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="finder.js"></script><script defer src="app.js"></script>
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame bar">
+<a class="brand" href="index.html"><img width="35" height="35" alt="" src="symbol.svg">Election Search</a>
+<nav class="major" aria-label="Main"><a href="learn.html">Start here</a><a href="simulate.html">Simulate</a>
+<a href="pilot.html">Compare</a><a href="fsd.html">Requirements</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></nav>
+<button class="search" hidden id="search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg>Search <kbd>/</kbd></button>
+<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><a href="find.html" aria-current="page">Find an example</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="reporting.html">STAR reporting</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html">Five goals for voting</a><a href="split.html">Vote splitting</a><h2>Research</h2><a href="spatial.html">Voters on a line</a><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
+</div></header>
+<main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><a href="find.html" aria-current="page">Find an example</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="reporting.html">STAR reporting</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html">Five goals for voting</a><a href="split.html">Vote splitting</a><h2>Research</h2><a href="spatial.html">Voters on a line</a><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
+        <div class="meta"><span class="kicker">Start &nbsp; / &nbsp; Election Search</span>
+        <button type="button" data-print hidden>Print page</button></div><h1 id="same-ballots-three-winners">Same ballots, three winners</h1>
+<p>Can <a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html">STAR</a>, <a href="https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html">Ranked Robin</a> and <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a> all disagree? <strong>Yes, even with five voters.</strong> Choose a comparison, then use <strong>Next example</strong> to find another election. Each row shows stars and the ranking those stars imply.</p>
+<section class="lab finder" id="finder" aria-label="Election example generator">
+  <p role="status" class="key" id="find-status">Finding examples requires JavaScript and WebAssembly. A worked example follows below.</p>
+  <form id="find-form" hidden>
+    <label>Find a disagreement
+      <select id="find-mode">
+        <option value="three">Three different winners</option>
+        <option value="star-rr">STAR vs Ranked Robin</option>
+        <option value="star-irv">STAR vs RCV-IRV</option>
+        <option value="rr-irv">Ranked Robin vs RCV-IRV</option>
+      </select>
+    </label>
+    <label>Election size
+      <select id="find-size">
+        <option value="3-5">3 candidates · 5 voters</option>
+        <option value="3-9">3 candidates · 9 voters</option>
+        <option value="3-17">3 candidates · 17 voters</option>
+        <option value="4-11">4 candidates · 11 voters</option>
+        <option value="4-17">4 candidates · 17 voters</option>
+      </select>
+    </label>
+    <button class="primary" type="submit" id="find-next">Next example →</button>
+  </form>
+  <div id="found" hidden>
+    <div class="find-line">
+      <strong id="trial-label"></strong>
+      <button type="button" id="share-trial">Copy link</button>
+      <a href="#tabulation" id="open-full">Full tabulation</a>
+      <a id="frequency" href="simulate.html#simulator">How often?</a>
+    </div>
+    <div id="winners"></div>
+    <p class="key" id="find-filter"></p>
+    <details id="ballot-view" open>
+      <summary>Ballots and rankings</summary>
+      <div class="scroll" tabindex="0">
+        <table aria-label="Grouped ballots in stars, with rankings derived from highest to lowest score" id="find-rows"></table>
+      </div>
+      <p class="key" id="find-stars"></p>
+    </details>
+    <section id="tabulation" aria-label="Report for this election">
+      <div class="find-line">
+        <h3>Tabulation</h3>
+        <a id="review-link" href="reporting.html">Compare report formats</a>
+      </div>
+      <div class="report-choices" role="group" aria-label="Report format">
+        <button data-format="brief" aria-pressed="false">Brief result</button>
+        <button data-format="rounds" aria-pressed="false">Both rounds</button>
+        <button data-format="full" aria-pressed="true">Full tabulation</button>
+      </div>
+      <p class="key" id="format-help"></p>
+      <div id="recount">
+        <button type="button" id="run-lh">Include Larry Hastings’s STAR report</button>
+        <p class="key" role="status" id="lh-status"></p>
+      </div>
+      <div class="find-line report-tools">
+        <button type="button" id="copy-report">Copy report</button>
+        <button type="button" id="save-report">Download .txt</button>
+        <button type="button" id="save-input">STAR input .yaml</button>
+      </div>
+      <pre tabindex="0" aria-label="Tabulation text" id="find-report"></pre>
+    </section>
+  </div>
+</section>
+
+
+<h2 id="how-can-five-voters-elect-three-winners">How can five voters elect three winners?</h2>
+<p>In <a href="find.html?mode=three&amp;size=3-5&amp;trial=73#finder">trial 73</a>, read each row in A, B, C order. The five voters give <strong>4, 5, 1</strong> · <strong>4, 5, 0</strong> · <strong>5, 0, 4</strong> · <strong>0, 1, 5</strong> · <strong>3, 4, 5</strong> stars. Every ballot ranks all three candidates.</p>
+<ul>
+<li><strong>STAR elects A.</strong> Add the stars. A has 16. B and C tie at 15 for the other finalist spot. Three voters prefer C to B, so C advances. In the automatic runoff, three voters prefer A to C. A wins 3–2.</li>
+<li><strong>Ranked Robin elects B.</strong> Compare every pair. B beats A 4–1, A beats C 3–2 and C beats B 3–2. Each candidate wins once. Add the signed margins among those tied. B’s win by three and loss by one give B <strong>+2</strong>. A has −2 and C has 0.</li>
+<li><strong>RCV-IRV elects C.</strong> Instant runoff starts with A 1, B 2, C 2. Eliminate A. The only A voter prefers C over B, so C wins 3–2.</li>
+</ul>
+<p>Try <a href="find.html?mode=three&amp;size=3-5&amp;trial=4439#finder">another five-voter election</a> where both STAR finalists advance without a tiebreak. Or check <a href="find.html?mode=three&amp;size=3-9&amp;trial=24#finder">the same comparison with nine voters</a>.</p>
+<h2 id="what-changes-with-a-fourth-candidate">What changes with a fourth candidate?</h2>
+<p>With three candidates, a candidate who beats both rivals head-to-head is the <a href="learn.html#words-used-on-this-site">Condorcet winner</a>. Ranked Robin would elect them. For three different winners, STAR and RCV-IRV would both have to leave that candidate out of the final pair. That leaves the <strong>same two rivals</strong> in both runoffs, where the same voters pick the same winner. An outright first-choice majority would also win every matchup.</p>
+<p>So with these complete rankings and an odd number of voters, three different winners require a cycle. Each candidate beats one rival. Ranked Robin needs its tiebreak.</p>
+<p><strong>Four candidates allow different final pairs.</strong> In <a href="find.html?mode=three&amp;size=4-11&amp;trial=3844#finder">trial 3,844 with 11 voters</a>, A and B each have 31 stars and both qualify. STAR elects A. D beats every rival head-to-head and wins Ranked Robin. RCV-IRV eliminates D first and ultimately elects B. None of the three rules needs a tiebreak to make a decision. Two candidates can have equal totals without a tie over who advances.</p>
+<h2 id="find-a-particular-disagreement">Find a particular disagreement</h2>
+<p><a href="find.html?mode=star-rr#finder">STAR vs Ranked Robin</a> · <a href="find.html?mode=star-irv#finder">STAR vs RCV-IRV</a> · <a href="find.html?mode=rr-irv#finder">Ranked Robin vs RCV-IRV</a> · <a href="find.html?mode=three#finder">All three differ</a></p>
+<p>A pair search requires that pair to disagree. The third method can agree with either or choose someone else. Every example here has three decided counts. For four-candidate searches with three distinct winners we also exclude decision tiebreaks.</p>
+<h2 id="how-the-search-works">How the search works</h2>
+<p>The <a href="guide.html">Rust simulator</a> creates synthetic voters using seed 42. It draws each voter’s scores uniformly <strong>without replacement</strong> from 0 through 5, independently across voters. Sorting each row from high to low gives both ranked methods exactly the same order. Real STAR ballots can have equal scores. This experiment uses distinct scores so we never invent an order between tied candidates. <a href="scores.html">Why scores cannot be recovered from rankings</a></p>
+<p><strong>Next example</strong> checks successive numbered trials for the next match. <strong>Copy link</strong> saves that trial, and your browser’s Back button returns to the previous one. A search pauses after 100,000 trials without a match. You can continue through ten million trials. These are selected examples. Use <strong>How often?</strong> for a separate run of 10,000 trials with the same model, including the misses and an accounting of exclusions. For pair rates, the third method can be undecided.</p>
+<p><a href="simulate.html?event=three-winners&amp;model=strict-stars&amp;candidates=3&amp;voters=5&amp;trials=10000&amp;seed=42#simulator">Measure three different winners</a> · <a href="reporting.html">Review STAR reporting options</a> · <a href="simulate.html#scale-it-up-in-rust">How to reproduce a run</a></p>
+        <p class="end"><a href="https://github.com/masiarek/election-search/blob/main/FIND.md">Read source on GitHub ↗</a></p></article></div></main>
+<footer><div class="frame"><span>Election Search · Synthetic research examples</span><a href="learn.html">Start here</a><a href="guide.html">Rust guide</a><a href="decisions.html">Decisions</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></footer>
+<dialog aria-label="Search this library"><form method="dialog">
+<label for="query">Search Election Search</label><button aria-label="Close search">Close</button></form>
+<input type="search" id="query" placeholder="Try runoff, majority, C03 or FR-16" autocomplete="off">
+<div id="matches" aria-live="polite"></div></dialog>
+</body></html>

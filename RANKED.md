@@ -2,6 +2,8 @@
 
 **Exact Rust benchmark · Three candidates · Nine voters**
 
+[Find the next disagreement between the two ranked methods](FIND.md?mode=rr-irv#finder) · [Compare three winners](FIND.md)
+
 In this model, [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html), or instant runoff, and [Ranked Robin](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html) (RR) elect different candidates in **446,040 of 9,013,416 decided elections (4.95%)**. With all decision tiebreaks excluded, the result is **154,980 of 8,646,756 (1.79%)**. The difference shows why the report must identify its tie policy.
 
 Every voter independently picks one of the six strict rankings with equal probability. Every voter ranks all three names. These are exact counts for that invented model. The rate depends on the assumptions above. The Rust report reproduces this fixed example. Run `cargo run --release -- exact --voters 9`.

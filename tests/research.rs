@@ -294,8 +294,50 @@ fn never_infer_a_strict_order_from_ties() {
 }
 
 #[test]
+fn three_winners_need_three_distinct_decisions() {
+    let mut p = Plan {
+        event: Event::ThreeWinners,
+        voters: 5,
+        ..Default::default()
+    };
+    // Trial 73 has both a cutoff tie in STAR and a majority cycle.
+    let x = count(&sample(&p, 73).unwrap(), 3).unwrap();
+    assert_eq!(x.stars, [16, 15, 15]);
+    assert_eq!(x.finalists, Some([0, 2]));
+    assert_eq!(x.runoff, Some([3, 2, 0]));
+    assert_eq!(x.robin[1], [Some(-2), Some(2), Some(0)]);
+    assert_eq!(
+        x.decisions.map(|d| d.winner)[..3],
+        [Some(0), Some(2), Some(1)]
+    );
+    assert_eq!(verdict(&p, 73).unwrap(), Verdict::Hit);
+    assert_eq!(verdict(&p, 3).unwrap(), Verdict::Miss);
+    assert_eq!(verdict(&p, 4439).unwrap(), Verdict::Hit);
+    p.no_tiebreaks = true;
+    for id in [73, 4439] {
+        assert!(matches!(verdict(&p, id).unwrap(), Verdict::Excluded(_)));
+    }
+    p.candidates = 4;
+    p.voters = 11;
+    assert_eq!(verdict(&p, 3844).unwrap(), Verdict::Hit);
+    let x = count(&sample(&p, 3844).unwrap(), 3).unwrap();
+    assert_eq!(x.condorcet, Some(3));
+    assert_eq!(
+        x.decisions.map(|d| d.winner)[..3],
+        [Some(0), Some(1), Some(3)]
+    );
+    p.model = Model::Rankings;
+    assert!(verdict(&p, 1).is_err());
+    p.model = Model::StrictStars;
+    p.candidates = 2;
+    assert!(verdict(&p, 1).is_err());
+}
+
+#[test]
 fn trial_verdicts_add_up_to_the_report() {
     for (model, event, candidates, voters) in [
+        (Model::StrictStars, Event::ThreeWinners, 3, 5),
+        (Model::Stars, Event::ThreeWinners, 3, 5),
         (Model::StrictStars, Event::Reversal, 3, 17),
         (Model::StrictStars, Event::CondorcetMiss, 4, 17),
         (Model::Stars, Event::Tie, 3, 18),

@@ -4,6 +4,8 @@ These worked examples describe what a useful result would look like. All use inv
 
 [Read a STAR ballot](#four-ways-to-mark-a-star-ballot) · [See a runoff reversal](#runoff-reversal) · [Explore tiebreaks](#which-tiebreak-mattered)
 
+[Generate another disagreement](FIND.md#finder) · [Compare report formats](REPORTING.md)
+
 ## Same rankings
 
 **Can the same rankings elect different winners?** Yes. Nine voters score three candidates. Reading each row from highest to lowest gives a strict ranking with no tied or missing choices. Both ranked methods receive exactly those rankings.

@@ -1,0 +1,62 @@
+<section class="lab finder" id="finder" aria-label="Election example generator">
+  <p role="status" class="key" id="find-status">Finding examples requires JavaScript and WebAssembly. A worked example follows below.</p>
+  <form id="find-form" hidden>
+    <label>Find a disagreement
+      <select id="find-mode">
+        <option value="three">Three different winners</option>
+        <option value="star-rr">STAR vs Ranked Robin</option>
+        <option value="star-irv">STAR vs RCV-IRV</option>
+        <option value="rr-irv">Ranked Robin vs RCV-IRV</option>
+      </select>
+    </label>
+    <label>Election size
+      <select id="find-size">
+        <option value="3-5">3 candidates · 5 voters</option>
+        <option value="3-9">3 candidates · 9 voters</option>
+        <option value="3-17">3 candidates · 17 voters</option>
+        <option value="4-11">4 candidates · 11 voters</option>
+        <option value="4-17">4 candidates · 17 voters</option>
+      </select>
+    </label>
+    <button class="primary" type="submit" id="find-next">Next example →</button>
+  </form>
+  <div id="found" hidden>
+    <div class="find-line">
+      <strong id="trial-label"></strong>
+      <button type="button" id="share-trial">Copy link</button>
+      <a href="#tabulation" id="open-full">Full tabulation</a>
+      <a id="frequency" href="simulate.html#simulator">How often?</a>
+    </div>
+    <div id="winners"></div>
+    <p class="key" id="find-filter"></p>
+    <details id="ballot-view" open>
+      <summary>Ballots and rankings</summary>
+      <div class="scroll" tabindex="0">
+        <table aria-label="Grouped ballots in stars, with rankings derived from highest to lowest score" id="find-rows"></table>
+      </div>
+      <p class="key" id="find-stars"></p>
+    </details>
+    <section id="tabulation" aria-label="Report for this election">
+      <div class="find-line">
+        <h3>Tabulation</h3>
+        <a id="review-link" href="reporting.html">Compare report formats</a>
+      </div>
+      <div class="report-choices" role="group" aria-label="Report format">
+        <button data-format="brief" aria-pressed="false">Brief result</button>
+        <button data-format="rounds" aria-pressed="false">Both rounds</button>
+        <button data-format="full" aria-pressed="true">Full tabulation</button>
+      </div>
+      <p class="key" id="format-help"></p>
+      <div id="recount">
+        <button type="button" id="run-lh">Include Larry Hastings’s STAR report</button>
+        <p class="key" role="status" id="lh-status"></p>
+      </div>
+      <div class="find-line report-tools">
+        <button type="button" id="copy-report">Copy report</button>
+        <button type="button" id="save-report">Download .txt</button>
+        <button type="button" id="save-input">STAR input .yaml</button>
+      </div>
+      <pre tabindex="0" aria-label="Tabulation text" id="find-report"></pre>
+    </section>
+  </div>
+</section>

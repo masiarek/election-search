@@ -2,11 +2,13 @@
 
 Start with [STAR Voting](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html). How often does the runoff elect someone other than the candidate with the most stars? The first run uses 1,000 synthetic elections with 17 voters each. Change a setting to recalculate, then open an example to check the ballots.
 
-[How the simulation works](LEARN.md#the-science-behind-the-numbers) · [Seven experiments](#seven-experiments-to-try) · [Compare voting criteria](PILLARS.md)
+[Find the next disagreement](FIND.md) · [How the simulation works](LEARN.md#the-science-behind-the-numbers) · [Seven experiments](#seven-experiments-to-try) · [Compare voting criteria](PILLARS.md)
 
 The [online simulator](https://masiarek.github.io/election-search/simulate.html) counts ballots locally in your browser. It runs the [Rust client’s counting code](README.md) compiled to WebAssembly. Each run shows how to repeat it in Rust.
 
 You can also test [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html) (instant runoff voting), [Ranked Robin](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html), [Approval](https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html) and [Plurality](https://masiarek.github.io/star-voting-library/06_Other/Plurality/index.html).
+
+Try [three different winners](SIMULATE.md?event=three-winners&model=strict-stars&candidates=3&voters=5&trials=10000&seed=42#simulator) or [four candidates with decision tiebreaks excluded](SIMULATE.md?event=three-winners&model=strict-stars&candidates=4&voters=11&trials=10000&seed=42&plain=1#simulator). For ballots, transfers and Larry Hastings’s STAR report, [open the generator](FIND.md#finder).
 
 <!-- simulator -->
 

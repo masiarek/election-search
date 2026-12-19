@@ -21,6 +21,8 @@ pub enum Model {
 pub enum Event {
     /// --method and --against elect different winners.
     Different,
+    /// STAR, RCV-IRV and Ranked Robin each elect a different winner.
+    ThreeWinners,
     /// STAR's runoff overturns the unique star leader.
     Reversal,
     /// --method needs a tiebreak.
@@ -279,6 +281,18 @@ fn evaluate(plan: &Plan, p: &Profile, c: &Count) -> Result<Match, &'static str> 
             }
             w != winner
         }
+        Event::ThreeWinners => {
+            let [irv, robin] = [&c.decisions[1], &c.decisions[2]];
+            if !irv.available() || !robin.available() {
+                return Err("incompatible input for ranked methods");
+            }
+            let i = irv.winner.ok_or("RCV-IRV unresolved")?;
+            let r = robin.winner.ok_or("Ranked Robin unresolved")?;
+            if plan.no_tiebreaks && (!irv.tiebreaks.is_empty() || !robin.tiebreaks.is_empty()) {
+                return Err("ranked method used tiebreak");
+            }
+            winner != i && winner != r && i != r
+        }
         Event::Reversal => {
             let scores = super::leaders(&c.stars);
             if scores.len() != 1 {
@@ -365,7 +379,10 @@ pub enum Verdict {
 /// Validate a plan and apply the method an event implies, exactly as `run` does.
 pub fn prepare(mut p: Plan) -> Result<Plan, String> {
     validate(&p)?;
-    if p.event == Event::Reversal {
+    if p.event == Event::ThreeWinners && p.candidates < 3 {
+        return Err("three winners require at least three names".into());
+    }
+    if matches!(p.event, Event::Reversal | Event::ThreeWinners) {
         p.pair[0] = 0;
     }
     if matches!(p.event, Event::Upward | Event::Downward) {
