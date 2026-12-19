@@ -2,6 +2,8 @@
 
 A **voting criterion** states what a method should guarantee. A counterexample shows one way that guarantee can fail. A **control** is an example with a known outcome that lets us check whether the test works. Passing even a million examples cannot prove a guarantee.
 
+[Can we measure Equal Vote’s five goals?](PILLARS.md) · [Test opposite ballots](PILLARS.md#a-star-tie-that-changes) · [Try splitting a 60–40 majority](SPLIT.md)
+
 Consider the [five ballots in C03](EXAMPLES.md#a-star-result-worth-investigating). Each number is a score from 0 to 5 stars. Correct software can produce a result that fails a criterion.
 
 | Voters | Ann | Bob | Carl |
@@ -49,6 +51,8 @@ A [Condorcet winner](https://masiarek.github.io/star-voting-library/07_Concepts/
 The [spoiler test](https://masiarek.github.io/star-voting-library/07_Concepts/topics/spoiler_effect.html) measures whether the result depends on a losing candidate being in the race. Remove one loser, leave everyone else’s scores unchanged and count again.
 
 In [C03](EXAMPLES.md#a-star-result-worth-investigating), Bob wins STAR. **[Remove Carl](docs/counts/c03-without-carl.txt)** and Ann beats Bob 3–2. **[Remove Ann](docs/counts/c03-without-ann.txt)** and Bob still beats Carl 3–2. Only Carl’s removal changes the winner. The test holds scores fixed because rescoring would change two things at once.
+
+[Move votes between two similar candidates](SPLIT.md) to compare vote splitting with a change of winner.
 
 ### Can raising a winner make that candidate lose?
 

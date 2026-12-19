@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vote splitting · Election Search</title>
+<meta name="description" content="When does splitting the vote change the winner? A wins 60–40 against C. Now B enters. Of A’s 60 supporters, 25 prefer B. In Plurality , each voter picks one candidate. A gets…">
+<meta name="theme-color" content="#073e39">
+<meta property="og:title" content="Vote splitting · Election Search">
+<meta property="og:description" content="When does splitting the vote change the winner? A wins 60–40 against C. Now B enters. Of A’s 60 supporters, 25 prefer B. In Plurality , each voter picks one candidate. A gets…">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://masiarek.github.io/election-search/split.html">
+<link rel="canonical" href="https://masiarek.github.io/election-search/split.html">
+<link rel="icon" href="symbol.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script defer src="search-index.js"></script><script defer src="split.js"></script><script defer src="app.js"></script>
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame bar">
+<a class="brand" href="index.html"><img width="35" height="35" alt="" src="symbol.svg">Election Search</a>
+<nav class="major" aria-label="Main"><a href="pilot.html">Compare</a><a href="vse.html">VSE study</a>
+<a href="fsd.html">Requirements</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></nav>
+<button class="search" hidden id="search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg>Search <kbd>/</kbd></button>
+<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html">Five goals for voting</a><a href="split.html" aria-current="page">Vote splitting</a><h2>Research</h2><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
+</div></header>
+<main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html">Five goals for voting</a><a href="split.html" aria-current="page">Vote splitting</a><h2>Research</h2><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
+        <div class="meta"><span class="kicker">Explore &nbsp; / &nbsp; Election Search</span>
+        <button type="button" data-print hidden>Print page</button></div><h1 id="when-does-splitting-the-vote-change-the-winner">When does splitting the vote change the winner?</h1>
+<p><strong>A wins 60–40 against C.</strong> Now B enters. Of A’s 60 supporters, 25 prefer B. In <a href="https://masiarek.github.io/star-voting-library/06_Other/Plurality/index.html">Plurality</a>, each voter picks one candidate. A gets 35 votes, B gets 25 and <strong>C wins with the same 40 votes as before</strong>.</p>
+<section class="lab split" aria-label="Change the first choices" hidden>
+  <label for="switchers">How many of the 60 voters move to B?</label>
+  <div class="adjust"><input id="switchers" type="range" min="0" max="60" value="25"><output for="switchers" id="moved">25</output></div>
+  <div class="presets"><button data-k="0">0</button><button data-k="20">20</button><button data-k="25">25</button><button data-k="30">30</button><button data-k="40">40</button><button data-k="45">45</button></div>
+  <div class="split-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="split-labels"><span>A <b></b></span><span>B <b></b></span><span>C <b>40</b></span></div>
+  <p id="split-verdict" aria-live="polite"></p>
+  <div class="split-results"></div>
+  <p class="key">Compare all five counts using the <a href="#what-do-the-other-methods-see">sample scores below</a>. A dash means the count needs a tiebreak.</p>
+</section>
+
+
+<p><strong>Vote splitting</strong> describes the 60 votes dividing between A and B. A <strong>spoiler</strong> is a losing candidate whose presence changes the winner. Here B loses, but removing B restores A’s win. If B gets 45 votes and wins, that is a different event.</p>
+<h2 id="where-the-winner-changes">Where the winner changes</h2>
+<p>Let B take any number of the 60 first choices. Everyone in that group still prefers either A or B to C. The other 40 voters keep C first.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">First choices for B</th>
+<th>Plurality result</th>
+<th>What happened?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0–19</td>
+<td>A wins</td>
+<td>A still has more than 40.</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td>A and C tie</td>
+<td>Each has 40.</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>21–39</strong></td>
+<td><strong>C wins</strong></td>
+<td>Both A and B have fewer than 40. B is a spoiler.</td>
+</tr>
+<tr>
+<td style="text-align: right;">40</td>
+<td>B and C tie</td>
+<td>Each has 40.</td>
+</tr>
+<tr>
+<td style="text-align: right;">41–60</td>
+<td>B wins</td>
+<td>The newcomer is the winner.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Does a vote become half as powerful?</strong> Each ballot still adds one vote. Even a 60-voter group can divide 59–1 or 30–30. C loses in the first case and wins in the second. A candidate’s share of a group’s votes and a voter’s chance of changing the result are different quantities.</p>
+<p>More entrants can split both sides. Suppose one group divides 15, 12, 7, 5 and 21, while the other divides 9 and 31. The largest total is 31. The two groups still add to 60 and 40. <a href="https://bettervoting.com/vq78wk/results">Watch it happen with seven apples and a banana on BetterVoting · BV2293</a>.</p>
+<h2 id="what-do-the-other-methods-see">What do the other methods see?</h2>
+<p>First choices alone cannot tell us how the other methods count. For this experiment, we supply the following <strong>invented scores</strong>. B’s entry leaves every voter’s scores for A and C unchanged. A higher score means a higher ranking. Approval counts 3 or more stars.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Voters at the 35–25–40 split</th>
+<th style="text-align: right;">A</th>
+<th style="text-align: right;">B</th>
+<th style="text-align: right;">C</th>
+<th>Order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td>A &gt; B &gt; C</td>
+</tr>
+<tr>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td>B &gt; A &gt; C</td>
+</tr>
+<tr>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td>C &gt; A &gt; B</td>
+</tr>
+</tbody>
+</table></div>
+<p>Before B joins, all five methods elect A. After B joins, <strong>Plurality alone elects C</strong> at this split.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Why it elects A here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html">STAR</a></td>
+<td>A has 315 stars, C 200 and B 195. A beats C 60–40 in the runoff.</td>
+</tr>
+<tr>
+<td><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a></td>
+<td>Instant runoff eliminates B. All 25 ballots transfer to A.</td>
+</tr>
+<tr>
+<td><a href="https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html">Ranked Robin</a></td>
+<td>A beats C 60–40 and B 75–25.</td>
+</tr>
+<tr>
+<td><a href="https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html">Approval at 3+</a></td>
+<td>A has 60 approvals, B 25 and C 40. All B supporters also approve A.</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="counts/split-25.txt">Read the STAR count</a> · <a href="scores.html">See the difference between scores and rankings</a></p>
+<h2 id="how-often-did-b-spoil-the-election">How often did B spoil the election?</h2>
+<p>Give each of the 60 voters an independent chance of choosing B over A. Keep the 40 C voters fixed. A 50% chance gives B <strong>30 votes on average</strong>. Some trials give B more and some fewer. Change the chance to see how the results depend on that assumption.</p>
+<section class="lab split" hidden aria-label="Compare the simulated results">
+        <label for="chance">Chance each A supporter switches to B</label>
+        <select id="chance"><option value="10">10%</option><option value="25">25%</option><option value="40">40%</option><option selected value="50">50%</option><option value="60">60%</option><option value="75">75%</option><option value="90">90%</option></select>
+        <p id="split-rate" aria-live="polite"></p>
+        <div class="scroll" tabindex="0"><table aria-label="Outcomes per method out of 10,000 trials">
+        <thead><tr><th>Method</th><th>A wins</th><th>B wins</th><th>C wins</th><th>Ties</th></tr></thead>
+        <tbody id="results-body"></tbody></table></div>
+        <p class="key">C wins counts spoilers. B wins counts victories by the newcomer. Ties include unresolved eliminations.</p></section>
+        <div class="scroll" tabindex="0"><table aria-label="Plurality simulation and exact chance of C winning">
+        <thead><tr><th>Chance of switching</th><th>C wins in 10,000</th><th>Simulated share</th>
+        <th>Exact probability, rounded</th></tr></thead><tbody><tr><td>10%</td><td>0</td><td>0.00%</td><td>&lt;0.01%</td></tr><tr><td>25%</td><td>549</td><td>5.49%</td><td>5.41%</td></tr><tr><td>40%</td><td>8,206</td><td>82.06%</td><td>82.14%</td></tr><tr><td>50%</td><td>9,873</td><td>98.73%</td><td>98.65%</td></tr><tr><td>60%</td><td>8,266</td><td>82.66%</td><td>82.14%</td></tr><tr><td>75%</td><td>563</td><td>5.63%</td><td>5.41%</td></tr><tr><td>90%</td><td>0</td><td>0.00%</td><td>&lt;0.01%</td></tr></tbody></table></div>
+
+<p>At 50%, C won <strong>9,873 of 10,000</strong> Plurality contests. A won 34, B won 22, and 71 tied for the lead. All 10,000 attempts are in the denominator. A tied result stays unresolved. In RCV-IRV, a 30–30 tie for last leaves the exact winner unresolved even though either elimination would defeat C.</p>
+<p>The other four methods give C <strong>zero</strong> wins across the 61 possible splits with these scores. The common preference for A and B over C matters. This experiment measures one particular way that adding a candidate can change an election. It cannot establish a general spoiler rate for any method.</p>
+<h2 id="can-a-spoiler-still-occur-in-rcv-irv">Can a spoiler still occur in RCV-IRV?</h2>
+<p>Yes. Change the assumptions. Consider 35 voters who rank Right &gt; Center &gt; Left, 33 who rank Left &gt; Center &gt; Right, 22 who rank Center &gt; Left &gt; Right, and 10 who rank Center &gt; Right &gt; Left.</p>
+<p>Center has 32 first choices and drops out. Left wins 55–45. Remove Right, keeping everyone’s other preferences fixed, and Center beats Left 67–33. Right lost but changed the winner. Center also beats Right 65–35. This is <a href="https://electowiki.org/wiki/Center_squeeze">center squeeze</a>. <a href="criteria.html#can-removing-one-loser-change-the-winner">STAR can also fail a candidate-removal test</a>.</p>
+<h2 id="reproduce-the-simulation">Reproduce the simulation</h2>
+<p>Rust counts every possible split once, with and without B. Each trial uses 60 uniform integers from 0 through 99. A voter prefers B when their draw is below the selected percentage. We reuse the same draws at all seven settings, with SplitMix64 and seed 42. The study uses 10,000 sets of draws. Each lookup returns the result for the exact number who preferred B.</p>
+<p>For Plurality, the exact probability is the chance that a binomial count with 60 independent draws lands between <strong>21 and 39 inclusive</strong>. Adding those 19 probabilities checks the simulation. Compare the exact result of 98.65% at a 50% chance with 5.41% at a 25% chance. Neither number estimates how often real elections split this way.</p>
+<pre><code class="language-sh">cargo run --release --locked --example splitting &gt; reference/splitting.json
+python3 -B tools/check_splitting.py
+</code></pre>
+<p><a href="https://github.com/masiarek/election-search/blob/main/src/study/splitting.rs">Study code</a> · <a href="splitting.json">Results for all 61 splits and seven simulations</a> · <a href="https://github.com/masiarek/election-search/blob/main/tools/check_splitting.py">Independent check</a> · <a href="pilot.html#methodology">Other models</a></p>
+        <p class="end"><a href="https://github.com/masiarek/election-search/blob/main/SPLIT.md">Read source on GitHub ↗</a></p></article></div></main>
+<footer><div class="frame"><span>Election Search · Synthetic research examples</span><a href="guide.html">Rust guide</a><a href="decisions.html">Decisions</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></footer>
+<dialog aria-label="Search this library"><form method="dialog">
+<label for="query">Search Election Search</label><button aria-label="Close search">Close</button></form>
+<input type="search" id="query" placeholder="Try runoff, majority, C03 or FR-16" autocomplete="off">
+<div id="matches" aria-live="polite"></div></dialog>
+</body></html>

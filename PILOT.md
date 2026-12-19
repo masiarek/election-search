@@ -4,6 +4,8 @@ Explore **[30,000 synthetic elections](#methodology)** counted in Rust. Choose a
 
 <!-- pilot -->
 
+[Run a different experiment](SPLIT.md) with a 60–40 majority and a new candidate.
+
 ## Methodology
 
 A **synthetic election** is a contest with computer-generated ballots. All 17 ballots in one contest form its **preference profile**. We generated 10,000 profiles each for three, four and five candidates. That gives **30,000 elections** and 510,000 simulated ballots. Counting each profile five ways lets us compare the methods while keeping the voters fixed.

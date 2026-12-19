@@ -32,6 +32,8 @@ An attempt requires a decided starting contest, a clear pair in the poll and a b
 
 **Why two zeroes?** A single Plurality voter starting with their favorite cannot move a vote away from a less-preferred winner. An additional vote for a challenger can at best tie a unique winner. For Approval with a fixed sincere threshold, improving a preferred challenger’s margin over the winner by two would require dropping an approved winner while adding a previously unapproved, more-preferred challenger. That contradicts the starting threshold. These limits disappear in other settings, such as groups of voters or a tiebreak that can elect the challenger.
 
+[Who is strategic in each of the six VSE scenarios?](VSE.md#what-the-six-colors-mean)
+
 ## Check two STAR examples
 
 Letters A, B and C follow the column order. Only voter 1 changes a ballot.

@@ -2,6 +2,8 @@
 
 Synthetic inputs from the [STAR Voting Library](https://github.com/masiarek/star-voting-library). The [tests](TESTS.md#evidence) distinguish published lot orders from the prototype’s decision to stop. The [RCV-IRV terminology guide](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html) covers instant runoff voting.
 
+[Download eight BetterVoting demonstrations · BV2309–BV2316](reference/bv-catalog.tsv) as tab-separated catalog rows. Each includes a results link and a note about the count.
+
 <a id="c01"></a>
 
 ## C01 · Same rankings, different winners
