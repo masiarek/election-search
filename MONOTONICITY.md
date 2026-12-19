@@ -32,7 +32,7 @@ Open the RCV-IRV race in each of these two 17-voter elections. Follow Ben as two
 | [Before · BV2145](https://bettervoting.com/6fj2kg/results) | Ada 5, Ben 6, Cleo 6 | Ada | Ben beats Cleo 9–8 |
 | [After · BV2146](https://bettervoting.com/krk2px/results) | Ada 5, Ben 8, Cleo 4 | Cleo | Ada beats Ben 9–8 |
 
-Ben has two more first choices. He now faces Ada, who beats him. In both elections Ranked Robin and STAR elect Ada.
+Ben has two more first choices. He now faces Ada, who beats him. In both elections [Ranked Robin](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html) and STAR elect Ada.
 
 ## How often in actual election records?
 

@@ -20,7 +20,7 @@ Start with **a Rust library and a small command-line client** that can inspect a
 | Step | A reviewer can do this | Requirements |
 | --- | --- | --- |
 | A · Compare and find | Reproduce [Avi and Brook](EXAMPLES.md#same-rankings), find another disagreement, open the [runoff reversal](EXAMPLES.md#runoff-reversal) and inspect a tie | FR-01 through FR-08, FR-13 through FR-16 |
-| B · Measure | Run matched STAR and Approval studies and compare tie and reversal rates | FR-09, FR-10, FR-16 through FR-18 |
+| B · Measure | Run matched [STAR](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html) and [Approval](https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html) studies and compare tie and reversal rates | FR-09, FR-10, FR-16 through FR-18 |
 | C · Investigate | Find, reduce and recheck two-election counterexamples | FR-11, FR-12, FR-17, FR-19 |
 
 Step A includes counting and searching stored cases for all five methods. Its first exhaustive search is limited to complete strict rankings. Sampling, generated score searches and automated changes to elections can wait for B and C. A prototype may try a fixed study from a later step early. Production scope and research assumptions remain open.
@@ -33,7 +33,7 @@ Step A includes counting and searching stored cases for all five methods. Its fi
 
 | Input | Eligible counts in the first release | Boundary |
 | --- | --- | --- |
-| Complete strict ranking | [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html), Ranked Robin (RR) and Plurality | The two ranked methods receive the identical order. No automatic scores. |
+| Complete strict ranking | [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html), [Ranked Robin](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html) (RR) and [Plurality](https://masiarek.github.io/star-voting-library/06_Other/Plurality/index.html) | The two ranked methods receive the identical order. No automatic scores. |
 | Complete rankings allowing ties | RR | A tied pair gives neither candidate a preference vote. Strict RCV-IRV reports an incompatible input. |
 | 0–5 whole stars for each candidate | STAR directly, RR by ordering scores, RCV-IRV only for a strict order, Approval by a stated threshold | Equal scores stay equal. No alphabetical tie splitting. |
 | One choice per voter | Plurality (choose one) | A complete strict ranking supplies its first choice. Scores need a unique top mark. |

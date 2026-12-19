@@ -8,6 +8,7 @@ from export_counts import cases
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
+METHOD = re.compile(r"\b(?:STAR|RCV-IRV|Ranked Robin|RR|Approval|Plurality|Score voting)\b")
 
 
 class Audit(HTMLParser):
@@ -15,11 +16,21 @@ class Audit(HTMLParser):
         super().__init__()
         self.ids = set()
         self.refs = []
+        self.methods = {}
+        self.in_main = False
+        self.skip = 0
+        self.href = None
         self.feed(path.read_text())
         self.close()
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
+        if tag == "main":
+            self.in_main = True
+        if tag == "a":
+            self.href = attributes.get("href")
+        if tag in self.skip_tags:
+            self.skip += 1
         if "id" in attributes:
             key = attributes["id"]
             assert key not in self.ids, f"duplicate ID {key}"
@@ -27,6 +38,22 @@ class Audit(HTMLParser):
         for key in ("href", "src"):
             if key in attributes:
                 self.refs.append(attributes[key])
+
+    # Only the first mention in the reading text or a table needs a guide.
+    skip_tags = {"nav", "form", "button", "pre", "code", "h1", "h2", "h3", "h4", "svg", "script"}
+
+    def handle_endtag(self, tag):
+        if tag == "main":
+            self.in_main = False
+        if tag == "a":
+            self.href = None
+        if tag in self.skip_tags:
+            self.skip -= 1
+
+    def handle_data(self, data):
+        if self.in_main and not self.skip:
+            for method in METHOD.findall(data):
+                self.methods.setdefault("Ranked Robin" if method == "RR" else method, self.href)
 
 
 pages = {p.name: Audit(p) for p in DOCS.glob("*.html")}
@@ -41,6 +68,8 @@ for name in pages:
     placeholder = re.search(r"<!-- [a-z-]+ -->", (DOCS / name).read_text())
     assert placeholder is None, f"Unexpanded placeholder in {name}: {placeholder[0]}"
 for page, audit in pages.items():
+    for method, href in audit.methods.items():
+        assert href, f"{page}: link the first mention of {method} to a guide"
     for link in audit.refs:
         if link.startswith("https://"):
             continue

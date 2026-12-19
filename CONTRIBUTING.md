@@ -65,7 +65,7 @@ git -C ../reference-counter checkout --detach 40ef9c387138b923dd7a38f0b6a46416f7
 python3 -B tools/check_reference.py ../reference-library ../reference-counter
 ```
 
-[The check script](tools/check_reference.py) verifies the two revisions, confirms the source paths and compares each selected source file with the source digest recorded by the existing counter. It runs each of the 12 STAR cases twice, by exact test name, and fails if a test is missing. Cargo may fetch its locked dependencies. The [integration tests](tests/research.rs) cover adapted examples for the other four methods.
+[The check script](tools/check_reference.py) verifies the two revisions, confirms the source paths and compares each selected source file with the source digest recorded by the existing counter. It runs each of the 12 [STAR](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html) cases twice, by exact test name, and fails if a test is missing. Cargo may fetch its locked dependencies. The [integration tests](tests/research.rs) cover adapted examples for the other four methods.
 
 To read the original counter’s report for the three-voter reversal, run this command from the reference-counter directory.
 

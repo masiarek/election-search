@@ -17,22 +17,22 @@ These worked examples describe what a useful result would look like. All use inv
 
 **[RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html)** counts first choices. Avi starts with four, Cole three and Brook two. Brook drops out. One ballot moves to Avi and one to Cole. **Avi wins 5–4.**
 
-**Ranked Robin** compares candidates two at a time. Brook beats Avi 5–4 and Cole 6–3. Avi beats Cole 5–4. **Brook wins both matchups** and is the Condorcet winner, the candidate who beats every opponent. Neither count needs a tiebreak.
+**[Ranked Robin](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html)** compares candidates two at a time. Brook beats Avi 5–4 and Cole 6–3. Avi beats Cole 5–4. **Brook wins both matchups** and is the Condorcet winner, the candidate who beats every opponent. Neither count needs a tiebreak.
 
 [Larry Hastings’s STAR tabulation](https://masiarek.github.io/star-voting-library/01_STAR/05_Practice/cases/cases_tabulated/ex05_center_squeeze_tabulated.txt) · [Read the C01 case notes](CASES.md#c01) · [Compare the methods on simulated ballots](PILOT.md)
 
 ## How a ballot assumption changes the answer
 
-Keep the same nine sets of scores. STAR Voting means **Score Then Automatic Runoff**. The two highest star totals advance, and a ballot backs whichever finalist it scored higher.
+Keep the same nine sets of scores. [STAR Voting](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html) means **Score Then Automatic Runoff**. The two highest star totals advance, and a ballot backs whichever finalist it scored higher.
 
 | Rule | Avi | Brook | Cole | Result |
 | --- | ---: | ---: | ---: | --- |
-| Plurality first choices | 4 | 2 | 3 | Avi wins |
+| [Plurality](https://masiarek.github.io/star-voting-library/06_Other/Plurality/index.html) first choices | 4 | 2 | 3 | Avi wins |
 | STAR total stars | 23 | 31 | 18 | Brook defeats Avi 5–4 |
 | Approve at 3 stars or above | 5 | 9 | 4 | Brook wins |
 | Approve at 4 stars or above | 4 | 2 | 3 | Avi wins |
 
-Both Approval counts are hypothetical. Seven voters gave Brook three stars. Moving the cutoff changes all seven approvals. The project must show that assumption with the result. Direct Approval ballots contain independent yes or no marks.
+Both [Approval](https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html) counts are hypothetical. Seven voters gave Brook three stars. Moving the cutoff changes all seven approvals. The project must show that assumption with the result. Direct Approval ballots contain independent yes or no marks.
 
 Rankings alone leave the scores open. Compare [BV2225](https://bettervoting.com/ywx39y/results) with [BV2226](https://bettervoting.com/82gg36/results) on BetterVoting. Both use the same rankings. The voters who rank Blair second change their scores from one star to four. The STAR winner changes. See [Preference vs. Support](https://masiarek.github.io/star-voting-library/07_Concepts/scores_and_ranks/preference_vs_support.html).
 

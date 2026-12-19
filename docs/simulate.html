@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Run a simulation · Election Search</title>
-<meta name="description" content="Run a simulation in your browser Start with STAR Voting. How often does the runoff elect someone other than the candidate with the most stars? The first run uses 1,000…">
+<meta name="description" content="Run a simulation in your browser Start with STAR Voting . How often does the runoff elect someone other than the candidate with the most stars? The first run uses 1,000…">
 <meta name="theme-color" content="#073e39">
 <meta property="og:title" content="Run a simulation · Election Search">
-<meta property="og:description" content="Run a simulation in your browser Start with STAR Voting. How often does the runoff elect someone other than the candidate with the most stars? The first run uses 1,000…">
+<meta property="og:description" content="Run a simulation in your browser Start with STAR Voting . How often does the runoff elect someone other than the candidate with the most stars? The first run uses 1,000…">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://masiarek.github.io/election-search/simulate.html">
 <link rel="canonical" href="https://masiarek.github.io/election-search/simulate.html">
@@ -27,9 +27,10 @@
 <main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html" aria-current="page">Run a simulation</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html">Five goals for voting</a><a href="split.html">Vote splitting</a><h2>Research</h2><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
         <div class="meta"><span class="kicker">Start &nbsp; / &nbsp; Election Search</span>
         <button type="button" data-print hidden>Print page</button></div><h1 id="run-a-simulation-in-your-browser">Run a simulation in your browser</h1>
-<p>Start with STAR Voting. How often does the runoff elect someone other than the candidate with the most stars? The first run uses 1,000 synthetic elections with 17 voters each. Change a setting to recalculate, then open an example to check the ballots.</p>
+<p>Start with <a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html">STAR Voting</a>. How often does the runoff elect someone other than the candidate with the most stars? The first run uses 1,000 synthetic elections with 17 voters each. Change a setting to recalculate, then open an example to check the ballots.</p>
 <p><a href="learn.html#the-science-behind-the-numbers">How the simulation works</a> · <a href="#six-experiments-to-try">Six experiments</a> · <a href="pillars.html">Compare voting criteria</a></p>
 <p>The <a href="https://masiarek.github.io/election-search/simulate.html">online simulator</a> counts ballots locally in your browser. It runs the <a href="guide.html">Rust client’s counting code</a> compiled to WebAssembly. Each run shows how to repeat it in Rust.</p>
+<p>You can also test <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a> (instant runoff voting), <a href="https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html">Ranked Robin</a>, <a href="https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html">Approval</a> and <a href="https://masiarek.github.io/star-voting-library/06_Other/Plurality/index.html">Plurality</a>.</p>
 <section class="lab sim" id="simulator" aria-label="Election simulator">
   <p class="key" id="sim-status">The simulator needs JavaScript and WebAssembly. Without them, use the Rust commands below.</p>
   <form id="sim-form" hidden>
@@ -68,7 +69,7 @@
 </section>
 
 
-<p><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a> means instant runoff voting here. Try <a href="simulate.html?event=upward&amp;model=rankings&amp;voters=17&amp;seed=42&amp;trials=1000#simulator">moving a winner up</a> or <a href="simulate.html?event=downward&amp;model=rankings&amp;voters=17&amp;seed=42&amp;trials=1000#simulator">moving a loser down</a>. Open a trial to compare the original and changed rankings. <a href="monotonicity.html">Why can the result reverse?</a></p>
+<p>Try <a href="simulate.html?event=upward&amp;model=rankings&amp;voters=17&amp;seed=42&amp;trials=1000#simulator">moving a winner up</a> or <a href="simulate.html?event=downward&amp;model=rankings&amp;voters=17&amp;seed=42&amp;trials=1000#simulator">moving a loser down</a>. Open a trial to compare the original and changed rankings. <a href="monotonicity.html">Why can the result reverse?</a></p>
 <h2 id="six-experiments-to-try">Six experiments to try</h2>
 <p>Each link sets up the simulator and runs it. Predict the answer before you look.</p>
 <h3 id="1-does-stars-runoff-matter">1. Does STAR’s runoff matter?</h3>

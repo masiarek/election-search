@@ -1,14 +1,16 @@
 # Run a simulation in your browser
 
-Start with STAR Voting. How often does the runoff elect someone other than the candidate with the most stars? The first run uses 1,000 synthetic elections with 17 voters each. Change a setting to recalculate, then open an example to check the ballots.
+Start with [STAR Voting](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html). How often does the runoff elect someone other than the candidate with the most stars? The first run uses 1,000 synthetic elections with 17 voters each. Change a setting to recalculate, then open an example to check the ballots.
 
 [How the simulation works](LEARN.md#the-science-behind-the-numbers) · [Six experiments](#six-experiments-to-try) · [Compare voting criteria](PILLARS.md)
 
 The [online simulator](https://masiarek.github.io/election-search/simulate.html) counts ballots locally in your browser. It runs the [Rust client’s counting code](README.md) compiled to WebAssembly. Each run shows how to repeat it in Rust.
 
+You can also test [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html) (instant runoff voting), [Ranked Robin](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html), [Approval](https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html) and [Plurality](https://masiarek.github.io/star-voting-library/06_Other/Plurality/index.html).
+
 <!-- simulator -->
 
-[RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html) means instant runoff voting here. Try [moving a winner up](SIMULATE.md?event=upward&model=rankings&voters=17&seed=42&trials=1000#simulator) or [moving a loser down](SIMULATE.md?event=downward&model=rankings&voters=17&seed=42&trials=1000#simulator). Open a trial to compare the original and changed rankings. [Why can the result reverse?](MONOTONICITY.md)
+Try [moving a winner up](SIMULATE.md?event=upward&model=rankings&voters=17&seed=42&trials=1000#simulator) or [moving a loser down](SIMULATE.md?event=downward&model=rankings&voters=17&seed=42&trials=1000#simulator). Open a trial to compare the original and changed rankings. [Why can the result reverse?](MONOTONICITY.md)
 
 ## Six experiments to try
 

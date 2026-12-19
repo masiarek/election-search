@@ -1,20 +1,20 @@
 # Can one voter get a better result?
 
-**Sometimes.** In the [five-method pilot](PILOT.md), we held 16 people’s ballots fixed and let the first voter try a different ballot. For STAR, a better outcome was possible in 512 of 9,997 decided elections. A tactic based on a five-person poll actually helped in 114 cases and backfired in 285. The answers depend on the specific tactic, tie policy and starting ballots.
+**Sometimes.** In the [five-method pilot](PILOT.md), we held 16 people’s ballots fixed and let the first voter try a different ballot. For [STAR Voting](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html), a better outcome was possible in 512 of 9,997 decided elections. A tactic based on a five-person poll actually helped in 114 cases and backfired in 285. The answers depend on the specific tactic, tie policy and starting ballots.
 
 ## Two questions with different answers
 
 We used the same 10,000 three-candidate elections with 17 voters and seed 42. Each simulated voter has three distinct whole-star values from 0 to 5. A voter benefits if the new winner has a higher **original** value for that voter. The submitted ballot can change. The values used to judge the outcome stay fixed.
 
-**Opportunity with perfect information.** For each method start with a decided baseline. Could the designated voter submit any ballot that makes a preferred candidate win outright under the study rules? Check legal alternatives until the first improvement or the end of the list. There are 216 possible STAR rows including equal scores, six complete rankings, eight Approval subsets including the empty set and three Plurality marks. Unresolved outcomes give no confirmed improvement.
+**Opportunity with perfect information.** For each method start with a decided baseline. Could the designated voter submit any ballot that makes a preferred candidate win outright under the study rules? Check legal alternatives until the first improvement or the end of the list. There are 216 ways to score three candidates in STAR, six complete rankings, eight possible [Approval](https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html) ballots including the empty set and three possible [Plurality](https://masiarek.github.io/star-voting-library/06_Other/Plurality/index.html) votes. Unresolved outcomes give no confirmed improvement.
 
 | Method | Decided starts | Improvement possible | Share |
 | --- | ---: | ---: | ---: |
-| STAR | 9,997 | 512 | 5.12% |
+| [STAR](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html) | 9,997 | 512 | 5.12% |
 | [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html) | 8,884 | 139 | 1.56% |
-| Ranked Robin | 9,816 | 167 | 1.70% |
-| Approval | 8,279 | 0 | 0% |
-| Plurality | 8,078 | 0 | 0% |
+| [Ranked Robin](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html) | 9,816 | 167 | 1.70% |
+| [Approval](https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html) | 8,279 | 0 | 0% |
+| [Plurality](https://masiarek.github.io/star-voting-library/06_Other/Plurality/index.html) | 8,078 | 0 | 0% |
 
 **One tactic with limited information.** Take the top choices of voters 2 through 6 as a poll. Skip a poll with a tie across the two leading slots. The acting voter chooses their preferred poll finalist. In STAR they give that finalist five stars and the other zero while keeping the third candidate’s score. In Approval they approve the preferred finalist and withhold approval from the other. In the ranked methods they move the preferred finalist to first, preserving the other two names’ order. In Plurality they back that finalist.
 

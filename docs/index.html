@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Five voting methods, one electorate · Election Search</title>
-<meta name="description" content="Rust prototype 0.1 What changes the winner? The same voters can elect different winners under different rules. Count invented voters under STAR Voting and four other methods,…">
+<meta name="description" content="Rust prototype 0.1 What changes the winner? The same voters can elect different winners under different rules. Compare STAR Voting , RCV-IRV , Ranked Robin , Approval and…">
 <meta name="theme-color" content="#073e39">
 <meta property="og:title" content="Five voting methods, one electorate · Election Search">
-<meta property="og:description" content="Rust prototype 0.1 What changes the winner? The same voters can elect different winners under different rules. Count invented voters under STAR Voting and four other methods,…">
+<meta property="og:description" content="Rust prototype 0.1 What changes the winner? The same voters can elect different winners under different rules. Compare STAR Voting , RCV-IRV , Ranked Robin , Approval and…">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://masiarek.github.io/election-search/">
 <link rel="canonical" href="https://masiarek.github.io/election-search/">
@@ -27,7 +27,7 @@
 <main id="main"><section class="intro frame">
   <div class="kicker status"><span></span> Rust prototype <b>0.1</b></div>
   <h1>What changes the winner?</h1>
-  <p>The same voters can elect different winners under different rules. Count invented voters under STAR Voting and four other methods, see how often the winner changes, and check every surprise by hand. Browse <a href="pilot.html#methodology">30,000 elections</a> counted in advance or run your own.</p>
+  <p>The same voters can elect different winners under different rules. Compare <a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html">STAR Voting</a>, <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a>, <a href="https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html">Ranked Robin</a>, <a href="https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html">Approval</a> and <a href="https://masiarek.github.io/star-voting-library/06_Other/Plurality/index.html">Plurality</a>. Browse <a href="pilot.html#methodology">30,000 synthetic elections</a> or run your own simulation.</p>
   <div class="actions"><a class="primary" href="simulate.html">Run a simulation <span aria-hidden="true">→</span></a><a class="textlink" href="learn.html">New here? Start here <span aria-hidden="true">→</span></a><a class="textlink" href="pilot.html">Compare five methods <span aria-hidden="true">→</span></a></div>
 </section>
 <section class="frame demo" aria-labelledby="examples-heading">
@@ -50,7 +50,7 @@
     <div class="result">
       <div class="kicker">Two ways to count</div>
       <div class="outcome"><h3>Avi wins <em>5–4</em></h3><p><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a> eliminates Brook first. Avi and Cole each gain one vote.</p></div>
-      <div class="outcome alt"><h3>Brook wins <em>both matchups</em></h3><p>Ranked Robin compares every pair. Brook beats Avi 5–4 and Cole 6–3.</p></div>
+      <div class="outcome alt"><h3>Brook wins <em>both matchups</em></h3><p><a href="https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html">Ranked Robin</a> compares every pair. Brook beats Avi 5–4 and Cole 6–3.</p></div>
       <p><a href="https://bettervoting.com/6bry7c/results">BetterVoting · BV2192 ↗</a> · <a href="https://masiarek.github.io/star-voting-library/01_STAR/05_Practice/cases/cases_tabulated/ex05_center_squeeze_tabulated.txt">STAR count</a></p>
       <a href="ranked.html" class="textlink">How often do they differ? <span aria-hidden="true">→</span></a>
     </div>

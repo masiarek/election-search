@@ -70,7 +70,7 @@ git clone https://github.com/masiarek/star-tabulation.git ../reference-counter
 git -C ../reference-counter checkout --detach 40ef9c387138b923dd7a38f0b6a46416f75f9077
 python3 -B tools/check_reference.py ../reference-library ../reference-counter
 </code></pre>
-<p><a href="https://github.com/masiarek/election-search/blob/main/tools/check_reference.py">The check script</a> verifies the two revisions, confirms the source paths and compares each selected source file with the source digest recorded by the existing counter. It runs each of the 12 STAR cases twice, by exact test name, and fails if a test is missing. Cargo may fetch its locked dependencies. The <a href="https://github.com/masiarek/election-search/blob/main/tests/research.rs">integration tests</a> cover adapted examples for the other four methods.</p>
+<p><a href="https://github.com/masiarek/election-search/blob/main/tools/check_reference.py">The check script</a> verifies the two revisions, confirms the source paths and compares each selected source file with the source digest recorded by the existing counter. It runs each of the 12 <a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html">STAR</a> cases twice, by exact test name, and fails if a test is missing. Cargo may fetch its locked dependencies. The <a href="https://github.com/masiarek/election-search/blob/main/tests/research.rs">integration tests</a> cover adapted examples for the other four methods.</p>
 <p>To read the original counter’s report for the three-voter reversal, run this command from the reference-counter directory.</p>
 <pre><code class="language-sh">cargo run --locked -- tests/data/cases/01a_c3_b3_more-stars-fewer-voters.json
 </code></pre>

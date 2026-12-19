@@ -1,6 +1,6 @@
 # When do the five methods disagree?
 
-Explore **[30,000 synthetic elections](#methodology)** counted in Rust. Choose a candidate count and two methods to see how often they picked different winners. Open a trial for its score ballots, rankings and counts. The first comparison uses [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html), or instant runoff, and Ranked Robin.
+Explore **[30,000 synthetic elections](#methodology)** counted in Rust. Choose a candidate count and two methods to see how often they picked different winners. Open a trial for its score ballots, rankings and counts. The first comparison uses [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html), or instant runoff, and [Ranked Robin](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html). You can also compare [STAR](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html), [Approval](https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html) and [Plurality](https://masiarek.github.io/star-voting-library/06_Other/Plurality/index.html).
 
 <!-- pilot -->
 

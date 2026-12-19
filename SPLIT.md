@@ -2,6 +2,8 @@
 
 **A wins 60–40 against C.** Now B enters. Of A’s 60 supporters, 25 prefer B. In [Plurality](https://masiarek.github.io/star-voting-library/06_Other/Plurality/index.html), each voter picks one candidate. A gets 35 votes, B gets 25 and **C wins with the same 40 votes as before**.
 
+Use the slider to compare Plurality with [STAR](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html), [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html), [Ranked Robin](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html) and [Approval](https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html) on the [same simulated ballots](#what-do-the-other-methods-see).
+
 <!-- split -->
 
 **Vote splitting** describes the 60 votes dividing between A and B. A **spoiler** is a losing candidate whose presence changes the winner. Here B loses, but removing B restores A’s win. If B gets 45 votes and wins, that is a different event.

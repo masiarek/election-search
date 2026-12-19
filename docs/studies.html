@@ -35,7 +35,7 @@
 <tr>
 <th>Favorites</th>
 <th>Stars A, B</th>
-<th>STAR runoff</th>
+<th><a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html">STAR</a> runoff</th>
 <th>Approve 4+</th>
 <th>Approve 5 only</th>
 </tr>
@@ -71,7 +71,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>Approval ties for the lead in 4 of 4 trials at the lower cutoff and 2 of 4 at the higher one.</strong> STAR has a tied runoff in 2 of 4. In both split outcomes, the totals tie 9–9 and both candidates have one five-star rating. A last-resort decision would be needed. No lot was used in this exercise.</p>
+<p><strong><a href="https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html">Approval</a> ties for the lead in 4 of 4 trials at the lower cutoff and 2 of 4 at the higher one.</strong> STAR has a tied runoff in 2 of 4. In both split outcomes, the totals tie 9–9 and both candidates have one five-star rating. A last-resort decision would be needed. No lot was used in this exercise.</p>
 <p>Two tied score leaders in a two-candidate contest both advance. <strong>Zero of four</strong> trials need a finalist selection tiebreak. Two trials have a unique score leader and an untied runoff. Neither reverses, so the conditional reversal rate is <strong>0/2</strong>. With Approval at 4+, there are zero jointly decided trials. Its winner disagreement rate with STAR is <strong>undefined</strong>.</p>
 <p>These are exact probabilities for an invented two-voter model. The table is an answer key for the future program. It provides no estimate for public elections.</p>
 <h2 id="a-proposed-first-study">A proposed first study</h2>
@@ -115,7 +115,7 @@
 </tbody>
 </table></div>
 <p>This is a stress test of the counting rules. Independent uniform scores are a deliberately simple assumption. They do not model campaign dynamics, preferences in a particular city or the chance that actual voters use a scale in a particular way.</p>
-<p>For the ranked comparison, start a <strong>separate</strong> study. Draw a complete ranking uniformly from all six permutations for each voter. Send the identical rankings to RCV-IRV and Ranked Robin. State how many trial counts end in ties. Mixing strict ballots and tie-permitting ballots changes the experiment.</p>
+<p>For the ranked comparison, start a <strong>separate</strong> study. Draw a complete ranking uniformly from all six permutations for each voter. Send the identical rankings to <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a> and <a href="https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html">Ranked Robin</a>. State how many trial counts end in ties. Mixing strict ballots and tie-permitting ballots changes the experiment.</p>
 <p>A later study could generate underlying preferences and apply different scoring or approval strategies. Report each model separately. <a href="https://masiarek.github.io/star-voting-library/07_Concepts/topics/election_simulation_models.html">The Library’s model guide</a> describes alternatives.</p>
 <h2 id="ties">Ties</h2>
 <p>We ran a separate check allowing equal scores. With three names, ten voters, 5,000 independent uniform score elections and seed 42, <strong>387</strong> STAR counts needed a decision for finalist selection. Head-to-head settled 274. Of the 113 reaching five-star counts, 73 were settled there and 40 stayed tied. Of the 4,960 counts reaching the runoff, 834 tied. Total stars decided 720 of these, five-star counts decided 79 and 35 needed a lot. No lot was drawn.</p>

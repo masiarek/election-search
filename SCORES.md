@@ -2,7 +2,7 @@
 
 [**What’s the difference between ranks and scores?**](https://masiarek.github.io/star-voting-library/07_Concepts/scores_and_ranks/scores_vs_ranks.html) A ranking tells us who comes first, second and third. A score tells us how many stars each candidate gets. Giving Avi, Brook and Cole **5, 4, 0** or **5, 1, 0** produces the same ranking, Avi > Brook > Cole. Brook gets three fewer stars on the second ballot.
 
-STAR uses stars to select two finalists and a head-to-head vote to choose the winner. [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html), or instant runoff, needs rankings. Sorting distinct scores gives the preference order expressed on each ballot. [Many different sets of scores can fit the same ranking.](https://masiarek.github.io/star-voting-library/07_Concepts/scores_and_ranks/ranking_does_not_determine_scores.html)
+[STAR](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html) uses stars to select two finalists and a head-to-head vote to choose the winner. [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html), or instant runoff, needs rankings. Sorting distinct scores gives the preference order expressed on each ballot. [Many different sets of scores can fit the same ranking.](https://masiarek.github.io/star-voting-library/07_Concepts/scores_and_ranks/ranking_does_not_determine_scores.html)
 
 [See four ways to fill out a STAR ballot](#how-to-read-a-star-ballot) · [Try changing Brook’s stars](#what-if-only-the-rankings-survived)
 

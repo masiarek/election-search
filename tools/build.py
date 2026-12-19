@@ -37,7 +37,10 @@ def cases():
     body = ["# Twenty reference elections",
             "Synthetic inputs from the [STAR Voting Library](https://github.com/masiarek/star-voting-library). "
             "The [tests](TESTS.md#evidence) distinguish published lot orders from the prototype’s decision to stop. "
-            "The [RCV-IRV terminology guide](" + TERMS + ") covers instant runoff voting.",
+            "Compare [STAR](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html), [RCV-IRV](" + TERMS + ") (instant runoff voting), "
+            "[Ranked Robin](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html), "
+            "[Approval](https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html) and "
+            "[Plurality](https://masiarek.github.io/star-voting-library/06_Other/Plurality/index.html).",
             "[Download eight BetterVoting demonstrations · BV2309–BV2316](reference/bv-catalog.tsv) "
             "as tab-separated catalog rows. Each includes a results link and a note about the count."]
     lib = f'https://github.com/masiarek/star-voting-library/blob/{manifest["library_revision"]}/'
