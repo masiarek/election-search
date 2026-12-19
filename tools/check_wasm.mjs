@@ -90,7 +90,9 @@ for (const change of plans) {
   assert.deepEqual(await snapshots(simulateParallel(workers, plan, 37)), await snapshots(simulate(call, plan, 37)),
     "parallel " + JSON.stringify(change));
 }
+sent = 0;
 await assert.rejects(snapshots(simulateParallel(workers, { ...base, candidates: 30 }, 50)), /invalid bounds/);
+assert.equal(sent, workers.length, "do not dispatch more work after a worker rejects");
 // A reader who changes the form stops the run: no new chunks go out after the first total.
 sent = 0;
 for await (const _ of simulateParallel(workers, base, 10)) break;

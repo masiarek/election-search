@@ -223,7 +223,7 @@ function clearRun() {
 }
 
 async function run(plan) {
-  const mine = token;
+  const mine = token, parallel = pool;
   const key = JSON.stringify({ ...plan, seed: 0, trials: 0 });
   if (key !== setupKey) [runs, setupKey] = [[], key];
   el("sim-answer").setAttribute("aria-busy", "true");
@@ -235,10 +235,10 @@ async function run(plan) {
     const timing = () => {
       const ms = performance.now() - began;
       return "Counted in " + (ms < 1000 ? Math.max(1, Math.round(ms)) + " ms " : (ms / 1000).toFixed(1) + " s ") +
-        (pool ? `on ${pool.length} parallel threads.` : "on one thread.");
+        (parallel ? `on ${parallel.length} parallel threads.` : "on one thread.");
     };
     let nextPaint = 0;
-    for await (total of pool ? simulateParallel(pool, plan, chunk) : simulate(call, plan, chunk)) {
+    for await (total of parallel ? simulateParallel(parallel, plan, chunk) : simulate(call, plan, chunk)) {
       if (mine !== token) return;
       if (!points.length || total.done - points.at(-1)[0] >= plan.trials / 100 || total.done === plan.trials)
         points.push([total.done, total.hits, total.eligible]);
@@ -251,6 +251,9 @@ async function run(plan) {
       }
     }
   } catch (e) {
+    if (mine !== token) return;
+    // Discard partial totals and replay once if a worker died after startup.
+    if (parallel && !pool) return run(plan);
     clearRun();
     el("sim-answer").innerHTML = `<p>${esc(e.message)}</p>`;
     return;
@@ -280,14 +283,29 @@ function shareUrl(plan) {
  * Resolves to their call functions, or null if workers are unavailable: then the page
  * counts on its main thread, with the same results.
  */
-function workers(module) {
+async function workers(module) {
   const size = Math.min(navigator.hardwareConcurrency || 1, 8);
-  if (typeof Worker === "undefined" || size < 2) return Promise.resolve(null);
+  if (typeof Worker === "undefined" || size < 2) return null;
+  const cleanups = [];
+  let stopped = false;
+  function stop(error) {
+    if (stopped) return;
+    stopped = true;
+    pool = null;
+    for (const close of cleanups) close(error);
+  }
   const one = () => new Promise((ready, fail) => {
     const w = new Worker(new URL("worker.js", import.meta.url), { type: "module" });
     const waiting = new Map();
+    cleanups.push(error => {
+      w.terminate();
+      fail(error);
+      for (const [, reject] of waiting.values()) reject(error);
+      waiting.clear();
+    });
     let id = 0;
     w.onmessage = ({ data }) => {
+      if (stopped) return;
       if (data.ready) {
         ready(request => new Promise((ok, no) => {
           waiting.set(++id, [ok, no]);
@@ -302,12 +320,21 @@ function workers(module) {
     };
     w.onerror = e => {
       e.preventDefault();
-      fail(new Error(e.message));
+      stop(new Error(e.message));
     };
+    w.onmessageerror = () => stop(new Error("Unreadable worker reply"));
     w.postMessage({ module });
   });
-  const late = new Promise(done => setTimeout(done, 5000, null));
-  return Promise.race([Promise.all(Array.from({ length: size }, one)), late]).catch(() => null);
+  const timer = setTimeout(() => stop(new Error("Worker startup timed out")), 5000);
+  try {
+    const calls = await Promise.all(Array.from({ length: size }, one));
+    return stopped ? null : calls;
+  } catch (error) {
+    stop(error);
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 function start() {

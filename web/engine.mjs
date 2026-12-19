@@ -64,7 +64,7 @@ export async function* simulateParallel(calls, plan, chunk = 250) {
     while (!stopped && idle.length && sent < count) {
       const i = sent++, call = idle.pop(), free = () => { idle.push(call); send(); };
       replies[i] = call(request(plan, i, chunk));
-      replies[i].then(free, free);
+      replies[i].then(free, () => { stopped = true; });
     }
   };
   try {
