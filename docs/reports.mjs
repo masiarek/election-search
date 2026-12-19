@@ -104,11 +104,11 @@ function starText(x, short) {
 
   const distribution = ids(r.stars).map(i => {
     const counts = [5, 4, 3, 2, 1, 0].map(s => rows.filter(row => row[i] === s).length);
-    return "    " + letter(i) + "    " + counts.map(v => String(v).padStart(4)).join("") +
-      "   |" + String(r.stars[i]).padStart(6) + (r.stars[i] / n).toFixed(2).padStart(8);
+    return letter(i).padEnd(9) + counts.map(v => String(v).padStart(3)).join("") +
+      " |" + String(r.stars[i]).padStart(6) + (r.stars[i] / n).toFixed(2).padStart(7);
   });
   lines.push("", "[Score distribution · how many voters gave each star score]",
-    "Candidate   5   4   3   2   1   0   | Total    Mean", ...distribution,
+    "Candidate  5  4  3  2  1  0 | Total   Mean", ...distribution,
     "", "[Scoring round]", ...ids(r.stars).sort((i, j) => r.stars[j] - r.stars[i]).map(i =>
       `  ${letter(i)}   ${String(r.stars[i]).padStart(3)} stars${r.finalists.includes(i) ? "   advances" : ""}`));
   for (const step of r.decisions[0].tiebreaks) lines.push("  " + named(step));
@@ -126,10 +126,10 @@ function rankedText(x) {
   const lines = ["[Pairwise matrix · row against column]",
     "For / Equal Support / Against     * STAR finalist"];
   const marked = i => (r.finalists.includes(i) ? "*" : " ") + letter(i);
-  lines.push("   " + names.map(i => marked(i).padStart(12)).join(""));
+  lines.push("   " + names.map(i => marked(i).padStart(9)).join(""));
   for (const i of names) lines.push(marked(i) + " " + names.map(j => {
     const cell = i === j ? "—" : [p[i][j], n - p[i][j] - p[j][i], p[j][i]].join("/");
-    return cell.padStart(12);
+    return cell.padStart(9);
   }).join(""));
   lines.push("", "[Ranked Robin]", "  Candidate   Wins   Losses   Net margin");
   for (const i of names) {

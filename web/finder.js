@@ -45,8 +45,10 @@ function renderReport() {
   el("run-lh").disabled = pending;
   el("run-lh").textContent = pending ? "Counting with Larry Hastings’s engine…" :
     lh ? "Use the Rust report only" : "Include Larry Hastings’s STAR report";
-  el("find-report").textContent = report(current, format, link.href, lh);
-  el("find-report").scrollTo(0, 0);
+  const text = report(current, format, link.href, lh);
+  el("find-report").textContent = text;
+  el("line-count").textContent = text.trimEnd().split("\n").length + " lines";
+  el("report-length").hidden = el("report-end").hidden = format === "brief";
   // Keep a complete Rust export available while the optional engine loads.
   el("save-report").textContent = pending && format === "full" ? "Download Rust .txt" : "Download .txt";
 }

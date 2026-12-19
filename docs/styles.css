@@ -332,7 +332,9 @@ a{color:black}
 #recount{margin:14px 0;padding:12px 15px;background:#fff7ec;border-left:3px solid var(--rust)}
 #run-lh{color:var(--green);line-height:1.4}
 #lh-status{margin-bottom:0}
-#find-report{max-height:42rem;margin:12px 0 0;font-size:13px;line-height:1.55;white-space:pre}
+#report-length{margin:0 0 0 auto}
+#find-report{margin:12px 0 0;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible}
+#report-end{text-align:right;margin-bottom:0;scroll-margin-top:1rem}
 .finder button:disabled{opacity:.75;cursor:wait}
 @media(max-width:720px){
 #find-form{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -352,9 +354,11 @@ a{color:black}
 #find-form{grid-template-columns:1fr}
 #find-form select{font-size:16px;height:40px}
 #trial-label{width:100%}
+/* Fit the 42-column score table even on narrow phones. */
+#find-report{margin-inline:-14px;font-size:min(12px,3.25vw)}
 }
 @media print{
-#find-form,.finder .find-line a,.report-choices,#recount,.report-tools,#format-help{display:none}
-#find-report{max-height:none;font-size:8pt;white-space:pre-wrap;overflow-wrap:anywhere;padding:0}
+#find-form,.finder .find-line a,.report-choices,#recount,.report-tools,#format-help,#report-end{display:none}
+#find-report{font-size:8pt;padding:0}
 .finder{border:none;padding:0}
 }
