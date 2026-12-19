@@ -50,6 +50,8 @@ Then [try ties](SIMULATE.md?event=tie&a=0&model=stars&candidates=3&voters=17&tri
 
 The browser supports 3, 4, 5, 6, 8 or 10 candidates, up to 1,001 voters and 10,000 elections. The command-line client accepts up to 26 candidates, 100,000 voters and 10,000,000 elections. Distinct scores allow six candidates at most. The two ranking-change tests use three candidates. The client can save a JSON report. Run `replay` to check the counts, exclusions and any examples.
 
+The client shares the elections among all processor cores. On a six-core laptop the million elections below take about 3.5 seconds instead of 21.5. Each election still gets its own random stream, so the report is byte for byte the same on any number of cores. Add `--threads 1` to leave the other cores free.
+
 ```sh
 git clone https://github.com/masiarek/election-search.git
 cd election-search

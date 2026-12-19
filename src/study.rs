@@ -2,6 +2,7 @@
 use super::{Count, Kind, METHODS, Profile, count, exact};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
+use std::ops::RangeInclusive;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, clap::ValueEnum)]
 #[serde(rename_all = "kebab-case")]
@@ -425,43 +426,65 @@ pub fn verdict(p: &Plan, id: usize) -> Result<Verdict, String> {
 }
 
 /// Compare all methods on matched trials. Only examples passing the requested event are saved.
-pub fn run(p: Plan) -> Result<Report, String> {
-    let p = prepare(p)?;
-    let mut out = Report {
-        generator: "splitmix64-v1".into(),
-        plan: p.clone(),
-        methods: METHODS.map(String::from),
-        selected: Rate::default(),
-        comparisons: BTreeMap::new(),
-        reasons: BTreeMap::new(),
-        tie_steps: BTreeMap::new(),
-        examples: vec![],
-    };
-    let mut keys = Vec::new();
-    let pairs: Vec<_> = METHODS
-        .iter()
-        .enumerate()
-        .flat_map(|(i, a)| {
-            METHODS
-                .iter()
-                .enumerate()
-                .skip(i + 1)
-                .map(move |(j, b)| (i, j, format!("{a} / {b}")))
-        })
-        .collect();
-    for trial in 1..=p.trials {
-        let (profile, c, judgement) = judged(&p, trial)?;
+/// Running totals for one block of trials. Every total adds up, and each block keeps its own
+/// best examples, so blocks merged in trial order give exactly the report of a single pass.
+#[derive(Default)]
+struct Tally {
+    selected: Rate,
+    reasons: BTreeMap<String, usize>,
+    comparisons: BTreeMap<String, Pair>,
+    tie_steps: BTreeMap<String, usize>,
+    /// Sorted by (ballot kinds, distinct ballots, trial): the simplest examples first.
+    examples: Vec<((usize, usize, usize), Example)>,
+}
+impl Rate {
+    fn merge(&mut self, other: Rate) {
+        self.hits += other.hits;
+        self.eligible += other.eligible;
+    }
+}
+impl Tally {
+    fn merge(&mut self, other: Tally, keep: usize) {
+        self.selected.merge(other.selected);
+        for (k, n) in other.reasons {
+            *self.reasons.entry(k).or_default() += n;
+        }
+        for (k, n) in other.tie_steps {
+            *self.tie_steps.entry(k).or_default() += n;
+        }
+        for (k, o) in other.comparisons {
+            let pair = self.comparisons.entry(k).or_default();
+            pair.decided.merge(o.decided);
+            pair.plain.merge(o.plain);
+            pair.left_only += o.left_only;
+            pair.right_only += o.right_only;
+            pair.neither += o.neither;
+        }
+        self.examples.extend(other.examples);
+        self.examples.sort_by_key(|(key, _)| *key);
+        self.examples.truncate(keep);
+    }
+}
+
+fn tally(
+    p: &Plan,
+    pairs: &[(usize, usize, String)],
+    trials: RangeInclusive<usize>,
+) -> Result<Tally, String> {
+    let mut t = Tally::default();
+    for trial in trials {
+        let (profile, c, judgement) = judged(p, trial)?;
         for (method, d) in METHODS.iter().zip(&c.decisions) {
             for step in &d.tiebreaks {
                 let label = step.split(" · ").take(3).collect::<Vec<_>>().join(" · ");
-                *out.tie_steps
+                *t.tie_steps
                     .entry(format!("{method} / {label}"))
                     .or_default() += 1;
             }
         }
-        for (i, j, label) in &pairs {
+        for (i, j, label) in pairs {
             let (a, b) = (&c.decisions[*i], &c.decisions[*j]);
-            let pair = out.comparisons.entry(label.clone()).or_default();
+            let pair = t.comparisons.entry(label.clone()).or_default();
             match (a.winner, b.winner) {
                 (Some(x), Some(y)) => {
                     pair.decided.add(x != y);
@@ -475,9 +498,9 @@ pub fn run(p: Plan) -> Result<Report, String> {
             }
         }
         match judgement {
-            Err(reason) => *out.reasons.entry(reason.into()).or_default() += 1,
+            Err(reason) => *t.reasons.entry(reason.into()).or_default() += 1,
             Ok(m) => {
-                out.selected.add(m.yes);
+                t.selected.add(m.yes);
                 if m.yes && p.examples > 0 {
                     let rows = profile.rows.iter().collect::<BTreeSet<_>>().len();
                     let kinds = if p.model == Model::StrictStars {
@@ -495,26 +518,85 @@ pub fn run(p: Plan) -> Result<Report, String> {
                         rows
                     };
                     let key = (kinds, rows, trial);
-                    let pos = keys.partition_point(|other| *other < key);
+                    let pos = t.examples.partition_point(|(other, _)| *other < key);
                     if pos < p.examples {
-                        keys.insert(pos, key);
-                        out.examples.insert(
-                            pos,
-                            Example {
-                                trial,
-                                profile,
-                                result: c,
-                                change: m.change,
-                                removed: m.removed,
-                            },
-                        );
-                        keys.truncate(p.examples);
-                        out.examples.truncate(p.examples);
+                        let example = Example {
+                            trial,
+                            profile,
+                            result: c,
+                            change: m.change,
+                            removed: m.removed,
+                        };
+                        t.examples.insert(pos, (key, example));
+                        t.examples.truncate(p.examples);
                     }
                 }
             }
         }
     }
+    Ok(t)
+}
+
+/// Run a study on every available core. The report is the same for any number of cores.
+pub fn run(p: Plan) -> Result<Report, String> {
+    run_on(p, 0)
+}
+
+/// Run a study split into at most `threads` blocks of consecutive trials, one thread each;
+/// 0 means one per available core (one in WebAssembly, which has no threads here).
+pub fn run_on(p: Plan, threads: usize) -> Result<Report, String> {
+    let p = prepare(p)?;
+    let threads = match threads {
+        0 => std::thread::available_parallelism().map_or(1, |n| n.get()),
+        n => n,
+    };
+    let pairs: Vec<_> = METHODS
+        .iter()
+        .enumerate()
+        .flat_map(|(i, a)| {
+            METHODS
+                .iter()
+                .enumerate()
+                .skip(i + 1)
+                .map(move |(j, b)| (i, j, format!("{a} / {b}")))
+        })
+        .collect();
+    let size = p.trials.div_ceil(threads.clamp(1, p.trials.max(1)));
+    let blocks: Vec<_> = (1..=p.trials)
+        .step_by(size.max(1))
+        .map(|first| first..=(first + size - 1).min(p.trials))
+        .collect();
+    let tallies: Vec<Result<Tally, String>> = if blocks.len() < 2 {
+        blocks.into_iter().map(|b| tally(&p, &pairs, b)).collect()
+    } else {
+        std::thread::scope(|s| {
+            let running: Vec<_> = blocks
+                .into_iter()
+                .map(|b| {
+                    let (p, pairs) = (&p, &pairs);
+                    s.spawn(move || tally(p, pairs, b))
+                })
+                .collect();
+            running
+                .into_iter()
+                .map(|h| h.join().unwrap_or_else(|e| std::panic::resume_unwind(e)))
+                .collect()
+        })
+    };
+    let mut total = Tally::default();
+    for t in tallies {
+        total.merge(t?, p.examples);
+    }
+    let mut out = Report {
+        generator: "splitmix64-v1".into(),
+        plan: p,
+        methods: METHODS.map(String::from),
+        selected: total.selected,
+        comparisons: total.comparisons,
+        reasons: total.reasons,
+        tie_steps: total.tie_steps,
+        examples: total.examples.into_iter().map(|(_, e)| e).collect(),
+    };
     for pair in out.comparisons.values_mut() {
         pair.decided.summarize();
         pair.plain.summarize();

@@ -1,7 +1,7 @@
 use election_search::{
     Kind, Profile, count,
     exact::enumerate,
-    study::{Event, Model, Plan, Verdict, run, sample, verdict},
+    study::{Event, Model, Plan, Verdict, run, run_on, sample, verdict},
 };
 use serde::Deserialize;
 
@@ -486,4 +486,41 @@ fn rankings_beside_stars_feed_the_ranked_methods() {
     let mut q = ranked(&[(1, &[0, 1, 2])]);
     q.rankings = Some(vec![vec![0, 1, 2]]);
     assert!(count(&q, 3).is_err());
+}
+
+#[test]
+fn threads_never_change_a_report() {
+    let plans = [
+        (Model::StrictStars, Event::Reversal, 3, 17, [0, 2]),
+        (Model::Stars, Event::Tie, 4, 18, [0, 0]),
+        (Model::Rankings, Event::Upward, 3, 17, [1, 0]),
+        (Model::Spatial, Event::CondorcetMiss, 6, 101, [0, 0]),
+        (Model::StrictStars, Event::Different, 5, 9, [1, 2]),
+    ];
+    for (model, event, candidates, voters, pair) in plans {
+        let plan = Plan {
+            model,
+            event,
+            candidates,
+            voters,
+            pair,
+            trials: 401,
+            examples: 4,
+            ..Plan::default()
+        };
+        let single = run_on(plan.clone(), 1).unwrap();
+        // At least two examples, so merging blocks has to choose between them.
+        assert!(single.examples.len() >= 2, "{model:?} {event:?}");
+        let one = serde_json::to_string(&single).unwrap();
+        // 401 trials split unevenly; 1000 threads means one trial per block.
+        for threads in [2, 7, 1000] {
+            let many = serde_json::to_string(&run_on(plan.clone(), threads).unwrap()).unwrap();
+            assert_eq!(one, many, "{model:?} {event:?} on {threads} threads");
+        }
+    }
+    let bad = Plan {
+        candidates: 30,
+        ..Plan::default()
+    };
+    assert!(run_on(bad, 4).is_err());
 }
