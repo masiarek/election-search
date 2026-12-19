@@ -20,7 +20,7 @@ For three names, the [exact ranking calculation](RANKED.md) can also be run with
 
 For each of 17 voters we draw distinct whole stars from 0 through 5 for each candidate, without replacement within a ballot. Each ordered assignment is equally likely. A new voter starts with all six values available. STAR uses the original stars. Ranked Robin and RCV-IRV use the same descending order. Approval counts every score of 3 or higher. Plurality counts one favorite. All five methods share each trial.
 
-The trial numbers start at 1. SplitMix64 version 1 uses seeds 42, 10042 and 20042 for the three field sizes. There are 10,000 trials per size. We keep the three disagreements with the fewest distinct rankings, then the fewest distinct score rows, then the lowest trial ID. The examples illustrate patterns. They have no extra weight in the rates.
+The trial numbers start at 1. To inspect trial 3-03885, run `cargo run --release -- simulate --trial 3885`. For a larger field add the appropriate candidate count and seed. SplitMix64 version 1 uses seeds 42, 10042 and 20042 for the three field sizes. There are 10,000 trials per size. We keep the three disagreements with the fewest distinct rankings, then the fewest distinct score rows, then the lowest trial ID. The examples illustrate patterns. They have no extra weight in the rates.
 
 The rule for distinct stars avoids inventing an order from a tie. It also rules out equal support in a runoff. The odd voter count rules out a tied head-to-head vote. A separate [tie study](STUDIES.md#ties) includes equal scores. A [score sensitivity example](SCORES.md) shows what the rankings alone leave unknown.
 

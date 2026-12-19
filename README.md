@@ -34,6 +34,8 @@ cargo run --release -- simulate --method star --against rcv-irv --candidates 4
 cargo run --release -- simulate --model stars --event tie --method star --voters 10
 cargo run --release -- simulate --model stars --method approval --against star --cutoff 4
 cargo run --release -- simulate --event reversal --examples 2
+cargo run --release -- simulate --trial 159
+cargo run --release --example strategy
 
 # Check criteria and save a result.
 cargo run --release -- simulate --event condorcet-miss --method plurality
@@ -60,6 +62,7 @@ The command-line program and library share [the same counting functions](src/lib
 | [Scores and ranks](SCORES.md) | Can identical orders yield different STAR results? |
 | [Criteria](CRITERIA.md) and [examples](EXAMPLES.md) | Which cases demonstrate a failure? Which act as controls? |
 | [Monotonicity](MONOTONICITY.md) | When can raising the winner or lowering a loser reverse a result? |
+| [Strategy](STRATEGY.md) | When does switching a single ballot help or backfire? |
 | [VSE replication](VSE.md) | Why did a published result change after a polling fix? |
 | [Study design](STUDIES.md) and [future research](RESEARCH.md) | How should we measure frequency, welfare and strategy? |
 | [Tests](TESTS.md) and [20 reference cases](CASES.md) | What was independently checked against the [STAR Voting Library](https://github.com/masiarek/star-voting-library)? |
@@ -67,6 +70,6 @@ The command-line program and library share [the same counting functions](src/lib
 
 ## Scope
 
-The default is to stop on unresolved ties. Numerical tiebreaks are recorded. `--no-tiebreaks` filters decided event counts. A tied score row prevents a strict RCV-IRV comparison. Independent whole-star draws in `stars` permit ties. The `strict-stars` model samples without replacement within each ballot and allows up to six names. Uniform complete `rankings` support up to 26. Exact enumeration and the two monotonicity searches cover three complete ranks. Generated simulation runs use one fixed field size at a time. Preference profiles are synthetic. No personal voter data or operational use.
+The default is to stop on unresolved ties. Numerical tiebreaks are recorded. `--no-tiebreaks` filters decided event counts. A tied score row prevents a strict RCV-IRV comparison. Independent whole-star draws in `stars` permit ties. The `strict-stars` model samples without replacement within each ballot and allows up to six names. Uniform complete `rankings` support up to 26. Exact enumeration and the two monotonicity searches cover three complete ranks. Generated simulation runs use one fixed field size at a time. Version 1 derives each stream from the seed plus the trial number. For independent batches of the same size, separate seeds by at least the trial count to avoid overlapping streams. Preference profiles are synthetic. No personal voter data or operational use.
 
 This prototype is available from GitHub. Release defaults, crate licensing and the remaining [specification](FSD.md) are open for review. The separate [STAR Voting Library simulation requirements](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/06_Other/simulations/SIMULATOR_REQUIREMENTS.md) informed the design.

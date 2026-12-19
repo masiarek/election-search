@@ -64,4 +64,4 @@ do
 done
 ```
 
-[Export adapter](tools/export_vse.py) · [Strategy research plan](RESEARCH.md) · [Study design](STUDIES.md)
+[Export adapter](tools/export_vse.py) · [Five-method strategy experiment](STRATEGY.md) · [Study design](STUDIES.md)

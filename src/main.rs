@@ -31,6 +31,10 @@ enum Cmd {
         cutoff: usize,
         #[arg(long, default_value_t = 10000)]
         trials: usize,
+        /// Inspect a single one-based trial instead of measuring a frequency.
+        /// With --json, emit a Profile usable by the count command.
+        #[arg(long)]
+        trial: Option<usize>,
         #[arg(long, default_value_t = 42)]
         seed: u64,
         /// First method or the one to test. STAR, RCV-IRV, RR, Approval, Plurality.
@@ -236,6 +240,7 @@ fn execute(cli: Cli) -> Result<(), String> {
             voters,
             cutoff,
             trials,
+            trial,
             seed,
             method,
             against,
@@ -243,7 +248,7 @@ fn execute(cli: Cli) -> Result<(), String> {
             examples,
             no_tiebreaks,
         } => {
-            let r = study::run(Plan {
+            let plan = Plan {
                 model,
                 candidates,
                 voters,
@@ -254,18 +259,29 @@ fn execute(cli: Cli) -> Result<(), String> {
                 event,
                 examples,
                 no_tiebreaks,
-            })?;
+            };
+            if let Some(id) = trial {
+                let p = study::sample(&plan, id)?;
+                if cli.json {
+                    return json(&p);
+                }
+                println!("Trial {id} · {model:?} · seed {seed} · Approval cutoff {cutoff}");
+                show(&p, &count(&p, cutoff)?);
+                return Ok(());
+            }
+            let r = study::run(plan)?;
             if cli.json {
                 return json(&r);
             }
             println!(
                 "{model:?} · {candidates} candidates · {voters} voters · {trials} trials · seed {seed} · Approval cutoff {cutoff}"
             );
-            println!(
-                "{event:?} · {} · {}",
-                METHODS[r.plan.pair[0]],
-                line(&r.selected)
-            );
+            let method_label = if event == Event::Different {
+                format!("{} / {}", METHODS[r.plan.pair[0]], METHODS[r.plan.pair[1]])
+            } else {
+                METHODS[r.plan.pair[0]].to_owned()
+            };
+            println!("{event:?} · {} · {}", method_label, line(&r.selected));
             if let Some([lo, hi]) = r.selected.wilson95 {
                 println!("95% Wilson interval {lo:.3}% to {hi:.3}%");
             }

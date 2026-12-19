@@ -30,7 +30,7 @@ class Audit(HTMLParser):
 pages = {p.name: Audit(p) for p in DOCS.glob("*.html")}
 search = json.loads((DOCS / "search-index.js").read_text().split("=", 1)[1].strip()[:-1])
 pages["index.html"].refs.extend(s["link"] for s in search)
-assert len(pages) == 16 and len(search) >= 100
+assert len(pages) == 17 and len(search) >= 100
 for page, audit in pages.items():
     for link in audit.refs:
         if link.startswith("https://"):

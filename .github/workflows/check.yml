@@ -20,6 +20,8 @@ jobs:
       - run: python3 -B tools/check_nine.py
       - run: python3 -B tools/check_monotonicity.py
       - run: python3 -B tools/pilot.py
+      - run: cargo run --release --locked --example strategy > reference/strategy.json
+      - run: python3 -B tools/check_strategy.py
       - run: python3 -B tools/build.py
       - run: python3 -B tools/check_docs.py
-      - run: git diff --exit-code -- reference/pilot.json docs CASES.md
+      - run: git diff --exit-code -- reference docs CASES.md

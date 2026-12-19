@@ -1,0 +1,196 @@
+{
+  "Approval": {
+    "baseline_decided": 8279,
+    "opportunity": 0,
+    "ambiguous_poll": 2080,
+    "unchanged_ballot": 3752,
+    "attempted": 2447,
+    "unresolved": 374,
+    "benefit": 0,
+    "harm": 0,
+    "unchanged_result": 2073,
+    "first_benefit": null,
+    "first_harm": null
+  },
+  "Plurality": {
+    "baseline_decided": 8078,
+    "opportunity": 0,
+    "ambiguous_poll": 2034,
+    "unchanged_ballot": 4093,
+    "attempted": 1951,
+    "unresolved": 344,
+    "benefit": 0,
+    "harm": 68,
+    "unchanged_result": 1539,
+    "first_benefit": null,
+    "first_harm": {
+      "trial": 1,
+      "poll": [
+        3,
+        2,
+        0
+      ],
+      "first_row": [
+        2
+      ],
+      "edited": [
+        0
+      ],
+      "before": 2,
+      "after": 0
+    }
+  },
+  "RCV-IRV": {
+    "baseline_decided": 8884,
+    "opportunity": 139,
+    "ambiguous_poll": 2211,
+    "unchanged_ballot": 4495,
+    "attempted": 2178,
+    "unresolved": 263,
+    "benefit": 43,
+    "harm": 154,
+    "unchanged_result": 1718,
+    "first_benefit": {
+      "trial": 107,
+      "poll": [
+        1,
+        2,
+        2
+      ],
+      "first_row": [
+        0,
+        2,
+        1
+      ],
+      "edited": [
+        2,
+        0,
+        1
+      ],
+      "before": 1,
+      "after": 2
+    },
+    "first_harm": {
+      "trial": 79,
+      "poll": [
+        0,
+        2,
+        3
+      ],
+      "first_row": [
+        0,
+        1,
+        2
+      ],
+      "edited": [
+        1,
+        0,
+        2
+      ],
+      "before": 0,
+      "after": 1
+    }
+  },
+  "Ranked Robin": {
+    "baseline_decided": 9816,
+    "opportunity": 167,
+    "ambiguous_poll": 2455,
+    "unchanged_ballot": 4915,
+    "attempted": 2446,
+    "unresolved": 52,
+    "benefit": 35,
+    "harm": 205,
+    "unchanged_result": 2154,
+    "first_benefit": {
+      "trial": 355,
+      "poll": [
+        1,
+        2,
+        2
+      ],
+      "first_row": [
+        0,
+        1,
+        2
+      ],
+      "edited": [
+        1,
+        0,
+        2
+      ],
+      "before": 2,
+      "after": 1
+    },
+    "first_harm": {
+      "trial": 34,
+      "poll": [
+        1,
+        2,
+        2
+      ],
+      "first_row": [
+        0,
+        1,
+        2
+      ],
+      "edited": [
+        1,
+        0,
+        2
+      ],
+      "before": 0,
+      "after": 1
+    }
+  },
+  "STAR": {
+    "baseline_decided": 9997,
+    "opportunity": 512,
+    "ambiguous_poll": 2503,
+    "unchanged_ballot": 526,
+    "attempted": 6968,
+    "unresolved": 15,
+    "benefit": 114,
+    "harm": 285,
+    "unchanged_result": 6554,
+    "first_benefit": {
+      "trial": 159,
+      "poll": [
+        0,
+        1,
+        4
+      ],
+      "first_row": [
+        5,
+        3,
+        1
+      ],
+      "edited": [
+        5,
+        5,
+        0
+      ],
+      "before": 2,
+      "after": 0
+    },
+    "first_harm": {
+      "trial": 5,
+      "poll": [
+        2,
+        1,
+        2
+      ],
+      "first_row": [
+        2,
+        4,
+        1
+      ],
+      "edited": [
+        5,
+        4,
+        0
+      ],
+      "before": 1,
+      "after": 0
+    }
+  }
+}

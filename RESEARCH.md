@@ -1,6 +1,6 @@
 # How should we compare voting methods?
 
-Start with one question, such as “How often do STAR and instant runoff elect different candidates?” Keep the ballot model and the tie rules visible when changing the chart. Use the same voters across all methods. [Try the five-method comparison](PILOT.md).
+Try the [single-voter strategy experiment](STRATEGY.md). Start with one question, such as “How often do STAR and instant runoff elect different candidates?” Keep the ballot model and the tie rules visible when changing the chart. Use the same voters across all methods. [Try the five-method comparison](PILOT.md).
 
 ## Useful starting points
 
@@ -40,4 +40,4 @@ Take four voters ranking A > C > B, three ranking B > C > A and two ranking C > 
 | No gain or loss | Same winner or equal utility for the two winners. Report these separately. |
 | Inconclusive | An unresolved decision or an incomplete search prevents a verdict. Report counts and reasons. |
 
-Report successes per eligible **attempt**, attempts per eligible **voter**, any-benefit per **election**, and changes in social utility. A group needs an explicit definition such as “all weakly gain and at least one strictly gains.” Resample entire elections for uncertainty when observations share voters. These two general strategy experiments are proposals. The [VSE comparison](VSE.md) checks an existing simulator’s specific scenarios.
+Report successes per eligible **attempt**, attempts per eligible **voter**, any-benefit per **election**, and changes in social utility. A group needs an explicit definition such as “all weakly gain and at least one strictly gains.” Resample entire elections for uncertainty when observations share voters. The [first strategy experiment](STRATEGY.md) covers one designated voter and one poll. Other tactics and coalitions remain proposals. The [VSE comparison](VSE.md) checks an existing simulator’s specific scenarios.
