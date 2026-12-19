@@ -341,10 +341,10 @@
 </tbody>
 </table></div>
 <p>Two more questions change one part of an election at a time. <a href="monotonicity.html">Monotonicity</a> asks whether moving a winner up can hurt them. <a href="split.html">Spoiler tests</a> ask whether removing a loser changes the result.</p>
-<p>In <a href="criteria.html#what-the-pilot-found">10,000 trials with 17 voters, three candidates and distinct stars</a>, STAR missed an existing Condorcet winner <strong>84 of 9,216 times (0.91%)</strong>. RCV-IRV missed 227 of 8,257 (2.75%), Ranked Robin 0 of 9,216, Plurality 985 of 7,605 (12.95%) and Approval 1,736 of 7,715 (22.50%). Approval’s rate depends heavily on the 3-star cutoff and on uniform voters. The denominators differ because each method leaves out its own unresolved ties. Voters on a line change the picture: with 101 voters and three candidates, RCV-IRV misses <strong>33.90%</strong> (33,463 of 98,703) and STAR <strong>4.02%</strong> (3,986 of 99,196). <a href="spatial.html#why-the-methods-miss">See why</a>.</p>
+<p>In <a href="criteria.html#what-the-pilot-found">10,000 trials with 17 voters, three candidates and distinct stars</a>, STAR missed an existing Condorcet winner <strong>84 of 9,216 times (0.91%)</strong>. RCV-IRV missed 227 of 8,257 (2.75%), Ranked Robin 0 of 9,216, Plurality 985 of 7,605 (12.95%) and Approval 1,736 of 7,715 (22.50%). Approval’s rate depends heavily on the 3-star cutoff and on uniform voters. The denominators differ because each method leaves out its own unresolved ties. The <a href="spatial.html#compared-with-uniform-voters">spatial study</a> holds the electorate size at 101 when comparing the two models.</p>
 <h2 id="research-questions-worth-asking">Research questions worth asking</h2>
 <p><strong>What happens when voters share preferences?</strong> In a <a href="https://en.wikipedia.org/wiki/Spatial_model_of_voting">spatial model</a>, voters and candidates sit on a left–right line and voters prefer nearby candidates. How often does each method miss a Condorcet winner as more candidates enter? The hypothesis was that RCV-IRV’s rate rises through <a href="split.html#can-a-spoiler-still-occur-in-rcv-irv">center squeeze</a>, while STAR and Ranked Robin stay close to zero.</p>
-<p><strong>Answered in <a href="spatial.html">Voters on a line</a>,</strong> which also states the rule for turning distances into stars. With 101 voters and 100,000 elections at each size, RCV-IRV’s rate rises from 33.90% with three candidates to 69.40% with ten. Ranked Robin never misses. STAR does not stay near zero: it misses 4.02% with three candidates and 32.30% with ten. Most of STAR’s misses are lost runoffs, and in those runoffs about 60% of ballots give both finalists equal stars. Every rate on that page shows its count, interval and exclusions.</p>
+<p><strong>Answered in <a href="spatial.html">Voters on a line</a>,</strong> which also states the rule for turning distances into stars. With 101 voters, RCV-IRV missed the Condorcet winner in 33.90% of decided three-candidate elections and 69.40% with ten candidates. The corresponding STAR rates were 4.02% and 32.30%. Ranked Robin always elected that candidate. <a href="spatial.html#full-counts">Check the counts and exclusions</a>. With ten candidates, last-place ties stopped 81,682 of the 100,000 RCV-IRV counts.</p>
 <ol>
 <li><strong>When does STAR’s runoff overturn the star leader, and who is better off?</strong> Under uniform voters it happens in about 17.6% of three-candidate elections. Does the rate fall under realistic voters? When it happens, how much average satisfaction is gained or lost? This needs voter satisfaction modeled separately from the ballots, as in the <a href="vse.html">VSE comparison</a>.</li>
 <li><strong>Does STAR reward honest scores?</strong> Compare honest ballots with exaggerated ones (only 0s and 5s) in STAR, Score voting and Approval. Count how often one voter gains and how often it backfires.</li>
@@ -369,7 +369,7 @@
 </tr>
 <tr>
 <td>Size</td>
-<td>3–10 candidates (6 with distinct scores), up to 1,001 voters and 10,000 elections</td>
+<td>3, 4, 5, 6, 8 or 10 candidates (6 at most with distinct scores), up to 1,001 voters and 10,000 elections</td>
 <td>Up to 26 candidates (6 with distinct scores), 100,000 voters and 10,000,000 elections</td>
 </tr>
 <tr>

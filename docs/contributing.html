@@ -42,7 +42,7 @@ python3 -B tools/spatial.py --check
 cargo run --release --locked --example splitting &gt; reference/splitting.json
 python3 -B tools/check_splitting.py
 </code></pre>
-<p>The <a href="pilot.html">pilot</a> checks Rust outcomes with a second implementation and updates the pilot data. <a href="https://github.com/masiarek/election-search/blob/main/tools/spatial.py">The spatial check</a> reruns three cells of the <a href="spatial.html">Voters on a line</a> study and confirms that its tables show the <a href="spatial.json">saved data</a>. Run <code>python3 -B tools/spatial.py</code> without <code>--check</code> to remeasure every cell. It takes several minutes.</p>
+<p>The <a href="pilot.html">pilot</a> checks Rust outcomes with a second implementation and updates the pilot data. <a href="https://github.com/masiarek/election-search/blob/main/tools/spatial.py">The spatial check</a> reruns three cells of the <a href="spatial.html">Voters on a line</a> study and confirms that its tables show the <a href="spatial.json">saved data</a>. Build the diagnostic example with <code>cargo build --release --locked --example spatial</code>, then run <code>python3 -B tools/spatial.py</code> without <code>--check</code> to remeasure every cell. It takes several minutes.</p>
 <h2 id="rebuild-the-browser-simulator">Rebuild the browser simulator</h2>
 <p>The <a href="simulate.html">simulator page</a> runs the library compiled to WebAssembly. Rebuild it whenever the counting code changes, then compare it with the command-line client. The check needs Node.js 18 or newer.</p>
 <pre><code class="language-sh">rustup target add wasm32-unknown-unknown

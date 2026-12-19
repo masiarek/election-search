@@ -76,7 +76,7 @@ enum Cmd {
         #[arg(long, default_value_t = 3)]
         cutoff: usize,
     },
-    /// Recount the original and any changed ballots from a saved simulation.
+    /// Repeat a saved simulation and verify the selected counts and any saved examples.
     Replay { path: PathBuf },
 }
 fn method(name: &str) -> Result<usize, String> {
@@ -150,7 +150,11 @@ fn show(p: &Profile, c: &Count) {
         println!("  Round {}   {}", idx + 1, terms.join(", "));
     }
     if !c.pairs.is_empty() {
-        println!("  Head-to-head votes by row {:?}", c.pairs);
+        if p.rankings.is_some() {
+            println!("  Head-to-head votes from rankings by row {:?}", c.pairs);
+        } else {
+            println!("  Head-to-head votes by row {:?}", c.pairs);
+        }
     }
     if p.kind == Kind::Approvals {
         println!("  Approvals {:?}", c.approvals);
@@ -191,8 +195,8 @@ fn execute(cli: Cli) -> Result<(), String> {
         }
         Cmd::Replay { path } => {
             let r: study::Report = read(&path)?;
-            if r.generator != "splitmix64-v1" || r.examples.is_empty() {
-                return Err("need a saved v1 simulation with examples".into());
+            if r.generator != "splitmix64-v1" {
+                return Err("need a saved v1 simulation".into());
             }
             for e in &r.examples {
                 if count(&e.profile, r.plan.cutoff)? != e.result {
@@ -206,6 +210,7 @@ fn execute(cli: Cli) -> Result<(), String> {
             if r.examples != repeated.examples
                 || r.selected.hits != repeated.selected.hits
                 || r.selected.eligible != repeated.selected.eligible
+                || r.reasons != repeated.reasons
             {
                 return Err("saved evidence differs from seeded replay".into());
             }

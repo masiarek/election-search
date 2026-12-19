@@ -47,7 +47,7 @@
 </tr>
 <tr>
 <td>Limits</td>
-<td>3–6 candidates, 1,001 voters, 10,000 elections</td>
+<td>3, 4, 5, 6, 8 or 10 candidates (6 at most with distinct stars), 1,001 voters, 10,000 elections</td>
 <td>26 candidates (6 with distinct stars), 100,000 voters, 10,000,000 elections</td>
 </tr>
 <tr>
@@ -63,7 +63,7 @@
 cd election-search
 cargo run --release --locked -- simulate
 </code></pre>
-<p>The default run compares RCV-IRV and Ranked Robin using identical rankings from 0–5 stars. It measures 10,000 elections with 17 voters, three candidates and seed 42. It prints exclusions and a 95% Wilson interval, compares all ten pairs and prints three simple examples. <a href="pilot.html">Explore the results</a>. Use <code>--examples 0</code> for totals alone. Use <code>--json</code> for full data.</p>
+<p>The default run compares RCV-IRV and Ranked Robin using identical rankings from 0–5 stars. It measures 10,000 elections with 17 voters, three candidates and seed 42. It prints exclusions and a 95% Wilson interval, compares all ten pairs and prints three simple examples. <a href="pilot.html">Explore the results</a>. Use <code>--examples 0</code> for totals alone and <code>--json</code> to save the study. The <code>replay</code> command can verify the counts and exclusions even when there are no examples.</p>
 <p><a href="split.html">Try the vote-splitting simulation</a> · <a href="pillars.html">Test the five goals</a> · <a href="vse.html#what-the-six-colors-mean">Read the VSE legend</a></p>
 <h2 id="ask-another-question">Ask another question</h2>
 <pre><code class="language-sh"># Read a five-voter example. Compare the four-star Approval cutoff.
@@ -186,7 +186,7 @@ cargo run --release -- replay study.json
 </tbody>
 </table></div>
 <h2 id="scope">Scope</h2>
-<p>The default is to stop on unresolved ties. Numerical tiebreaks are recorded. <code>--no-tiebreaks</code> filters decided event counts. A tied score row prevents a strict RCV-IRV comparison. Independent whole-star draws in <code>stars</code> permit ties. The <code>strict-stars</code> model samples without replacement within each ballot and allows up to six names. Uniform complete <code>rankings</code> support up to 26. The <code>spatial</code> model places voters and candidates on a line and gives each voter 0–5 stars and a strict ranking by distance, for up to 26 names. <a href="spatial.html">Voters on a line</a> states its exact rules. Exact enumeration and the two monotonicity searches cover three complete ranks. Generated simulation runs use one fixed field size at a time. The browser simulator accepts smaller plans than the command line. Version 1 derives each stream from the seed plus the trial number. For independent batches of the same size, separate seeds by at least the trial count to avoid overlapping streams. Preference profiles are synthetic. No personal voter data or operational use.</p>
+<p>The default is to stop on unresolved ties. Numerical tiebreaks are recorded. <code>--no-tiebreaks</code> filters decided event counts. If any scores tie, RCV-IRV needs an explicit ranking for each voter. Independent whole-star draws in <code>stars</code> permit ties. The <code>strict-stars</code> model samples without replacement within each ballot and allows up to six names. Uniform complete <code>rankings</code> support up to 26. The <code>spatial</code> model places voters and candidates on a line and gives each voter 0–5 stars and a strict ranking by distance, for up to 26 names. <a href="spatial.html">Voters on a line</a> states its exact rules. Exact enumeration and the two monotonicity searches cover three complete ranks. Generated simulation runs use one fixed field size at a time. The browser simulator accepts smaller plans than the command line. Version 1 derives each stream from the seed plus the trial number. For independent batches of the same size, separate seeds by at least the trial count to avoid overlapping streams. Preference profiles are synthetic. No personal voter data or operational use.</p>
 <p>This prototype is available from GitHub. Release defaults, crate licensing and the remaining <a href="fsd.html">specification</a> are open for review. The separate <a href="https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/06_Other/simulations/SIMULATOR_REQUIREMENTS.md">STAR Voting Library simulation requirements</a> informed the design.</p>
         <p class="end"><a href="https://github.com/masiarek/election-search/blob/main/README.md">Read source on GitHub ↗</a></p></article></div></main>
 <footer><div class="frame"><span>Election Search · Synthetic research examples</span><a href="learn.html">Start here</a><a href="guide.html">Rust guide</a><a href="decisions.html">Decisions</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></footer>

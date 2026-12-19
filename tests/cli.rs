@@ -92,6 +92,39 @@ fn replay_confirms_a_study_and_catches_edits() {
     row[0] = if row[0] == 5 { 4.into() } else { 5.into() };
     let edited = Scratch::new("edited-ballot.json", &report.to_string());
     assert!(!run(&["replay", edited.arg()]).0);
+
+    report["examples"] = serde_json::json!([]);
+    let edited = Scratch::new("missing-examples.json", &report.to_string());
+    assert!(!run(&["replay", edited.arg()]).0);
+}
+
+#[test]
+fn replay_handles_spatial_studies_without_examples() {
+    // A study can request totals only, or have no matches to save.
+    for (method, examples) in [("rcv-irv", "0"), ("rr", "3")] {
+        let mut r = json(&[
+            "simulate",
+            "--model",
+            "spatial",
+            "--trials",
+            "100",
+            "--event",
+            "condorcet-miss",
+            "--method",
+            method,
+            "--examples",
+            examples,
+            "--json",
+        ]);
+        assert_eq!(r["examples"], serde_json::json!([]));
+        assert_eq!(r["selected"]["hits"] == 0, method == "rr");
+        let saved = Scratch::new("spatial.json", &r.to_string());
+        assert!(run(&["replay", saved.arg()]).0);
+
+        r["reasons"]["first method unresolved"] = 101.into();
+        let edited = Scratch::new("edited-exclusions.json", &r.to_string());
+        assert!(!run(&["replay", edited.arg()]).0);
+    }
 }
 
 #[test]

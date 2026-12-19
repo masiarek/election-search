@@ -374,6 +374,36 @@ fn spatial_ballots_follow_distance() {
 }
 
 #[test]
+fn spatial_worked_examples_match_the_rankings_and_scores() {
+    // SPATIAL.md: three voters prefer C to A, but give both five stars.
+    let p = sample(&spatial(3, 5, Event::CondorcetMiss, 0), 14).unwrap();
+    let c = count(&p, 3).unwrap();
+    assert_eq!(c.stars, [17, 10, 15]);
+    assert_eq!((c.majority, c.condorcet), (Some(2), Some(2)));
+    assert_eq!((c.pairs[2][0], c.pairs[2][1]), (3, 3));
+    assert_eq!(c.finalists, Some([0, 2]));
+    assert_eq!(c.runoff, Some([2, 0, 3]));
+    assert_eq!(c.decisions[0].winner, Some(0));
+
+    // The nine-voter center squeeze. B wins both head-to-head votes.
+    let plan = Plan {
+        trials: 1102,
+        ..spatial(3, 9, Event::CondorcetMiss, 1)
+    };
+    let c = count(&sample(&plan, 1102).unwrap(), 3).unwrap();
+    assert_eq!(c.first, [4, 2, 3]);
+    assert_eq!(c.rounds[1], [Some(6), None, Some(3)]);
+    assert_eq!((c.pairs[1][0], c.pairs[1][2]), (5, 6));
+    assert_eq!(c.stars, [28, 29, 15]);
+    assert_eq!(c.runoff, Some([5, 4, 0]));
+    assert_eq!(c.approvals, [6, 6, 3]);
+    assert_eq!(
+        c.decisions.map(|d| d.winner),
+        [Some(1), Some(0), Some(1), None, Some(0)]
+    );
+}
+
+#[test]
 fn spatial_odd_electorates_always_have_a_condorcet_winner() {
     // On a line, the median voter's favourite beats every rival when the voter count is odd.
     for candidates in [3, 4, 5, 6, 8, 10] {

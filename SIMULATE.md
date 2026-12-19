@@ -44,11 +44,11 @@ Then [try ties](SIMULATE.md?event=tie&a=0&model=stars&candidates=3&voters=17&tri
 
 ### 7. Voters on a line
 
-[Set up experiment 7](SIMULATE.md?event=condorcet-miss&a=1&model=spatial&candidates=3&voters=101&trials=1000&seed=42#simulator). Now voters and candidates stand on a left–right line, and each voter prefers nearer candidates. With an odd number of voters a Condorcet winner always exists. RCV-IRV misses it in **371 of 989** elections (37.5%). Change **Candidates** to 10. The rate rises to 66.5%, but only 170 elections are eligible: in 830 a tie for last place stopped the count. Switch **Method** to STAR (3.0% with three candidates, 31.1% with ten) and to Ranked Robin, which never misses. Open an example to see each voter’s stars beside their ranking. [Read the full study](SPATIAL.md).
+[Set up experiment 7](SIMULATE.md?event=condorcet-miss&a=1&model=spatial&candidates=3&voters=101&trials=1000&seed=42#simulator). Now voters and candidates stand on a left–right line, and each voter prefers nearer candidates. With an odd number of voters a Condorcet winner always exists. RCV-IRV misses it in **371 of 989** elections (37.5%). Change **Candidates** to 10. The rate rises to 66.5% (113 of 170). A tie for last place stopped the other 830 counts. Switch **Method** to STAR (3.0% with three candidates, 31.1% with ten) and to Ranked Robin, which never misses. Open an example to see each voter’s stars beside their ranking. [Read the full study](SPATIAL.md).
 
 ## Scale it up in Rust
 
-The browser supports 3–10 candidates, up to 1,001 voters and 10,000 elections. The command-line client accepts up to 26 candidates, 100,000 voters and 10,000,000 elections. Distinct scores allow six candidates at most. The two ranking-change tests use three candidates. It also saves a JSON report that `replay` can check later.
+The browser supports 3, 4, 5, 6, 8 or 10 candidates, up to 1,001 voters and 10,000 elections. The command-line client accepts up to 26 candidates, 100,000 voters and 10,000,000 elections. Distinct scores allow six candidates at most. The two ranking-change tests use three candidates. The client can save a JSON report. Run `replay` to check the counts, exclusions and any examples.
 
 ```sh
 git clone https://github.com/masiarek/election-search.git

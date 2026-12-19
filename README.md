@@ -10,7 +10,7 @@ The same voters can elect different winners under different counting rules. Elec
 | | [In the browser](SIMULATE.md) | With Rust, from this repository |
 | --- | --- | --- |
 | Good for | Learning and quick questions | Long runs, large fields, exact counts and saved evidence |
-| Limits | 3–6 candidates, 1,001 voters, 10,000 elections | 26 candidates (6 with distinct stars), 100,000 voters, 10,000,000 elections |
+| Limits | 3, 4, 5, 6, 8 or 10 candidates (6 at most with distinct stars), 1,001 voters, 10,000 elections | 26 candidates (6 with distinct stars), 100,000 voters, 10,000,000 elections |
 | Same answers? | Yes. An automated check compares the two on every change. | |
 
 ## Start with one command
@@ -23,7 +23,7 @@ cd election-search
 cargo run --release --locked -- simulate
 ```
 
-The default run compares RCV-IRV and Ranked Robin using identical rankings from 0–5 stars. It measures 10,000 elections with 17 voters, three candidates and seed 42. It prints exclusions and a 95% Wilson interval, compares all ten pairs and prints three simple examples. [Explore the results](PILOT.md). Use `--examples 0` for totals alone. Use `--json` for full data.
+The default run compares RCV-IRV and Ranked Robin using identical rankings from 0–5 stars. It measures 10,000 elections with 17 voters, three candidates and seed 42. It prints exclusions and a 95% Wilson interval, compares all ten pairs and prints three simple examples. [Explore the results](PILOT.md). Use `--examples 0` for totals alone and `--json` to save the study. The `replay` command can verify the counts and exclusions even when there are no examples.
 
 [Try the vote-splitting simulation](SPLIT.md) · [Test the five goals](PILLARS.md) · [Read the VSE legend](VSE.md#what-the-six-colors-mean)
 
@@ -88,6 +88,6 @@ A scores profile may also hold `rankings`: one strict ranking per row, best ID f
 
 ## Scope
 
-The default is to stop on unresolved ties. Numerical tiebreaks are recorded. `--no-tiebreaks` filters decided event counts. A tied score row prevents a strict RCV-IRV comparison. Independent whole-star draws in `stars` permit ties. The `strict-stars` model samples without replacement within each ballot and allows up to six names. Uniform complete `rankings` support up to 26. The `spatial` model places voters and candidates on a line and gives each voter 0–5 stars and a strict ranking by distance, for up to 26 names. [Voters on a line](SPATIAL.md) states its exact rules. Exact enumeration and the two monotonicity searches cover three complete ranks. Generated simulation runs use one fixed field size at a time. The browser simulator accepts smaller plans than the command line. Version 1 derives each stream from the seed plus the trial number. For independent batches of the same size, separate seeds by at least the trial count to avoid overlapping streams. Preference profiles are synthetic. No personal voter data or operational use.
+The default is to stop on unresolved ties. Numerical tiebreaks are recorded. `--no-tiebreaks` filters decided event counts. If any scores tie, RCV-IRV needs an explicit ranking for each voter. Independent whole-star draws in `stars` permit ties. The `strict-stars` model samples without replacement within each ballot and allows up to six names. Uniform complete `rankings` support up to 26. The `spatial` model places voters and candidates on a line and gives each voter 0–5 stars and a strict ranking by distance, for up to 26 names. [Voters on a line](SPATIAL.md) states its exact rules. Exact enumeration and the two monotonicity searches cover three complete ranks. Generated simulation runs use one fixed field size at a time. The browser simulator accepts smaller plans than the command line. Version 1 derives each stream from the seed plus the trial number. For independent batches of the same size, separate seeds by at least the trial count to avoid overlapping streams. Preference profiles are synthetic. No personal voter data or operational use.
 
 This prototype is available from GitHub. Release defaults, crate licensing and the remaining [specification](FSD.md) are open for review. The separate [STAR Voting Library simulation requirements](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/06_Other/simulations/SIMULATOR_REQUIREMENTS.md) informed the design.
