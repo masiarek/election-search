@@ -27,10 +27,12 @@ An **upward failure** means raising the winner makes that candidate lose. A **do
 
 Open the RCV-IRV race in each of these two 17-voter elections. Follow Ben as two voters move him from second to first.
 
-| BetterVoting results | First choices | Eliminated | Final |
+| BetterVoting results | First choices | First out | Final |
 | --- | --- | --- | --- |
-| [Before · BV2145](https://bettervoting.com/6fj2kg/results) | Ada 5, Ben 6, Cleo 6 | Ada | Ben beats Cleo 9–8 |
+| [Before · BV2145](https://bettervoting.com/6fj2kg/results)<br>[Full tabulation](https://masiarek.github.io/star-voting-library/method_comparisons/felsenthal_paradoxes/bv2145_6fj2kg_felsenthal_ex2.html#view-2-lh-engine) | Ada 5, Ben 6, Cleo 6 | Ada | Ben beats Cleo 9–8 |
 | [After · BV2146](https://bettervoting.com/krk2px/results) | Ada 5, Ben 8, Cleo 4 | Cleo | Ada beats Ben 9–8 |
+
+**BV2145** · [RCV-IRV rounds and transfers](https://masiarek.github.io/star-voting-library/method_comparisons/felsenthal_paradoxes/cases/cases_pages/bv2145_6fj2kg_irv.html#what-the-engine-says) · [Ranked Robin](https://masiarek.github.io/star-voting-library/method_comparisons/felsenthal_paradoxes/cases/cases_pages/bv2145_6fj2kg_ranked_robin.html#what-the-engine-says) · [Larry Hastings’s STAR report](https://masiarek.github.io/star-voting-library/method_comparisons/felsenthal_paradoxes/cases/cases_tabulated/bv2145_6fj2kg_star_tabulated.txt)
 
 Ben has two more first choices. He now faces Ada, who beats him. In both elections [Ranked Robin](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html) and STAR elect Ada.
 
