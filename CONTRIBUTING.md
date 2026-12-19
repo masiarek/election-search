@@ -14,11 +14,12 @@ python3 -B tools/check_monotonicity.py
 python3 -B tools/pilot.py
 cargo run --release --locked --example strategy > reference/strategy.json
 python3 -B tools/check_strategy.py
+python3 -B tools/spatial.py --check
 cargo run --release --locked --example splitting > reference/splitting.json
 python3 -B tools/check_splitting.py
 ```
 
-The [pilot](PILOT.md) checks Rust outcomes with a second implementation and updates the pilot data.
+The [pilot](PILOT.md) checks Rust outcomes with a second implementation and updates the pilot data. [The spatial check](tools/spatial.py) reruns three cells of the [Voters on a line](SPATIAL.md) study and confirms that its tables show the [saved data](reference/spatial.json). Build the diagnostic example with `cargo build --release --locked --example spatial`, then run `python3 -B tools/spatial.py` without `--check` to remeasure every cell. It takes several minutes.
 
 ## Rebuild the browser simulator
 
@@ -31,7 +32,7 @@ cargo build --release --locked
 node tools/check_wasm.mjs docs/simulator.wasm target/release/election-search
 ```
 
-[The build script](tools/build_wasm.sh) writes `docs/simulator.wasm` and replaces local folder names in it with neutral paths. [The check](tools/check_wasm.mjs) runs eleven plans through the [browser engine](web/engine.mjs) and the client, and requires identical rates, exclusion reasons, example ballots, counts before and after a change, and exact totals. The workflow runs it on a fresh build and on the committed file. A newer Rust compiler may produce different bytes with the same results, so the file is compared by behavior rather than byte for byte. The [VSE recount](VSE.md#repeat-the-check) is a separate test requiring the pinned upstream source and its locked environment.
+[The build script](tools/build_wasm.sh) writes `docs/simulator.wasm` and replaces local folder names in it with neutral paths. [The check](tools/check_wasm.mjs) runs 14 plans through the [browser engine](web/engine.mjs) and the client, and requires identical rates, exclusion reasons, example ballots, counts before and after a change, and exact totals. The workflow runs it on a fresh build and on the committed file. A newer Rust compiler may produce different bytes with the same results, so the file is compared by behavior rather than byte for byte. The [VSE recount](VSE.md#repeat-the-check) is a separate test requiring the pinned upstream source and its locked environment.
 
 ## Review a decision
 

@@ -76,7 +76,7 @@ enum Cmd {
         #[arg(long, default_value_t = 3)]
         cutoff: usize,
     },
-    /// Recount the original and any changed ballots from a saved simulation.
+    /// Repeat a saved simulation and verify the selected counts and any saved examples.
     Replay { path: PathBuf },
 }
 fn method(name: &str) -> Result<usize, String> {
@@ -94,24 +94,30 @@ fn name(i: usize) -> char {
 }
 fn show(p: &Profile, c: &Count) {
     let mut groups = BTreeMap::new();
-    for r in &p.rows {
-        *groups.entry(r).or_insert(0) += 1;
+    for (i, r) in p.rows.iter().enumerate() {
+        let order = p.rankings.as_ref().map(|o| &o[i]);
+        *groups.entry((r, order)).or_insert(0) += 1;
     }
+    let ranking = |row: &[usize]| {
+        row.iter()
+            .map(|&i| name(i).to_string())
+            .collect::<Vec<_>>()
+            .join(" > ")
+    };
     println!(
         "  {:?}   {}",
         p.kind,
         (0..p.candidates).map(name).collect::<String>()
     );
-    for (row, n) in groups {
+    for ((row, order), n) in groups {
         let value = match p.kind {
-            Kind::Rankings | Kind::Choices => row
-                .iter()
-                .map(|&i| name(i).to_string())
-                .collect::<Vec<_>>()
-                .join(" > "),
+            Kind::Rankings | Kind::Choices => ranking(row),
             _ => format!("{row:?}"),
         };
-        println!("  {n:>5} × {value}");
+        match order {
+            Some(o) => println!("  {n:>5} × {value}   {}", ranking(o)),
+            None => println!("  {n:>5} × {value}"),
+        }
     }
     for (method, r) in METHODS.iter().zip(&c.decisions) {
         if r.available() {
@@ -144,7 +150,11 @@ fn show(p: &Profile, c: &Count) {
         println!("  Round {}   {}", idx + 1, terms.join(", "));
     }
     if !c.pairs.is_empty() {
-        println!("  Head-to-head votes by row {:?}", c.pairs);
+        if p.rankings.is_some() {
+            println!("  Head-to-head votes from rankings by row {:?}", c.pairs);
+        } else {
+            println!("  Head-to-head votes by row {:?}", c.pairs);
+        }
     }
     if p.kind == Kind::Approvals {
         println!("  Approvals {:?}", c.approvals);
@@ -185,8 +195,8 @@ fn execute(cli: Cli) -> Result<(), String> {
         }
         Cmd::Replay { path } => {
             let r: study::Report = read(&path)?;
-            if r.generator != "splitmix64-v1" || r.examples.is_empty() {
-                return Err("need a saved v1 simulation with examples".into());
+            if r.generator != "splitmix64-v1" {
+                return Err("need a saved v1 simulation".into());
             }
             for e in &r.examples {
                 if count(&e.profile, r.plan.cutoff)? != e.result {
@@ -200,6 +210,7 @@ fn execute(cli: Cli) -> Result<(), String> {
             if r.examples != repeated.examples
                 || r.selected.hits != repeated.selected.hits
                 || r.selected.eligible != repeated.selected.eligible
+                || r.reasons != repeated.reasons
             {
                 return Err("saved evidence differs from seeded replay".into());
             }

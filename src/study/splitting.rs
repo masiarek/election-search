@@ -49,6 +49,7 @@ fn paired(k: usize) -> Result<Split, String> {
             .chain(std::iter::repeat_n(vec![4, 5, 0], k))
             .chain(std::iter::repeat_n(vec![1, 0, 5], 40))
             .collect(),
+        rankings: None,
     };
     let baseline = count(&remove(&profile, 1), 3)?;
     if baseline.decisions.iter().any(|d| d.winner != Some(0)) {

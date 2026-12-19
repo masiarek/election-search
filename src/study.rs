@@ -12,6 +12,8 @@ pub enum Model {
     StrictStars,
     /// Independent 0–5 star scores; equal scores allowed.
     Stars,
+    /// Voters and candidates on a line. 0–5 stars and a ranking by distance, up to 26 candidates.
+    Spatial,
 }
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, clap::ValueEnum)]
 #[serde(rename_all = "kebab-case")]
@@ -139,9 +141,58 @@ impl Stream {
         }
     }
 }
+/// One-dimensional spatial voters, in exact whole-number arithmetic so every platform,
+/// WebAssembly included, draws the same ballots. Positions are counted in steps of 2⁻³⁴.
+///
+/// 1. Candidates first, in ID order: uniform on [−1, 1), at 4k + 1 steps for a whole k.
+///    A position already taken is drawn again.
+/// 2. Then each voter: the sum of twelve uniform draws from [0, 1), minus 6. This bell
+///    curve has mean 0 and standard deviation 1 (approximately normal, within ±6).
+///    Voters sit at multiples of 4 steps, so no voter is ever exactly halfway between two
+///    candidates, and distances never tie.
+/// 3. Rank candidates by distance, nearest first. Stars fall in a straight line with
+///    distance: 5 for the nearest, 0 for the farthest, 5 × (far − d) / (far − near)
+///    otherwise, rounded to the nearest whole star with halves rounded up.
+fn spatial(rng: &mut Stream, n: usize, voters: usize) -> Profile {
+    const ONE: i64 = 1 << 32;
+    let mut seats: Vec<i64> = Vec::with_capacity(n);
+    while seats.len() < n {
+        let c = 4 * ((rng.next() >> 31) as i64 - ONE) + 1;
+        if !seats.contains(&c) {
+            seats.push(c);
+        }
+    }
+    let mut rows = Vec::with_capacity(voters);
+    let mut rankings = Vec::with_capacity(voters);
+    for _ in 0..voters {
+        let sum: i64 = (0..12).map(|_| (rng.next() >> 32) as i64).sum();
+        let at = 4 * (sum - 6 * ONE);
+        let d: Vec<u64> = seats.iter().map(|&c| at.abs_diff(c)).collect();
+        let (near, far) = (*d.iter().min().unwrap(), *d.iter().max().unwrap());
+        let span = far - near;
+        rows.push(
+            d.iter()
+                .map(|&x| ((10 * (far - x) + span) / (2 * span)) as usize)
+                .collect(),
+        );
+        let mut order: Vec<_> = (0..n).collect();
+        order.sort_by_key(|&c| d[c]);
+        rankings.push(order);
+    }
+    Profile {
+        candidates: n,
+        kind: Kind::Scores,
+        rows,
+        rankings: Some(rankings),
+    }
+}
+
 fn generated(p: &Plan, id: usize) -> Profile {
     let mut rng = Stream(Stream(p.seed.wrapping_add(id as u64)).next());
     let n = p.candidates;
+    if p.model == Model::Spatial {
+        return spatial(&mut rng, n, p.voters);
+    }
     let rows = (0..p.voters)
         .map(|_| {
             if p.model == Model::Stars {
@@ -164,24 +215,29 @@ fn generated(p: &Plan, id: usize) -> Profile {
             Kind::Scores
         },
         rows,
+        rankings: None,
     }
 }
 
 fn remove(profile: &Profile, id: usize) -> Profile {
+    let drop = |r: &mut Vec<usize>| {
+        r.retain(|&c| c != id);
+        for c in r {
+            if *c > id {
+                *c -= 1;
+            }
+        }
+    };
     let mut p = profile.clone();
     p.candidates -= 1;
     for r in &mut p.rows {
         if p.kind == Kind::Rankings {
-            r.retain(|&c| c != id);
-            for c in r {
-                if *c > id {
-                    *c -= 1;
-                }
-            }
+            drop(r);
         } else {
             r.remove(id);
         }
     }
+    p.rankings.iter_mut().flatten().for_each(drop);
     p
 }
 

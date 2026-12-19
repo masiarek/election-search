@@ -2,7 +2,7 @@
 
 Start with [STAR Voting](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html). How often does the runoff elect someone other than the candidate with the most stars? The first run uses 1,000 synthetic elections with 17 voters each. Change a setting to recalculate, then open an example to check the ballots.
 
-[How the simulation works](LEARN.md#the-science-behind-the-numbers) · [Six experiments](#six-experiments-to-try) · [Compare voting criteria](PILLARS.md)
+[How the simulation works](LEARN.md#the-science-behind-the-numbers) · [Seven experiments](#seven-experiments-to-try) · [Compare voting criteria](PILLARS.md)
 
 The [online simulator](https://masiarek.github.io/election-search/simulate.html) counts ballots locally in your browser. It runs the [Rust client’s counting code](README.md) compiled to WebAssembly. Each run shows how to repeat it in Rust.
 
@@ -12,7 +12,7 @@ You can also test [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Ot
 
 Try [moving a winner up](SIMULATE.md?event=upward&model=rankings&voters=17&seed=42&trials=1000#simulator) or [moving a loser down](SIMULATE.md?event=downward&model=rankings&voters=17&seed=42&trials=1000#simulator). Open a trial to compare the original and changed rankings. [Why can the result reverse?](MONOTONICITY.md)
 
-## Six experiments to try
+## Seven experiments to try
 
 Each link sets up the simulator and runs it. Predict the answer before you look.
 
@@ -42,9 +42,13 @@ Each link sets up the simulator and runs it. Predict the answer before you look.
 
 Then [try ties](SIMULATE.md?event=tie&a=0&model=stars&candidates=3&voters=17&trials=10000&seed=42#simulator) with **0–5 stars, ties allowed**. STAR needs a tiebreak in 18.5% of elections with 17 voters. Change **Voters** to 18. Is an even number worse? Here the estimate is 17.9%, and the intervals overlap. One reason is that a ballot with equal scores for both finalists gives no runoff preference, so even 17 voters can split evenly.
 
+### 7. Voters on a line
+
+[Set up experiment 7](SIMULATE.md?event=condorcet-miss&a=1&model=spatial&candidates=3&voters=101&trials=1000&seed=42#simulator). Now voters and candidates stand on a left–right line, and each voter prefers nearer candidates. With an odd number of voters a Condorcet winner always exists. RCV-IRV misses it in **371 of 989** elections (37.5%). Change **Candidates** to 10. The rate rises to 66.5% (113 of 170). A tie for last place stopped the other 830 counts. Switch **Method** to STAR (3.0% with three candidates, 31.1% with ten) and to Ranked Robin, which never misses. Open an example to see each voter’s stars beside their ranking. [Read the full study](SPATIAL.md).
+
 ## Scale it up in Rust
 
-The browser supports 3–6 candidates, up to 1,001 voters and 10,000 elections. The command-line client accepts up to 26 candidates, 100,000 voters and 10,000,000 elections. Distinct scores allow six candidates at most. The two ranking-change tests use three candidates. It also saves a JSON report that `replay` can check later.
+The browser supports 3, 4, 5, 6, 8 or 10 candidates, up to 1,001 voters and 10,000 elections. The command-line client accepts up to 26 candidates, 100,000 voters and 10,000,000 elections. Distinct scores allow six candidates at most. The two ranking-change tests use three candidates. The client can save a JSON report. Run `replay` to check the counts, exclusions and any examples.
 
 ```sh
 git clone https://github.com/masiarek/election-search.git

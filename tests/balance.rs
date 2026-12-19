@@ -7,6 +7,7 @@ fn tally(kind: Kind, rows: &[[usize; 3]]) -> Count {
             kind,
             candidates: 3,
             rows: rows.iter().map(|row| row.to_vec()).collect(),
+            rankings: None,
         },
         3,
     )

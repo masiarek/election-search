@@ -39,6 +39,7 @@ fn score_case(i: usize) -> Profile {
         kind: Kind::Scores,
         candidates: case.totals.len(),
         rows,
+        rankings: None,
     }
 }
 
@@ -79,6 +80,7 @@ fn ranked(groups: &[(usize, &[usize])]) -> Profile {
             .iter()
             .flat_map(|(n, r)| std::iter::repeat_n(r.to_vec(), *n))
             .collect(),
+        rankings: None,
     }
 }
 
@@ -94,6 +96,7 @@ fn other_library_cases_c13_to_c20() {
             vec![0, 1, 0],
             vec![1, 0, 1],
         ],
+        rankings: None,
     };
     assert_eq!(count(&approval, 3).unwrap().approvals, [3, 4, 2]);
     for (a, b, c, expected) in [(12, 12, 10, 0), (16, 8, 10, 2), (2, 4, 5, 1)] {
@@ -126,6 +129,7 @@ fn other_library_cases_c13_to_c20() {
         kind: Kind::Scores,
         candidates: 3,
         rows: vec![vec![5, 5, 0], vec![5, 5, 0], vec![4, 3, 1], vec![3, 4, 1]],
+        rankings: None,
     };
     let r = count(&weak, 3).unwrap();
     assert!(!r.decisions[1].available());
@@ -135,6 +139,7 @@ fn other_library_cases_c13_to_c20() {
         kind: Kind::Choices,
         candidates: 3,
         rows: vec![vec![0], vec![0], vec![1], vec![1], vec![2]],
+        rankings: None,
     };
     let r = count(&p, 3).unwrap();
     assert_eq!(r.first, [2, 2, 1]);
@@ -296,6 +301,8 @@ fn trial_verdicts_add_up_to_the_report() {
         (Model::Stars, Event::Tie, 3, 18),
         (Model::Rankings, Event::Upward, 3, 17),
         (Model::StrictStars, Event::Removal, 4, 9),
+        (Model::Spatial, Event::CondorcetMiss, 8, 17),
+        (Model::Spatial, Event::Removal, 4, 9),
     ] {
         let plan = Plan {
             model,
@@ -323,4 +330,160 @@ fn trial_verdicts_add_up_to_the_report() {
         assert_eq!(reasons, report.reasons);
     }
     assert!(verdict(&Plan::default(), 0).is_err());
+}
+
+fn spatial(candidates: usize, voters: usize, event: Event, method: usize) -> Plan {
+    Plan {
+        model: Model::Spatial,
+        candidates,
+        voters,
+        event,
+        pair: [method, 0],
+        trials: 1000,
+        examples: 0,
+        ..Default::default()
+    }
+}
+
+#[test]
+fn spatial_ballots_follow_distance() {
+    // Pinned so that a change to the generator cannot pass unnoticed.
+    let p = sample(&spatial(3, 5, Event::Different, 1), 1).unwrap();
+    assert_eq!(
+        p.rows,
+        [[5, 0, 2], [0, 5, 4], [0, 3, 5], [0, 2, 5], [5, 0, 4]]
+    );
+    assert_eq!(
+        p.rankings.unwrap(),
+        [[0, 2, 1], [1, 2, 0], [2, 1, 0], [2, 1, 0], [0, 2, 1]]
+    );
+    for candidates in [2, 3, 6, 10, 26] {
+        let plan = spatial(candidates, 31, Event::Different, 1);
+        for trial in 1..=50 {
+            let p = sample(&plan, trial).unwrap();
+            let orders = p.rankings.as_ref().unwrap();
+            assert_eq!((p.kind, orders.len()), (Kind::Scores, 31));
+            for (row, order) in p.rows.iter().zip(orders) {
+                // Nearest 5 stars, farthest 0, never more stars for a farther candidate.
+                assert_eq!((row[order[0]], row[order[candidates - 1]]), (5, 0));
+                assert!(order.windows(2).all(|w| row[w[0]] >= row[w[1]]));
+            }
+            count(&p, 3).unwrap();
+        }
+    }
+}
+
+#[test]
+fn spatial_worked_examples_match_the_rankings_and_scores() {
+    // SPATIAL.md: three voters prefer C to A, but give both five stars.
+    let p = sample(&spatial(3, 5, Event::CondorcetMiss, 0), 14).unwrap();
+    let c = count(&p, 3).unwrap();
+    assert_eq!(c.stars, [17, 10, 15]);
+    assert_eq!((c.majority, c.condorcet), (Some(2), Some(2)));
+    assert_eq!((c.pairs[2][0], c.pairs[2][1]), (3, 3));
+    assert_eq!(c.finalists, Some([0, 2]));
+    assert_eq!(c.runoff, Some([2, 0, 3]));
+    assert_eq!(c.decisions[0].winner, Some(0));
+
+    // The nine-voter center squeeze. B wins both head-to-head votes.
+    let plan = Plan {
+        trials: 1102,
+        ..spatial(3, 9, Event::CondorcetMiss, 1)
+    };
+    let c = count(&sample(&plan, 1102).unwrap(), 3).unwrap();
+    assert_eq!(c.first, [4, 2, 3]);
+    assert_eq!(c.rounds[1], [Some(6), None, Some(3)]);
+    assert_eq!((c.pairs[1][0], c.pairs[1][2]), (5, 6));
+    assert_eq!(c.stars, [28, 29, 15]);
+    assert_eq!(c.runoff, Some([5, 4, 0]));
+    assert_eq!(c.approvals, [6, 6, 3]);
+    assert_eq!(
+        c.decisions.map(|d| d.winner),
+        [Some(1), Some(0), Some(1), None, Some(0)]
+    );
+}
+
+#[test]
+fn spatial_odd_electorates_always_have_a_condorcet_winner() {
+    // On a line, the median voter's favourite beats every rival when the voter count is odd.
+    for candidates in [3, 4, 5, 6, 8, 10] {
+        for voters in [17, 101] {
+            let r = run(spatial(candidates, voters, Event::CondorcetMiss, 2)).unwrap();
+            assert_eq!((r.selected.hits, r.selected.eligible), (0, 1000));
+            // So no trial leaves any method's denominator for want of a Condorcet winner.
+            assert!(r.reasons.is_empty());
+            let r = run(spatial(candidates, voters, Event::CondorcetMiss, 1)).unwrap();
+            assert_eq!(r.reasons.get("no Condorcet winner"), None);
+            assert_eq!(
+                r.selected.eligible + r.reasons.values().sum::<usize>(),
+                1000
+            );
+        }
+    }
+}
+
+#[test]
+fn spatial_even_electorates_have_ties_but_no_cycles() {
+    let plan = spatial(6, 10, Event::CondorcetMiss, 2);
+    let mut missing = 0;
+    for trial in 1..=1000 {
+        let c = count(&sample(&plan, trial).unwrap(), 3).unwrap();
+        let p = &c.pairs;
+        // The left median voter's favourite ties or beats every rival.
+        assert!((0..6).any(|i| (0..6).all(|j| p[i][j] >= p[j][i])));
+        missing += usize::from(c.condorcet.is_none());
+    }
+    assert!(missing > 0);
+}
+
+#[test]
+fn spatial_runs_are_reproducible() {
+    let plan = Plan {
+        examples: 3,
+        ..spatial(5, 21, Event::CondorcetMiss, 1)
+    };
+    let a = run(plan.clone()).unwrap();
+    let b = run(plan.clone()).unwrap();
+    assert_eq!(
+        serde_json::to_string(&a).unwrap(),
+        serde_json::to_string(&b).unwrap()
+    );
+    assert!(a.selected.hits > 0 && !a.examples.is_empty());
+    for e in &a.examples {
+        assert_eq!(e.profile, sample(&plan, e.trial).unwrap());
+        assert_eq!(count(&e.profile, 3).unwrap(), e.result);
+    }
+    let other = run(Plan { seed: 43, ..plan }).unwrap();
+    assert_ne!(a.examples, other.examples);
+}
+
+#[test]
+fn rankings_beside_stars_feed_the_ranked_methods() {
+    let mut p = Profile {
+        kind: Kind::Scores,
+        candidates: 3,
+        rows: vec![vec![5, 5, 0], vec![5, 5, 0], vec![0, 5, 4]],
+        rankings: None,
+    };
+    let stars_only = count(&p, 3).unwrap();
+    assert!(!stars_only.decisions[1].available() && !stars_only.decisions[4].available());
+    p.rankings = Some(vec![vec![0, 1, 2], vec![1, 0, 2], vec![1, 2, 0]]);
+    let r = count(&p, 3).unwrap();
+    assert_eq!(
+        (r.first.clone(), r.majority, r.condorcet),
+        (vec![1, 2, 0], Some(1), Some(1))
+    );
+    assert_eq!((r.pairs[0][1], r.pairs[1][0], r.pairs[0][2]), (1, 2, 2));
+    assert_eq!(r.decisions.map(|d| d.winner), [Some(1); 5]);
+    assert_eq!((r.stars, r.runoff), (stars_only.stars, stars_only.runoff));
+    // A ranking may order equal stars but never contradict them.
+    p.rankings = Some(vec![vec![2, 0, 1], vec![1, 0, 2], vec![1, 2, 0]]);
+    assert!(count(&p, 3).is_err());
+    p.rankings = Some(vec![vec![0, 1, 2], vec![1, 0, 2]]);
+    assert!(count(&p, 3).is_err());
+    p.rankings = Some(vec![vec![0, 1, 1], vec![1, 0, 2], vec![1, 2, 0]]);
+    assert!(count(&p, 3).is_err());
+    let mut q = ranked(&[(1, &[0, 1, 2])]);
+    q.rankings = Some(vec![vec![0, 1, 2]]);
+    assert!(count(&q, 3).is_err());
 }

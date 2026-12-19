@@ -25,6 +25,9 @@ const plans = [
   { event: "upward", model: "rankings", pair: [1, 0] },
   { event: "downward", model: "rankings", pair: [1, 0] },
   { event: "different", model: "rankings", pair: [1, 2], voters: 9, seed: 7 },
+  { event: "condorcet-miss", model: "spatial", pair: [1, 0], candidates: 8, voters: 101 },
+  { event: "different", model: "spatial", pair: [0, 4], candidates: 10, voters: 17, seed: 9 },
+  { event: "removal", model: "spatial", pair: [0, 0], candidates: 5, voters: 9 },
 ];
 for (const change of plans) {
   const plan = { ...base, ...change };

@@ -97,6 +97,7 @@ fn main() {
                 candidates: 3,
                 kind,
                 rows: source.rows.iter().map(|r| ballot(method, r)).collect(),
+                rankings: None,
             };
             let Some(w) = elect(&p) else { continue };
             stats.baseline_decided += 1;

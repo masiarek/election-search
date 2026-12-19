@@ -52,6 +52,8 @@ Our standard voters are deliberately simple. Picture six cards marked 0 to 5 sta
 
 Real voters may share opinions or cluster around popular candidates. The uniform model lets us test the counting rules under controlled conditions. Its percentages apply to these invented voters. [Compare other voter models](https://masiarek.github.io/star-voting-library/07_Concepts/topics/election_simulation_models.html).
 
+Election Search also has a **spatial model** for comparison. Voters and candidates stand on a left–right line, and each voter prefers nearer candidates. [Voters on a line](SPATIAL.md) uses it to answer a [research question](#research-questions-worth-asking) below.
+
 ### One example is not a frequency
 
 Finding one election where the star leader loses proves that it **can** happen. It says nothing about how **often**. To estimate a frequency, choose a voter model, draw many samples and say which elections qualify.
@@ -146,17 +148,19 @@ The [Equal Vote Coalition](https://www.equalvote.org/criteria) suggests [five go
 | --- | --- |
 | Equality | [Can opposite ballots cancel](PILLARS.md#can-opposite-ballots-cancel), even when a tiebreak matters? |
 | Honesty | [How often does changing one ballot help or backfire](STRATEGY.md) under a particular strategy? |
-| Accuracy | [How often does a method miss a candidate who beats every rival](SIMULATE.md?event=condorcet-miss&a=0#simulator)? [Voter satisfaction](VSE.md) measures something different. |
+| Accuracy | [How often does a method miss a candidate who beats every rival](SIMULATE.md?event=condorcet-miss&a=0#simulator)? [Voters on a line](SPATIAL.md) asks again with spatial voters. [Voter satisfaction](VSE.md) measures something different. |
 | Expressiveness | [Which preferences can a ballot express](PILLARS.md#what-can-a-ballot-say)? We can count the options directly. |
 | Simplicity | [Can people mark, understand and check ballots](PILLARS.md#who-finds-it-simple)? A timing test of counting software alone cannot answer this. |
 
 Two more questions change one part of an election at a time. [Monotonicity](MONOTONICITY.md) asks whether moving a winner up can hurt them. [Spoiler tests](SPLIT.md) ask whether removing a loser changes the result.
 
-In [10,000 trials with 17 voters, three candidates and distinct stars](CRITERIA.md#what-the-pilot-found), STAR missed an existing Condorcet winner **84 of 9,216 times (0.91%)**. RCV-IRV missed 227 of 8,257 (2.75%), Ranked Robin 0 of 9,216, Plurality 985 of 7,605 (12.95%) and Approval 1,736 of 7,715 (22.50%). Approval’s rate depends heavily on the 3-star cutoff and on uniform voters. The denominators differ because each method leaves out its own unresolved ties.
+In [10,000 trials with 17 voters, three candidates and distinct stars](CRITERIA.md#what-the-pilot-found), STAR missed an existing Condorcet winner **84 of 9,216 times (0.91%)**. RCV-IRV missed 227 of 8,257 (2.75%), Ranked Robin 0 of 9,216, Plurality 985 of 7,605 (12.95%) and Approval 1,736 of 7,715 (22.50%). Approval’s rate depends heavily on the 3-star cutoff and on uniform voters. The denominators differ because each method leaves out its own unresolved ties. The [spatial study](SPATIAL.md#compared-with-uniform-voters) holds the electorate size at 101 when comparing the two models.
 
 ## Research questions worth asking
 
-**What happens when voters share preferences?** In a [spatial model](https://en.wikipedia.org/wiki/Spatial_model_of_voting), voters and candidates sit on a left–right line and voters prefer nearby candidates. We could test how often each method misses a Condorcet winner as more candidates enter. [Center squeeze](SPLIT.md#can-a-spoiler-still-occur-in-rcv-irv) is one possible explanation for a miss. A spatial model would also need an explicit rule for converting distances into stars. The current simulator uses uniform draws.
+**What happens when voters share preferences?** In a [spatial model](https://en.wikipedia.org/wiki/Spatial_model_of_voting), voters and candidates sit on a left–right line and voters prefer nearby candidates. How often does each method miss a Condorcet winner as more candidates enter? The hypothesis was that RCV-IRV’s rate rises through [center squeeze](SPLIT.md#can-a-spoiler-still-occur-in-rcv-irv), while STAR and Ranked Robin stay close to zero.
+
+**Answered in [Voters on a line](SPATIAL.md),** which also states the rule for turning distances into stars. With 101 voters, RCV-IRV missed the Condorcet winner in 33.90% of decided three-candidate elections and 69.40% with ten candidates. The corresponding STAR rates were 4.02% and 32.30%. Ranked Robin always elected that candidate. [Check the counts and exclusions](SPATIAL.md#full-counts). With ten candidates, last-place ties stopped 81,682 of the 100,000 RCV-IRV counts.
 
 1. **When does STAR’s runoff overturn the star leader, and who is better off?** Under uniform voters it happens in about 17.6% of three-candidate elections. Does the rate fall under realistic voters? When it happens, how much average satisfaction is gained or lost? This needs voter satisfaction modeled separately from the ballots, as in the [VSE comparison](VSE.md).
 2. **Does STAR reward honest scores?** Compare honest ballots with exaggerated ones (only 0s and 5s) in STAR, Score voting and Approval. Count how often one voter gains and how often it backfires.
@@ -169,7 +173,7 @@ In [10,000 trials with 17 voters, three candidates and distinct stars](CRITERIA.
 | | [In your browser](SIMULATE.md) | [With the Rust library](README.md) |
 | --- | --- | --- |
 | Setup | None | Install Rust, then `cargo run` |
-| Size | 3–6 candidates, up to 1,001 voters and 10,000 elections | Up to 26 candidates (6 with distinct scores), 100,000 voters and 10,000,000 elections |
+| Size | 3, 4, 5, 6, 8 or 10 candidates (6 at most with distinct scores), up to 1,001 voters and 10,000 elections | Up to 26 candidates (6 with distinct scores), 100,000 voters and 10,000,000 elections |
 | Exact answers | Reference line for RCV-IRV vs. Ranked Robin | Full `exact` report with printed examples |
 | Saving | A shareable link | A JSON report you can `replay` and check |
 
@@ -191,6 +195,9 @@ Both use **the same Rust code**. The website runs it compiled to [WebAssembly](h
 | Runoff reversal | STAR elects a finalist other than the star leader. |
 | Condorcet winner | A candidate who beats every rival one-on-one. Sometimes there is none. |
 | Condorcet cycle | A beats B, B beats C and C beats A. |
+| Spatial model | Voters and candidates stand on a line, and voters prefer nearer candidates. |
+| Median voter | The voter with as many voters to their left as to their right. |
+| Center squeeze | A broadly liked middle candidate is eliminated early for lack of first choices. |
 | Spoiler | A losing candidate whose presence changes who wins. |
 | Monotonicity | Ranking or scoring a candidate higher should never make them lose. |
 | Tiebreak | A rule’s own steps for settling a tie, such as STAR comparing five-star ratings. |
