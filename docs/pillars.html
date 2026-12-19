@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five goals for voting · Election Search</title>
+<meta name="description" content="Can we test the five goals of a good voting system? Yes. Start by asking what observation would change our minds . We can simulate a voting tactic, count the choices a ballot…">
+<meta name="theme-color" content="#073e39">
+<meta property="og:title" content="Five goals for voting · Election Search">
+<meta property="og:description" content="Can we test the five goals of a good voting system? Yes. Start by asking what observation would change our minds . We can simulate a voting tactic, count the choices a ballot…">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://masiarek.github.io/election-search/pillars.html">
+<link rel="canonical" href="https://masiarek.github.io/election-search/pillars.html">
+<link rel="icon" href="symbol.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script defer src="search-index.js"></script><script defer src="app.js"></script>
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame bar">
+<a class="brand" href="index.html"><img width="35" height="35" alt="" src="symbol.svg">Election Search</a>
+<nav class="major" aria-label="Main"><a href="learn.html">Start here</a><a href="simulate.html">Simulate</a>
+<a href="pilot.html">Compare</a><a href="fsd.html">Requirements</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></nav>
+<button class="search" hidden id="search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg>Search <kbd>/</kbd></button>
+<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html" aria-current="page">Five goals for voting</a><a href="split.html">Vote splitting</a><h2>Research</h2><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
+</div></header>
+<main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html" aria-current="page">Five goals for voting</a><a href="split.html">Vote splitting</a><h2>Research</h2><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
+        <div class="meta"><span class="kicker">Explore &nbsp; / &nbsp; Election Search</span>
+        <button type="button" data-print hidden>Print page</button></div><h1 id="can-we-test-the-five-goals-of-a-good-voting-system">Can we test the five goals of a good voting system?</h1>
+<p>Yes. Start by asking <strong>what observation would change our minds</strong>. We can simulate a voting tactic, count the choices a ballot permits and check whether two opposite ballots cancel. To learn how easily people use a ballot, we need to watch people use it.</p>
+<p>The <a href="https://www.equalvote.org/criteria">Equal Vote Coalition</a> proposes five broad goals. The tests below are ways to investigate each one. We use several measures because the same election can look good on one and poor on another.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>A question we can test</th>
+<th>How to read the result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#can-opposite-ballots-cancel">Equality</a></td>
+<td>Can two opposite ballots cancel?</td>
+<td>Check the winner and the chances in a tie.</td>
+</tr>
+<tr>
+<td><a href="#can-a-voter-gain-by-changing-a-ballot">Honesty</a></td>
+<td>Does a tactic help the voter who tries it?</td>
+<td>Count improvements, backfires, unchanged winners and unresolved counts.</td>
+</tr>
+<tr>
+<td><a href="#what-would-count-as-the-right-winner">Accuracy</a></td>
+<td>Which outcome should count as a success?</td>
+<td>Choose a standard before comparing results.</td>
+</tr>
+<tr>
+<td><a href="#what-can-a-ballot-say">Expressiveness</a></td>
+<td>Can I show a tie or a small gap between two favorites?</td>
+<td>Count the messages a voter can send and examine what gets lost.</td>
+</tr>
+<tr>
+<td><a href="#who-finds-it-simple">Simplicity</a></td>
+<td>Can people cast, explain and verify a vote?</td>
+<td>Measure each task separately.</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="#a-star-tie-that-changes">Try the STAR tiebreak</a> · <a href="split.html">Simulate vote splitting</a></p>
+<h2 id="can-opposite-ballots-cancel">Can opposite ballots cancel?</h2>
+<p>The <a href="https://www.equalvote.org/equalvote">Coalition’s test of balance</a> asks whether another voter can offset your ballot. <a href="https://link.springer.com/article/10.1007/s10602-022-09389-3#FPar4">Wolk and colleagues, Definition 3, pp. 323–324</a> make this precise. For each legal ballot, there must be a ballot with the opposite preferences such that adding <strong>both</strong> to <em>any</em> existing set of ballots leaves the outcome unchanged. The order in which the ballots arrive must also make no difference. If a draw decides the result, every candidate’s winning probability must stay the same.</p>
+<p>Does a voter have to be able to break any tie in favor of their favorite? <strong>No.</strong> The test asks what happens when we add the pair, even if the election starts with a clear winner. A rule can pass this test and still be vulnerable to strategic voting or a <a href="split.html">spoiler</a>. Those tests change different things.</p>
+<h3 id="what-cancels-in-each-method">What cancels in each method?</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Add a ballot and its opposite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://masiarek.github.io/star-voting-library/06_Other/Plurality/index.html">Plurality</a></td>
+<td>Start at 1–1–1. A vote for A and a vote for B leave 2–2–1. No single second mark restores the three-way tie.</td>
+</tr>
+<tr>
+<td><a href="https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html">Approval</a></td>
+<td>Approve A and C, then approve only B. Each candidate gains one. Complementary sets always preserve approval margins when every subset is allowed.</td>
+</tr>
+<tr>
+<td><a href="https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html">Ranked Robin</a></td>
+<td>Reverse the ranking. A &gt; B &gt; C and C &gt; B &gt; A add one vote on each side of every matchup. Rules based on pairwise wins and margins keep their results.</td>
+</tr>
+<tr>
+<td><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a></td>
+<td>In instant runoff, that pair starts by adding one vote each to A and C, with none for B. That can change who drops out.</td>
+</tr>
+<tr>
+<td><a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/properties_and_limits/equally_weighted_vote.html">STAR</a></td>
+<td>Subtract each score from 5. Every total gains five stars and each head-to-head margin stays fixed. A tiebreak that counts five-star ratings needs its own check.</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://bettervoting.com/36f4v2/results">See a STAR winner stay the same on BetterVoting · BV2219</a> · <a href="https://bettervoting.com/q8q9m7/results">Add the opposite pair · BV2220</a>. In both counts Comet wins.</p>
+<h3 id="a-star-tie-that-changes">A STAR tie that changes</h3>
+<p>Start with two ballots, <strong>4, 0, 0</strong> and <strong>0, 4, 0</strong>, in A, B, C order. A and B tie on stars, runoff votes and five-star ratings. Assume an equal draw, giving each finalist a 50% chance.</p>
+<p>Add <strong>5, 2, 0</strong>. A now wins the runoff 2–1. Can a voter who prefers C to B to A restore the original draw?</p>
+<p>Try the mirror ballot <strong>0, 3, 5</strong>. Together, the two new ballots give each finalist five more stars and one more runoff vote. Only A gains a five-star rating among the finalists. The <a href="examples.html#which-tiebreak-mattered">tiebreak used in this study</a> counts those ratings when both runoff votes and total stars are tied.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Before</th>
+<th>With both ballots</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stars for A, B, C</td>
+<td>4, 4, 0</td>
+<td>9, 9, 5</td>
+</tr>
+<tr>
+<td>Runoff votes for A and B</td>
+<td>1–1</td>
+<td>2–2</td>
+</tr>
+<tr>
+<td>Five-star ratings for A and B</td>
+<td>0–0</td>
+<td>1–0</td>
+</tr>
+<tr>
+<td>Under the study’s tie rules</td>
+<td>Draw needed</td>
+<td><strong>A wins</strong></td>
+</tr>
+</tbody>
+</table></div>
+<section class="lab" id="balance-try" hidden>
+  <label for="reverse">Choose an opposite ballot in A, B, C order</label>
+  <select id="reverse"></select>
+  <p id="balance-result" aria-live="polite"></p>
+</section>
+
+
+<p><strong>Could another opposite ballot restore the draw?</strong> There are 20 ways to score C above B above A using whole stars from 0 to 5. B can get at most 4 because C must score higher. A and B always reach the runoff and split it 2–2. If their totals tie, A alone has a five-star rating among the finalists. Every choice produces a definite winner.</p>
+<p><strong>Nineteen reverse ballots elect A. One elects B.</strong> Give A, B and C 0, 4 and 5 stars to see B win on total stars. None of the 20 restores the draw.</p>
+<p>That is a counterexample to full cancellation <strong>for this STAR tiebreak rule</strong>. The main counts balance exactly. A variant that settles the remaining tie by an independent draw after comparing total stars would preserve the draw in this example. <a href="counts/balance.txt">Read the STAR count</a> · <a href="https://github.com/masiarek/election-search/blob/main/tests/balance.rs">Check every reverse ballot in Rust</a></p>
+<h3 id="why-opposite-rankings-can-change-an-elimination">Why opposite rankings can change an elimination</h3>
+<p>Take three A &gt; B &gt; C ballots, three B &gt; A &gt; C ballots and two C &gt; B &gt; A ballots. Add one A &gt; B &gt; C and one C &gt; B &gt; A at a time. If every such pair canceled, two pairs would cancel too.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Opposite pairs added</th>
+<th>First choices A, B, C</th>
+<th>RCV-IRV</th>
+<th>Ranked Robin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>3, 3, 2</td>
+<td>C drops out. B wins 5–3.</td>
+<td>B</td>
+</tr>
+<tr>
+<td>1</td>
+<td>4, 3, 3</td>
+<td>B and C tie for last. The study stops.</td>
+<td>B</td>
+</tr>
+<tr>
+<td>2</td>
+<td>5, 3, 4</td>
+<td>B drops out. A wins 8–4.</td>
+<td>B</td>
+</tr>
+</tbody>
+</table></div>
+<p>The matchup margins never change. B beats A and C throughout. With two pairs, B has the fewest first choices. Compare this with <a href="monotonicity.html">monotonicity</a>, which changes existing rankings, and <a href="split.html">vote splitting</a>, which changes the candidates.</p>
+<h2 id="can-a-voter-gain-by-changing-a-ballot">Can a voter gain by changing a ballot?</h2>
+<p>Pick a voter, keep their original values for the candidates and count the sincere ballots. Change only that voter’s ballot. An improvement means the new winner has a higher <strong>original</strong> value for that voter. A backfire means the winner has a lower value.</p>
+<p>In <a href="strategy.html#what-happened-when-the-ballot-changed">one STAR experiment</a>, a poll-based tactic helped 114 times and backfired 285 times in 6,968 attempts. The winner stayed the same 6,554 times and 15 results were unresolved. The voter used a five-person poll. A voter who knows every other ballot could choose a different tactic. <a href="vse.html#what-the-six-colors-mean">Who uses strategy in the six-color chart?</a></p>
+<h2 id="what-would-count-as-the-right-winner">What would count as the right winner?</h2>
+<p><a href="criteria.html#one-dataset-for-five-methods">Five voters give three answers</a>. Ann is first on three ballots and beats everyone head-to-head. Carl receives the most stars. Bob wins the STAR runoff. Each result answers a different question.</p>
+<p>To measure a <a href="criteria.html#what-the-pilot-found">Condorcet miss</a>, count elections where someone wins every matchup and the method elects someone else. To measure <a href="vse.html#what-the-six-colors-mean">voter satisfaction efficiency</a>, compare the winner’s average value to a random choice and the highest attainable average. A voter’s simulated values, a ballot’s marks and the resulting winner are three separate pieces of information.</p>
+<h2 id="what-can-a-ballot-say">What can a ballot say?</h2>
+<p>With three candidates, choose-one has <strong>3</strong> possible marks. Unrestricted Approval has <strong>8</strong> subsets including everyone and no one. A complete ranking with no ties has <strong>6</strong> possible orders. If equal ranks are allowed there are <strong>13</strong> complete orders including ties. A 0–5 star ballot has <strong>216</strong> possible score triples, counting a blank as zero.</p>
+<p>Those are counts of possible messages. Some messages have the same effect on the result. <a href="scores.html#what-if-only-the-rankings-survived">Give Brook one star or three</a> to see a change that a strict ranking cannot capture. <a href="examples.html#four-ways-to-mark-a-star-ballot">Read four sample ballots</a>.</p>
+<h2 id="who-finds-it-simple">Who finds it simple?</h2>
+<p>Test three tasks separately. Ask a voter to mark an intended preference. Ask a reader to predict the winner from a small table. Ask a second counter to reproduce it and locate a planted error. For each task record completion time, mistakes and requests for help. Rotate the order of the methods so practice does not favor the last one.</p>
+<p>A program can measure counting time and the number of rounds or comparisons. A <a href="scores.html#how-to-read-a-star-ballot">short voting instruction</a> and an <a href="examples.html#four-candidates-on-11-stars">independent check of a count</a> are separate goals. We have no participant study here, so we make no claim about which ballot people find easiest.</p>
+        <p class="end"><a href="https://github.com/masiarek/election-search/blob/main/PILLARS.md">Read source on GitHub ↗</a></p></article></div></main>
+<footer><div class="frame"><span>Election Search · Synthetic research examples</span><a href="learn.html">Start here</a><a href="guide.html">Rust guide</a><a href="decisions.html">Decisions</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></footer>
+<dialog aria-label="Search this library"><form method="dialog">
+<label for="query">Search Election Search</label><button aria-label="Close search">Close</button></form>
+<input type="search" id="query" placeholder="Try runoff, majority, C03 or FR-16" autocomplete="off">
+<div id="matches" aria-live="polite"></div></dialog>
+</body></html>

@@ -25,6 +25,8 @@ cargo run --release --locked -- simulate
 
 The default run compares RCV-IRV and Ranked Robin using identical rankings from 0–5 stars. It measures 10,000 elections with 17 voters, three candidates and seed 42. It prints exclusions and a 95% Wilson interval, compares all ten pairs and prints three simple examples. [Explore the results](PILOT.md). Use `--examples 0` for totals alone. Use `--json` for full data.
 
+[Try the vote-splitting simulation](SPLIT.md) · [Test the five goals](PILLARS.md) · [Read the VSE legend](VSE.md#what-the-six-colors-mean)
+
 ## Ask another question
 
 ```sh

@@ -4,6 +4,41 @@
 
 This checks one [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html) study from [VSE Sim](https://github.com/electionscience/vse-sim), which models instant runoff voting under different strategies. It does not validate every chart or tell us how actual voters behave.
 
+[Read the six-color strategy legend](#what-the-six-colors-mean) · [Skip to the replication](#which-results-changed)
+
+## What the six colors mean
+
+In the [five-method chart in Sara Wolk’s article](https://sarawolk.medium.com/2020-vision-could-star-voting-slay-the-electability-dragon-a4eddb5ade75), **each row is a voting method**. Each color changes how voters fill out their ballots. Farther right means higher average voter satisfaction efficiency (VSE) under that model. The chart uses the label IRV for [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html).
+
+An **honest** voter uses their own preferences. A **strategic** voter uses a prescribed tactic based on polling information. The tactic varies by method and can backfire. **One-sided** means that only a designated group can try it, usually voters who prefer a particular challenger to the projected leader. Everyone outside that group votes sincerely.
+
+Imagine 100 voters, 40 of whom are in that group.
+
+| Color and chart label | Who gets the tactical ballot? | In this example |
+| --- | --- | --- |
+| <span class="legend-dot" style="background:#1f77b4"></span>**a. Blue · 100% honest** | Nobody. This is the starting point. | 0 |
+| <span class="legend-dot" style="background:#9467bd"></span>**b. Purple · 50% one-sided** | Each person in the group has a 50% chance. | About 20 of 40 |
+| <span class="legend-dot" style="background:#8c564b"></span>**c. Brown · 50% strategic** | Each voter across all sides has a 50% chance. | About 50 of 100 |
+| <span class="legend-dot" style="background:#ff7f0e"></span>**d. Orange · Smart one-sided** | Intended as a hindsight check. The group uses a tactic only if it succeeds. See the code caveat below. | Intended to use 0 or 40 |
+| <span class="legend-dot" style="background:#2ca02c"></span>**e. Green · 100% one-sided** | Everyone in the group uses the tactic. | 40 of 100 |
+| <span class="legend-dot" style="background:#d62728"></span>**f. Red · 100% strategic** | Everyone on every side uses the prescribed tactic. | 100 of 100 |
+
+The 50% settings are independent coin flips. The number of tactical voters can vary. A tactical ballot can also happen to match the voter’s sincere ballot. Compare **purple with brown** to see why the size of the eligible group matters. Compare **green with red** to see what changes when the other side also acts strategically.
+
+### What does a dot at 0.95 mean?
+
+Suppose a random candidate would average 50 satisfaction points and the best candidate would average 70. A winner averaging 69 captures 19 of the 20 available points above random. That is **0.95 VSE**. It says how much of the possible gain was achieved. It gives neither the percentage of voters who liked the winner nor the percentage of elections that chose the very best candidate.
+
+To understand what the tactic does for the person trying it, measure [how often it helps or backfires](STRATEGY.md#what-happened-when-the-ballot-changed). That is a different outcome from average satisfaction across all voters.
+
+### A caution about orange
+
+[Jameson Quinn’s description](https://rpubs.com/Jameson-Quinn) gives the intended meaning of “smart.” We found a discrepancy in the [historical calculation](https://github.com/electionscience/vse-sim/blob/792f13d50b074578c7dbdb606545b25e08c87538/dataClasses.py#L199-L214). When the one-sided tactic elects its target, the code selects the **honest** result for that series. Otherwise it keeps the **one-sided** result, including possible backfires. The [later code we checked](https://github.com/electionscience/vse-sim/blob/558e6568f0aa2abe6d76234e4916b31d8abc9669/src/vse_sim/core.py#L219-L236) has the same branch.
+
+The [historical legend](https://github.com/electionscience/vse-sim/blob/792f13d50b074578c7dbdb606545b25e08c87538/vseCheck.R#L46-L48) maps that series to [orange](https://github.com/electionscience/vse-sim/blob/792f13d50b074578c7dbdb606545b25e08c87538/vseCheck.R#L83-L86). The [group selection](https://github.com/electionscience/vse-sim/blob/792f13d50b074578c7dbdb606545b25e08c87538/stratFunctions.py#L81-L108) is method-specific. For example, the [historical score-runoff model](https://github.com/electionscience/vse-sim/blob/792f13d50b074578c7dbdb606545b25e08c87538/methods.py#L263-L272) can target the third-place candidate. The [mixed models](https://github.com/electionscience/vse-sim/blob/792f13d50b074578c7dbdb606545b25e08c87538/vse.py#L119-L125) use random assignment.
+
+We have not traced the screenshot to an exact data export. Treat the orange points as unverified evidence for the intended tactic. The five-percentage RCV-IRV replication below is a **separate study**. It excludes the one-sided scenarios.
+
 ## Which results changed?
 
 The [published configuration](https://github.com/electionscience/vse-sim/blob/558e6568f0aa2abe6d76234e4916b31d8abc9669/docs/irv-simulation.md) uses the KS voter model, 40 voters, six candidates, noisy polling information, seed `target15000` and ten seeded chunks of 1,500 elections. Each electorate is counted under five ballot strategies. A strategy percentage describes how ballots are generated. It is separate from the percentage of voters who benefit.

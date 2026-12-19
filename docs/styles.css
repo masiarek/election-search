@@ -256,3 +256,38 @@ a{color:black}
 .ballot .poster span{display:inline-block;margin-top:9px;font-weight:650}
 .ballot figcaption{color:var(--muted)}
 @media print{.ballot{max-width:95mm}.ballot .poster span{display:none}}
+.split label,.split #split-verdict,.split #split-rate{font-weight:650}
+.adjust,.split-bar,.split-labels,.presets{display:flex;align-items:center;gap:10px}
+.adjust{margin:9px 0 12px}
+.adjust input{flex:1;min-width:0;accent-color:var(--green);cursor:pointer}
+.adjust output{font-size:24px;font-weight:700;color:var(--green);min-width:2em;text-align:center;background:var(--pale);border-radius:7px}
+.presets{gap:6px;flex-wrap:wrap}
+.presets button{padding:5px 10px}
+.split-bar{margin:24px 0 8px;gap:0;overflow:hidden;border-radius:6px}
+.split-bar i{height:28px}
+.split-labels{gap:20px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.split-labels span:before,.legend-dot{content:"";display:inline-block;width:.8em;height:.8em;border-radius:2px;margin-right:6px}
+.split-bar i:first-child,.split-labels span:first-child:before{background:#134c46}
+.split-bar i:nth-child(2),.split-labels span:nth-child(2):before{background:#54b8a8}
+.split-bar i:last-child,.split-labels span:last-child:before{background:#c25c30}
+.split #split-verdict,.split #split-rate{color:var(--green);margin:14px 0}
+.split-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:5px;text-align:center;font-size:14px}
+.split-results div{background:var(--pale);padding:10px 4px;border-radius:6px}
+.split-results strong{display:block;font-size:21px}
+.split td,.split th{padding:7px 8px;min-width:65px;text-align:right;font-variant-numeric:tabular-nums}
+.split td:first-child,.split th:first-child{text-align:left;min-width:117px}
+.split tbody th{background:transparent}
+@media print{.presets,.adjust input{display:none}.split-bar{print-color-adjust:exact}}
+#reverse{margin:5px 0 5px 7px}
+#balance-result{color:var(--green);font-weight:630;margin:12px 0 0}
+.presets button[aria-pressed="true"]{background:var(--green);color:white}
+@media(max-width:580px){
+  .presets{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+  .presets button{padding:8px 2px}
+  .split-results{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .split-results div{grid-column:span 2;padding:8px 1px}
+  .split-results div:nth-last-child(-n+2){grid-column:span 3}
+  .split table{font-size:13px}
+  .split th,.split td,.split th:first-child{min-width:0;padding:8px 3px}
+  .split td{white-space:nowrap}
+}

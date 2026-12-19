@@ -32,7 +32,14 @@ class Audit(HTMLParser):
 pages = {p.name: Audit(p) for p in DOCS.glob("*.html")}
 search = json.loads((DOCS / "search-index.js").read_text().split("=", 1)[1].strip()[:-1])
 pages["index.html"].refs.extend(s["link"] for s in search)
-assert len(pages) == 19 and len(search) >= 100
+assert len(pages) == 21 and len(search) >= 100
+assert {"balance-try", "balance-result", "reverse"} <= pages["pillars.html"].ids
+assert {"switchers", "chance", "split-verdict", "results-body"} <= pages["split.html"].ids
+assert "split.js" in pages["split.html"].refs
+assert "what-the-six-colors-mean" in pages["vse.html"].ids
+for name in pages:
+    placeholder = re.search(r"<!-- [a-z-]+ -->", (DOCS / name).read_text())
+    assert placeholder is None, f"Unexpanded placeholder in {name}: {placeholder[0]}"
 for page, audit in pages.items():
     for link in audit.refs:
         if link.startswith("https://"):

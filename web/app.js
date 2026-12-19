@@ -79,3 +79,24 @@ if(choice){
   };
   choice.onchange();
 }
+const reverse=get("reverse");
+if(reverse){
+  // The first new ballot is 5,2,0. A strict reverse must give C > B > A.
+  for(let a=0;a<4;a++){
+    for(let b=a+1;b<5;b++){
+      for(let c=b+1;c<=5;c++){
+        reverse.add(new Option([a,b,c].join(", ")+" stars",[a,b,c].join(",")));
+      }
+    }
+  }
+  reverse.value="0,3,5";
+  reverse.onchange=()=>{
+    const [a,b,c]=reverse.value.split(",").map(Number);
+    const x=9+a, y=6+b;
+    get("balance-result").textContent="Totals for A, B and C are "+[x,y,c].join(", ")+
+      ". A and B tie 2–2 in runoff votes. "+(x===y?"A wins on five-star ratings, 1–0.":
+      (x>y?"A":"B")+" wins on total stars.");
+  };
+  reverse.onchange();
+  get("balance-try").hidden=false;
+}

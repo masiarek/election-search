@@ -2,6 +2,7 @@
 import csv
 from html import escape, unescape
 import json
+from math import comb
 from pathlib import Path
 import re
 from shutil import copyfile
@@ -16,7 +17,8 @@ GROUPS = {
     "Start": {"LEARN": "Start here", "SIMULATE": "Run a simulation"},
     "Explore": {"PILOT": "Compare five methods", "EXAMPLES": "Worked examples",
                 "RANKED": "Two ranked methods", "SCORES": "Stars and rankings",
-                "MONOTONICITY": "Monotonicity", "CRITERIA": "Voting criteria"},
+                "MONOTONICITY": "Monotonicity", "CRITERIA": "Voting criteria",
+                "PILLARS": "Five goals for voting", "SPLIT": "Vote splitting"},
     "Research": {"STRATEGY": "Does strategy work?", "VSE": "Checking VSE Sim", "RESEARCH": "Study ideas",
                  "STUDIES": "Frequency and ties"},
     "Project": {"README": "Run the Rust library", "FSD": "Functional specification",
@@ -35,7 +37,9 @@ def cases():
     body = ["# Twenty reference elections",
             "Synthetic inputs from the [STAR Voting Library](https://github.com/masiarek/star-voting-library). "
             "The [tests](TESTS.md#evidence) distinguish published lot orders from the prototype’s decision to stop. "
-            "The [RCV-IRV terminology guide](" + TERMS + ") covers instant runoff voting."]
+            "The [RCV-IRV terminology guide](" + TERMS + ") covers instant runoff voting.",
+            "[Download eight BetterVoting demonstrations · BV2309–BV2316](reference/bv-catalog.tsv) "
+            "as tab-separated catalog rows. Each includes a results link and a note about the count."]
     lib = f'https://github.com/masiarek/star-voting-library/blob/{manifest["library_revision"]}/'
     rust = f'https://github.com/masiarek/star-tabulation/blob/{manifest["counter_revision"]}/tests/data/cases/'
     for item in manifest["cases"]:
@@ -106,6 +110,32 @@ def trial_profile(trial):
             '</tr></thead><tbody>' + "".join(rows) + '</tbody></table></div></div></details>')
 
 
+def split_rates():
+    data = json.loads((ROOT / "reference/splitting.json").read_text())
+    options, rows = [], []
+    for run in data["simulations"]:
+        percent = run["percent"]
+        selected = " selected" if percent == 50 else ""
+        options.append(f'<option{selected} value="{percent}">{percent}%</option>')
+        p = percent / 100
+        risk = sum(comb(60, k) * p**k * (1-p)**(60-k) for k in range(21, 40))
+        amount = run["outcomes"][4]["spoiler"]
+        exact = "&lt;0.01%" if risk < 0.0001 else f"{risk:.2%}"
+        rows.append(f'<tr><td>{percent}%</td><td>{amount:,}</td><td>{amount/data["trials"]:.2%}</td>'
+                    f'<td>{exact}</td></tr>')
+    return ('''<section class="lab split" hidden aria-label="Compare the simulated results">
+        <label for="chance">Chance each A supporter switches to B</label>
+        <select id="chance">''' + "".join(options) + '''</select>
+        <p id="split-rate" aria-live="polite"></p>
+        <div class="scroll" tabindex="0"><table aria-label="Outcomes per method out of 10,000 trials">
+        <thead><tr><th>Method</th><th>A wins</th><th>B wins</th><th>C wins</th><th>Ties</th></tr></thead>
+        <tbody id="results-body"></tbody></table></div>
+        <p class="key">C wins counts spoilers. B wins counts victories by the newcomer. Ties include unresolved eliminations.</p></section>
+        <div class="scroll" tabindex="0"><table aria-label="Plurality simulation and exact chance of C winning">
+        <thead><tr><th>Chance of switching</th><th>C wins in 10,000</th><th>Simulated share</th>
+        <th>Exact probability, rounded</th></tr></thead><tbody>''' + "".join(rows) + '</tbody></table></div>')
+
+
 def score_guide():
     panels = []
     for n in range(1, 5):
@@ -152,6 +182,11 @@ def page(name, title, content, group="Overview"):
     if not home:
         content = content.replace("<!-- pilot -->", (WEB / "pilot.html").read_text())
         content = content.replace("<!-- simulator -->", (WEB / "simulator.html").read_text())
+        if name == "PILLARS":
+            content = content.replace("<!-- balance -->", (WEB / "balance.html").read_text())
+        if name == "SPLIT":
+            content = content.replace("<!-- split -->", (WEB / "split.html").read_text())
+            content = content.replace("<!-- split-rates -->", split_rates())
         if name == "PILOT":
             content = content.replace("<!-- trial-profile -->", trial_profile("3-03189"))
             content = content.replace("<!-- cycle-profile -->", trial_profile("3-03885"))
@@ -165,6 +200,7 @@ def page(name, title, content, group="Overview"):
         <button type="button" data-print hidden>Print page</button></div>{content}
         <p class="end"><a href="{GH}/blob/main/{name}.md">Read source on GitHub ↗</a></p></article></div>"""
     extra = {"PILOT": '<script defer src="pilot.js"></script>',
+             "SPLIT": '<script defer src="split.js"></script>',
              "SIMULATE": '<script type="module" src="simulator.js"></script>'}.get(name, "")
     html = f"""<!doctype html>
 <html lang="en">
@@ -219,7 +255,9 @@ for item in (ROOT / "reference").iterdir():
 for key, report in COUNTS.items():
     (DOCS / "counts" / f"{key}.txt").write_text(report)
 (DOCS / "search-index.js").write_text("window.SECTIONS=" + json.dumps(INDEX,ensure_ascii=False) + ";\n")
-(DOCS / "pilot.js").write_text("window.PILOT=" + (DOCS / "pilot.json").read_text().strip() + ";\n" + (WEB / "pilot.js").read_text())
+for script, data in [("pilot", "pilot"), ("split", "splitting")]:
+    dataset = (DOCS / (data + ".json")).read_text().strip()
+    (DOCS / (script + ".js")).write_text(f"window.{data.upper()}={dataset};\n" + (WEB / (script + ".js")).read_text())
 (DOCS / ".nojekyll").touch()
 (DOCS / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: " + SITE + "sitemap.xml\n")
 (DOCS / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

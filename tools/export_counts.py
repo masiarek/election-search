@@ -33,6 +33,11 @@ def cases():
     yield ("approval-control", "Approval at 4 or more stars elects B. Who wins STAR?", list("ABC"),
            [[5, 4, 0]] * 3 + [[0, 5, 1]] * 2, "A")
 
+    yield ("split-25", "Vote splitting with 35, 25 and 40 first choices", list("ABC"),
+           [[5, 2, 0]] * 35 + [[4, 5, 0]] * 25 + [[1, 0, 5]] * 40, "A")
+    yield ("balance", "Opposite scores and the five-star tiebreak", list("ABC"),
+           [[4, 0, 0], [0, 4, 0], [5, 2, 0], [0, 3, 5]], "A")
+
     ballot = json.loads((REF / "star-ballot.json").read_text())
     yield ("star-ballot", "One voter per small ballot in the Equal Vote graphic",
            ["Andre", "Blake", "Carmen", "David", "Erin"], ballot["rows"], "Andre")

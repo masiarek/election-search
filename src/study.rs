@@ -451,3 +451,5 @@ pub fn run(p: Plan) -> Result<Report, String> {
     out.selected.summarize();
     Ok(out)
 }
+
+pub mod splitting;

@@ -54,7 +54,7 @@ A blank counts as zero. Each column below is one voter. The final column adds ea
 
 **Andre wins 3–1.** Andre and Carmen have the two highest totals. Only the first voter scores Carmen higher. The other three prefer Andre by five, two and one stars respectively. Each gives Andre one runoff vote. The second voter ties four favorites, so a strict ranking would require extra information.
 
-[Larry Hastings’s STAR tabulation](docs/counts/star-ballot.txt) · [Download the four ballots](reference/star-ballot.json) · [What the scores tell us](SCORES.md#how-to-read-a-star-ballot)
+[Larry Hastings’s STAR tabulation](docs/counts/star-ballot.txt) · [Four ballots on BetterVoting · BV2316](https://bettervoting.com/37t9y8/results) · [Download the four ballots](reference/star-ballot.json) · [What the scores tell us](SCORES.md#how-to-read-a-star-ballot)
 
 ## Runoff reversal
 

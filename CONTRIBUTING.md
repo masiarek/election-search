@@ -14,6 +14,8 @@ python3 -B tools/check_monotonicity.py
 python3 -B tools/pilot.py
 cargo run --release --locked --example strategy > reference/strategy.json
 python3 -B tools/check_strategy.py
+cargo run --release --locked --example splitting > reference/splitting.json
+python3 -B tools/check_splitting.py
 ```
 
 The [pilot](PILOT.md) checks Rust outcomes with a second implementation and updates the pilot data.
