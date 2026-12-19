@@ -9,7 +9,11 @@ A voting method is a rule for turning ballots into a winner. Different rules can
 1. **Can it happen?** Find a small election where something surprising occurs, such as the candidate with the most stars losing. Print the ballots so anyone can check the count by hand.
 2. **How often does it happen?** Repeat the experiment thousands or millions of times with fresh made-up voters and count how often the surprise occurs.
 
-Our starting point is **[STAR Voting](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html)**. STAR stands for Score Then Automatic Runoff. Here is how all five methods handle the same voters.
+Our starting point is **[STAR Voting](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html)**. STAR stands for Score Then Automatic Runoff.
+
+[STAR Voting website](https://www.starvoting.org/) · [Equal Vote Coalition](https://www.equalvote.org/) · [Run a poll on BetterVoting](https://bettervoting.com/)
+
+Here is how all five methods handle the same voters.
 
 | Method | The ballot | How the winner is found |
 | --- | --- | --- |
