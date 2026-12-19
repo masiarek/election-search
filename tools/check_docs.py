@@ -68,6 +68,9 @@ for name in ("find.html", "reporting.html"):
 assert {"balance-try", "balance-result", "reverse"} <= pages["pillars.html"].ids
 assert {"switchers", "chance", "split-verdict", "results-body"} <= pages["split.html"].ids
 assert "split.js" in pages["split.html"].refs
+assert {"a-small-example-of-center-squeeze", "squeeze-report", "votes-ABC", "votes-AC",
+        "votes-BA", "votes-BC", "race-1", "race-2", "race-3", "race-4"} <= pages["spatial.html"].ids
+assert {"spatial-1102.json", "cases_tabulated/" + bv_reports.filename("BV2317")} <= set(pages["spatial.html"].refs)
 assert "what-the-six-colors-mean" in pages["vse.html"].ids
 for name in pages:
     placeholder = re.search(r"<!-- [a-z-]+ -->", (DOCS / name).read_text())

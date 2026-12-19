@@ -9,6 +9,7 @@ python3 -B tools/spatial.py --check [binary]  Rerun three quick cells, compare t
                                               data, and check that SPATIAL.md shows the saved data.
 python3 -B tools/spatial.py --render          Rewrite the SPATIAL.md tables from the saved data.
 """
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 import json
 import os
@@ -169,6 +170,32 @@ def render(page, data):
     return page
 
 
+def check_center_squeeze(binary):
+    """Keep the lesson, downloadable input and the four BV2317 races in sync."""
+    path = ROOT / "reference/spatial-1102.json"
+    plan = [binary, "simulate", "--model", "spatial", "--seed", str(SEED), "--voters", "9",
+            "--candidates", "3", "--trials", "10000", "--event", "condorcet-miss", "--method", "rcv-irv"]
+    study = json.loads(subprocess.check_output([*plan, "--examples", "0", "--json"]))
+    assert (study["selected"]["hits"], study["selected"]["eligible"]) == (1598, 9594)
+    profile = json.loads(subprocess.check_output([*plan, "--trial", "1102", "--json"]))
+    assert profile == json.loads(path.read_text())
+    result = json.loads(subprocess.check_output([binary, "count", path, "--cutoff", "3", "--json"]))
+    assert result["rounds"] == [[4, 2, 3], [6, None, 3]]
+    assert result["pairs"] == [[0, 4, 6], [5, 0, 6], [3, 3, 0]]
+    assert result["stars"] == [28, 29, 15] and result["runoff"] == [5, 4, 0]
+    assert result["approvals"] == [6, 6, 3] and result["decisions"][3]["winner"] is None
+    bv = json.loads((ROOT / "reference/bv/profiles.json").read_text())["BV2317"]
+    scores = Counter(",".join(map(str, row)) for row in profile["rows"])
+    ranks = Counter(">".join("ABC"[i] for i in row) for row in profile["rankings"])
+    first = Counter(",".join(str(int(i == row[0])) for i in range(3)) for row in profile["rankings"])
+    star, irv, robin, plurality = bv["races"]
+    assert Counter(star["ballots"][1:]) == scores
+    assert irv["ballots"] == robin["ballots"] == [f"{n}:{order}" for order, n in sorted(ranks.items())]
+    assert Counter(plurality["ballots"][1:]) == first
+    for race, method in zip(bv["races"], (0, 1, 2, 4)):
+        assert race["winner"] == "ABC"[result["decisions"][method]["winner"]]
+
+
 def main():
     check = "--check" in sys.argv
     rest = [a for a in sys.argv[1:] if a not in ("--check", "--render")]
@@ -180,6 +207,7 @@ def main():
         print("Rewrote the SPATIAL.md tables from reference/spatial.json.")
         return
     if check:
+        check_center_squeeze(binary)
         data = json.loads(DATA.read_text())
         consistent(data)
         for key, n, m in CHECKS:
@@ -187,7 +215,7 @@ def main():
             again = measure(binary, key, n, m)
             assert again == saved, (key, n, METHODS[m], again, saved)
         assert PAGE.read_text() == render(PAGE.read_text(), data), "SPATIAL.md tables differ from reference/spatial.json"
-        print(f"Spatial study: {len(CHECKS)} cells reproduced and the SPATIAL.md tables match the saved data.")
+        print(f"Reproduced {len(CHECKS)} study cells, the nine-voter rate and BV2317. The study tables match.")
         return
     data = collect(binary)
     consistent(data)

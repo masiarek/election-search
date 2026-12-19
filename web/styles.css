@@ -121,6 +121,35 @@ label select,.guide select{margin-left:8px}
 .trial{border-top:1px solid var(--line)}
 .trial summary{font-weight:650;color:var(--teal);padding:11px 0;font-size:16px}
 .trial small{font:14px ui-monospace,Menlo,monospace;color:var(--rust);margin:0 12px 0 3px}
+#squeeze-report{border-bottom:1px solid var(--line);break-inside:auto;scroll-margin-top:1rem}
+#squeeze-report .find-line{margin-top:0}
+#squeeze-report pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible;font-size:13px;line-height:1.5}
+#squeeze-report pre span{scroll-margin-top:2rem;color:#ffdcaf;font-weight:700}
+#squeeze-report+p+.scroll{margin-bottom:12px}
+.squeeze{border:1px solid var(--line);border-radius:12px;padding:18px;background:white;font-size:16px;line-height:1.5}
+.squeeze .switches{margin:14px 0}
+.squeeze strong{color:var(--green)}
+.vote-labels,.vote-strip{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;text-align:center}
+.vote-labels span{grid-column:span 4;border-bottom:2px solid var(--line);font-size:14px;color:var(--muted)}
+.vote-labels span+span{grid-column:span 2}
+.vote-labels span:last-child{grid-column:span 3}
+.vote-strip{margin:6px 0 12px}
+.vote-strip b{border-radius:5px;line-height:2.2}
+.vote-A{color:#224779;background:#e2edfc}
+.vote-B{color:#104b43;background:#cdeee2}
+.vote-C{color:#8a3516;background:#ffead8}
+.squeeze [role=tabpanel] strong{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+@media(max-width:600px){
+.squeeze{padding:12px;font-size:15px}
+.squeeze .switches{display:grid;grid-template-columns:1fr 1fr}
+.squeeze .switches button{min-height:40px}
+#squeeze-report+p+.scroll :is(td,th),#why-do-ranked-robin-and-star-elect-b+p+.scroll :is(td,th){min-width:0;padding:8px 5px;font-size:14px}
+#squeeze-report pre{padding:10px;font-size:12px}
+}
+@media print{
+.squeeze,#squeeze-report .find-line,#squeeze-report>a{display:none}
+#squeeze-report pre,#squeeze-report pre span{font-size:8pt;color:black}
+}
 .trace p{font-size:15px;margin:6px 0 11px}
 .trace td,.trace th{padding:5px;text-align:center;min-width:36px}
 .trace td:last-child{white-space:nowrap}

@@ -98,7 +98,7 @@
 <!-- /spatial:headline -->
 
 <ul>
-<li><strong>RCV-IRV</strong> can eliminate a candidate who would win every one-on-one contest. <a href="#a-small-example-of-center-squeeze">Nine ballots show how</a>.</li>
+<li><strong>RCV-IRV</strong> can eliminate a candidate who would win every one-on-one contest. <a href="#a-small-example-of-center-squeeze">Follow nine ballots through both rounds and see the full count</a>.</li>
 <li><strong>STAR</strong> misses less often than RCV-IRV at every size tested. <a href="#why-the-methods-miss">Most STAR misses</a> occur in the runoff. In those runoffs about 60% of ballots give both finalists equal stars.</li>
 <li><strong>Ranked Robin</strong> elects anyone who wins every one-on-one comparison. With odd voter counts, <a href="#why-a-condorcet-winner-always-exists-here">the model guarantees such a candidate</a>.</li>
 <li><strong>Plurality</strong> has the highest miss rate at each size, from 45% to 96%. <strong>Approval</strong> at 3 stars or more ranges from 20% to 38%.</li>
@@ -159,55 +159,423 @@
 <p>Line up an odd number of voters from left to right. The voter in the middle is the <strong>median voter</strong>. Take the candidate nearest the median voter and any rival to the right. The median voter and everyone to their left prefer our candidate. That is more than half the voters. The same holds for rivals on the left. So the median voter’s favourite beats every rival one-on-one. This is the <a href="https://en.wikipedia.org/wiki/Median_voter_theorem">median voter theorem</a>.</p>
 <p>All the studies on this page use odd numbers of voters. <a href="https://github.com/masiarek/election-search/blob/main/tests/research.rs">The tests</a> check for a Condorcet winner and a Ranked Robin win across six field sizes. With an even number of voters a head-to-head tie can leave the election without a strict Condorcet winner.</p>
 <h2 id="a-small-example-of-center-squeeze">A small example of center squeeze</h2>
-<p>Nine voters, three candidates. On the line, A stands on the left, B in the middle and C on the right.</p>
+<p><strong>How can B beat both rivals one-on-one and still go out first?</strong> Nine voters choose among A on the left, B in the middle and C on the right. Two put B first. The other seven put B second. RCV-IRV eliminates B before any of those seven ballots can reach B. That’s <a href="https://masiarek.github.io/star-voting-library/07_Concepts/topics/center_squeeze/index.html">center squeeze</a>.</p>
+<p><a href="https://bettervoting.com/322jt2/results">BetterVoting · BV2317</a> · <a aria-label="Full tabulation for BV2317" href="https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2317_322jt2_tabulated.txt">Full tabulation</a></p>
+<details class="trial" id="squeeze-report"><summary>Read all four counts here, including Larry Hastings’s STAR report</summary><p class="find-line"><a href="#race-1">STAR</a> · <a href="#race-2">RCV-IRV</a> · <a href="#race-3">Ranked Robin</a> · <a href="#race-4">Plurality</a> · <a href="cases_tabulated/bv2317_322jt2_tabulated.txt" download>Download .txt</a></p><pre>======================================================================
+BV2317 · Center squeeze — B beats both rivals but RCV-IRV eliminates B first
+======================================================================
+https://bettervoting.com/322jt2/results
+9 synthetic ballots per race · One winner per race
+
+Race  Method            BetterVoting        Library recount
+1     STAR              B                   B
+2     RCV-IRV           A                   A
+3     Ranked Robin      B                   B
+4     Plurality         A                   A
+
+The first column of winners comes from the recorded BetterVoting results.
+The STAR Voting Library recounted each race using the ballots below.
+Larry Hastings’s STAR engine counts the scores and the automatic runoff.
+Any comparisons derived from stars use the Library’s conversion rules.
+For other races, read the separate count using that race’s own ballots.
+
+Race 1 · Spatial model, seed 42, trial 1102. All four BetterVoting races
+have clear winners. The extra Approval comparison in the STAR report counts
+3 or more stars. A and B tie with 6 approvals each and C has 3. The Library
+uses ballot column order to pick A. Election Search leaves this tie
+unresolved.
+
+Library revision f6e6993bc7d3c22493e06c96930e737b0253a97a
+
+======================================================================
+<span id="race-1">RACE 1 · STAR</span>
+======================================================================
+BetterVoting winner    B
+Library winner         B
+
+======================================================================
+SOURCE FILE:     bv2317_322jt2_race_1.yaml
+TABULATED FILE:  bv2317_322jt2_race_1_tabulated.txt
+======================================================================
+
+election_title: &quot;BV2317 · Race 1 · STAR&quot;
+bv_test_id: BV2317
+bv_election_id: 322jt2
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  A,B,C
+  5,4,0
+  5,4,0
+  5,4,0
+  5,4,0
+  4,5,0
+  4,5,0
+  0,1,5
+  0,1,5
+  0,1,5
+expected_winners: [&quot;B&quot;]
+
+# file: bv2317_322jt2_race_1.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== BV2317 · Race 1 · STAR ===
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+               |    * A     |   * B     |     C     |
+-----------------------------------------------------
+         * A &gt; |    ---     |4 - 0 - 5  |6 - 0 - 3  |
+         * B &gt; | 5 - 0 - 4  |   ---     |6 - 0 - 3  |
+           C &gt; | 3 - 0 - 6  |3 - 0 - 6  |   ---     |
+
+[Condorcet Winner]
+  Condorcet Winner: B — matches the STAR winner
+
+[Condorcet Loser]
+  Condorcet Loser: C — loses every head-to-head matchup
+
+[Divergence from STAR]
+  STAR                   = B
+  Choose-One (Plurality) = A   (differs from STAR)
+  RCV-IRV                = A   (differs from STAR)
+  Approval               = A   (differs from STAR)
+  Note: no ballots had tied scores, so RCV-IRV vs STAR here is a genuine
+        method difference, not a tie-breaking artifact.
+  Note: Ranked Robin (RCV-RR) agrees with STAR, so RCV-IRV is the lone
+        outlier — the classic center-squeeze signature.
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 9 ballots.
+Count × A,B,C
+    4 × 5,4,0
+    3 × 0,1,5
+    2 × 4,5,0
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+A          4  2  0  0  0  3  |    28   3.1
+B          2  4  0  0  3  0  |    29   3.2
+C          3  0  0  0  0  6  |    15   1.7
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   B             -- 29 -- First place
+   A             -- 28 -- Second place
+   C             -- 15
+ B and A advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   B             -- 5 -- First place
+   A             -- 4
+   Equal Support -- 0
+ B wins.
+   Runoff math:
+     9  ballots cast
+   − 0  Equal Support (no preference between the two finalists)
+     ─
+     9  voters with a preference  (majority = 5)
+           B 5 (56%)  ·  A 4 (44%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ B
+
+======================================================================
+<span id="race-2">RACE 2 · RCV-IRV</span>
+======================================================================
+BetterVoting winner    A
+Library winner         A
+BetterVoting eliminated  B
+
+======================================================================
+SOURCE FILE:     bv2317_322jt2_race_2.yaml
+TABULATED FILE:  bv2317_322jt2_race_2_tabulated.txt
+======================================================================
+
+election_title: &quot;BV2317 · Race 2 · RCV-IRV&quot;
+bv_test_id: BV2317
+bv_election_id: 322jt2
+voting_method: RCV_IRV
+num_winners: 1
+ballots: |-
+  4:A&gt;B&gt;C
+  2:B&gt;A&gt;C
+  3:C&gt;B&gt;A
+expected_winners: [&quot;A&quot;]
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+--- RCV / Instant-Runoff Voting (single winner) ---
+  BV2317 · Race 2 · RCV-IRV
+ Tabulating 9 ballots (ranked ballots).
+
+ROUND 1
+Candidate      Votes  Status
+-----------  -------  --------
+A                  4  Hopeful
+C                  3  Hopeful
+B                  2  Rejected
+
+FINAL RESULT
+Candidate      Votes  Status
+-----------  -------  --------
+A                  6  Elected
+C                  3  Rejected
+B                  0  Rejected
+
+
+Winner(s) — RCV / Instant-Runoff Voting (single winner)
+  A
+
+--- Transfers and inactive ballots (what the round tables leave out) ---
+The tables above give each candidate&#x27;s round total but not where a
+transferred vote came FROM, nor how many ballots stopped counting.
+Both are recomputed from the ballots, using the eliminations the
+count above actually made.
+
+ROUND 1 — 9 of 9 ballots still active; majority = 5
+   B eliminated with 2:
+      → A                         2
+
+FINAL ROUND — 9 of 9 ballots still active; majority = 5
+   A                         6  (66.7% of the still-active)  ← elected
+   C                         3  (33.3% of the still-active)
+   Never exhausted, never transferred:
+      3 ballots held by C carried a lower ranking that was never read
+      (the count stopped here, so those preferences did nothing).
+
+Inactive ballots at the final round: 0 of 9 (0.0%).
+   A&#x27;s 6 is a majority of the 9 still active AND of all 9 cast (66.7%).
+
+--- Smith Set (the generalized Condorcet winner) ---
+The smallest group whose every member beats every candidate outside it —
+the honest answer to &quot;who is even in contention?&quot;.
+   Smith set (1 of 3): B
+   Outside (2):        A, C
+   One member ⇒ B is the Condorcet winner, beating every rival head-to-head.
+   RCV-IRV winner A is OUTSIDE the Smith set. ✗
+      Every member of the set (B) beats A head-to-head, yet
+      RCV-IRV elected A anyway. RCV-IRV is not Smith-efficient (nor
+      Condorcet-efficient) — this is the shape a center squeeze leaves behind.
+   More: 07_Concepts/topics/smith_set.md
+
+======================================================================
+<span id="race-3">RACE 3 · Ranked Robin</span>
+======================================================================
+BetterVoting winner    B
+Library winner         B
+
+======================================================================
+SOURCE FILE:     bv2317_322jt2_race_3.yaml
+TABULATED FILE:  bv2317_322jt2_race_3_tabulated.txt
+======================================================================
+
+election_title: &quot;BV2317 · Race 3 · Ranked Robin&quot;
+bv_test_id: BV2317
+bv_election_id: 322jt2
+voting_method: RankedRobin
+num_winners: 1
+ballots: |-
+  4:A&gt;B&gt;C
+  2:B&gt;A&gt;C
+  3:C&gt;B&gt;A
+expected_winners: [&quot;B&quot;]
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+--- Ranked Robin (RCV-RR / Copeland) Method (single winner) ---
+ Tabulating 9 ballots (ranked ballots).
+
+Ballots:
+     4 × A &gt; B &gt; C
+     2 × B &gt; A &gt; C
+     3 × C &gt; B &gt; A
+
+Round-Robin — every pair, head-to-head (For – Against):
+   B  beats A   5 – 4
+   A  beats C   6 – 3
+   B  beats C   6 – 3
+
+--- Pairwise (Round-Robin) Matrix ---
+Head-to-head / pairwise comparison — the Ranked Robin tally
+Legend: For - Equal Support - Against   (row vs column)
+      |     A     |    B     |    C     |
+-----------------------------------------
+  A &gt; |    ---    |4 - 0 - 5 |6 - 0 - 3 |
+  B &gt; | 5 - 0 - 4 |   ---    |6 - 0 - 3 |
+  C &gt; | 3 - 0 - 6 |3 - 0 - 6 |   ---    |
+
+Win–loss record — Copeland score = wins + ½·ties (highest score wins; ties broken by the Ranked Robin degrees, then lot order):
+    #  Candidate  W–L–T  Copeland  Margin  Beats
+    1  B          2–0–0         2      +4  A, C
+    2  A          1–1–0         1      +2  C
+    3  C          0–2–0         0      -6  —
+
+Winner — Ranked Robin (RCV-RR): B
+   beats every opponent head-to-head — the Condorcet winner.
+
+--- Smith Set (the generalized Condorcet winner) ---
+The smallest group whose every member beats every candidate outside it —
+the honest answer to &quot;who is even in contention?&quot;.
+   Smith set (1 of 3): B
+   Outside (2):        A, C
+   One member ⇒ B is the Condorcet winner, beating every rival head-to-head.
+   Ranked Robin (RCV-RR) winner B is INSIDE the Smith set. ✓
+      Guaranteed: Ranked Robin (Copeland) is Smith-efficient — every member of
+      the set outscores every outsider, so the top of the win–loss table is
+      always inside the set, however the tie among them is then broken.
+   More: 07_Concepts/topics/smith_set.md
+
+======================================================================
+<span id="race-4">RACE 4 · Plurality</span>
+======================================================================
+BetterVoting winner    A
+Library winner         A
+
+======================================================================
+SOURCE FILE:     bv2317_322jt2_race_4.yaml
+TABULATED FILE:  bv2317_322jt2_race_4_tabulated.txt
+======================================================================
+
+election_title: &quot;BV2317 · Race 4 · Plurality&quot;
+bv_test_id: BV2317
+bv_election_id: 322jt2
+voting_method: Plurality
+num_winners: 1
+ballots: |-
+  A,B,C
+  1,0,0
+  1,0,0
+  1,0,0
+  1,0,0
+  0,1,0
+  0,1,0
+  0,0,1
+  0,0,1
+  0,0,1
+expected_winners: [&quot;A&quot;]
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+--- Choose-One / Plurality Voting Method (single winner) ---
+ Tabulating 9 ballots.
+
+                     A      B      C
+                     X      -      -
+                     X      -      -
+                     X      -      -
+                     X      -      -
+                     -      X      -
+                     -      X      -
+                     -      -      X
+                     -      -      X
+                     -      -      X
+
+  Count the marks:  A 4 · C 3 · B 2
+
+Winner — Choose-One / Plurality Voting Method (single winner)
+ A   (4 of 9 marks)
+</pre><a href="#squeeze-report">Back to the report links</a></details>
+
+<p>Each row groups identical ballots. The ranking lists candidates from favorite to last choice. The A, B and C columns show stars.</p>
 <div class="scroll" tabindex="0"><table>
 <thead>
 <tr>
 <th style="text-align: right;">Voters</th>
+<th>Ranking</th>
 <th style="text-align: right;">A</th>
 <th style="text-align: right;">B</th>
 <th style="text-align: right;">C</th>
-<th>Ranking</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: right;">4</td>
+<td>A &gt; B &gt; C</td>
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">0</td>
-<td>A &gt; B &gt; C</td>
 </tr>
 <tr>
 <td style="text-align: right;">2</td>
+<td>B &gt; A &gt; C</td>
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">0</td>
-<td>B &gt; A &gt; C</td>
 </tr>
 <tr>
 <td style="text-align: right;">3</td>
+<td>C &gt; B &gt; A</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">5</td>
-<td>C &gt; B &gt; A</td>
 </tr>
 <tr>
-<td style="text-align: right;"><strong>Total stars</strong></td>
+<td style="text-align: right;"><strong>9</strong></td>
+<td><strong>Total stars</strong></td>
 <td style="text-align: right;"><strong>28</strong></td>
 <td style="text-align: right;"><strong>29</strong></td>
 <td style="text-align: right;"><strong>15</strong></td>
-<td></td>
 </tr>
 </tbody>
 </table></div>
-<ul>
-<li><strong>B is the Condorcet winner.</strong> B beats A 5–4 and beats C 6–3.</li>
-<li><strong>RCV-IRV elects A.</strong> First choices are A 4, B 2 and C 3. B has the fewest and is eliminated first. B’s two ballots move to A, who wins 6–3.</li>
-<li><strong>STAR elects B.</strong> B (29 stars) and A (28) reach the runoff. Five voters score B higher and four score A higher.</li>
-<li><strong>Plurality elects A</strong> with 4 first choices. <strong>Approval</strong> at 3 stars ties A and B on 6, so it is left unresolved.</li>
-</ul>
-<p>The middle candidate is everyone’s first or second choice, yet has the fewest first choices. That is center squeeze. Reproduce it with <code>cargo run --release -- simulate --model spatial --voters 9 --trial 1102</code>.</p>
+<section class="squeeze" aria-label="Follow the nine ballots"><p><strong>Follow the nine ballots.</strong> Each box shows one voter’s choice among the candidates in the count.</p><div class="switches" role="tablist" aria-label="Choose a count" hidden><button type="button" role="tab" id="pick-ABC" aria-controls="votes-ABC">First choices</button><button type="button" role="tab" id="pick-AC" aria-controls="votes-AC">RCV-IRV final</button><button type="button" role="tab" id="pick-BA" aria-controls="votes-BA">B vs. A</button><button type="button" role="tab" id="pick-BC" aria-controls="votes-BC">B vs. C</button></div><div class="vote-labels" aria-hidden="true"><span>A first</span><span>B first</span><span>C first</span></div><div role="tabpanel" tabindex="0" id="votes-ABC" aria-labelledby="pick-ABC"><div class="vote-strip" aria-hidden="true"><b class="vote-A">A</b><b class="vote-A">A</b><b class="vote-A">A</b><b class="vote-A">A</b><b class="vote-B">B</b><b class="vote-B">B</b><b class="vote-C">C</b><b class="vote-C">C</b><b class="vote-C">C</b></div><p><strong>A 4 · B 2 · C 3</strong> B has the fewest first choices and goes out.</p></div><div role="tabpanel" tabindex="0" id="votes-AC" aria-labelledby="pick-AC"><div class="vote-strip" aria-hidden="true"><b class="vote-A">A</b><b class="vote-A">A</b><b class="vote-A">A</b><b class="vote-A">A</b><b class="vote-A">A</b><b class="vote-A">A</b><b class="vote-C">C</b><b class="vote-C">C</b><b class="vote-C">C</b></div><p><strong>A 6 · C 3</strong> Both B voters move to A. The three C voters stay with C.</p></div><div role="tabpanel" tabindex="0" id="votes-BA" aria-labelledby="pick-BA"><div class="vote-strip" aria-hidden="true"><b class="vote-A">A</b><b class="vote-A">A</b><b class="vote-A">A</b><b class="vote-A">A</b><b class="vote-B">B</b><b class="vote-B">B</b><b class="vote-B">B</b><b class="vote-B">B</b><b class="vote-B">B</b></div><p><strong>B 5 · A 4</strong> All three C voters prefer B to A. They join the two B voters.</p></div><div role="tabpanel" tabindex="0" id="votes-BC" aria-labelledby="pick-BC"><div class="vote-strip" aria-hidden="true"><b class="vote-B">B</b><b class="vote-B">B</b><b class="vote-B">B</b><b class="vote-B">B</b><b class="vote-B">B</b><b class="vote-B">B</b><b class="vote-C">C</b><b class="vote-C">C</b><b class="vote-C">C</b></div><p><strong>B 6 · C 3</strong> All four A voters prefer B to C. They join the two B voters.</p></div></section>
+
+<h3 id="why-does-rcv-irv-elect-a">Why does RCV-IRV elect A?</h3>
+<ol>
+<li><strong>Count first choices.</strong> A has 4, B has 2 and C has 3. Nobody has the 5 votes needed to win. B has the fewest, so B goes out.</li>
+<li><strong>Transfer B’s two ballots.</strong> Both list A next. A now has 4 + 2 = 6 votes. C keeps 3. <strong>A wins 6–3.</strong> All nine ballots count in the final.</li>
+</ol>
+<p><strong>Watch the three voters who put C first.</strong> They prefer B to A, but their ballots stay with C as long as C is still running. By the time the final starts, B is already out.</p>
+<h3 id="why-do-ranked-robin-and-star-elect-b">Why do Ranked Robin and STAR elect B?</h3>
+<p><strong>Ranked Robin</strong> compares every pair. For each matchup, count which of the two candidates each voter prefers.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Matchup</th>
+<th>Who backs the winner?</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B vs. A</td>
+<td>B’s 2 voters plus all 3 who put C first</td>
+<td><strong>B wins 5–4</strong></td>
+</tr>
+<tr>
+<td>B vs. C</td>
+<td>B’s 2 voters plus all 4 who put A first</td>
+<td><strong>B wins 6–3</strong></td>
+</tr>
+<tr>
+<td>A vs. C</td>
+<td>A’s 4 voters plus both who put B first</td>
+<td><strong>A wins 6–3</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>B wins twice, A once and C never. B is the <a href="https://masiarek.github.io/star-voting-library/07_Concepts/topics/condorcet/index.html">Condorcet winner</a>. The last row is the only matchup RCV-IRV reaches.</p>
+<p><strong>STAR</strong> adds the stars first. B earns 4 × 4 + 2 × 5 + 3 × 1 = <strong>29 stars</strong>. A earns <strong>28</strong> and C earns <strong>15</strong>. B and A advance. The three C voters give B just one star, but A gets zero. Each of those ballots counts for B in the runoff. <strong>B wins 5–4</strong>, with no equal scores between the finalists.</p>
+<p><strong>Plurality</strong> stops at the first choices, so A wins with 4. <strong>Approval</strong> at 3 stars or more gives A and B 6 approvals each and C 3. Election Search leaves that tie unresolved. The extra Approval comparison in the STAR report uses column order to break the tie for A.</p>
+<h3 id="how-often-does-this-happen-with-nine-voters">How often does this happen with nine voters?</h3>
+<p><a href="simulate.html?event=condorcet-miss&amp;a=1&amp;model=spatial&amp;candidates=3&amp;voters=9&amp;trials=10000&amp;seed=42#simulator">Try 10,000 elections with nine voters</a> in the same <a href="#the-voter-model">spatial model</a>. RCV-IRV eliminated the Condorcet winner in <strong>1,598 of 9,594 decided elections (16.66%)</strong>. Ties for last place stopped the other 406 counts. The <a href="#the-answer-in-one-table">larger study above</a> uses 101 voters.</p>
+<p><a href="spatial-1102.json">Download the nine ballots</a> from trial 1,102 or <a href="examples.html#same-rankings">compare another nine-voter example</a> where the transfers split and the final is 5–4.</p>
+<p>To reproduce these ballots in Rust, run <code>cargo run --release -- simulate --model spatial --voters 9 --seed 42 --trial 1102</code>.</p>
 <h2 id="why-the-methods-miss">Why the methods miss</h2>
 <p><strong>RCV-IRV.</strong> A Condorcet winner would beat either opponent in a final pair. Every miss here occurs when that candidate has the fewest votes among the candidates still running and is eliminated.</p>
 <!-- spatial:why-irv -->

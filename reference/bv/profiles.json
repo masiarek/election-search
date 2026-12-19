@@ -490,5 +490,34 @@
         "ballots": ["Andre,Blake,Carmen,David,Erin", "5,5,0,5,5", "5,4,3,2,0", "5,0,4,1,0", "0,0,5,0,0"]
       }
     ]
+  },
+  "BV2317": {
+    "election": "322jt2",
+    "title": "Center squeeze — B beats both rivals but RCV-IRV eliminates B first",
+    "voters": 9,
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "B",
+        "ballots": ["A,B,C", "5,4,0", "5,4,0", "5,4,0", "5,4,0", "4,5,0", "4,5,0", "0,1,5", "0,1,5", "0,1,5"],
+        "note": "Spatial model, seed 42, trial 1102. All four BetterVoting races have clear winners. The extra Approval comparison in the STAR report counts 3 or more stars. A and B tie with 6 approvals each and C has 3. The Library uses ballot column order to pick A. Election Search leaves this tie unresolved."
+      },
+      {
+        "method": "IRV",
+        "winner": "A",
+        "eliminated": ["B"],
+        "ballots": ["4:A>B>C", "2:B>A>C", "3:C>B>A"]
+      },
+      {
+        "method": "RankedRobin",
+        "winner": "B",
+        "ballots": ["4:A>B>C", "2:B>A>C", "3:C>B>A"]
+      },
+      {
+        "method": "Plurality",
+        "winner": "A",
+        "ballots": ["A,B,C", "1,0,0", "1,0,0", "1,0,0", "1,0,0", "0,1,0", "0,1,0", "0,0,1", "0,0,1", "0,0,1"]
+      }
+    ]
   }
 }

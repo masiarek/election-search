@@ -21,7 +21,7 @@ At each field size, all five methods count the same 100,000 simulated elections 
 | 10 | 32.30% (29,687 of 91,913) | 69.40% (12,713 of 18,318) | 0.00% (0 of 100,000) | 38.34% (33,006 of 86,077) | 95.50% (90,937 of 95,222) |
 <!-- /spatial:headline -->
 
-- **RCV-IRV** can eliminate a candidate who would win every one-on-one contest. [Nine ballots show how](#a-small-example-of-center-squeeze).
+- **RCV-IRV** can eliminate a candidate who would win every one-on-one contest. [Follow nine ballots through both rounds and see the full count](#a-small-example-of-center-squeeze).
 - **STAR** misses less often than RCV-IRV at every size tested. [Most STAR misses](#why-the-methods-miss) occur in the runoff. In those runoffs about 60% of ballots give both finalists equal stars.
 - **Ranked Robin** elects anyone who wins every one-on-one comparison. With odd voter counts, [the model guarantees such a candidate](#why-a-condorcet-winner-always-exists-here).
 - **Plurality** has the highest miss rate at each size, from 45% to 96%. **Approval** at 3 stars or more ranges from 20% to 38%.
@@ -67,21 +67,53 @@ All the studies on this page use odd numbers of voters. [The tests](tests/resear
 
 ## A small example of center squeeze
 
-Nine voters, three candidates. On the line, A stands on the left, B in the middle and C on the right.
+**How can B beat both rivals one-on-one and still go out first?** Nine voters choose among A on the left, B in the middle and C on the right. Two put B first. The other seven put B second. RCV-IRV eliminates B before any of those seven ballots can reach B. That’s [center squeeze](https://masiarek.github.io/star-voting-library/07_Concepts/topics/center_squeeze/index.html).
 
-| Voters | A | B | C | Ranking |
-| ---: | ---: | ---: | ---: | --- |
-| 4 | 5 | 4 | 0 | A > B > C |
-| 2 | 4 | 5 | 0 | B > A > C |
-| 3 | 0 | 1 | 5 | C > B > A |
-| **Total stars** | **28** | **29** | **15** | |
+[BetterVoting · BV2317](https://bettervoting.com/322jt2/results) · [Full tabulation](docs/cases_tabulated/bv2317_322jt2_tabulated.txt)
 
-- **B is the Condorcet winner.** B beats A 5–4 and beats C 6–3.
-- **RCV-IRV elects A.** First choices are A 4, B 2 and C 3. B has the fewest and is eliminated first. B’s two ballots move to A, who wins 6–3.
-- **STAR elects B.** B (29 stars) and A (28) reach the runoff. Five voters score B higher and four score A higher.
-- **Plurality elects A** with 4 first choices. **Approval** at 3 stars ties A and B on 6, so it is left unresolved.
+<!-- squeeze-report -->
 
-The middle candidate is everyone’s first or second choice, yet has the fewest first choices. That is center squeeze. Reproduce it with `cargo run --release -- simulate --model spatial --voters 9 --trial 1102`.
+Each row groups identical ballots. The ranking lists candidates from favorite to last choice. The A, B and C columns show stars.
+
+| Voters | Ranking | A | B | C |
+| ---: | --- | ---: | ---: | ---: |
+| 4 | A > B > C | 5 | 4 | 0 |
+| 2 | B > A > C | 4 | 5 | 0 |
+| 3 | C > B > A | 0 | 1 | 5 |
+| **9** | **Total stars** | **28** | **29** | **15** |
+
+<!-- squeeze-count -->
+
+### Why does RCV-IRV elect A?
+
+1. **Count first choices.** A has 4, B has 2 and C has 3. Nobody has the 5 votes needed to win. B has the fewest, so B goes out.
+2. **Transfer B’s two ballots.** Both list A next. A now has 4 + 2 = 6 votes. C keeps 3. **A wins 6–3.** All nine ballots count in the final.
+
+**Watch the three voters who put C first.** They prefer B to A, but their ballots stay with C as long as C is still running. By the time the final starts, B is already out.
+
+### Why do Ranked Robin and STAR elect B?
+
+**Ranked Robin** compares every pair. For each matchup, count which of the two candidates each voter prefers.
+
+| Matchup | Who backs the winner? | Result |
+| --- | --- | --- |
+| B vs. A | B’s 2 voters plus all 3 who put C first | **B wins 5–4** |
+| B vs. C | B’s 2 voters plus all 4 who put A first | **B wins 6–3** |
+| A vs. C | A’s 4 voters plus both who put B first | **A wins 6–3** |
+
+B wins twice, A once and C never. B is the [Condorcet winner](https://masiarek.github.io/star-voting-library/07_Concepts/topics/condorcet/index.html). The last row is the only matchup RCV-IRV reaches.
+
+**STAR** adds the stars first. B earns 4 × 4 + 2 × 5 + 3 × 1 = **29 stars**. A earns **28** and C earns **15**. B and A advance. The three C voters give B just one star, but A gets zero. Each of those ballots counts for B in the runoff. **B wins 5–4**, with no equal scores between the finalists.
+
+**Plurality** stops at the first choices, so A wins with 4. **Approval** at 3 stars or more gives A and B 6 approvals each and C 3. Election Search leaves that tie unresolved. The extra Approval comparison in the STAR report uses column order to break the tie for A.
+
+### How often does this happen with nine voters?
+
+[Try 10,000 elections with nine voters](SIMULATE.md?event=condorcet-miss&a=1&model=spatial&candidates=3&voters=9&trials=10000&seed=42#simulator) in the same [spatial model](#the-voter-model). RCV-IRV eliminated the Condorcet winner in **1,598 of 9,594 decided elections (16.66%)**. Ties for last place stopped the other 406 counts. The [larger study above](#the-answer-in-one-table) uses 101 voters.
+
+[Download the nine ballots](reference/spatial-1102.json) from trial 1,102 or [compare another nine-voter example](EXAMPLES.md#same-rankings) where the transfers split and the final is 5–4.
+
+To reproduce these ballots in Rust, run `cargo run --release -- simulate --model spatial --voters 9 --seed 42 --trial 1102`.
 
 ## Why the methods miss
 

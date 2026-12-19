@@ -19,7 +19,7 @@ cargo run --release --locked --example splitting > reference/splitting.json
 python3 -B tools/check_splitting.py
 ```
 
-The [pilot](PILOT.md) checks Rust outcomes with a second implementation and updates the pilot data. [The spatial check](tools/spatial.py) reruns three cells of the [Voters on a line](SPATIAL.md) study and confirms that its tables show the [saved data](reference/spatial.json). Build the diagnostic example with `cargo build --release --locked --example spatial`, then run `python3 -B tools/spatial.py` without `--check` to remeasure every cell. It takes several minutes.
+The [pilot](PILOT.md) checks Rust outcomes with a second implementation and updates the pilot data. [The spatial check](tools/spatial.py) reruns three cells of the [Voters on a line](SPATIAL.md) study and confirms that its tables show the [saved data](reference/spatial.json). It also reproduces the [nine-voter example](SPATIAL.md#a-small-example-of-center-squeeze), checks all four BV2317 races against trial 1,102 and repeats the 10,000-election simulation. Build the diagnostic example with `cargo build --release --locked --example spatial`, then run `python3 -B tools/spatial.py` without `--check` to remeasure every cell. It takes several minutes.
 
 ## Rebuild the browser simulator
 

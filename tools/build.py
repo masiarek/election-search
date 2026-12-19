@@ -35,6 +35,8 @@ DOCS.mkdir(exist_ok=True)
 
 def cases():
     manifest = json.loads((ROOT / "reference/cases.json").read_text())
+    with (ROOT / "reference/bv-catalog.tsv").open() as catalog:
+        demos = [row[0] for row in csv.reader(catalog, delimiter="\t")]
     body = ["# Twenty reference elections",
             "Synthetic inputs from the [STAR Voting Library](https://github.com/masiarek/star-voting-library). "
             "The [tests](TESTS.md#evidence) distinguish published lot orders from the prototype’s decision to stop. "
@@ -42,7 +44,7 @@ def cases():
             "[Ranked Robin](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html), "
             "[Approval](https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html) and "
             "[Plurality](https://masiarek.github.io/star-voting-library/06_Other/Plurality/index.html).",
-            "[Download eight BetterVoting demonstrations · BV2309–BV2316](reference/bv-catalog.tsv) "
+            f"[Download {len(demos)} BetterVoting demonstrations · {demos[0]}–{demos[-1]}](reference/bv-catalog.tsv) "
             "as tab-separated catalog rows. Each includes a results link and a full tabulation. "
             "[Browse all election reports](https://github.com/masiarek/election-search/tree/main/docs/cases_tabulated)."]
     lib = f'https://github.com/masiarek/star-voting-library/blob/{manifest["library_revision"]}/'
@@ -143,6 +145,43 @@ def split_rates():
         <th>Exact probability, rounded</th></tr></thead><tbody>''' + "".join(rows) + '</tbody></table></div>')
 
 
+def squeeze_count():
+    """Keep each voter in the same spot as the set of candidates changes."""
+    rankings = sorted(json.loads((ROOT / "reference/spatial-1102.json").read_text())["rankings"])
+    tabs, panels = [], []
+    for group, label, note in [
+        ("ABC", "First choices", "B has the fewest first choices and goes out."),
+        ("AC", "RCV-IRV final", "Both B voters move to A. The three C voters stay with C."),
+        ("BA", "B vs. A", "All three C voters prefer B to A. They join the two B voters."),
+        ("BC", "B vs. C", "All four A voters prefer B to C. They join the two B voters."),
+    ]:
+        votes = [next("ABC"[i] for i in order if "ABC"[i] in group) for order in rankings]
+        totals = " · ".join(f"{c} {votes.count(c)}" for c in group)
+        chips = "".join(f'<b class="vote-{c}">{c}</b>' for c in votes)
+        tabs.append(f'<button type="button" role="tab" id="pick-{group}" aria-controls="votes-{group}">{label}</button>')
+        panels.append(f'<div role="tabpanel" tabindex="0" id="votes-{group}" aria-labelledby="pick-{group}">'
+                      f'<div class="vote-strip" aria-hidden="true">{chips}</div>'
+                      f'<p><strong>{totals}</strong> {note}</p></div>')
+    return ('<section class="squeeze" aria-label="Follow the nine ballots">'
+            '<p><strong>Follow the nine ballots.</strong> Each box shows one voter’s choice among the candidates in the count.</p>'
+            '<div class="switches" role="tablist" aria-label="Choose a count" hidden>' + "".join(tabs) + '</div>'
+            '<div class="vote-labels" aria-hidden="true"><span>A first</span><span>B first</span><span>C first</span></div>'
+            + "".join(panels) + '</section>')
+
+
+def squeeze_report():
+    """Show the same complete file here, in the download and on GitHub."""
+    name = bv_filename("BV2317")
+    report = (DOCS / "cases_tabulated" / name).read_text()
+    races = re.findall(r"^RACE (\d+) · (.+)$", report, re.M)
+    links = " · ".join(f'<a href="#race-{n}">{escape(method)}</a>' for n, method in races)
+    text = re.sub(r"^RACE (\d+) · .+$", r'<span id="race-\1">\g<0></span>', escape(report), flags=re.M)
+    return (f'<details class="trial" id="squeeze-report">'
+            '<summary>Read all four counts here, including Larry Hastings’s STAR report</summary>'
+            f'<p class="find-line">{links} · <a href="cases_tabulated/{name}" download>Download .txt</a></p>'
+            f'<pre>{text}</pre><a href="#squeeze-report">Back to the report links</a></details>')
+
+
 def score_guide():
     panels = []
     for n in range(1, 5):
@@ -197,6 +236,9 @@ def page(name, title, content, group="Overview"):
         if name == "SPLIT":
             content = content.replace("<!-- split -->", (WEB / "split.html").read_text())
             content = content.replace("<!-- split-rates -->", split_rates())
+        if name == "SPATIAL":
+            content = content.replace("<!-- squeeze-report -->", squeeze_report())
+            content = content.replace("<!-- squeeze-count -->", squeeze_count())
         if name == "PILOT":
             content = content.replace("<!-- trial-profile -->", trial_profile("3-03189"))
             content = content.replace("<!-- cycle-profile -->", trial_profile("3-03885"))
