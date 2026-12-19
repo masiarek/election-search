@@ -1,0 +1,55 @@
+# Run a simulation in your browser
+
+Start with STAR Voting. How often does the runoff elect someone other than the candidate with the most stars? The first run uses 1,000 synthetic elections with 17 voters each. Change a setting to recalculate, then open an example to check the ballots.
+
+[How the simulation works](LEARN.md#the-science-behind-the-numbers) · [Six experiments](#six-experiments-to-try) · [Compare voting criteria](PILLARS.md)
+
+The [online simulator](https://masiarek.github.io/election-search/simulate.html) counts ballots locally in your browser. It runs the [Rust client’s counting code](README.md) compiled to WebAssembly. Each run shows how to repeat it in Rust.
+
+<!-- simulator -->
+
+[RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html) means instant runoff voting here. Try [moving a winner up](SIMULATE.md?event=upward&model=rankings&voters=17&seed=42&trials=1000#simulator) or [moving a loser down](SIMULATE.md?event=downward&model=rankings&voters=17&seed=42&trials=1000#simulator). Open a trial to compare the original and changed rankings. [Why can the result reverse?](MONOTONICITY.md)
+
+## Six experiments to try
+
+Each link sets up the simulator and runs it. Predict the answer before you look.
+
+### 1. Does STAR’s runoff matter?
+
+[Set up experiment 1](SIMULATE.md?event=reversal&model=strict-stars&candidates=3&voters=17&trials=1000&seed=42#simulator). With 17 voters and three candidates, the runoff overturns the star leader in **165 of 947** eligible elections (17.4%). Now change **Candidates** to 6. The rate rises to about 25%. Open an example and check the runoff in the table.
+
+### 2. Small samples are noisy
+
+[Set up experiment 2](SIMULATE.md?event=reversal&trials=100&seed=42#simulator). With 100 elections the 95% interval runs from about 10% to 25%. Change **Elections** to 10,000. The interval shrinks to about 16.5% to 18%. Here a hundred times as many elections makes the interval about ten times narrower.
+
+### 3. New voters, new answer
+
+[Set up experiment 3](SIMULATE.md?event=reversal&trials=1000&seed=42#simulator). Press **Run again with a new seed** five times. Watch the intervals in **Your runs of this question**. The estimates vary. If you type seeds yourself, [space them at least one run length apart](LEARN.md#a-seed-makes-a-run-repeatable) to avoid repeating voters.
+
+### 4. Check the simulator against exact mathematics
+
+[Set up experiment 4](SIMULATE.md?event=different&a=1&b=2&model=rankings&candidates=3&voters=17&trials=10000&seed=42#simulator). How often do RCV-IRV and Ranked Robin disagree? For this model the [exact disagreement rate](LEARN.md#check-the-simulator-against-known-answers) is **6.69%** among elections that both methods decide. The dashed line marks it. Seed 42 gives 6.84%, with an interval of 6.33% to 7.39% that contains the exact answer.
+
+### 5. Who elects the Condorcet winner?
+
+[Set up experiment 5](SIMULATE.md?event=condorcet-miss&a=0&model=strict-stars&candidates=3&voters=17&trials=1000&seed=42#simulator). A Condorcet winner beats every rival one-on-one. STAR misses one in **7 of 922** elections (0.76%). Switch **Method** to RCV-IRV (2.93%), Plurality and Ranked Robin. Ranked Robin never misses, because it is built to elect the Condorcet winner whenever there is one.
+
+### 6. Spoilers and ties
+
+[Set up experiment 6](SIMULATE.md?event=removal&a=0&model=strict-stars&candidates=4&voters=17&trials=1000&seed=42#simulator). Remove one losing candidate and recount. Does the STAR winner change? It does in 15.3% of eligible elections, against 18.6% for RCV-IRV and 21.9% for Plurality. Approval never changes, because removing a candidate leaves everyone else’s approvals as they were.
+
+Then [try ties](SIMULATE.md?event=tie&a=0&model=stars&candidates=3&voters=17&trials=10000&seed=42#simulator) with **0–5 stars, ties allowed**. STAR needs a tiebreak in 18.5% of elections with 17 voters. Change **Voters** to 18. Is an even number worse? Here the estimate is 17.9%, and the intervals overlap. One reason is that a ballot with equal scores for both finalists gives no runoff preference, so even 17 voters can split evenly.
+
+## Scale it up in Rust
+
+The browser supports 3–6 candidates, up to 1,001 voters and 10,000 elections. The command-line client accepts up to 26 candidates, 100,000 voters and 10,000,000 elections. Distinct scores allow six candidates at most. The two ranking-change tests use three candidates. It also saves a JSON report that `replay` can check later.
+
+```sh
+git clone https://github.com/masiarek/election-search.git
+cd election-search
+cargo run --release -- simulate --event reversal --candidates 6 --trials 1000000 --examples 0
+```
+
+Copy the page address to share your settings and seed. The results recalculate when the link opens. Your run history stays in the current tab until you reload it or change the question.
+
+[Read the science behind the numbers](LEARN.md#the-science-behind-the-numbers) · [Compare five methods on 30,000 elections](PILOT.md) · [Rebuild and verify](CONTRIBUTING.md)

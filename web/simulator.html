@@ -1,0 +1,36 @@
+<section class="lab sim" id="simulator" aria-label="Election simulator">
+  <p class="key" id="sim-status">The simulator needs JavaScript and WebAssembly. Without them, use the Rust commands below.</p>
+  <form id="sim-form" hidden>
+    <label class="wide">Question <select id="sim-event">
+      <option value="reversal">STAR runoff reversal</option>
+      <option value="condorcet-miss">Condorcet winner missed</option>
+      <option value="different">Different winners</option>
+      <option value="tie">Tiebreak needed</option>
+      <option value="majority-miss">First-choice majority missed</option>
+      <option value="removal">Remove a losing candidate</option>
+      <option value="upward">RCV-IRV · More support hurts</option>
+      <option value="downward">RCV-IRV · Less support helps</option>
+    </select></label>
+    <p id="sim-question" class="wide key"></p>
+    <label id="sim-a-label">Method <select id="sim-a"></select></label>
+    <label id="sim-b-label">Compared with <select id="sim-b"></select></label>
+    <label class="model">Ballots <select id="sim-model">
+      <option value="strict-stars">0–5 stars, distinct scores</option>
+      <option value="stars">0–5 stars, ties allowed</option>
+      <option value="rankings">Rankings only</option>
+    </select></label>
+    <label>Candidates <select id="sim-candidates"><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+    <label>Voters <input id="sim-voters" type="number" min="2" max="1001" value="17" inputmode="numeric" required></label>
+    <label>Elections <select id="sim-trials"><option value="100">100</option><option value="1000" selected>1,000</option><option value="5000">5,000</option><option value="10000">10,000</option></select></label>
+    <label>Seed <input id="sim-seed" type="number" min="0" max="9007199254740991" value="42" inputmode="numeric" required></label>
+    <label>Approval counts <select id="sim-cutoff"><option value="1">1+ stars</option><option value="2">2+ stars</option><option value="3" selected>3+ stars</option><option value="4">4+ stars</option><option value="5">5 stars</option></select></label>
+    <label class="check"><input type="checkbox" id="sim-plain"> Leave out elections decided by a tiebreak</label>
+    <div class="buttons"><button type="submit" class="go">Run</button><button type="button" id="sim-reseed">Run again with a new seed</button></div>
+  </form>
+  <div id="sim-answer" aria-live="polite"></div>
+  <figure id="sim-figure" hidden><figcaption>Running estimate as elections are added, with its 95% interval</figcaption><svg id="sim-chart" viewBox="0 0 640 220" role="img" aria-label="Running estimate"></svg></figure>
+  <div id="sim-history"></div>
+  <div id="sim-examples"></div>
+  <div id="sim-election"></div>
+  <div id="sim-cli"></div>
+</section>

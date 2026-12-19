@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Run the Rust library · Election Search</title>
-<meta name="description" content="Election Search Rust research prototype · 19 December 2026 Open the searchable website · Compare five methods · Review the requirements · Five decisions Find small elections…">
+<meta name="description" content="Election Search Rust research prototype · 19 December 2026 Start here · Run a simulation in your browser · Open the searchable website · Compare five methods · Review the…">
 <meta name="theme-color" content="#073e39">
 <meta property="og:title" content="Run the Rust library · Election Search">
-<meta property="og:description" content="Election Search Rust research prototype · 19 December 2026 Open the searchable website · Compare five methods · Review the requirements · Five decisions Find small elections…">
+<meta property="og:description" content="Election Search Rust research prototype · 19 December 2026 Start here · Run a simulation in your browser · Open the searchable website · Compare five methods · Review the…">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://masiarek.github.io/election-search/guide.html">
 <link rel="canonical" href="https://masiarek.github.io/election-search/guide.html">
@@ -19,17 +19,44 @@
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="frame bar">
 <a class="brand" href="index.html"><img width="35" height="35" alt="" src="symbol.svg">Election Search</a>
-<nav class="major" aria-label="Main"><a href="pilot.html">Compare</a><a href="vse.html">VSE study</a>
-<a href="fsd.html">Requirements</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></nav>
+<nav class="major" aria-label="Main"><a href="learn.html">Start here</a><a href="simulate.html">Simulate</a>
+<a href="pilot.html">Compare</a><a href="fsd.html">Requirements</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></nav>
 <button class="search" hidden id="search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg>Search <kbd>/</kbd></button>
-<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html">Five goals for voting</a><a href="split.html">Vote splitting</a><h2>Research</h2><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html" aria-current="page">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
+<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html">Five goals for voting</a><a href="split.html">Vote splitting</a><h2>Research</h2><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html" aria-current="page">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
 </div></header>
-<main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html">Five goals for voting</a><a href="split.html">Vote splitting</a><h2>Research</h2><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html" aria-current="page">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
+<main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html">Five goals for voting</a><a href="split.html">Vote splitting</a><h2>Research</h2><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html" aria-current="page">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
         <div class="meta"><span class="kicker">Project &nbsp; / &nbsp; Election Search</span>
         <button type="button" data-print hidden>Print page</button></div><h1 id="election-search">Election Search</h1>
 <p><strong>Rust research prototype · 19 December 2026</strong>
-<a href="https://masiarek.github.io/election-search/">Open the searchable website</a> · <a href="https://masiarek.github.io/election-search/pilot.html">Compare five methods</a> · <a href="fsd.html">Review the requirements</a> · <a href="decisions.html">Five decisions</a></p>
-<p>Find small elections where the winner changes. Count the same simulated voters under STAR, <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a> (instant runoff), Ranked Robin, Approval and Plurality. Print the ballots and check the result. RCV is the broader family of ranked choice methods.</p>
+<a href="learn.html">Start here</a> · <a href="https://masiarek.github.io/election-search/simulate.html">Run a simulation in your browser</a> · <a href="https://masiarek.github.io/election-search/">Open the searchable website</a> · <a href="https://masiarek.github.io/election-search/pilot.html">Compare five methods</a> · <a href="fsd.html">Review the requirements</a> · <a href="decisions.html">Five decisions</a></p>
+<p>The same voters can elect different winners under different counting rules. Election Search invents voters and counts their ballots under STAR Voting, <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a> (instant runoff), Ranked Robin, Approval and Plurality. It finds small elections where the winner changes, prints the ballots so you can check them by hand, and measures how often each surprise happens. RCV is the broader family of ranked choice methods.</p>
+<p><strong>New to election simulations?</strong> <a href="learn.html">Start here</a> explains the goals, the science behind the numbers (voter models, samples, 95% intervals and seeds) and the research questions worth asking. The <a href="https://masiarek.github.io/election-search/simulate.html">browser simulator</a> runs this Rust library compiled to WebAssembly and shows the <code>cargo run</code> command that reproduces each run.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th><a href="simulate.html">In the browser</a></th>
+<th>With Rust, from this repository</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Good for</td>
+<td>Learning and quick questions</td>
+<td>Long runs, large fields, exact counts and saved evidence</td>
+</tr>
+<tr>
+<td>Limits</td>
+<td>3–6 candidates, 1,001 voters, 10,000 elections</td>
+<td>26 candidates (6 with distinct stars), 100,000 voters, 10,000,000 elections</td>
+</tr>
+<tr>
+<td>Same answers?</td>
+<td>Yes. An automated check compares the two on every change.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="start-with-one-command">Start with one command</h2>
 <p>Use a Rust toolchain supporting the 2024 edition. The initial build fetches the pinned <a href="https://github.com/masiarek/star-tabulation">STAR counter</a>.</p>
 <pre><code class="language-sh">git clone https://github.com/masiarek/election-search.git
@@ -105,6 +132,14 @@ cargo run --release -- replay study.json
 </thead>
 <tbody>
 <tr>
+<td><a href="learn.html">Start here</a></td>
+<td>What can a simulation teach, and what can’t it?</td>
+</tr>
+<tr>
+<td><a href="simulate.html">Run a simulation</a></td>
+<td>Six experiments to try in the browser</td>
+</tr>
+<tr>
 <td><a href="ranked.html">Ranked comparison</a></td>
 <td>How do tiebreaks affect the disagreement rate?</td>
 </tr>
@@ -143,10 +178,10 @@ cargo run --release -- replay study.json
 </tbody>
 </table></div>
 <h2 id="scope">Scope</h2>
-<p>The default is to stop on unresolved ties. Numerical tiebreaks are recorded. <code>--no-tiebreaks</code> filters decided event counts. A tied score row prevents a strict RCV-IRV comparison. Independent whole-star draws in <code>stars</code> permit ties. The <code>strict-stars</code> model samples without replacement within each ballot and allows up to six names. Uniform complete <code>rankings</code> support up to 26. Exact enumeration and the two monotonicity searches cover three complete ranks. Generated simulation runs use one fixed field size at a time. Version 1 derives each stream from the seed plus the trial number. For independent batches of the same size, separate seeds by at least the trial count to avoid overlapping streams. Preference profiles are synthetic. No personal voter data or operational use.</p>
+<p>The default is to stop on unresolved ties. Numerical tiebreaks are recorded. <code>--no-tiebreaks</code> filters decided event counts. A tied score row prevents a strict RCV-IRV comparison. Independent whole-star draws in <code>stars</code> permit ties. The <code>strict-stars</code> model samples without replacement within each ballot and allows up to six names. Uniform complete <code>rankings</code> support up to 26. Exact enumeration and the two monotonicity searches cover three complete ranks. Generated simulation runs use one fixed field size at a time. The browser simulator accepts smaller plans than the command line. Version 1 derives each stream from the seed plus the trial number. For independent batches of the same size, separate seeds by at least the trial count to avoid overlapping streams. Preference profiles are synthetic. No personal voter data or operational use.</p>
 <p>This prototype is available from GitHub. Release defaults, crate licensing and the remaining <a href="fsd.html">specification</a> are open for review. The separate <a href="https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/06_Other/simulations/SIMULATOR_REQUIREMENTS.md">STAR Voting Library simulation requirements</a> informed the design.</p>
         <p class="end"><a href="https://github.com/masiarek/election-search/blob/main/README.md">Read source on GitHub ↗</a></p></article></div></main>
-<footer><div class="frame"><span>Election Search · Synthetic research examples</span><a href="guide.html">Rust guide</a><a href="decisions.html">Decisions</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></footer>
+<footer><div class="frame"><span>Election Search · Synthetic research examples</span><a href="learn.html">Start here</a><a href="guide.html">Rust guide</a><a href="decisions.html">Decisions</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></footer>
 <dialog aria-label="Search this library"><form method="dialog">
 <label for="query">Search Election Search</label><button aria-label="Close search">Close</button></form>
 <input type="search" id="query" placeholder="Try runoff, majority, C03 or FR-16" autocomplete="off">

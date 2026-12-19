@@ -19,17 +19,17 @@
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="frame bar">
 <a class="brand" href="index.html"><img width="35" height="35" alt="" src="symbol.svg">Election Search</a>
-<nav class="major" aria-label="Main"><a href="pilot.html">Compare</a><a href="vse.html">VSE study</a>
-<a href="fsd.html">Requirements</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></nav>
+<nav class="major" aria-label="Main"><a href="learn.html">Start here</a><a href="simulate.html">Simulate</a>
+<a href="pilot.html">Compare</a><a href="fsd.html">Requirements</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></nav>
 <button class="search" hidden id="search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg>Search <kbd>/</kbd></button>
-<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html">Five goals for voting</a><a href="split.html">Vote splitting</a><h2>Research</h2><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html" aria-current="page">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
+<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html">Five goals for voting</a><a href="split.html">Vote splitting</a><h2>Research</h2><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html" aria-current="page">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
 </div></header>
-<main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html">Five goals for voting</a><a href="split.html">Vote splitting</a><h2>Research</h2><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html" aria-current="page">Rebuild and verify</a></nav></aside><article>
+<main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html">Five goals for voting</a><a href="split.html">Vote splitting</a><h2>Research</h2><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html" aria-current="page">Rebuild and verify</a></nav></aside><article>
         <div class="meta"><span class="kicker">Project &nbsp; / &nbsp; Election Search</span>
         <button type="button" data-print hidden>Print page</button></div><h1 id="rebuild-and-verify">Rebuild and verify</h1>
 <p>This repository contains a Rust library, an experimental command-line client, requirements and an HTML reader. Use only synthetic data.</p>
 <h2 id="check-the-prototype">Check the prototype</h2>
-<pre><code class="language-sh">cargo fmt --check
+<pre><code class="language-sh">cargo fmt --all --check
 cargo build --release --locked
 cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked --all-targets
@@ -41,7 +41,15 @@ python3 -B tools/check_strategy.py
 cargo run --release --locked --example splitting &gt; reference/splitting.json
 python3 -B tools/check_splitting.py
 </code></pre>
-<p>The <a href="pilot.html">pilot</a> checks Rust outcomes with a second implementation and updates the pilot data. The <a href="vse.html#repeat-the-check">VSE recount</a> is a separate test requiring the pinned upstream source and its locked environment.</p>
+<p>The <a href="pilot.html">pilot</a> checks Rust outcomes with a second implementation and updates the pilot data.</p>
+<h2 id="rebuild-the-browser-simulator">Rebuild the browser simulator</h2>
+<p>The <a href="simulate.html">simulator page</a> runs the library compiled to WebAssembly. Rebuild it whenever the counting code changes, then compare it with the command-line client. The check needs Node.js 18 or newer.</p>
+<pre><code class="language-sh">rustup target add wasm32-unknown-unknown
+tools/build_wasm.sh
+cargo build --release --locked
+node tools/check_wasm.mjs docs/simulator.wasm target/release/election-search
+</code></pre>
+<p><a href="https://github.com/masiarek/election-search/blob/main/tools/build_wasm.sh">The build script</a> writes <code>docs/simulator.wasm</code> and replaces local folder names in it with neutral paths. <a href="https://github.com/masiarek/election-search/blob/main/tools/check_wasm.mjs">The check</a> runs eleven plans through the <a href="https://github.com/masiarek/election-search/blob/main/web/engine.mjs">browser engine</a> and the client, and requires identical rates, exclusion reasons, example ballots, counts before and after a change, and exact totals. The workflow runs it on a fresh build and on the committed file. A newer Rust compiler may produce different bytes with the same results, so the file is compared by behavior rather than byte for byte. The <a href="vse.html#repeat-the-check">VSE recount</a> is a separate test requiring the pinned upstream source and its locked environment.</p>
 <h2 id="review-a-decision">Review a decision</h2>
 <p>Start with <a href="decisions.html">five decisions</a>. When suggesting a change, name a decision or requirement ID and the smallest invented example that would clarify it. Keep personal data, live ballot records, secrets and operational logs out of the repository.</p>
 <h2 id="build-the-site">Build the site</h2>
@@ -53,7 +61,7 @@ python3 -B tools/check_splitting.py
 .venv/bin/python -m http.server 8000 --bind 127.0.0.1 --directory docs
 </code></pre>
 <p>Open the local server on port 8000. Press / to search. The reader uses a local index and needs no search service. GitHub Pages serves the checked-in docs directory from main.</p>
-<p>Edit the top-level Markdown files, web assets or the <a href="cases.json">case register</a>. The builder writes CASES.md from that register and generates the HTML, search index and sitemap. Commit changes to those generated files with the sources. The workflow rebuilds and checks for drift, broken local links, missing case IDs and missing requirement coverage.</p>
+<p>Edit the top-level Markdown files, web assets or the <a href="cases.json">case register</a>. A <code>&lt;!-- simulator --&gt;</code> marker in a page inserts the simulator. The builder writes CASES.md from that register and generates the HTML, search index and sitemap. Commit changes to those generated files with the sources. The workflow rebuilds and checks for drift, broken local links, missing case IDs and missing requirement coverage.</p>
 <h2 id="repeat-the-rust-checks">Repeat the Rust checks</h2>
 <p>Use a current Rust toolchain compatible with the existing counter’s 2024 edition. The following commands create two new sibling directories. If those names already exist, use separate clean checkouts. Run the commands from the root of this repository.</p>
 <pre><code class="language-sh">git clone https://github.com/masiarek/star-voting-library.git ../reference-library
@@ -74,7 +82,7 @@ python3 -B tools/check_reference.py ../reference-library ../reference-counter
 <h2 id="changing-a-baseline">Changing a baseline</h2>
 <p>Propose a revision change separately. Compare the ballot, method, tie rules and expected trace with the prior version. Document the reason for every changed result. Preserve the previous inputs in version history. Record the exact commands and observations in <a href="tests.html#evidence">Tests</a>. Updating the test answer to match a new result requires an independent explanation.</p>
         <p class="end"><a href="https://github.com/masiarek/election-search/blob/main/CONTRIBUTING.md">Read source on GitHub ↗</a></p></article></div></main>
-<footer><div class="frame"><span>Election Search · Synthetic research examples</span><a href="guide.html">Rust guide</a><a href="decisions.html">Decisions</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></footer>
+<footer><div class="frame"><span>Election Search · Synthetic research examples</span><a href="learn.html">Start here</a><a href="guide.html">Rust guide</a><a href="decisions.html">Decisions</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></footer>
 <dialog aria-label="Search this library"><form method="dialog">
 <label for="query">Search Election Search</label><button aria-label="Close search">Close</button></form>
 <input type="search" id="query" placeholder="Try runoff, majority, C03 or FR-16" autocomplete="off">

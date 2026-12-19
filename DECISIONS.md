@@ -40,14 +40,14 @@ If the real question is how voters might behave in public elections, select a de
 
 **Recommendation — a reusable Rust library, a command-line client and a portable result.** A discovery should be easy to share as a Markdown explanation plus a machine-readable replay file. A small approved example could become a Library test case after a separate review.
 
-A browser application would make exploration easier for a classroom. It also adds design and deployment work. The current website lets readers inspect the proposal, search the text, inspect a fixed comparison study and switch between known examples. Generating new elections in the browser would be a separate decision.
+**Prototype update · 19 December 2026.** The [browser simulator](SIMULATE.md) runs the Rust library compiled to WebAssembly. Newcomers can run small experiments, compare their estimates with an exact reference for two ranked methods, inspect the ballots and share the settings. The command-line client supports larger runs, full exact reports and saved replays. The browser and command-line results are [checked together](CONTRIBUTING.md#rebuild-the-browser-simulator). This affects FR-08, FR-10 and FR-16.
 
 ## Release boundary
 
 - **A · Demonstrate.** Reproduce known answers, count the five methods on compatible inputs, inspect tie paths, search small ranked elections and save a replay. Verify the example independently.
 - **B · Measure.** Approve the generator, model, budgets and reporting conventions. Add seeded sampling, score searches and paired rate tables.
 - **C · Investigate.** Approve formal definitions for changes to ballots and candidate sets. Add reduction of examples and independent confirmation.
-- **Later.** Alternative voter models, [strategy and satisfaction studies](RESEARCH.md), multi-seat methods and a live graphical simulator require separate goals and tests.
+- **Later.** Alternative voter models such as a [spatial model](LEARN.md#research-questions-worth-asking), [strategy and satisfaction studies](RESEARCH.md), Score voting as a sixth method and multi-seat methods require separate goals and tests.
 
 The prototype already samples complete rankings and two kinds of score ballots. The owner can accept, amend or defer each release decision. Record a date, reviewer, chosen option, reason and affected requirements before changing its status. Open engineering choices include supported integer limits, the random generator and its version, output schema, crate name, licensing and performance targets.
 

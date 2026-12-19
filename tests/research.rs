@@ -1,7 +1,7 @@
 use election_search::{
     Kind, Profile, count,
     exact::enumerate,
-    study::{Event, Model, Plan, run, sample},
+    study::{Event, Model, Plan, Verdict, run, sample, verdict},
 };
 use serde::Deserialize;
 
@@ -286,4 +286,41 @@ fn never_infer_a_strict_order_from_ties() {
         })
         .is_err()
     );
+}
+
+#[test]
+fn trial_verdicts_add_up_to_the_report() {
+    for (model, event, candidates, voters) in [
+        (Model::StrictStars, Event::Reversal, 3, 17),
+        (Model::StrictStars, Event::CondorcetMiss, 4, 17),
+        (Model::Stars, Event::Tie, 3, 18),
+        (Model::Rankings, Event::Upward, 3, 17),
+        (Model::StrictStars, Event::Removal, 4, 9),
+    ] {
+        let plan = Plan {
+            model,
+            event,
+            candidates,
+            voters,
+            trials: 400,
+            pair: [0, 2],
+            ..Default::default()
+        };
+        let report = run(plan.clone()).unwrap();
+        let (mut hits, mut eligible) = (0, 0);
+        let mut reasons = std::collections::BTreeMap::new();
+        for id in 1..=plan.trials {
+            match verdict(&plan, id).unwrap() {
+                Verdict::Hit => (hits, eligible) = (hits + 1, eligible + 1),
+                Verdict::Miss => eligible += 1,
+                Verdict::Excluded(why) => *reasons.entry(why.to_string()).or_insert(0) += 1,
+            }
+        }
+        assert_eq!(
+            (hits, eligible),
+            (report.selected.hits, report.selected.eligible)
+        );
+        assert_eq!(reasons, report.reasons);
+    }
+    assert!(verdict(&Plan::default(), 0).is_err());
 }

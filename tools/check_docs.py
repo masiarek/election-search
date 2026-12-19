@@ -32,7 +32,7 @@ class Audit(HTMLParser):
 pages = {p.name: Audit(p) for p in DOCS.glob("*.html")}
 search = json.loads((DOCS / "search-index.js").read_text().split("=", 1)[1].strip()[:-1])
 pages["index.html"].refs.extend(s["link"] for s in search)
-assert len(pages) == 19 and len(search) >= 100
+assert len(pages) == 21 and len(search) >= 100
 assert {"balance-try", "balance-result", "reverse"} <= pages["pillars.html"].ids
 assert {"switchers", "chance", "split-verdict", "results-body"} <= pages["split.html"].ids
 assert "split.js" in pages["split.html"].refs
@@ -45,7 +45,7 @@ for page, audit in pages.items():
         if link.startswith("https://"):
             continue
         name, _, anchor = link.partition("#")
-        name = name or page
+        name = name.partition("?")[0] or page
         assert (DOCS / name).is_file(), (page, link)
         if anchor:
             assert anchor in pages[name].ids, (page, link)
@@ -68,6 +68,9 @@ for item in catalog["cases"]:
                 assert link in pages[page].refs
 assert "pilot.html#methodology" in (DOCS / "index.html").read_text()
 assert "#methodology" in pages["pilot.html"].refs
+assert (DOCS / "simulator.wasm").read_bytes()[:4] == b"\0asm"
+assert "simulator" in pages["simulate.html"].ids and "simulator.js" in pages["simulate.html"].refs
+assert len([r for r in pages["simulate.html"].refs if r.startswith("simulate.html?")]) >= 6
 data = json.loads((DOCS / "pilot.json").read_text())
 assert [d["size"] for d in data["studies"]] == [3, 4, 5]
 for d in data["studies"]:

@@ -15,7 +15,7 @@ The proposed Rust library would accept a question, produce a checkable example, 
 
 ## Proposed first release
 
-Start with **a Rust library and a small command-line client** that can inspect a case, search a bounded set of rankings and replay a saved result. Provide a catalog of known examples. The documentation website is a reader for the proposal. A live browser simulator, multi-seat rules, real voter records and administrative election procedures are outside this release.
+Start with **a Rust library and a small command-line client** that can inspect a case, search a bounded set of rankings and replay a saved result. Provide a catalog of known examples. The documentation website is a reader for the proposal, with a small [browser simulator](SIMULATE.md) that runs the same Rust library. Large browser runs, multi-seat rules, real voter records and administrative election procedures are outside this release.
 
 | Step | A reviewer can do this | Requirements |
 | --- | --- | --- |

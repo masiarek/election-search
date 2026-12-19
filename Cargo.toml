@@ -11,3 +11,15 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 clap = { version = "4", features = ["derive"] }
 star-tabulation = { git = "https://github.com/masiarek/star-tabulation", rev = "40ef9c387138b923dd7a38f0b6a46416f75f9077" }
+
+[workspace]
+members = ["wasm"]
+
+# Small, self-contained WebAssembly for the website. See tools/build_wasm.sh.
+[profile.wasm]
+inherits = "release"
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

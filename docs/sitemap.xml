@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://masiarek.github.io/election-search/</loc></url>
+<url><loc>https://masiarek.github.io/election-search/learn.html</loc></url>
+<url><loc>https://masiarek.github.io/election-search/simulate.html</loc></url>
 <url><loc>https://masiarek.github.io/election-search/pilot.html</loc></url>
 <url><loc>https://masiarek.github.io/election-search/examples.html</loc></url>
 <url><loc>https://masiarek.github.io/election-search/ranked.html</loc></url>

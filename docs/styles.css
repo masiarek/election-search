@@ -140,6 +140,47 @@ dialog input{width:100%;margin-top:14px;padding:12px 13px;border:1px solid #7196
 #matches a{display:block;text-decoration:none;padding:12px 5px;border-bottom:1px solid var(--line);line-height:1.5}
 #matches a:hover{background:var(--pale)}
 #matches span{color:var(--muted);display:block}
+.sim form{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px 18px;font-size:15px;margin-bottom:16px}
+.sim label{display:flex;flex-direction:column;gap:4px;font-weight:600;color:var(--green)}
+.sim label select,.sim label input{margin:0;width:100%;font-weight:500;color:var(--ink)}
+.sim input[type=number]{border:1px solid var(--line);border-radius:8px;padding:.42em .6em;font-size:15px;background:white}
+.sim .wide,.sim .buttons{grid-column:1/-1}
+#sim-question{margin:0;font-size:15px;line-height:1.45}
+.sim form label{min-width:0}
+.sim select:disabled{opacity:1;background:var(--pale)}
+.sim .change{border-left:3px solid var(--green);padding:0 14px;margin:16px 0;font-size:16px}
+.sim .change p{margin:6px 0}
+.sim .scroll{max-height:28rem}
+.sim .scroll thead th{position:sticky;top:0;z-index:1}
+.sim .check{flex-direction:row;align-items:center;gap:8px;grid-column:1/-1;font-weight:500;color:var(--ink)}
+.sim .check input{width:auto}
+.sim .buttons{display:flex;gap:10px;flex-wrap:wrap}
+.sim .go{background:var(--green);color:white;border-color:var(--green)}
+.sim .go:hover{background:#083f37;color:white}
+#sim-answer{padding:18px 20px;background:var(--pale);border-radius:10px}
+#sim-answer:empty{display:none}
+#sim-answer h3{margin:0}
+#sim-answer div{display:flex;gap:16px;align-items:center;flex-wrap:wrap;line-height:1.3;margin:6px 0}
+#sim-answer strong{font-size:2.3em;letter-spacing:-.04em;color:var(--green)}
+#sim-answer p{font-size:14px;color:var(--muted);line-height:1.5;margin:3px 0}
+.sim figure{margin:18px 0 6px}
+.sim figcaption{font-size:14px;font-weight:650;color:var(--green)}
+#sim-chart{width:100%;height:auto;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:var(--muted)}
+.sim .scroll+.scroll{margin-top:16px}
+#sim-chart .grid{stroke:var(--line)}
+#sim-chart .band{fill:#36a08a40;stroke:none}
+#sim-chart .line{fill:none;stroke:var(--green);stroke-width:2.2}
+#sim-chart .exact{stroke:var(--rust);stroke-width:1.6;stroke-dasharray:6 4}
+#sim-chart .exact-label{fill:var(--rust);font-weight:650}
+.sim h3{margin:22px 0 8px}
+.sim td,.sim th{padding:6px 9px;font-size:14px}
+.sim .ballots td,.sim .ballots th{text-align:center;min-width:34px}
+.track-cell{min-width:150px;width:32%}
+.range{position:relative;height:14px;border-radius:7px;background:#f0f4f2;margin-top:4px}
+.range .ci{position:absolute;top:3px;height:8px;border-radius:4px;background:#36a08a80}
+.range .dot{position:absolute;top:2px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--green)}
+#sim-examples button{margin:0 6px 6px 0}
+#sim-cli pre{margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:950px){
 .major,aside{display:none}
 .small{display:block;position:relative;font-size:15px;color:var(--green)}
@@ -180,6 +221,12 @@ article table{font-size:14px}
 article ul,article ol{padding-left:21px}
 .meta span{font-size:11px}
 .guide,.lab,.chart{padding:13px;margin-inline:-4px}
+.sim form{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sim .model{grid-column:1/-1}
+#sim-history .track-cell,#sim-history th:last-child{display:none}
+#sim-history td,#sim-history th{font-size:12px;padding:6px 4px;overflow-wrap:anywhere}
+#sim-chart{font-size:21px}
+#sim-answer strong{font-size:2em}
 .guide select{margin:6px 0}
 #matrix button{font-size:12px;padding:8px 2px}
 #matrix th{font-size:11px;white-space:normal;padding:2px;line-height:1.15}
@@ -197,7 +244,7 @@ footer span{width:100%}
 @media(max-width:395px){.search svg{display:none}.brand{font-size:17px}.bar{gap:8px}.search{padding:5px}.small{font-size:14px}#matrix button{font-size:11px}#matrix th{font-size:10px}}
 @media print {
 body{font:10.5pt/1.4 Georgia,serif;background:white;color:black}
-header,footer,aside,.skip,button:not(#matrix button),.end,.guide,.switches,dialog,.meta,.actions{display:none!important}
+header,footer,aside,.skip,button:not(#matrix button),.end,.guide,.switches,dialog,.meta,.actions,.sim form{display:none!important}
 .layout,.frame{width:100%;display:block;padding:0}
 article{width:auto;max-width:none}
 article h1{font-size:25pt}

@@ -6,20 +6,31 @@ use std::collections::{BTreeMap, BTreeSet};
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, clap::ValueEnum)]
 #[serde(rename_all = "kebab-case")]
 pub enum Model {
+    /// Uniform complete rankings, up to 26 candidates.
     Rankings,
+    /// Distinct 0–5 star scores on each ballot, up to 6 candidates.
     StrictStars,
+    /// Independent 0–5 star scores; equal scores allowed.
     Stars,
 }
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, clap::ValueEnum)]
 #[serde(rename_all = "kebab-case")]
 pub enum Event {
+    /// --method and --against elect different winners.
     Different,
+    /// STAR's runoff overturns the unique star leader.
     Reversal,
+    /// --method needs a tiebreak.
     Tie,
+    /// --method misses a first-choice majority.
     MajorityMiss,
+    /// --method misses the Condorcet winner.
     CondorcetMiss,
+    /// Removing one losing candidate changes the --method winner.
     Removal,
+    /// Ranking the RCV-IRV winner higher makes them lose (3 candidates, rankings).
     Upward,
+    /// Ranking an RCV-IRV loser lower makes them win (3 candidates, rankings).
     Downward,
 }
 
@@ -285,8 +296,17 @@ pub fn sample(p: &Plan, id: usize) -> Result<Profile, String> {
     Ok(generated(p, id))
 }
 
-/// Compare all methods on matched trials. Only examples passing the requested event are saved.
-pub fn run(mut p: Plan) -> Result<Report, String> {
+/// What one trial adds to the selected rate.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Verdict {
+    Hit,
+    Miss,
+    /// The trial leaves the denominator for this reason.
+    Excluded(&'static str),
+}
+
+/// Validate a plan and apply the method an event implies, exactly as `run` does.
+pub fn prepare(mut p: Plan) -> Result<Plan, String> {
     validate(&p)?;
     if p.event == Event::Reversal {
         p.pair[0] = 0;
@@ -309,6 +329,48 @@ pub fn run(mut p: Plan) -> Result<Report, String> {
     {
         return Err("rankings cannot supply stars or approval marks".into());
     }
+    Ok(p)
+}
+
+fn judged(p: &Plan, id: usize) -> Result<(Profile, Count, Result<Match, &'static str>), String> {
+    let profile = generated(p, id);
+    let c = count(&profile, p.cutoff)?;
+    let m = evaluate(p, &profile, &c);
+    Ok((profile, c, m))
+}
+
+/// Inspect a trial, including the changed ballots behind a reversal of a result.
+pub fn inspect(p: &Plan, id: usize) -> Result<(Verdict, Example), String> {
+    let p = prepare(p.clone())?;
+    if id == 0 || id > p.trials {
+        return Err("trial ID outside plan".into());
+    }
+    let (profile, result, judgement) = judged(&p, id)?;
+    let (outcome, change, removed) = match judgement {
+        Ok(m) if m.yes => (Verdict::Hit, m.change, m.removed),
+        Ok(_) => (Verdict::Miss, None, None),
+        Err(reason) => (Verdict::Excluded(reason), None, None),
+    };
+    Ok((
+        outcome,
+        Example {
+            trial: id,
+            profile,
+            result,
+            change,
+            removed,
+        },
+    ))
+}
+
+/// Adding the verdicts for trials 1 to `trials` reproduces the selected rate.
+pub fn verdict(p: &Plan, id: usize) -> Result<Verdict, String> {
+    Ok(inspect(p, id)?.0)
+}
+
+/// Compare all methods on matched trials. Only examples passing the requested event are saved.
+pub fn run(p: Plan) -> Result<Report, String> {
+    let p = prepare(p)?;
     let mut out = Report {
         generator: "splitmix64-v1".into(),
         plan: p.clone(),
@@ -332,8 +394,7 @@ pub fn run(mut p: Plan) -> Result<Report, String> {
         })
         .collect();
     for trial in 1..=p.trials {
-        let profile = generated(&p, trial);
-        let c = count(&profile, p.cutoff)?;
+        let (profile, c, judgement) = judged(&p, trial)?;
         for (method, d) in METHODS.iter().zip(&c.decisions) {
             for step in &d.tiebreaks {
                 let label = step.split(" · ").take(3).collect::<Vec<_>>().join(" · ");
@@ -357,7 +418,7 @@ pub fn run(mut p: Plan) -> Result<Report, String> {
                 _ => pair.neither += 1,
             }
         }
-        match evaluate(&p, &profile, &c) {
+        match judgement {
             Err(reason) => *out.reasons.entry(reason.into()).or_default() += 1,
             Ok(m) => {
                 out.selected.add(m.yes);

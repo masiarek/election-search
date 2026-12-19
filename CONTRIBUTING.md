@@ -5,7 +5,7 @@ This repository contains a Rust library, an experimental command-line client, re
 ## Check the prototype
 
 ```sh
-cargo fmt --check
+cargo fmt --all --check
 cargo build --release --locked
 cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked --all-targets
@@ -18,7 +18,20 @@ cargo run --release --locked --example splitting > reference/splitting.json
 python3 -B tools/check_splitting.py
 ```
 
-The [pilot](PILOT.md) checks Rust outcomes with a second implementation and updates the pilot data. The [VSE recount](VSE.md#repeat-the-check) is a separate test requiring the pinned upstream source and its locked environment.
+The [pilot](PILOT.md) checks Rust outcomes with a second implementation and updates the pilot data.
+
+## Rebuild the browser simulator
+
+The [simulator page](SIMULATE.md) runs the library compiled to WebAssembly. Rebuild it whenever the counting code changes, then compare it with the command-line client. The check needs Node.js 18 or newer.
+
+```sh
+rustup target add wasm32-unknown-unknown
+tools/build_wasm.sh
+cargo build --release --locked
+node tools/check_wasm.mjs docs/simulator.wasm target/release/election-search
+```
+
+[The build script](tools/build_wasm.sh) writes `docs/simulator.wasm` and replaces local folder names in it with neutral paths. [The check](tools/check_wasm.mjs) runs eleven plans through the [browser engine](web/engine.mjs) and the client, and requires identical rates, exclusion reasons, example ballots, counts before and after a change, and exact totals. The workflow runs it on a fresh build and on the committed file. A newer Rust compiler may produce different bytes with the same results, so the file is compared by behavior rather than byte for byte. The [VSE recount](VSE.md#repeat-the-check) is a separate test requiring the pinned upstream source and its locked environment.
 
 ## Review a decision
 
@@ -38,7 +51,7 @@ python3 -m venv .venv
 
 Open the local server on port 8000. Press / to search. The reader uses a local index and needs no search service. GitHub Pages serves the checked-in docs directory from main.
 
-Edit the top-level Markdown files, web assets or the [case register](reference/cases.json). The builder writes CASES.md from that register and generates the HTML, search index and sitemap. Commit changes to those generated files with the sources. The workflow rebuilds and checks for drift, broken local links, missing case IDs and missing requirement coverage.
+Edit the top-level Markdown files, web assets or the [case register](reference/cases.json). A `<!-- simulator -->` marker in a page inserts the simulator. The builder writes CASES.md from that register and generates the HTML, search index and sitemap. Commit changes to those generated files with the sources. The workflow rebuilds and checks for drift, broken local links, missing case IDs and missing requirement coverage.
 
 ## Repeat the Rust checks
 
