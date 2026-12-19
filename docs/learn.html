@@ -386,6 +386,7 @@
 </table></div>
 <p>Both use <strong>the same Rust code</strong>. The website runs it compiled to <a href="https://en.wikipedia.org/wiki/WebAssembly">WebAssembly</a>, which runs at close to native speed, and the automated checks confirm that the browser and the command line give identical results. Larger runs take longer. Use Rust for long runs, large fields and saved evidence.</p>
 <h2 id="words-used-on-this-site">Words used on this site</h2>
+<p>Select a term to read an explanation or see a worked example in the STAR Voting Library.</p>
 <div class="scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -395,79 +396,79 @@
 </thead>
 <tbody>
 <tr>
-<td>Profile</td>
+<td><a href="https://masiarek.github.io/star-voting-library/07_Concepts/GLOSSARY.html#core-vocabulary:~:text=Preference%20profile%20%2F%20profile">Profile</a></td>
 <td>All the ballots in one election.</td>
 </tr>
 <tr>
-<td>Synthetic election</td>
+<td><a href="https://masiarek.github.io/star-voting-library/07_Concepts/topics/election_simulation_models.html">Synthetic election</a></td>
 <td>An election with computer-generated ballots. No real voter is involved.</td>
 </tr>
 <tr>
-<td>Model</td>
+<td><a href="https://masiarek.github.io/star-voting-library/07_Concepts/topics/election_simulation_models.html#two-families-of-model">Model</a></td>
 <td>The rule for inventing voters, such as uniform random scores.</td>
 </tr>
 <tr>
-<td>Trial</td>
+<td><a href="https://masiarek.github.io/star-voting-library/07_Concepts/topics/statistics_for_voting.html#7-expected-value-sampling-error-and-monte-carlo">Trial</a></td>
 <td>One simulated election. Trials are numbered from 1.</td>
 </tr>
 <tr>
-<td>Seed</td>
+<td><a href="https://masiarek.github.io/star-voting-library/07_Concepts/GLOSSARY.html#properties-criteria:~:text=Seed%20%28pseudo%2Drandom%29">Seed</a></td>
 <td>The starting number for the random generator. The same seed and settings give the same voters.</td>
 </tr>
 <tr>
-<td>Eligible</td>
-<td>An election that qualifies for a question, for example one with a single star leader.</td>
+<td><a href="https://masiarek.github.io/star-voting-library/07_Concepts/topics/condorcet/condorcet_efficiency_measured.html#what-is-actually-being-measured">Eligible</a></td>
+<td>An election that qualifies for a specific test. For a runoff reversal, we need a single star leader.</td>
 </tr>
 <tr>
-<td>95% interval</td>
-<td>The range of rates consistent with a sample. It targets 95% coverage over many repeated samples.</td>
+<td><a href="https://masiarek.github.io/star-voting-library/07_Concepts/topics/ties/how_often_condorcet_methods_tie.html#the-headline-at-a-public-election-electorate-confirmed">95% interval</a></td>
+<td>A range around an estimated rate. Across many fresh samples, about 95% of these ranges should contain the model’s true rate.</td>
 </tr>
 <tr>
-<td>Exact count</td>
+<td><a href="https://masiarek.github.io/star-voting-library/07_Concepts/topics/election_simulation_models.html#a-correction-worth-flagging">Exact count</a></td>
 <td>An answer found by counting every possible election instead of sampling.</td>
 </tr>
 <tr>
-<td>Star leader</td>
-<td>The candidate with the most stars, which is the Score voting winner.</td>
+<td><a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/properties_and_limits/STAR_three_winner_notions.html#the-three-notions">Star leader</a></td>
+<td>A candidate with the highest total score. A sole leader wins Score voting but can lose the STAR runoff.</td>
 </tr>
 <tr>
-<td>Runoff reversal</td>
-<td>STAR elects a finalist other than the star leader.</td>
+<td><a href="https://masiarek.github.io/star-voting-library/01_STAR/02_Examples/runoff_overturns_leader/index.html">Runoff reversal</a></td>
+<td>The candidate with the most stars loses the STAR runoff to the other finalist.</td>
 </tr>
 <tr>
-<td>Condorcet winner</td>
+<td><a href="https://masiarek.github.io/star-voting-library/07_Concepts/topics/condorcet/index.html">Condorcet winner</a></td>
 <td>A candidate who beats every rival one-on-one. Sometimes there is none.</td>
 </tr>
 <tr>
-<td>Condorcet cycle</td>
+<td><a href="https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/cycle_resolution.html#the-problem-majority-rule-can-eat-its-own-tail">Condorcet cycle</a></td>
 <td>A beats B, B beats C and C beats A.</td>
 </tr>
 <tr>
-<td>Spatial model</td>
-<td>Voters and candidates stand on a line, and voters prefer nearer candidates.</td>
+<td><a href="https://masiarek.github.io/star-voting-library/07_Concepts/topics/spatial_voting_model.html#the-picture">Spatial model</a></td>
+<td>Voters prefer candidates closer to them. In our simulation, everyone has a position on a line.</td>
 </tr>
 <tr>
-<td>Median voter</td>
-<td>The voter with as many voters to their left as to their right.</td>
+<td><a href="https://masiarek.github.io/star-voting-library/07_Concepts/topics/spatial_voting_model.html#the-one-theorem-to-know-the-median-voter">Median voter</a></td>
+<td>The voter in the middle when we line up an odd number of voters by position.</td>
 </tr>
 <tr>
-<td>Center squeeze</td>
+<td><a href="https://masiarek.github.io/star-voting-library/07_Concepts/topics/center_squeeze/index.html">Center squeeze</a></td>
 <td>A broadly liked middle candidate is eliminated early for lack of first choices.</td>
 </tr>
 <tr>
-<td>Spoiler</td>
+<td><a href="https://masiarek.github.io/star-voting-library/07_Concepts/topics/spoiler_effect.html#what-it-is">Spoiler</a></td>
 <td>A losing candidate whose presence changes who wins.</td>
 </tr>
 <tr>
-<td>Monotonicity</td>
-<td>Ranking or scoring a candidate higher should never make them lose.</td>
+<td><a href="https://masiarek.github.io/star-voting-library/07_Concepts/topics/monotonicity/index.html">Monotonicity</a></td>
+<td>Raising a winner’s rank or score should never make them lose. Keep the other candidates in the same order or leave their scores unchanged.</td>
 </tr>
 <tr>
-<td>Tiebreak</td>
+<td><a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.html#the-ladder-both-rounds">Tiebreak</a></td>
 <td>A rule’s own steps for settling a tie, such as STAR comparing five-star ratings.</td>
 </tr>
 <tr>
-<td>Lot</td>
+<td><a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/Tie_Breaking_STAR/tie_breaking.html#the-lot-order-the-floor-of-both-ladders">Lot</a></td>
 <td>A random draw or published order used when every tiebreak step fails. Election Search stops instead.</td>
 </tr>
 </tbody>
