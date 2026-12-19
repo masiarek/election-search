@@ -1,5 +1,32 @@
 Approval at 4 or more stars elects B. Who wins STAR?
-STAR Voting Library · Larry Hastings engine
+STAR Voting Library · Larry Hastings’s STAR engine
+The Library derives any other methods shown here from the star scores.
+Election Search can use different ballot conversions and tie rules.
+
+======================================================================
+SOURCE FILE:     approval-control.yaml
+TABULATED FILE:  approval-control_tabulated.txt
+======================================================================
+
+election_title: "Approval at 4 or more stars elects B. Who wins STAR?"
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  A,B,C
+  5,4,0
+  5,4,0
+  5,4,0
+  0,5,1
+  0,5,1
+expected_winners: [A]
+
+# file: approval-control.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== Approval at 4 or more stars elects B. Who wins STAR? ===
 
 --- Runoff (Preference) Matrix ---
 Head-to-head / pairwise comparison
@@ -10,6 +37,25 @@ Legend: For - Equal Support - Against
          * A > |    ---     |3 - 0 - 2  |3 - 0 - 2  |
          * B > | 2 - 0 - 3  |   ---     |5 - 0 - 0  |
            C > | 2 - 0 - 3  |0 - 0 - 5  |   ---     |
+
+[Condorcet Winner]
+  Condorcet Winner: A — matches the STAR winner
+
+[Condorcet Loser]
+  Condorcet Loser: C — loses every head-to-head matchup
+
+[Divergence from STAR]
+  STAR     = A
+  Approval = B   (differs from STAR)
+
+[Runoff Reversal]
+ - Score Round Winner(s) = (B)
+ - Runoff Round Winner   = (A)
+  Candidate B earned the highest total score, but
+  Candidate A won the automatic runoff — not a malfunction,
+  STAR working as designed: the runoff elects the finalist preferred
+  by the majority (of voters with a preference).
+
 
 --- STAR Voting Method (single winner) ---
 [STAR Voting]

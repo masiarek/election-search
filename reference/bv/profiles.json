@@ -1,0 +1,494 @@
+{
+  "BV135": {
+    "election": "ff6mk3",
+    "title": "Approval Voting with five ballots",
+    "voters": 5,
+    "races": [
+      {
+        "method": "Approval",
+        "winner": "Bob",
+        "ballots": ["Ann,Bob,Cal", "1,1,0", "1,1,0", "1,0,1", "0,1,1", "0,1,0"]
+      }
+    ]
+  },
+  "BV2145": {
+    "election": "6fj2kg",
+    "title": "Before two voters raise Ben",
+    "voters": 17,
+    "races": [
+      {
+        "method": "IRV",
+        "winner": "Ben",
+        "eliminated": ["Ada"],
+        "ballots": ["3:Ada>Ben>Cleo", "2:Ada>Cleo>Ben", "4:Ben>Ada>Cleo", "2:Ben>Cleo>Ada", "4:Cleo>Ada>Ben", "2:Cleo>Ben>Ada"]
+      },
+      {
+        "method": "RankedRobin",
+        "winner": "Ada",
+        "ballots": ["3:Ada>Ben>Cleo", "2:Ada>Cleo>Ben", "4:Ben>Ada>Cleo", "2:Ben>Cleo>Ada", "4:Cleo>Ada>Ben", "2:Cleo>Ben>Ada"]
+      },
+      {
+        "method": "STAR",
+        "winner": "Ada",
+        "ballots": ["Ada,Ben,Cleo", "5,3,1", "5,3,1", "5,3,1", "5,1,3", "5,1,3", "3,5,1", "3,5,1", "3,5,1", "3,5,1", "3,1,5", "3,1,5", "3,1,5", "3,1,5", "1,5,3", "1,5,3", "1,3,5", "1,3,5"],
+        "note": "These example ballots use 5 stars for first, 3 for second and 1 for third. The rankings alone leave those scores open."
+      }
+    ]
+  },
+  "BV2146": {
+    "election": "krk2px",
+    "title": "After two voters raise Ben",
+    "voters": 17,
+    "races": [
+      {
+        "method": "IRV",
+        "winner": "Ada",
+        "eliminated": ["Cleo"],
+        "ballots": ["3:Ada>Ben>Cleo", "2:Ada>Cleo>Ben", "4:Ben>Ada>Cleo", "4:Ben>Cleo>Ada", "4:Cleo>Ada>Ben"]
+      },
+      {
+        "method": "RankedRobin",
+        "winner": "Ada",
+        "ballots": ["3:Ada>Ben>Cleo", "2:Ada>Cleo>Ben", "4:Ben>Ada>Cleo", "4:Ben>Cleo>Ada", "4:Cleo>Ada>Ben"]
+      },
+      {
+        "method": "STAR",
+        "winner": "Ada",
+        "ballots": ["Ada,Ben,Cleo", "5,3,1", "5,3,1", "5,3,1", "5,1,3", "5,1,3", "3,5,1", "3,5,1", "3,5,1", "3,5,1", "3,1,5", "3,1,5", "3,1,5", "3,1,5", "1,5,3", "1,5,3", "1,5,3", "1,5,3"],
+        "note": "These example ballots use 5 stars for first, 3 for second and 1 for third. The rankings alone leave those scores open."
+      }
+    ]
+  },
+  "BV2180": {
+    "election": "fp62p2",
+    "title": "Six flavors and a tie in both STAR rounds",
+    "voters": 2,
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "Strawberry",
+        "tiebreak": "five_star",
+        "ballots": ["Chocolate,Chocolate Chip,Fudge Brownie,Vanilla,Strawberry,Mango", "4,5,4,1,2,0", "1,0,0,4,5,4"]
+      }
+    ]
+  },
+  "BV2192": {
+    "election": "6bry7c",
+    "title": "Brook beats both opponents but has the fewest first choices",
+    "voters": 9,
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "Brook",
+        "ballots": ["Avi,Brook,Cole", "5,3,0", "5,3,0", "5,3,0", "5,3,0", "3,5,0", "0,5,3", "0,3,5", "0,3,5", "0,3,5"]
+      },
+      {
+        "method": "IRV",
+        "winner": "Avi",
+        "eliminated": ["Brook"],
+        "ballots": ["4:Avi>Brook>Cole", "1:Brook>Avi>Cole", "1:Brook>Cole>Avi", "3:Cole>Brook>Avi"]
+      },
+      {
+        "method": "RankedRobin",
+        "winner": "Brook",
+        "ballots": ["4:Avi>Brook>Cole", "1:Brook>Avi>Cole", "1:Brook>Cole>Avi", "3:Cole>Brook>Avi"]
+      }
+    ]
+  },
+  "BV2195": {
+    "election": "g6q42v",
+    "title": "Four voters give Bess zero stars",
+    "voters": 9,
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "Amir",
+        "ballots": ["Amir,Bess,Cato", "5,0,0", "5,0,0", "5,0,0", "5,0,0", "2,5,0", "2,5,0", "0,1,5", "0,1,5", "0,1,5"]
+      },
+      {
+        "method": "IRV",
+        "winner": "Amir",
+        "eliminated": ["Bess"],
+        "ballots": ["4:Amir", "2:Bess>Amir", "3:Cato>Bess"]
+      }
+    ]
+  },
+  "BV2196": {
+    "election": "yyhj9x",
+    "title": "Four voters give Bess three stars",
+    "voters": 9,
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "Bess",
+        "ballots": ["Amir,Bess,Cato", "5,3,0", "5,3,0", "5,3,0", "5,3,0", "2,5,0", "2,5,0", "0,1,5", "0,1,5", "0,1,5"]
+      },
+      {
+        "method": "IRV",
+        "winner": "Amir",
+        "eliminated": ["Bess"],
+        "ballots": ["4:Amir>Bess", "2:Bess>Amir", "3:Cato>Bess"]
+      }
+    ]
+  },
+  "BV2219": {
+    "election": "36f4v2",
+    "title": "Comet and the original three ballots",
+    "voters": 3,
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "Comet",
+        "ballots": ["Astra,Bolt,Comet,Dune,Echo,Flux", "4,1,4,2,5,0", "3,2,5,1,4,0", "2,4,5,0,3,1"]
+      }
+    ]
+  },
+  "BV2220": {
+    "election": "q8q9m7",
+    "title": "Two more ballots with opposite scores",
+    "voters": 5,
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "Comet",
+        "ballots": ["Astra,Bolt,Comet,Dune,Echo,Flux", "4,1,4,2,5,0", "3,4,5,4,0,1", "3,2,5,1,4,0", "2,4,5,0,3,1", "2,1,0,1,5,4"]
+      }
+    ]
+  },
+  "BV2225": {
+    "election": "ywx39y",
+    "title": "Blair gets one star when ranked second",
+    "voters": 36,
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "Alex",
+        "ballots": ["Alex,Blair,Cole", "5,1,0", "5,1,0", "5,1,0", "5,1,0", "5,1,0", "5,1,0", "5,1,0", "5,1,0", "5,1,0", "5,1,0", "5,1,0", "5,1,0", "5,1,0", "5,1,0", "5,1,0", "1,5,0", "1,5,0", "1,5,0", "1,5,0", "1,5,0", "1,5,0", "0,1,5", "0,1,5", "0,1,5", "0,1,5", "0,1,5", "0,1,5", "0,1,5", "0,1,5", "0,1,5", "0,1,5", "0,1,5", "0,1,5", "0,1,5", "0,1,5", "0,1,5"]
+      },
+      {
+        "method": "IRV",
+        "winner": "Alex",
+        "eliminated": ["Blair"],
+        "ballots": ["15:Alex>Blair>Cole", "6:Blair>Alex>Cole", "15:Cole>Blair>Alex"]
+      },
+      {
+        "method": "RankedRobin",
+        "winner": "Blair",
+        "ballots": ["15:Alex>Blair>Cole", "6:Blair>Alex>Cole", "15:Cole>Blair>Alex"]
+      }
+    ]
+  },
+  "BV2226": {
+    "election": "82gg36",
+    "title": "Blair gets four stars when ranked second",
+    "voters": 36,
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "Blair",
+        "ballots": ["Alex,Blair,Cole", "5,4,0", "5,4,0", "5,4,0", "5,4,0", "5,4,0", "5,4,0", "5,4,0", "5,4,0", "5,4,0", "5,4,0", "5,4,0", "5,4,0", "5,4,0", "5,4,0", "5,4,0", "1,5,0", "1,5,0", "1,5,0", "1,5,0", "1,5,0", "1,5,0", "0,4,5", "0,4,5", "0,4,5", "0,4,5", "0,4,5", "0,4,5", "0,4,5", "0,4,5", "0,4,5", "0,4,5", "0,4,5", "0,4,5", "0,4,5", "0,4,5", "0,4,5"]
+      },
+      {
+        "method": "IRV",
+        "winner": "Alex",
+        "eliminated": ["Blair"],
+        "ballots": ["15:Alex>Blair>Cole", "6:Blair>Alex>Cole", "15:Cole>Blair>Alex"]
+      },
+      {
+        "method": "RankedRobin",
+        "winner": "Blair",
+        "ballots": ["15:Alex>Blair>Cole", "6:Blair>Alex>Cole", "15:Cole>Blair>Alex"]
+      }
+    ]
+  },
+  "BV2257": {
+    "election": "q2rkfm",
+    "title": "A tie for lunch",
+    "voters": 5,
+    "races": [
+      {
+        "method": "Plurality",
+        "winner": "Sushi",
+        "tiebreak": "random",
+        "order": ["Sushi", "Pizza", "Tacos"],
+        "ballots": ["Sushi,Tacos,Pizza", "1,0,0", "1,0,0", "0,1,0", "0,1,0", "0,0,1"]
+      }
+    ]
+  },
+  "BV2276": {
+    "election": "qhjyr2",
+    "title": "A tie for the second finalist",
+    "voters": 5,
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "Ana",
+        "tiebreak": "head_to_head",
+        "ballots": ["Ana,Ben,Cora,Dev", "5,4,2,1", "5,3,5,0", "3,1,3,0", "1,4,0,5", "1,2,4,5"]
+      }
+    ]
+  },
+  "BV2293": {
+    "election": "vq78wk",
+    "title": "Seven apples and a banana",
+    "voters": 9,
+    "races": [
+      {
+        "method": "Plurality",
+        "winner": "Gala",
+        "label": "2 choices",
+        "ballots": ["Gala,Banana", "1,0", "1,0", "1,0", "1,0", "1,0", "1,0", "1,0", "0,1", "0,1"]
+      },
+      {
+        "method": "Plurality",
+        "winner": "Gala",
+        "label": "6 choices",
+        "ballots": ["Granny Smith,Gala,Fuji,Honeycrisp,Red Delicious,Banana", "1,0,0,0,0,0", "0,1,0,0,0,0", "0,1,0,0,0,0", "0,1,0,0,0,0", "0,0,1,0,0,0", "0,0,0,1,0,0", "0,0,0,0,1,0", "0,0,0,0,0,1", "0,0,0,0,0,1"]
+      },
+      {
+        "method": "Plurality",
+        "winner": "Banana",
+        "label": "8 choices",
+        "ballots": ["Granny Smith,Gala,Fuji,Honeycrisp,Pink Lady,Red Delicious,McIntosh,Banana", "1,0,0,0,0,0,0,0", "0,1,0,0,0,0,0,0", "0,0,1,0,0,0,0,0", "0,0,0,1,0,0,0,0", "0,0,0,0,1,0,0,0", "0,0,0,0,0,1,0,0", "0,0,0,0,0,0,1,0", "0,0,0,0,0,0,0,1", "0,0,0,0,0,0,0,1"]
+      },
+      {
+        "method": "STAR",
+        "winner": "Gala",
+        "ballots": ["Granny Smith,Gala,Fuji,Honeycrisp,Pink Lady,Red Delicious,McIntosh,Banana", "5,4,2,2,1,1,2,0", "3,5,2,2,2,1,2,0", "3,4,5,2,2,1,2,0", "3,4,2,5,1,1,3,0", "3,4,2,3,1,1,5,0", "3,4,2,1,5,1,1,0", "2,4,2,1,1,5,1,1", "1,0,0,0,0,1,0,5", "1,0,0,0,0,0,0,5"]
+      },
+      {
+        "method": "Approval",
+        "winner": "Gala",
+        "ballots": ["Granny Smith,Gala,Fuji,Honeycrisp,Pink Lady,Red Delicious,McIntosh,Banana", "1,1,1,0,0,0,0,0", "1,1,0,1,0,0,1,0", "1,1,0,1,0,0,1,0", "1,1,0,0,1,0,0,0", "1,1,0,0,0,0,0,0", "1,1,0,0,0,0,0,0", "0,1,0,0,0,1,0,0", "0,0,0,0,0,0,0,1", "0,0,0,0,0,0,0,1"]
+      },
+      {
+        "method": "IRV",
+        "winner": "Gala",
+        "order": ["Honeycrisp", "Banana", "Pink Lady", "Granny Smith", "Gala", "Red Delicious", "McIntosh", "Fuji"],
+        "eliminated": ["Fuji", "McIntosh", "Red Delicious", "Granny Smith"],
+        "ballots": ["1:Banana>Granny Smith>Gala>Fuji>Honeycrisp>Pink Lady>Red Delicious>McIntosh", "1:Banana>Granny Smith>Red Delicious>Gala>Fuji>Honeycrisp>Pink Lady>McIntosh", "1:Fuji>Gala>Granny Smith>Honeycrisp>Pink Lady>McIntosh>Red Delicious>Banana", "1:Gala>Granny Smith>Fuji>Honeycrisp>Pink Lady>McIntosh>Red Delicious>Banana", "1:Granny Smith>Gala>Fuji>McIntosh>Honeycrisp>Pink Lady>Red Delicious>Banana", "1:Honeycrisp>Gala>Granny Smith>McIntosh>Fuji>Pink Lady>Red Delicious>Banana", "1:McIntosh>Gala>Granny Smith>Honeycrisp>Fuji>Pink Lady>Red Delicious>Banana", "1:Pink Lady>Gala>Granny Smith>Fuji>Honeycrisp>Red Delicious>McIntosh>Banana", "1:Red Delicious>Gala>Granny Smith>Fuji>Banana>Honeycrisp>Pink Lady>McIntosh"],
+        "library_eliminated": ["Pink Lady", "McIntosh", "Red Delicious", "Honeycrisp"],
+        "note": "Seven candidates start with one vote each. The two counts break elimination ties differently. Both give Gala five votes. The four transfers in the Library report follow its own elimination order."
+      },
+      {
+        "method": "RankedRobin",
+        "winner": "Gala",
+        "ballots": ["1:Banana>Granny Smith>Gala>Fuji>Honeycrisp>Pink Lady>Red Delicious>McIntosh", "1:Banana>Granny Smith>Red Delicious>Gala>Fuji>Honeycrisp>Pink Lady>McIntosh", "1:Fuji>Gala>Granny Smith>Honeycrisp>Pink Lady>McIntosh>Red Delicious>Banana", "1:Gala>Granny Smith>Fuji>Honeycrisp>Pink Lady>McIntosh>Red Delicious>Banana", "1:Granny Smith>Gala>Fuji>McIntosh>Honeycrisp>Pink Lady>Red Delicious>Banana", "1:Honeycrisp>Gala>Granny Smith>McIntosh>Fuji>Pink Lady>Red Delicious>Banana", "1:McIntosh>Gala>Granny Smith>Honeycrisp>Fuji>Pink Lady>Red Delicious>Banana", "1:Pink Lady>Gala>Granny Smith>Fuji>Honeycrisp>Red Delicious>McIntosh>Banana", "1:Red Delicious>Gala>Granny Smith>Fuji>Banana>Honeycrisp>Pink Lady>McIntosh"]
+      }
+    ]
+  },
+  "BV2309": {
+    "election": "wbg9jm",
+    "title": "Trial 3-03885 — two ways to resolve a Ranked Robin cycle",
+    "voters": 17,
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "B",
+        "ballots": ["A,B,C", "5,1,4", "5,1,4", "4,5,3", "4,5,2", "4,0,2", "4,0,2", "3,5,0", "3,2,0", "3,0,1", "3,0,1", "3,0,1", "2,5,0", "2,3,0", "0,2,4", "0,2,3", "0,1,3", "0,1,2"]
+      },
+      {
+        "method": "IRV",
+        "winner": "B",
+        "eliminated": ["C"],
+        "ballots": ["1:A>B>C", "7:A>C>B", "5:B>A>C", "4:C>B>A"]
+      },
+      {
+        "method": "RankedRobin",
+        "winner": "C",
+        "tiebreak": "random",
+        "order": ["C", "B", "A"],
+        "ballots": ["1:A>B>C", "7:A>C>B", "5:B>A>C", "4:C>B>A"],
+        "library_winner": "A",
+        "note": "A, B and C each win one matchup. BetterVoting drew C. The Library added the margins against the other tied candidates and elected A with a margin sum of +8. The BetterVoting election title describes the Library result."
+      },
+      {
+        "method": "Approval",
+        "winner": "A",
+        "label": "3 or more stars",
+        "ballots": ["A,B,C", "1,1,1", "1,1,0", "1,1,0", "1,0,1", "1,0,1", "1,0,0", "1,0,0", "1,0,0", "1,0,0", "1,0,0", "1,0,0", "0,1,0", "0,1,0", "0,0,1", "0,0,1", "0,0,1", "0,0,0"]
+      },
+      {
+        "method": "Plurality",
+        "winner": "A",
+        "ballots": ["A,B,C", "1,0,0", "1,0,0", "1,0,0", "1,0,0", "1,0,0", "1,0,0", "1,0,0", "1,0,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,0,1", "0,0,1", "0,0,1", "0,0,1"]
+      }
+    ]
+  },
+  "BV2310": {
+    "election": "cxbty4",
+    "title": "Trial 3-03189 — five methods, three winners",
+    "voters": 17,
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "A",
+        "ballots": ["A,B,C", "5,4,2", "5,3,4", "4,5,3", "4,2,1", "4,1,5", "4,1,5", "4,1,0", "3,5,2", "3,5,2", "3,4,5", "3,1,5", "3,0,5", "2,3,1", "2,3,0", "1,4,5", "1,0,5", "0,5,3"]
+      },
+      {
+        "method": "IRV",
+        "winner": "B",
+        "eliminated": ["A"],
+        "ballots": ["3:A>B>C", "1:A>C>B", "5:B>A>C", "1:B>C>A", "5:C>A>B", "2:C>B>A"]
+      },
+      {
+        "method": "RankedRobin",
+        "winner": "A",
+        "ballots": ["3:A>B>C", "1:A>C>B", "5:B>A>C", "1:B>C>A", "5:C>A>B", "2:C>B>A"]
+      },
+      {
+        "method": "Approval",
+        "winner": "A",
+        "label": "3 or more stars",
+        "ballots": ["A,B,C", "1,1,1", "1,1,1", "1,1,1", "1,1,0", "1,1,0", "1,1,0", "1,0,1", "1,0,1", "1,0,1", "1,0,1", "1,0,0", "1,0,0", "0,1,1", "0,1,1", "0,1,0", "0,1,0", "0,0,1"]
+      },
+      {
+        "method": "Plurality",
+        "winner": "C",
+        "ballots": ["A,B,C", "1,0,0", "1,0,0", "1,0,0", "1,0,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,0,1", "0,0,1", "0,0,1", "0,0,1", "0,0,1", "0,0,1", "0,0,1"]
+      }
+    ]
+  },
+  "BV2311": {
+    "election": "tmxyhh",
+    "title": "Brook in second place — same rankings, different scores",
+    "voters": 9,
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "Avi",
+        "label": "1 star for Brook",
+        "ballots": ["Avi,Brook,Cole", "5,1,0", "5,1,0", "5,1,0", "5,1,0", "3,5,0", "0,5,3", "0,1,5", "0,1,5", "0,1,5"]
+      },
+      {
+        "method": "STAR",
+        "winner": "Brook",
+        "label": "2 stars for Brook",
+        "ballots": ["Avi,Brook,Cole", "5,2,0", "5,2,0", "5,2,0", "5,2,0", "3,5,0", "0,5,3", "0,2,5", "0,2,5", "0,2,5"]
+      },
+      {
+        "method": "STAR",
+        "winner": "Brook",
+        "label": "4 stars for Brook",
+        "ballots": ["Avi,Brook,Cole", "5,4,0", "5,4,0", "5,4,0", "5,4,0", "3,5,0", "0,5,3", "0,4,5", "0,4,5", "0,4,5"]
+      }
+    ]
+  },
+  "BV2312": {
+    "election": "wf9729",
+    "title": "Almond leads on stars, Brownie wins the runoff",
+    "voters": 3,
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "Brownie",
+        "ballots": ["Almond,Brownie,Cocoa", "5,1,2", "4,5,0", "4,5,0"]
+      }
+    ]
+  },
+  "BV2313": {
+    "election": "rvp9tj",
+    "title": "Ann, Bob and Carl — five ways to count five ballots",
+    "voters": 5,
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "Bob",
+        "ballots": ["Ann,Bob,Carl", "5,4,3", "5,4,3", "5,4,3", "0,3,5", "0,3,5"]
+      },
+      {
+        "method": "IRV",
+        "winner": "Ann",
+        "eliminated": [],
+        "ballots": ["3:Ann>Bob>Carl", "2:Carl>Bob>Ann"]
+      },
+      {
+        "method": "RankedRobin",
+        "winner": "Ann",
+        "ballots": ["3:Ann>Bob>Carl", "2:Carl>Bob>Ann"]
+      },
+      {
+        "method": "Approval",
+        "winner": "Ann",
+        "label": "4 or 5 stars",
+        "tiebreak": "random",
+        "order": ["Ann", "Carl", "Bob"],
+        "ballots": ["Ann,Bob,Carl", "1,1,0", "1,1,0", "1,1,0", "0,0,1", "0,0,1"],
+        "note": "Ann and Bob have three approvals each. The recorded draw gives Ann the seat. Election Search leaves this tie unresolved when measuring criteria."
+      },
+      {
+        "method": "Plurality",
+        "winner": "Ann",
+        "ballots": ["Ann,Bob,Carl", "1,0,0", "1,0,0", "1,0,0", "0,0,1", "0,0,1"]
+      }
+    ]
+  },
+  "BV2314": {
+    "election": "dvwbfd",
+    "title": "Four STAR tiebreaks with two voters",
+    "voters": 2,
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "Alice",
+        "label": "C07 Second place, five-star count",
+        "tiebreak": "five_star",
+        "ballots": ["Alice,Ben,Cara", "5,5,3", "5,1,3"]
+      },
+      {
+        "method": "STAR",
+        "winner": "Alice",
+        "label": "C08 Second place, draw",
+        "tiebreak": "random",
+        "order": ["Alice", "Ben", "Cara"],
+        "ballots": ["Alice,Ben,Cara", "4,4,2", "4,0,2"],
+        "note": "The recorded draw selects Ben for the second finalist slot. Alice wins the runoff."
+      },
+      {
+        "method": "STAR",
+        "winner": "Alice",
+        "label": "C09 Runoff, draw",
+        "tiebreak": "random",
+        "order": ["Alice", "Ben"],
+        "ballots": ["Alice,Ben", "4,0", "0,4"],
+        "note": "The recorded draw settles the tied runoff for Alice."
+      },
+      {
+        "method": "STAR",
+        "winner": "Alice",
+        "label": "C10 Runoff, five-star count",
+        "tiebreak": "five_star",
+        "ballots": ["Alice,Ben", "5,1", "0,4"]
+      }
+    ]
+  },
+  "BV2315": {
+    "election": "gggv29",
+    "title": "Four candidates tied on 11 stars",
+    "voters": 5,
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "Cara",
+        "tiebreak": "random",
+        "order": ["Cara", "Ben", "Ada", "Doug"],
+        "ballots": ["Ada,Ben,Cara,Doug", "5,4,2,1", "4,2,5,0", "2,5,4,0", "0,0,0,5", "0,0,0,5"],
+        "library_winner": "Ada",
+        "library_order": ["Ada", "Ben", "Cara", "Doug"],
+        "note": "All four candidates have 11 stars. BetterVoting used five-star counts to advance Doug, drew Cara for the other spot, and elected Cara 3–2. Library case C12 first compares tied candidates head-to-head. Doug drops out. Ada, Ben and Cara each have one five-star score. The published C12 order advances Ada and Ben. Ada wins 2–1 with two equal scores."
+      }
+    ]
+  },
+  "BV2316": {
+    "election": "37t9y8",
+    "title": "Four ways to mark a STAR ballot",
+    "voters": 4,
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "Andre",
+        "ballots": ["Andre,Blake,Carmen,David,Erin", "5,5,0,5,5", "5,4,3,2,0", "5,0,4,1,0", "0,0,5,0,0"]
+      }
+    ]
+  }
+}

@@ -1,5 +1,44 @@
 Trial 4-09450
-STAR Voting Library · Larry Hastings engine
+STAR Voting Library · Larry Hastings’s STAR engine
+The Library derives any other methods shown here from the star scores.
+Election Search can use different ballot conversions and tie rules.
+
+======================================================================
+SOURCE FILE:     4-09450.yaml
+TABULATED FILE:  4-09450_tabulated.txt
+======================================================================
+
+election_title: "Trial 4-09450"
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  A,B,C,D
+  3,0,4,2
+  3,4,5,0
+  0,3,2,4
+  2,3,4,1
+  0,4,3,2
+  0,1,5,2
+  0,5,4,2
+  0,4,3,5
+  5,0,3,4
+  4,0,1,2
+  0,4,1,5
+  5,4,2,1
+  0,1,4,5
+  0,3,2,4
+  0,1,5,2
+  1,4,3,0
+  2,5,4,3
+expected_winners: [B]
+
+# file: 4-09450.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== Trial 4-09450 ===
 
 --- Runoff (Preference) Matrix ---
 Head-to-head / pairwise comparison
@@ -11,6 +50,32 @@ Legend: For - Equal Support - Against
            * B > | 13 -  0 -  4 |    ---      | 9 -  0 -  8 | 7 -  0 - 10 |
            * C > | 14 -  0 -  3 | 8 -  0 -  9 |    ---      |10 -  0 -  7 |
              D > | 10 -  0 -  7 |10 -  0 -  7 | 7 -  0 - 10 |    ---      |
+
+[Condorcet Winner]
+  No Condorcet winner (majority cycle: B > C > D > B)
+
+[Condorcet Loser]
+  Condorcet Loser: A — loses every head-to-head matchup
+
+[Divergence from STAR]
+  STAR                   = B
+  Choose-One (Plurality) = C   (differs from STAR)
+  RCV-IRV                = C   (differs from STAR)
+  Approval               = C   (differs from STAR)
+  RCV-RR                 = C   (differs from STAR)
+  Note: no ballots had tied scores, so RCV-IRV vs STAR here is a genuine
+        method difference, not a tie-breaking artifact.
+  Note: Ranked Robin (RCV-RR) sides with RCV-IRV, so STAR is the outlier
+        here — STAR need not elect the Condorcet candidate.
+
+[Runoff Reversal]
+ - Score Round Winner(s) = (C)
+ - Runoff Round Winner   = (B)
+  Candidate C earned the highest total score, but
+  Candidate B won the automatic runoff — not a malfunction,
+  STAR working as designed: the runoff elects the finalist preferred
+  by the majority (of voters with a preference).
+
 
 --- STAR Voting Method (single winner) ---
 [STAR Voting]

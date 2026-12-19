@@ -1,5 +1,44 @@
 Trial 4-00255
-STAR Voting Library · Larry Hastings engine
+STAR Voting Library · Larry Hastings’s STAR engine
+The Library derives any other methods shown here from the star scores.
+Election Search can use different ballot conversions and tie rules.
+
+======================================================================
+SOURCE FILE:     4-00255.yaml
+TABULATED FILE:  4-00255_tabulated.txt
+======================================================================
+
+election_title: "Trial 4-00255"
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  A,B,C,D
+  4,3,2,0
+  1,3,2,5
+  4,1,0,3
+  1,3,5,4
+  1,2,5,4
+  5,2,1,3
+  1,2,3,4
+  3,5,1,0
+  5,0,1,3
+  4,0,1,2
+  0,3,2,4
+  1,3,2,0
+  5,1,2,3
+  3,5,2,0
+  0,1,2,4
+  5,0,1,3
+  0,1,3,2
+expected_winners: [A]
+
+# file: 4-00255.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== Trial 4-00255 ===
 
 --- Runoff (Preference) Matrix ---
 Head-to-head / pairwise comparison
@@ -11,6 +50,22 @@ Legend: For - Equal Support - Against
              B > | 10 -  0 -  7 |    ---      | 8 -  0 -  9 | 4 -  0 - 13 |
              C > |  8 -  0 -  9 | 9 -  0 -  8 |    ---      | 7 -  0 - 10 |
            * D > |  7 -  0 - 10 |13 -  0 -  4 |10 -  0 -  7 |    ---      |
+
+[Condorcet Winner]
+  No Condorcet winner (majority cycle: A > C > B > A)
+
+[Divergence from STAR]
+  STAR     = A
+  Approval = D   (differs from STAR)
+
+[Runoff Reversal]
+ - Score Round Winner(s) = (D)
+ - Runoff Round Winner   = (A)
+  Candidate D earned the highest total score, but
+  Candidate A won the automatic runoff — not a malfunction,
+  STAR working as designed: the runoff elects the finalist preferred
+  by the majority (of voters with a preference).
+
 
 --- STAR Voting Method (single winner) ---
 [STAR Voting]

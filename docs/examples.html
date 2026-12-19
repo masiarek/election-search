@@ -13,7 +13,7 @@
 <link rel="canonical" href="https://masiarek.github.io/election-search/examples.html">
 <link rel="icon" href="symbol.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
-<script defer src="search-index.js"></script><script defer src="app.js"></script>
+<script defer src="app.js"></script>
 </head>
 <body class="reading">
 <a class="skip" href="#main">Skip to content</a>
@@ -30,7 +30,8 @@
 <p>These worked examples describe what a useful result would look like. All use invented ballots. A good result includes enough information to reproduce the count, including ties and the rules applied.</p>
 <p><a href="#four-ways-to-mark-a-star-ballot">Read a STAR ballot</a> · <a href="#runoff-reversal">See a runoff reversal</a> · <a href="#which-tiebreak-mattered">Explore tiebreaks</a></p>
 <h2 id="same-rankings">Same rankings</h2>
-<p><strong>Can the same rankings elect different winners?</strong> Yes. The nine voters in <a href="https://bettervoting.com/6bry7c/results">BV2192</a> score three candidates. Reading each row from highest to lowest gives a strict ranking with no tied or missing choices. Both ranked methods receive exactly those rankings.</p>
+<p><strong>Can the same rankings elect different winners?</strong> Yes. Nine voters score three candidates. Reading each row from highest to lowest gives a strict ranking with no tied or missing choices. Both ranked methods receive exactly those rankings.</p>
+<p><a href="https://bettervoting.com/6bry7c/results">BetterVoting · BV2192</a> · <a aria-label="Full tabulation for BV2192" href="https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2192_6bry7c_tabulated.txt">Full tabulation</a></p>
 <div class="scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -74,7 +75,7 @@
 </table></div>
 <p><strong><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a></strong> counts first choices. Avi starts with four, Cole three and Brook two. Brook drops out. One ballot moves to Avi and one to Cole. <strong>Avi wins 5–4.</strong></p>
 <p><strong><a href="https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html">Ranked Robin</a></strong> compares candidates two at a time. Brook beats Avi 5–4 and Cole 6–3. Avi beats Cole 5–4. <strong>Brook wins both matchups</strong> and is the Condorcet winner, the candidate who beats every opponent. Neither count needs a tiebreak.</p>
-<p><a href="https://masiarek.github.io/star-voting-library/01_STAR/05_Practice/cases/cases_tabulated/ex05_center_squeeze_tabulated.txt">Larry Hastings’s STAR tabulation</a> · <a href="cases.html#c01">Read the C01 case notes</a> · <a href="pilot.html">Compare the methods on simulated ballots</a></p>
+<p><a href="cases.html#c01">Read the C01 case notes</a> · <a href="pilot.html">Compare the methods on simulated ballots</a></p>
 <h2 id="how-a-ballot-assumption-changes-the-answer">How a ballot assumption changes the answer</h2>
 <p>Keep the same nine sets of scores. <a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html">STAR Voting</a> means <strong>Score Then Automatic Runoff</strong>. The two highest star totals advance, and a ballot backs whichever finalist it scored higher.</p>
 <div class="scroll" tabindex="0"><table>
@@ -119,12 +120,16 @@
 </tbody>
 </table></div>
 <p>Both <a href="https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html">Approval</a> counts are hypothetical. Seven voters gave Brook three stars. Moving the cutoff changes all seven approvals. The project must show that assumption with the result. Direct Approval ballots contain independent yes or no marks.</p>
-<p>Rankings alone leave the scores open. Compare <a href="https://bettervoting.com/ywx39y/results">BV2225</a> with <a href="https://bettervoting.com/82gg36/results">BV2226</a> on BetterVoting. Both use the same rankings. The voters who rank Blair second change their scores from one star to four. The STAR winner changes. See <a href="https://masiarek.github.io/star-voting-library/07_Concepts/scores_and_ranks/preference_vs_support.html">Preference vs. Support</a>.</p>
+<p>Rankings alone leave the scores open. These two elections use the same rankings. The voters who rank Blair second change their scores from one star to four. The STAR winner changes. See <a href="https://masiarek.github.io/star-voting-library/07_Concepts/scores_and_ranks/preference_vs_support.html">Preference vs. Support</a>.</p>
+<ul>
+<li><strong>One star</strong> · <a href="https://bettervoting.com/ywx39y/results">BetterVoting · BV2225</a> · <a aria-label="Full tabulation for BV2225" href="https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2225_ywx39y_tabulated.txt">Full tabulation</a></li>
+<li><strong>Four stars</strong> · <a href="https://bettervoting.com/82gg36/results">BetterVoting · BV2226</a> · <a aria-label="Full tabulation for BV2226" href="https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2226_82gg36_tabulated.txt">Full tabulation</a></li>
+</ul>
 <h2 id="four-ways-to-mark-a-star-ballot">Four ways to mark a STAR ballot</h2>
 <p>What happens if we take one copy of <strong>each of the four small ballots</strong> on the right of this graphic? That gives us an invented four-voter election. The large ballot repeats the bottom-right example, so we count it only once.</p>
 <figure class="ballot">
   <a class="poster" href="star-ballot.png">
-    <img src="star-ballot.png" alt="A flexible ballot for every voter. Four STAR ballots show one favorite, four tied favorites, five distinct scores and two tied last choices." width="1931" height="1931" loading="lazy" decoding="async">
+    <img src="star-ballot.webp" alt="A flexible ballot for every voter. Four STAR ballots show one favorite, four tied favorites, five distinct scores and two tied last choices." width="1600" height="1600" loading="lazy" decoding="async">
     <span>View full size ↗</span>
   </a>
   <figcaption>Graphic from the <a href="https://www.equalvote.org/star">Equal Vote Coalition’s guide to STAR Voting</a></figcaption>
@@ -187,7 +192,8 @@
 </tbody>
 </table></div>
 <p><strong>Andre wins 3–1.</strong> Andre and Carmen have the two highest totals. Only the first voter scores Carmen higher. The other three prefer Andre by five, two and one stars respectively. Each gives Andre one runoff vote. The second voter ties four favorites, so a strict ranking would require extra information.</p>
-<p><a href="counts/star-ballot.txt">Larry Hastings’s STAR tabulation</a> · <a href="https://bettervoting.com/37t9y8/results">Four ballots on BetterVoting · BV2316</a> · <a href="star-ballot.json">Download the four ballots</a> · <a href="scores.html#how-to-read-a-star-ballot">What the scores tell us</a></p>
+<p><a href="https://bettervoting.com/37t9y8/results">BetterVoting · BV2316</a> · <a aria-label="Full tabulation for BV2316" href="https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2316_37t9y8_tabulated.txt">Full tabulation</a></p>
+<p><a href="star-ballot.json">Download the four ballots</a> · <a href="scores.html#how-to-read-a-star-ballot">What the scores tell us</a></p>
 <h2 id="runoff-reversal">Runoff reversal</h2>
 <p><strong>Can the leader in stars lose the automatic runoff?</strong> In <a href="cases.html#c02">C02</a>, each voter gives each candidate 0 to 5 stars.</p>
 <div class="scroll" tabindex="0"><table>
@@ -232,7 +238,7 @@
 </tbody>
 </table></div>
 <p>Almond’s four-star advantage on the first ballot outweighs the two single-star differences in the score totals. In the runoff, each of those two ballots backs Brownie. The event requires a <strong>unique</strong> score leader and a different winner in a decisive runoff. A tied score lead is a separate event.</p>
-<p><a href="https://masiarek.github.io/star-voting-library/01_STAR/02_Examples/runoff_overturns_leader/cases/cases_tabulated/01a_c3_b3_more-stars-fewer-voters_tabulated.txt">STAR count · C02</a> · <a href="https://bettervoting.com/wf9729/results">BetterVoting · BV2312</a></p>
+<p><a href="https://bettervoting.com/wf9729/results">BetterVoting · BV2312</a> · <a aria-label="Full tabulation for BV2312" href="https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2312_wf9729_tabulated.txt">Full tabulation</a></p>
 <h2 id="which-tiebreak-mattered">Which tiebreak mattered?</h2>
 <p><strong>Can the same candidate win through different steps?</strong> Both <a href="cases.html#c07">C07</a> and <a href="cases.html#c08">C08</a> elect Alice. Both end in a 1–0 runoff with one voter scoring the finalists equally. The difference comes earlier.</p>
 <div class="scroll" tabindex="0"><table>
@@ -267,16 +273,17 @@
 </tbody>
 </table></div>
 <p>The five-star comparison was <strong>reached twice</strong> and <strong>decisive once</strong>. A lot order is a priority list used when the other checks cannot separate candidates. C08 uses a recorded order. The pair was chosen to teach a rule, so one out of two here cannot estimate how common lots are.</p>
-<p><a href="https://bettervoting.com/dvwbfd/results">See four counts on BetterVoting · BV2314</a>. Races 1 and 2 show the finalist ties above. Races 3 and 4 show a tied runoff. With no five-star scores, a draw selects Alice in C09. One five-star score settles C10 for Alice.</p>
-<p><strong>Larry Hastings’s STAR tabulations</strong> · <a href="https://masiarek.github.io/star-voting-library/01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_tabulated/tie_break_01_scoring_five_star_breaks_tabulated.txt">STAR count · C07</a> · <a href="https://masiarek.github.io/star-voting-library/01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_tabulated/tie_break_02_scoring_no_fives_to_lot_tabulated.txt">STAR count · C08</a> · <a href="https://masiarek.github.io/star-voting-library/01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_tabulated/tie_break_03_runoff_no_fives_to_lot_tabulated.txt">STAR count · C09</a> · <a href="https://masiarek.github.io/star-voting-library/01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_tabulated/tie_break_04_runoff_five_star_breaks_tabulated.txt">STAR count · C10</a></p>
+<p>Races 1 and 2 show the finalist ties above. Races 3 and 4 show a tied runoff. With no five-star scores, a draw selects Alice in C09. One five-star score settles C10 for Alice. The full tabulation includes all four of Larry Hastings’s STAR counts.</p>
+<p><a href="https://bettervoting.com/dvwbfd/results">BetterVoting · BV2314</a> · <a aria-label="Full tabulation for BV2314" href="https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2314_dvwbfd_tabulated.txt">Full tabulation</a></p>
 <h2 id="four-candidates-on-11-stars">Four candidates on 11 stars</h2>
 <p><a href="cases.html#c12">Case C12</a> shows why it helps to compare the finalists as well as the winner. The same five ballots give Ada, Ben, Cara and Doug 11 stars apiece.</p>
+<p><a href="https://bettervoting.com/gggv29/results">BetterVoting · BV2315</a> · <a aria-label="Full tabulation for BV2315" href="https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2315_gggv29_tabulated.txt">Full tabulation</a></p>
 <div class="scroll" tabindex="0"><table>
 <thead>
 <tr>
 <th>Step</th>
-<th><a href="https://masiarek.github.io/star-voting-library/01_STAR/03_Criteria/tie_break_ladder/cases/cases_tabulated/tie_break_ladder_matchups_eliminate_loser_tabulated.txt">Library count</a></th>
-<th><a href="https://bettervoting.com/gggv29/results">BetterVoting · BV2315</a></th>
+<th>Library count</th>
+<th>BetterVoting count</th>
 </tr>
 </thead>
 <tbody>
@@ -336,7 +343,8 @@
 </tbody>
 </table></div>
 <p>Ann is the unique favorite of three voters and beats each rival 3–2. Carl leads in stars. STAR sends Carl and Bob to the runoff. The same three Ann supporters give Bob 4 and Carl 3, so <strong>Bob wins 3–2</strong>. This is a counterexample to always electing a strict first-choice majority winner and to always electing a Condorcet winner.</p>
-<p><a href="https://masiarek.github.io/star-voting-library/01_STAR/02_Examples/cases/cases_tabulated/three_winners_cw_score_runoff_tabulated.txt">STAR count · C03</a> · <a href="https://bettervoting.com/rvp9tj/results">BetterVoting · BV2313</a> · <a href="criteria.html#one-dataset-for-five-methods">Compare all five methods</a></p>
+<p><a href="https://bettervoting.com/rvp9tj/results">BetterVoting · BV2313</a> · <a aria-label="Full tabulation for BV2313" href="https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2313_rvp9tj_tabulated.txt">Full tabulation</a></p>
+<p><a href="criteria.html#one-dataset-for-five-methods">Compare all five methods</a></p>
 <p><strong>Try removing a losing candidate.</strong> <a href="counts/c03-without-carl.txt">Remove Carl</a> and keep every remaining score unchanged. Ann now beats Bob 3–2. <a href="counts/c03-without-ann.txt">Remove Ann</a> instead, starting again from the original, and Bob still beats Carl 3–2. This gives a positive and a negative test for the precise question “Can deleting one loser change the winner on fixed scores?” It makes no prediction about how people would rescore a changed field.</p>
 <p>A single election can exhibit several properties. A report must retain all applicable labels while counting the election only once per statistic. A criterion failure can be a correct application of the rule. A wrong total is a software defect.</p>
 <h2 id="more-support-worse-result">More support, worse result</h2>

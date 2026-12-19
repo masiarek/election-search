@@ -1,0 +1,273 @@
+======================================================================
+BV2192 · Brook beats both opponents but has the fewest first choices
+======================================================================
+https://bettervoting.com/6bry7c/results
+9 synthetic ballots per race · One winner per race
+
+Race  Method            BetterVoting        Library recount
+1     STAR              Brook               Brook
+2     RCV-IRV           Avi                 Avi
+3     Ranked Robin      Brook               Brook
+
+The first column of winners comes from the recorded BetterVoting results.
+The STAR Voting Library recounted each race using the ballots below.
+Larry Hastings’s STAR engine counts the scores and the automatic runoff.
+Any comparisons derived from stars use the Library’s conversion rules.
+For other races, read the separate count using that race’s own ballots.
+
+Library revision f6e6993bc7d3c22493e06c96930e737b0253a97a
+
+======================================================================
+RACE 1 · STAR
+======================================================================
+BetterVoting winner    Brook
+Library winner         Brook
+
+======================================================================
+SOURCE FILE:     bv2192_6bry7c_race_1.yaml
+TABULATED FILE:  bv2192_6bry7c_race_1_tabulated.txt
+======================================================================
+
+election_title: "BV2192 · Race 1 · STAR"
+bv_test_id: BV2192
+bv_election_id: 6bry7c
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Avi,Brook,Cole
+  5,3,0
+  5,3,0
+  5,3,0
+  5,3,0
+  3,5,0
+  0,5,3
+  0,3,5
+  0,3,5
+  0,3,5
+expected_winners: ["Brook"]
+
+# file: bv2192_6bry7c_race_1.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== BV2192 · Race 1 · STAR ===
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+               |   * Avi    | * Brook   |    Cole   |
+-----------------------------------------------------
+       * Avi > |    ---     |4 - 0 - 5  |5 - 0 - 4  |
+     * Brook > | 5 - 0 - 4  |   ---     |6 - 0 - 3  |
+        Cole > | 4 - 0 - 5  |3 - 0 - 6  |   ---     |
+
+[Condorcet Winner]
+  Condorcet Winner: Brook — matches the STAR winner
+
+[Condorcet Loser]
+  Condorcet Loser: Cole — loses every head-to-head matchup
+
+[Divergence from STAR]
+  STAR                   = Brook
+  Choose-One (Plurality) = Avi   (differs from STAR)
+  RCV-IRV                = Avi   (differs from STAR)
+  Note: no ballots had tied scores, so RCV-IRV vs STAR here is a genuine
+        method difference, not a tie-breaking artifact.
+  Note: Ranked Robin (RCV-RR) agrees with STAR, so RCV-IRV is the lone
+        outlier — the classic center-squeeze signature.
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 9 ballots.
+Count × Avi,Brook,Cole
+    4 ×   5,    3,   0
+    3 ×   0,    3,   5
+    1 ×   3,    5,   0
+    1 ×   0,    5,   3
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+Avi        4  0  1  0  0  4  |    23   2.6
+Brook      2  0  7  0  0  0  |    31   3.4
+Cole       3  0  1  0  0  5  |    18   2.0
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Brook         -- 31 -- First place
+   Avi           -- 23 -- Second place
+   Cole          -- 18
+ Brook and Avi advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Brook         -- 5 -- First place
+   Avi           -- 4
+   Equal Support -- 0
+ Brook wins.
+   Runoff math:
+     9  ballots cast
+   − 0  Equal Support (no preference between the two finalists)
+     ─
+     9  voters with a preference  (majority = 5)
+           Brook 5 (56%)  ·  Avi 4 (44%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Brook
+
+======================================================================
+RACE 2 · RCV-IRV
+======================================================================
+BetterVoting winner    Avi
+Library winner         Avi
+BetterVoting eliminated  Brook
+
+======================================================================
+SOURCE FILE:     bv2192_6bry7c_race_2.yaml
+TABULATED FILE:  bv2192_6bry7c_race_2_tabulated.txt
+======================================================================
+
+election_title: "BV2192 · Race 2 · RCV-IRV"
+bv_test_id: BV2192
+bv_election_id: 6bry7c
+voting_method: RCV_IRV
+num_winners: 1
+ballots: |-
+  4:Avi>Brook>Cole
+  1:Brook>Avi>Cole
+  1:Brook>Cole>Avi
+  3:Cole>Brook>Avi
+expected_winners: ["Avi"]
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+--- RCV / Instant-Runoff Voting (single winner) ---
+  BV2192 · Race 2 · RCV-IRV
+ Tabulating 9 ballots (ranked ballots).
+
+ROUND 1
+Candidate      Votes  Status
+-----------  -------  --------
+Avi                4  Hopeful
+Cole               3  Hopeful
+Brook              2  Rejected
+
+FINAL RESULT
+Candidate      Votes  Status
+-----------  -------  --------
+Avi                5  Elected
+Cole               4  Rejected
+Brook              0  Rejected
+
+
+Winner(s) — RCV / Instant-Runoff Voting (single winner)
+  Avi
+
+--- Transfers and inactive ballots (what the round tables leave out) ---
+The tables above give each candidate's round total but not where a
+transferred vote came FROM, nor how many ballots stopped counting.
+Both are recomputed from the ballots, using the eliminations the
+count above actually made.
+
+ROUND 1 — 9 of 9 ballots still active; majority = 5
+   Brook eliminated with 2:
+      → Avi                       1
+      → Cole                      1
+
+FINAL ROUND — 9 of 9 ballots still active; majority = 5
+   Avi                       5  (55.6% of the still-active)  ← elected
+   Cole                      4  (44.4% of the still-active)
+   Never exhausted, never transferred:
+      4 ballots held by Cole carried a lower ranking that was never read
+      (the count stopped here, so those preferences did nothing).
+
+Inactive ballots at the final round: 0 of 9 (0.0%).
+   Avi's 5 is a majority of the 9 still active AND of all 9 cast (55.6%).
+
+--- Smith Set (the generalized Condorcet winner) ---
+The smallest group whose every member beats every candidate outside it —
+the honest answer to "who is even in contention?".
+   Smith set (1 of 3): Brook
+   Outside (2):        Avi, Cole
+   One member ⇒ Brook is the Condorcet winner, beating every rival head-to-head.
+   RCV-IRV winner Avi is OUTSIDE the Smith set. ✗
+      Every member of the set (Brook) beats Avi head-to-head, yet
+      RCV-IRV elected Avi anyway. RCV-IRV is not Smith-efficient (nor
+      Condorcet-efficient) — this is the shape a center squeeze leaves behind.
+   More: 07_Concepts/topics/smith_set.md
+
+======================================================================
+RACE 3 · Ranked Robin
+======================================================================
+BetterVoting winner    Brook
+Library winner         Brook
+
+======================================================================
+SOURCE FILE:     bv2192_6bry7c_race_3.yaml
+TABULATED FILE:  bv2192_6bry7c_race_3_tabulated.txt
+======================================================================
+
+election_title: "BV2192 · Race 3 · Ranked Robin"
+bv_test_id: BV2192
+bv_election_id: 6bry7c
+voting_method: RankedRobin
+num_winners: 1
+ballots: |-
+  4:Avi>Brook>Cole
+  1:Brook>Avi>Cole
+  1:Brook>Cole>Avi
+  3:Cole>Brook>Avi
+expected_winners: ["Brook"]
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+--- Ranked Robin (RCV-RR / Copeland) Method (single winner) ---
+ Tabulating 9 ballots (ranked ballots).
+
+Ballots:
+     4 × Avi > Brook > Cole
+     1 × Brook > Avi > Cole
+     1 × Brook > Cole > Avi
+     3 × Cole > Brook > Avi
+
+Round-Robin — every pair, head-to-head (For – Against):
+   Brook  beats Avi     5 – 4
+   Avi    beats Cole    5 – 4
+   Brook  beats Cole    6 – 3
+
+--- Pairwise (Round-Robin) Matrix ---
+Head-to-head / pairwise comparison — the Ranked Robin tally
+Legend: For - Equal Support - Against   (row vs column)
+          |    Avi    |  Brook   |  Cole    |
+---------------------------------------------
+    Avi > |    ---    |4 - 0 - 5 |5 - 0 - 4 |
+  Brook > | 5 - 0 - 4 |   ---    |6 - 0 - 3 |
+   Cole > | 4 - 0 - 5 |3 - 0 - 6 |   ---    |
+
+Win–loss record — Copeland score = wins + ½·ties (highest score wins; ties broken by the Ranked Robin degrees, then lot order):
+    #  Candidate  W–L–T  Copeland  Margin  Beats
+    1  Brook      2–0–0         2      +4  Avi, Cole
+    2  Avi        1–1–0         1      +0  Cole
+    3  Cole       0–2–0         0      -4  —
+
+Winner — Ranked Robin (RCV-RR): Brook
+   beats every opponent head-to-head — the Condorcet winner.
+
+--- Smith Set (the generalized Condorcet winner) ---
+The smallest group whose every member beats every candidate outside it —
+the honest answer to "who is even in contention?".
+   Smith set (1 of 3): Brook
+   Outside (2):        Avi, Cole
+   One member ⇒ Brook is the Condorcet winner, beating every rival head-to-head.
+   Ranked Robin (RCV-RR) winner Brook is INSIDE the Smith set. ✓
+      Guaranteed: Ranked Robin (Copeland) is Smith-efficient — every member of
+      the set outscores every outsider, so the top of the win–loss table is
+      always inside the set, however the tie among them is then broken.
+   More: 07_Concepts/topics/smith_set.md

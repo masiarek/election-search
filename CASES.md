@@ -2,7 +2,7 @@
 
 Synthetic inputs from the [STAR Voting Library](https://github.com/masiarek/star-voting-library). The [tests](TESTS.md#evidence) distinguish published lot orders from the prototype’s decision to stop. Compare [STAR](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html), [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html) (instant runoff voting), [Ranked Robin](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html), [Approval](https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html) and [Plurality](https://masiarek.github.io/star-voting-library/06_Other/Plurality/index.html).
 
-[Download eight BetterVoting demonstrations · BV2309–BV2316](reference/bv-catalog.tsv) as tab-separated catalog rows. Each includes a results link and a note about the count.
+[Download eight BetterVoting demonstrations · BV2309–BV2316](reference/bv-catalog.tsv) as tab-separated catalog rows. Each includes a results link and a full tabulation. [Browse all election reports](https://github.com/masiarek/election-search/tree/main/docs/cases_tabulated).
 
 <a id="c01"></a>
 
@@ -12,7 +12,9 @@ Synthetic inputs from the [STAR Voting Library](https://github.com/masiarek/star
 
 The existing STAR crate passed the winner and reference count checks. Election Search stops if a lot is needed.
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/05_Practice/cases/cases_pages/ex05_center_squeeze.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/05_Practice/cases/ex05_center_squeeze.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/ex05_center_squeeze.json) · [Tabulated election](https://masiarek.github.io/star-voting-library/01_STAR/05_Practice/cases/cases_pages/ex05_center_squeeze.html#what-the-engine-says) · [Larry Hastings’s STAR tabulation](https://masiarek.github.io/star-voting-library/01_STAR/05_Practice/cases/cases_tabulated/ex05_center_squeeze_tabulated.txt) · [BetterVoting results · BV2192](https://bettervoting.com/6bry7c/results)
+[BetterVoting · BV2192](https://bettervoting.com/6bry7c/results) · [Full tabulation](docs/cases_tabulated/bv2192_6bry7c_tabulated.txt)
+
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/05_Practice/cases/cases_pages/ex05_center_squeeze.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/05_Practice/cases/ex05_center_squeeze.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/ex05_center_squeeze.json)
 
 <a id="c02"></a>
 
@@ -22,7 +24,9 @@ The existing STAR crate passed the winner and reference count checks. Election S
 
 The existing STAR crate passed the winner and reference count checks. Election Search stops if a lot is needed.
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/02_Examples/runoff_overturns_leader/cases/cases_pages/01a_c3_b3_more-stars-fewer-voters.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/02_Examples/runoff_overturns_leader/cases/01a_c3_b3_more-stars-fewer-voters.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/01a_c3_b3_more-stars-fewer-voters.json) · [Tabulated election](https://masiarek.github.io/star-voting-library/01_STAR/02_Examples/runoff_overturns_leader/cases/cases_pages/01a_c3_b3_more-stars-fewer-voters.html#what-the-engine-says) · [Larry Hastings’s STAR tabulation](https://masiarek.github.io/star-voting-library/01_STAR/02_Examples/runoff_overturns_leader/cases/cases_tabulated/01a_c3_b3_more-stars-fewer-voters_tabulated.txt) · [BetterVoting results · BV2312](https://bettervoting.com/wf9729/results)
+[BetterVoting · BV2312](https://bettervoting.com/wf9729/results) · [Full tabulation](docs/cases_tabulated/bv2312_wf9729_tabulated.txt)
+
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/02_Examples/runoff_overturns_leader/cases/cases_pages/01a_c3_b3_more-stars-fewer-voters.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/02_Examples/runoff_overturns_leader/cases/01a_c3_b3_more-stars-fewer-voters.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/01a_c3_b3_more-stars-fewer-voters.json)
 
 <a id="c03"></a>
 
@@ -32,9 +36,11 @@ The existing STAR crate passed the winner and reference count checks. Election S
 
 The existing STAR crate passed the winner and reference count checks. Election Search stops if a lot is needed.
 
+[BetterVoting · BV2313](https://bettervoting.com/rvp9tj/results) · [Full tabulation](docs/cases_tabulated/bv2313_rvp9tj_tabulated.txt)
+
 Approval at 4 stars leaves Ann and Bob tied 3–3. BetterVoting drew Ann. The study records the tie as unresolved.
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/02_Examples/cases/cases_pages/three_winners_cw_score_runoff.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/02_Examples/cases/three_winners_cw_score_runoff.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/three_winners_cw_score_runoff.json) · [Tabulated election](https://masiarek.github.io/star-voting-library/01_STAR/02_Examples/cases/cases_pages/three_winners_cw_score_runoff.html#what-the-engine-says) · [Larry Hastings’s STAR tabulation](https://masiarek.github.io/star-voting-library/01_STAR/02_Examples/cases/cases_tabulated/three_winners_cw_score_runoff_tabulated.txt) · [BetterVoting results · BV2313](https://bettervoting.com/rvp9tj/results)
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/02_Examples/cases/cases_pages/three_winners_cw_score_runoff.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/02_Examples/cases/three_winners_cw_score_runoff.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/three_winners_cw_score_runoff.json)
 
 <a id="c04"></a>
 
@@ -44,7 +50,9 @@ Approval at 4 stars leaves Ann and Bob tied 3–3. BetterVoting drew Ann. The st
 
 The existing STAR crate passed the winner and reference count checks. Election Search stops if a lot is needed.
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/method_comparisons/preference_vs_support/cases/cases_pages/bv2225_ywx39y_center_tolerated.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/method_comparisons/preference_vs_support/cases/bv2225_ywx39y_center_tolerated.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/bv2225_ywx39y_center_tolerated.json) · [Tabulated election](https://masiarek.github.io/star-voting-library/method_comparisons/preference_vs_support/cases/cases_pages/bv2225_ywx39y_center_tolerated.html#what-the-engine-says) · [Larry Hastings’s STAR tabulation](https://masiarek.github.io/star-voting-library/method_comparisons/preference_vs_support/cases/cases_tabulated/bv2225_ywx39y_center_tolerated_tabulated.txt) · [BetterVoting results · BV2225](https://bettervoting.com/ywx39y/results)
+[BetterVoting · BV2225](https://bettervoting.com/ywx39y/results) · [Full tabulation](docs/cases_tabulated/bv2225_ywx39y_tabulated.txt)
+
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/method_comparisons/preference_vs_support/cases/cases_pages/bv2225_ywx39y_center_tolerated.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/method_comparisons/preference_vs_support/cases/bv2225_ywx39y_center_tolerated.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/bv2225_ywx39y_center_tolerated.json)
 
 <a id="c05"></a>
 
@@ -54,7 +62,9 @@ The existing STAR crate passed the winner and reference count checks. Election S
 
 The existing STAR crate passed the winner and reference count checks. Election Search stops if a lot is needed.
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/method_comparisons/preference_vs_support/cases/cases_pages/bv2226_82gg36_center_supported.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/method_comparisons/preference_vs_support/cases/bv2226_82gg36_center_supported.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/bv2226_82gg36_center_supported.json) · [Tabulated election](https://masiarek.github.io/star-voting-library/method_comparisons/preference_vs_support/cases/cases_pages/bv2226_82gg36_center_supported.html#what-the-engine-says) · [Larry Hastings’s STAR tabulation](https://masiarek.github.io/star-voting-library/method_comparisons/preference_vs_support/cases/cases_tabulated/bv2226_82gg36_center_supported_tabulated.txt) · [BetterVoting results · BV2226](https://bettervoting.com/82gg36/results)
+[BetterVoting · BV2226](https://bettervoting.com/82gg36/results) · [Full tabulation](docs/cases_tabulated/bv2226_82gg36_tabulated.txt)
+
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/method_comparisons/preference_vs_support/cases/cases_pages/bv2226_82gg36_center_supported.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/method_comparisons/preference_vs_support/cases/bv2226_82gg36_center_supported.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/bv2226_82gg36_center_supported.json)
 
 <a id="c06"></a>
 
@@ -64,7 +74,9 @@ The existing STAR crate passed the winner and reference count checks. Election S
 
 The existing STAR crate passed the winner and reference count checks. Election Search stops if a lot is needed.
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/bv2276_qhjyr2_second_finalist_tie.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_ladder/cases/bv2276_qhjyr2_second_finalist_tie.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/bv2276_qhjyr2_second_finalist_tie.json) · [Tabulated election](https://masiarek.github.io/star-voting-library/01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/bv2276_qhjyr2_second_finalist_tie.html#what-the-engine-says) · [Larry Hastings’s STAR tabulation](https://masiarek.github.io/star-voting-library/01_STAR/03_Criteria/tie_break_ladder/cases/cases_tabulated/bv2276_qhjyr2_second_finalist_tie_tabulated.txt) · [BetterVoting results · BV2276](https://bettervoting.com/qhjyr2/results)
+[BetterVoting · BV2276](https://bettervoting.com/qhjyr2/results) · [Full tabulation](docs/cases_tabulated/bv2276_qhjyr2_tabulated.txt)
+
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/bv2276_qhjyr2_second_finalist_tie.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_ladder/cases/bv2276_qhjyr2_second_finalist_tie.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/bv2276_qhjyr2_second_finalist_tie.json)
 
 <a id="c07"></a>
 
@@ -74,7 +86,9 @@ The existing STAR crate passed the winner and reference count checks. Election S
 
 The existing STAR crate passed the winner and reference count checks. Election Search stops if a lot is needed.
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_pages/tie_break_01_scoring_five_star_breaks.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_dead_rung/cases/tie_break_01_scoring_five_star_breaks.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/tie_break_01_scoring_five_star_breaks.json) · [Tabulated election](https://masiarek.github.io/star-voting-library/01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_pages/tie_break_01_scoring_five_star_breaks.html#what-the-engine-says) · [Larry Hastings’s STAR tabulation](https://masiarek.github.io/star-voting-library/01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_tabulated/tie_break_01_scoring_five_star_breaks_tabulated.txt) · [BetterVoting results · BV2314 · race 1](https://bettervoting.com/dvwbfd/results)
+[BetterVoting · BV2314 · race 1](https://bettervoting.com/dvwbfd/results) · [Full tabulation](docs/cases_tabulated/bv2314_dvwbfd_tabulated.txt)
+
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_pages/tie_break_01_scoring_five_star_breaks.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_dead_rung/cases/tie_break_01_scoring_five_star_breaks.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/tie_break_01_scoring_five_star_breaks.json)
 
 <a id="c08"></a>
 
@@ -84,7 +98,9 @@ The existing STAR crate passed the winner and reference count checks. Election S
 
 The existing STAR crate passed the winner and reference count checks. Election Search stops if a lot is needed.
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_pages/tie_break_02_scoring_no_fives_to_lot.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_dead_rung/cases/tie_break_02_scoring_no_fives_to_lot.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/tie_break_02_scoring_no_fives_to_lot.json) · [Tabulated election](https://masiarek.github.io/star-voting-library/01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_pages/tie_break_02_scoring_no_fives_to_lot.html#what-the-engine-says) · [Larry Hastings’s STAR tabulation](https://masiarek.github.io/star-voting-library/01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_tabulated/tie_break_02_scoring_no_fives_to_lot_tabulated.txt) · [BetterVoting results · BV2314 · race 2](https://bettervoting.com/dvwbfd/results)
+[BetterVoting · BV2314 · race 2](https://bettervoting.com/dvwbfd/results) · [Full tabulation](docs/cases_tabulated/bv2314_dvwbfd_tabulated.txt)
+
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_pages/tie_break_02_scoring_no_fives_to_lot.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_dead_rung/cases/tie_break_02_scoring_no_fives_to_lot.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/tie_break_02_scoring_no_fives_to_lot.json)
 
 <a id="c09"></a>
 
@@ -94,7 +110,9 @@ The existing STAR crate passed the winner and reference count checks. Election S
 
 The existing STAR crate passed the winner and reference count checks. Election Search stops if a lot is needed.
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_pages/tie_break_03_runoff_no_fives_to_lot.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_dead_rung/cases/tie_break_03_runoff_no_fives_to_lot.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/tie_break_03_runoff_no_fives_to_lot.json) · [Tabulated election](https://masiarek.github.io/star-voting-library/01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_pages/tie_break_03_runoff_no_fives_to_lot.html#what-the-engine-says) · [Larry Hastings’s STAR tabulation](https://masiarek.github.io/star-voting-library/01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_tabulated/tie_break_03_runoff_no_fives_to_lot_tabulated.txt) · [BetterVoting results · BV2314 · race 3](https://bettervoting.com/dvwbfd/results)
+[BetterVoting · BV2314 · race 3](https://bettervoting.com/dvwbfd/results) · [Full tabulation](docs/cases_tabulated/bv2314_dvwbfd_tabulated.txt)
+
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_pages/tie_break_03_runoff_no_fives_to_lot.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_dead_rung/cases/tie_break_03_runoff_no_fives_to_lot.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/tie_break_03_runoff_no_fives_to_lot.json)
 
 <a id="c10"></a>
 
@@ -104,7 +122,9 @@ The existing STAR crate passed the winner and reference count checks. Election S
 
 The existing STAR crate passed the winner and reference count checks. Election Search stops if a lot is needed.
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_pages/tie_break_04_runoff_five_star_breaks.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_dead_rung/cases/tie_break_04_runoff_five_star_breaks.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/tie_break_04_runoff_five_star_breaks.json) · [Tabulated election](https://masiarek.github.io/star-voting-library/01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_pages/tie_break_04_runoff_five_star_breaks.html#what-the-engine-says) · [Larry Hastings’s STAR tabulation](https://masiarek.github.io/star-voting-library/01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_tabulated/tie_break_04_runoff_five_star_breaks_tabulated.txt) · [BetterVoting results · BV2314 · race 4](https://bettervoting.com/dvwbfd/results)
+[BetterVoting · BV2314 · race 4](https://bettervoting.com/dvwbfd/results) · [Full tabulation](docs/cases_tabulated/bv2314_dvwbfd_tabulated.txt)
+
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_dead_rung/cases/cases_pages/tie_break_04_runoff_five_star_breaks.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_dead_rung/cases/tie_break_04_runoff_five_star_breaks.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/tie_break_04_runoff_five_star_breaks.json)
 
 <a id="c11"></a>
 
@@ -114,7 +134,9 @@ The existing STAR crate passed the winner and reference count checks. Election S
 
 The existing STAR crate passed the winner and reference count checks. Election Search stops if a lot is needed.
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/bv2180_fp62p2_ice_cream_ladder.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_ladder/cases/bv2180_fp62p2_ice_cream_ladder.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/bv2180_fp62p2_ice_cream_ladder.json) · [Tabulated election](https://masiarek.github.io/star-voting-library/01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/bv2180_fp62p2_ice_cream_ladder.html#what-the-engine-says) · [Larry Hastings’s STAR tabulation](https://masiarek.github.io/star-voting-library/01_STAR/03_Criteria/tie_break_ladder/cases/cases_tabulated/bv2180_fp62p2_ice_cream_ladder_tabulated.txt) · [BetterVoting results · BV2180](https://bettervoting.com/fp62p2/results)
+[BetterVoting · BV2180](https://bettervoting.com/fp62p2/results) · [Full tabulation](docs/cases_tabulated/bv2180_fp62p2_tabulated.txt)
+
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/bv2180_fp62p2_ice_cream_ladder.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_ladder/cases/bv2180_fp62p2_ice_cream_ladder.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/bv2180_fp62p2_ice_cream_ladder.json)
 
 <a id="c12"></a>
 
@@ -124,9 +146,11 @@ The existing STAR crate passed the winner and reference count checks. Election S
 
 The existing STAR crate passed the winner and reference count checks. Election Search stops if a lot is needed.
 
+[BetterVoting · BV2315](https://bettervoting.com/gggv29/results) · [Full tabulation](docs/cases_tabulated/bv2315_gggv29_tabulated.txt)
+
 **The tie rules diverge.** BetterVoting skipped the head-to-head step for this four-way tie. Doug’s two five-star scores earned the first slot. Cara won the draw for the second slot and beat Doug 3–2. The Library used the matchups first and its recorded order selected Ada and Ben. [Compare the steps](EXAMPLES.md#four-candidates-on-11-stars).
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/tie_break_ladder_matchups_eliminate_loser.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_ladder/cases/tie_break_ladder_matchups_eliminate_loser.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/tie_break_ladder_matchups_eliminate_loser.json) · [Tabulated election](https://masiarek.github.io/star-voting-library/01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/tie_break_ladder_matchups_eliminate_loser.html#what-the-engine-says) · [Larry Hastings’s STAR tabulation](https://masiarek.github.io/star-voting-library/01_STAR/03_Criteria/tie_break_ladder/cases/cases_tabulated/tie_break_ladder_matchups_eliminate_loser_tabulated.txt) · [BetterVoting results · BV2315](https://bettervoting.com/gggv29/results)
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/tie_break_ladder_matchups_eliminate_loser.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/01_STAR/03_Criteria/tie_break_ladder/cases/tie_break_ladder_matchups_eliminate_loser.yaml) · [Rust fixture](https://github.com/masiarek/star-tabulation/blob/40ef9c387138b923dd7a38f0b6a46416f75f9077/tests/data/cases/tie_break_ladder_matchups_eliminate_loser.json)
 
 <a id="c13"></a>
 
@@ -136,7 +160,9 @@ The existing STAR crate passed the winner and reference count checks. Election S
 
 Adapted case checked in the [integration tests](tests/research.rs).
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/04_Approval/02_Examples/cases/cases_pages/approval_101_c3_b5.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/04_Approval/02_Examples/cases/approval_101_c3_b5.yaml) · [Tabulated election](https://masiarek.github.io/star-voting-library/04_Approval/02_Examples/cases/cases_pages/approval_101_c3_b5.html#what-the-engine-says) · [BetterVoting results · BV135](https://bettervoting.com/ff6mk3/results)
+[BetterVoting · BV135](https://bettervoting.com/ff6mk3/results) · [Full tabulation](docs/cases_tabulated/bv135_ff6mk3_tabulated.txt)
+
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/04_Approval/02_Examples/cases/cases_pages/approval_101_c3_b5.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/04_Approval/02_Examples/cases/approval_101_c3_b5.yaml)
 
 <a id="c14"></a>
 
@@ -146,7 +172,7 @@ Adapted case checked in the [integration tests](tests/research.rs).
 
 Adapted case checked in the [integration tests](tests/research.rs).
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/method_comparisons/monotonicity/cases/cases_pages/monotonicity_irv_before.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/method_comparisons/monotonicity/cases/monotonicity_irv_before.yaml) · [Tabulated election](https://masiarek.github.io/star-voting-library/method_comparisons/monotonicity/cases/cases_pages/monotonicity_irv_before.html#what-the-engine-says)
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/method_comparisons/monotonicity/cases/cases_pages/monotonicity_irv_before.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/method_comparisons/monotonicity/cases/monotonicity_irv_before.yaml) · [Full tabulation](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/method_comparisons/monotonicity/cases/cases_tabulated/monotonicity_irv_before_tabulated.txt)
 
 <a id="c15"></a>
 
@@ -156,7 +182,7 @@ Adapted case checked in the [integration tests](tests/research.rs).
 
 Adapted case checked in the [integration tests](tests/research.rs).
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/method_comparisons/monotonicity/cases/cases_pages/monotonicity_irv_after.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/method_comparisons/monotonicity/cases/monotonicity_irv_after.yaml) · [Tabulated election](https://masiarek.github.io/star-voting-library/method_comparisons/monotonicity/cases/cases_pages/monotonicity_irv_after.html#what-the-engine-says)
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/method_comparisons/monotonicity/cases/cases_pages/monotonicity_irv_after.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/method_comparisons/monotonicity/cases/monotonicity_irv_after.yaml) · [Full tabulation](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/method_comparisons/monotonicity/cases/cases_tabulated/monotonicity_irv_after_tabulated.txt)
 
 <a id="c16"></a>
 
@@ -166,7 +192,7 @@ Adapted case checked in the [integration tests](tests/research.rs).
 
 Adapted case checked in the [integration tests](tests/research.rs).
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/cases_pages/rr_degrees_three_way_cycle.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/rr_degrees_three_way_cycle.yaml) · [Tabulated election](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/cases_pages/rr_degrees_three_way_cycle.html#what-the-engine-says)
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/cases_pages/rr_degrees_three_way_cycle.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/rr_degrees_three_way_cycle.yaml) · [Full tabulation](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/cases_tabulated/rr_degrees_three_way_cycle_tabulated.txt)
 
 <a id="c17"></a>
 
@@ -176,7 +202,7 @@ Adapted case checked in the [integration tests](tests/research.rs).
 
 Adapted case checked in the [integration tests](tests/research.rs).
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/cases_pages/rr_degrees_finalists_vs_field.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/rr_degrees_finalists_vs_field.yaml) · [Tabulated election](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/cases_pages/rr_degrees_finalists_vs_field.html#what-the-engine-says)
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/cases_pages/rr_degrees_finalists_vs_field.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/rr_degrees_finalists_vs_field.yaml) · [Full tabulation](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/cases_tabulated/rr_degrees_finalists_vs_field_tabulated.txt)
 
 <a id="c18"></a>
 
@@ -186,7 +212,7 @@ Adapted case checked in the [integration tests](tests/research.rs).
 
 Adapted case checked in the [integration tests](tests/research.rs).
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/06_Other/RCV_IRV/cases/cases_pages/put_two_universes_c3_b4.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/06_Other/RCV_IRV/cases/put_two_universes_c3_b4.yaml) · [Tabulated election](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/cases/cases_pages/put_two_universes_c3_b4.html#what-the-engine-says)
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/06_Other/RCV_IRV/cases/cases_pages/put_two_universes_c3_b4.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/06_Other/RCV_IRV/cases/put_two_universes_c3_b4.yaml) · [Full tabulation](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/06_Other/RCV_IRV/cases/cases_tabulated/put_two_universes_c3_b4_tabulated.txt)
 
 <a id="c19"></a>
 
@@ -196,7 +222,7 @@ Adapted case checked in the [integration tests](tests/research.rs).
 
 Adapted case checked in the [integration tests](tests/research.rs).
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/cases_pages/dead_heat_lot_tiebreak.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/dead_heat_lot_tiebreak.yaml) · [Tabulated election](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/cases_pages/dead_heat_lot_tiebreak.html#what-the-engine-says)
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/cases_pages/dead_heat_lot_tiebreak.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/dead_heat_lot_tiebreak.yaml) · [Full tabulation](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/05_Ranked_Robin/03_Criteria/rr_tiebreaks/cases/cases_tabulated/dead_heat_lot_tiebreak_tabulated.txt)
 
 <a id="c20"></a>
 
@@ -206,4 +232,6 @@ Adapted case checked in the [integration tests](tests/research.rs).
 
 Adapted case checked in the [integration tests](tests/research.rs).
 
-[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/06_Other/Plurality/cases/cases_pages/lunch_choose_one_dead_tie.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/06_Other/Plurality/cases/lunch_choose_one_dead_tie.yaml) · [Tabulated election](https://masiarek.github.io/star-voting-library/06_Other/Plurality/cases/cases_pages/lunch_choose_one_dead_tie.html#what-the-engine-says) · [BetterVoting results · BV2257](https://bettervoting.com/q2rkfm/results)
+[BetterVoting · BV2257](https://bettervoting.com/q2rkfm/results) · [Full tabulation](docs/cases_tabulated/bv2257_q2rkfm_tabulated.txt)
+
+[Worked case](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/06_Other/Plurality/cases/cases_pages/lunch_choose_one_dead_tie.md) · [Source ballot](https://github.com/masiarek/star-voting-library/blob/f6e6993bc7d3c22493e06c96930e737b0253a97a/06_Other/Plurality/cases/lunch_choose_one_dead_tie.yaml)

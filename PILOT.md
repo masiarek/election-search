@@ -58,11 +58,15 @@ We chose **trial 3-03189** because five methods pick three different winners wit
 | STAR Voting | **A** | C leads with 53 stars, A has 51 and B has 47. A beats C 9–8 in the runoff. |
 | Approval | **A** | At 3 stars or more, A has 12 approvals. B and C each have 10. |
 
-[See five counts on BetterVoting · BV2310](https://bettervoting.com/cxbty4/results) · [Download the 17 score ballots](reference/trial-3-03189.json) · [Larry Hastings’s STAR tabulation](docs/counts/3-03189.txt) · [Try the count in Rust](#check-a-run)
+[BetterVoting · BV2310](https://bettervoting.com/cxbty4/results) · [Full tabulation](docs/cases_tabulated/bv2310_cxbty4_tabulated.txt)
+
+[Download the 17 score ballots](reference/trial-3-03189.json) · [Try the count in Rust](#check-a-run)
 
 ## Trial 3-03885
 
-**Correction to the [BetterVoting title · BV2309](https://bettervoting.com/wbg9jm/results)**. The title gives Election Search’s Ranked Robin winner, A. The BetterVoting results show **C**. Both counts give all three candidates one win apiece. Election Search adds the victory and defeat margins. [BetterVoting uses a draw for this three-way tie](https://github.com/Equal-Vote/bettervoting/blob/176a970b5a046022421edf63b4719520bc780839/packages/backend/src/Tabulators/RankedRobin.ts#L52-L65). Its recorded draw selected C. The other four winners match.
+[BetterVoting · BV2309](https://bettervoting.com/wbg9jm/results) · [Full tabulation](docs/cases_tabulated/bv2309_wbg9jm_tabulated.txt)
+
+**Correction to the BetterVoting title.** The title gives Election Search’s Ranked Robin winner, A. The BetterVoting results show **C**. Both counts give all three candidates one win apiece. Election Search adds the victory and defeat margins. [BetterVoting uses a draw for this three-way tie](https://github.com/Equal-Vote/bettervoting/blob/176a970b5a046022421edf63b4719520bc780839/packages/backend/src/Tabulators/RankedRobin.ts#L52-L65). Its recorded draw selected C. The other four winners match.
 
 <!-- cycle-profile -->
 
@@ -70,7 +74,7 @@ We chose **trial 3-03189** because five methods pick three different winners wit
 
 Ranked Robin finds a cycle. A beats C 13–4, C beats B 11–6 and B beats A 9–8. Each candidate wins one matchup. Add the winning and losing margins to break the tie. A scores +9 − 1 = **+8**. B scores +1 − 5 = −4 and C scores +5 − 9 = −4. **A wins the tiebreak.** Selecting “Exclude decision tiebreaks” therefore removes this trial.
 
-[Compare Ranked Robin tiebreak rules](https://masiarek.github.io/star-voting-library/07_Concepts/tabulation_engines/tiebreak_ladders.html#ranked-robin-the-degrees) · [Download these 17 ballots](reference/trial-3-03885.json) · [Larry Hastings’s STAR tabulation](docs/counts/3-03885.txt) · [Return to the comparison](#when-do-the-five-methods-disagree)
+[Compare Ranked Robin tiebreak rules](https://masiarek.github.io/star-voting-library/07_Concepts/tabulation_engines/tiebreak_ladders.html#ranked-robin-the-degrees) · [Download these 17 ballots](reference/trial-3-03885.json) · [Return to the comparison](#when-do-the-five-methods-disagree)
 
 ## Why the denominator matters
 

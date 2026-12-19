@@ -34,7 +34,9 @@ Here is how all five methods handle the same voters.
 | 3 | 4 | 5 | 0 |
 | **Total stars** | **13** | **11** | **2** |
 
-Almond leads with 13 stars, so Score voting would elect Almond. STAR sends Almond and Brownie to the runoff. Voters 2 and 3 score Brownie higher, so **Brownie wins the runoff 2–1**. Almond’s four-star lead on the first ballot matters for the total. In the runoff, that ballot gives Almond one vote. [Read the full count](EXAMPLES.md#runoff-reversal) or [see it on BetterVoting · BV2312](https://bettervoting.com/wf9729/results).
+Almond leads with 13 stars, so Score voting would elect Almond. STAR sends Almond and Brownie to the runoff. Voters 2 and 3 score Brownie higher, so **Brownie wins the runoff 2–1**. Almond’s four-star lead on the first ballot matters for the total. In the runoff, that ballot gives Almond one vote. [Follow the runoff](EXAMPLES.md#runoff-reversal).
+
+[BetterVoting · BV2312](https://bettervoting.com/wf9729/results) · [Full tabulation](docs/cases_tabulated/bv2312_wf9729_tabulated.txt)
 
 ## Why simulate elections at all?
 

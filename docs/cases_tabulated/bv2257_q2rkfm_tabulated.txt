@@ -1,0 +1,67 @@
+======================================================================
+BV2257 · A tie for lunch
+======================================================================
+https://bettervoting.com/q2rkfm/results
+5 synthetic ballots per race · One winner per race
+
+Race  Method            BetterVoting        Library recount
+1     Plurality         Sushi               Sushi
+
+The first column of winners comes from the recorded BetterVoting results.
+The STAR Voting Library recounted each race using the ballots below.
+
+Library revision f6e6993bc7d3c22493e06c96930e737b0253a97a
+
+======================================================================
+RACE 1 · Plurality
+======================================================================
+BetterVoting winner    Sushi
+Library winner         Sushi
+BetterVoting tiebreak  draw
+BetterVoting priority  Sushi > Pizza > Tacos
+
+======================================================================
+SOURCE FILE:     bv2257_q2rkfm_race_1.yaml
+TABULATED FILE:  bv2257_q2rkfm_race_1_tabulated.txt
+======================================================================
+
+election_title: "BV2257 · Race 1 · Plurality"
+bv_test_id: BV2257
+bv_election_id: q2rkfm
+voting_method: Plurality
+num_winners: 1
+lot_numbers: ["Sushi", "Pizza", "Tacos"]
+ballots: |-
+  Sushi,Tacos,Pizza
+  1,0,0
+  1,0,0
+  0,1,0
+  0,1,0
+  0,0,1
+expected_winners: ["Sushi"]
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+--- Choose-One / Plurality Voting Method (single winner) ---
+ Tabulating 5 ballots.
+
+                   Sushi  Tacos  Pizza
+                     X      -      -
+                     X      -      -
+                     -      X      -
+                     -      X      -
+                     -      -      X
+
+  Count the marks:  Sushi 2 · Tacos 2 · Pizza 1
+
+ A 2-way tie for first: Sushi, Tacos — 2 mark(s) each.
+   Counting the marks is all a choose-one ballot can do, so the ballots cannot break it;
+   the pre-published lot order decides: ['Sushi', 'Pizza', 'Tacos'].
+
+[Lot-decided tie — rare]
+  ⚠ The result here was set by lot, not by the votes.
+
+Winner — Choose-One / Plurality Voting Method (single winner)
+ Sushi   (2 of 5 marks, by lot)

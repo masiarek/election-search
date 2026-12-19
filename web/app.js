@@ -2,8 +2,26 @@
 const get = id => document.getElementById(id);
 const search = get("search"), box = document.querySelector("dialog"), q = get("query");
 const norm = s => s.normalize("NFKD").toLowerCase().replace(/[-_–—/.,:!?·]+/g, " ");
-const data = window.SECTIONS.map(d => ({...d, key:norm(d.title), part:norm(d.page), body:norm(d.text)}));
+// The index is about 170 KB, so load it only when a reader first opens search.
+let data = null, loading = null;
+function loadIndex(){
+  loading ||= new Promise((done, fail) => {
+    const script = document.createElement("script");
+    script.src = "search-index.js";
+    script.onload = () => {
+      data = window.SECTIONS.map(d => ({...d, key:norm(d.title), part:norm(d.page), body:norm(d.text)}));
+      done();
+    };
+    script.onerror = () => { loading = null; script.remove(); fail(); };
+    document.head.append(script);
+  });
+  return loading;
+}
 function matches(){
+  if (!data) {
+    get("matches").textContent = "Loading the search index…";
+    return;
+  }
   const words = norm(q.value.trim()).split(/\s+/).filter(Boolean);
   const results = data.filter(r=>words.length ? words.every(w=>r.key.includes(w)||r.part.includes(w)||r.body.includes(w)) : !r.link.includes("#"));
   const weight = r => (r.body.includes(norm(q.value.trim())) ? 25 : 0) + (r.key.startsWith(norm(q.value.trim())) ? 50 : 0) + words.reduce((sum,w)=>sum + (r.key.includes(w)?8:0) + (r.part.includes(w)?3:0),0);
@@ -29,9 +47,13 @@ function openSearch(){
   matches();
   box.showModal();
   q.focus();
+  loadIndex().then(matches, () => {
+    get("matches").textContent = "The search index could not load. Check your connection and try again.";
+  });
 }
 search.hidden=false;
 search.onclick=openSearch;
+search.addEventListener("pointerenter", () => loadIndex().catch(() => {}), {once: true});
 document.addEventListener("keydown",e=>{
   if (!box.open && (e.key==="/" || ((e.metaKey||e.ctrlKey)&&e.key==="k")) &&
       !e.target.matches("input,textarea,select,[contenteditable]")) {

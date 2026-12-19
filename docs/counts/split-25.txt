@@ -1,5 +1,127 @@
 Vote splitting with 35, 25 and 40 first choices
-STAR Voting Library · Larry Hastings engine
+STAR Voting Library · Larry Hastings’s STAR engine
+The Library derives any other methods shown here from the star scores.
+Election Search can use different ballot conversions and tie rules.
+
+======================================================================
+SOURCE FILE:     split-25.yaml
+TABULATED FILE:  split-25_tabulated.txt
+======================================================================
+
+election_title: "Vote splitting with 35, 25 and 40 first choices"
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  A,B,C
+  5,2,0
+  5,2,0
+  5,2,0
+  5,2,0
+  5,2,0
+  5,2,0
+  5,2,0
+  5,2,0
+  5,2,0
+  5,2,0
+  5,2,0
+  5,2,0
+  5,2,0
+  5,2,0
+  5,2,0
+  5,2,0
+  5,2,0
+  5,2,0
+  5,2,0
+  5,2,0
+  5,2,0
+  5,2,0
+  5,2,0
+  5,2,0
+  5,2,0
+  5,2,0
+  5,2,0
+  5,2,0
+  5,2,0
+  5,2,0
+  5,2,0
+  5,2,0
+  5,2,0
+  5,2,0
+  5,2,0
+  4,5,0
+  4,5,0
+  4,5,0
+  4,5,0
+  4,5,0
+  4,5,0
+  4,5,0
+  4,5,0
+  4,5,0
+  4,5,0
+  4,5,0
+  4,5,0
+  4,5,0
+  4,5,0
+  4,5,0
+  4,5,0
+  4,5,0
+  4,5,0
+  4,5,0
+  4,5,0
+  4,5,0
+  4,5,0
+  4,5,0
+  4,5,0
+  4,5,0
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+  1,0,5
+expected_winners: [A]
+
+# file: split-25.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== Vote splitting with 35, 25 and 40 first choices ===
 
 --- Runoff (Preference) Matrix ---
 Head-to-head / pairwise comparison
@@ -10,6 +132,16 @@ Legend: For - Equal Support - Against
            * A > |     ---      |75 -  0 - 25 |60 -  0 - 40 |
              B > | 25 -  0 - 75 |    ---      |60 -  0 - 40 |
            * C > | 40 -  0 - 60 |40 -  0 - 60 |    ---      |
+
+[Condorcet Winner]
+  Condorcet Winner: A — matches the STAR winner
+
+[Condorcet Loser]
+  Condorcet Loser: C — loses every head-to-head matchup — elected by Choose-One (Plurality)!
+
+[Divergence from STAR]
+  STAR                   = A
+  Choose-One (Plurality) = C   (differs from STAR)
 
 --- STAR Voting Method (single winner) ---
 [STAR Voting]

@@ -1,5 +1,44 @@
 Trial 4-00722
-STAR Voting Library · Larry Hastings engine
+STAR Voting Library · Larry Hastings’s STAR engine
+The Library derives any other methods shown here from the star scores.
+Election Search can use different ballot conversions and tie rules.
+
+======================================================================
+SOURCE FILE:     4-00722.yaml
+TABULATED FILE:  4-00722_tabulated.txt
+======================================================================
+
+election_title: "Trial 4-00722"
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  A,B,C,D
+  1,3,2,4
+  5,1,4,2
+  0,4,2,3
+  0,5,2,4
+  2,5,1,0
+  3,0,4,5
+  4,0,3,1
+  2,1,3,4
+  4,1,3,5
+  4,1,3,2
+  3,5,2,1
+  0,1,4,2
+  2,1,3,4
+  4,1,3,2
+  2,4,3,1
+  1,2,4,0
+  2,4,5,0
+expected_winners: [C]
+
+# file: 4-00722.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== Trial 4-00722 ===
 
 --- Runoff (Preference) Matrix ---
 Head-to-head / pairwise comparison
@@ -11,6 +50,18 @@ Legend: For - Equal Support - Against
              B > |  9 -  0 -  8 |    ---      | 6 -  0 - 11 | 7 -  0 - 10 |
            * C > | 10 -  0 -  7 |11 -  0 -  6 |    ---      |10 -  0 -  7 |
            * D > |  8 -  0 -  9 |10 -  0 -  7 | 7 -  0 - 10 |    ---      |
+
+[Condorcet Winner]
+  Condorcet Winner: C — matches the STAR winner
+
+[Divergence from STAR]
+  STAR                   = C
+  Choose-One (Plurality) = B   (differs from STAR)
+  RCV-IRV                = D   (differs from STAR)
+  Note: no ballots had tied scores, so RCV-IRV vs STAR here is a genuine
+        method difference, not a tie-breaking artifact.
+  Note: Ranked Robin (RCV-RR) agrees with STAR, so RCV-IRV is the lone
+        outlier — the classic center-squeeze signature.
 
 --- STAR Voting Method (single winner) ---
 [STAR Voting]

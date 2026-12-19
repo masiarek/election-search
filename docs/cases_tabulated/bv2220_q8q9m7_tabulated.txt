@@ -1,0 +1,114 @@
+======================================================================
+BV2220 · Two more ballots with opposite scores
+======================================================================
+https://bettervoting.com/q8q9m7/results
+5 synthetic ballots per race · One winner per race
+
+Race  Method            BetterVoting        Library recount
+1     STAR              Comet               Comet
+
+The first column of winners comes from the recorded BetterVoting results.
+The STAR Voting Library recounted each race using the ballots below.
+Larry Hastings’s STAR engine counts the scores and the automatic runoff.
+Any comparisons derived from stars use the Library’s conversion rules.
+For other races, read the separate count using that race’s own ballots.
+
+Library revision f6e6993bc7d3c22493e06c96930e737b0253a97a
+
+======================================================================
+RACE 1 · STAR
+======================================================================
+BetterVoting winner    Comet
+Library winner         Comet
+
+======================================================================
+SOURCE FILE:     bv2220_q8q9m7_race_1.yaml
+TABULATED FILE:  bv2220_q8q9m7_race_1_tabulated.txt
+======================================================================
+
+election_title: "BV2220 · Race 1 · STAR"
+bv_test_id: BV2220
+bv_election_id: q8q9m7
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Astra,Bolt,Comet,Dune,Echo,Flux
+  4,1,4,2,5,0
+  3,4,5,4,0,1
+  3,2,5,1,4,0
+  2,4,5,0,3,1
+  2,1,0,1,5,4
+expected_winners: ["Comet"]
+
+# file: bv2220_q8q9m7_race_1.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== BV2220 · Race 1 · STAR ===
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+               |    Astra   |    Bolt   | * Comet   |    Dune   |  * Echo   |    Flux   |
+-----------------------------------------------------------------------------------------
+       Astra > |    ---     |3 - 0 - 2  |1 - 1 - 3  |4 - 0 - 1  |1 - 0 - 4  |4 - 0 - 1  |
+        Bolt > | 2 - 0 - 3  |   ---     |1 - 0 - 4  |2 - 2 - 1  |2 - 0 - 3  |4 - 0 - 1  |
+     * Comet > | 3 - 1 - 1  |4 - 0 - 1  |   ---     |4 - 0 - 1  |3 - 0 - 2  |4 - 0 - 1  |
+        Dune > | 1 - 0 - 4  |1 - 2 - 2  |1 - 0 - 4  |   ---     |1 - 0 - 4  |3 - 0 - 2  |
+      * Echo > | 4 - 0 - 1  |3 - 0 - 2  |2 - 0 - 3  |4 - 0 - 1  |   ---     |4 - 0 - 1  |
+        Flux > | 1 - 0 - 4  |1 - 0 - 4  |1 - 0 - 4  |2 - 0 - 3  |1 - 0 - 4  |   ---     |
+
+[Condorcet Winner]
+  Condorcet Winner: Comet — matches the STAR winner
+
+[Condorcet Loser]
+  Condorcet Loser: Flux — loses every head-to-head matchup
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 5 ballots.
+Astra,Bolt,Comet,Dune,Echo,Flux
+    4,   1,    4,   2,   5,   0
+    3,   4,    5,   4,   0,   1
+    3,   2,    5,   1,   4,   0
+    2,   4,    5,   0,   3,   1
+    2,   1,    0,   1,   5,   4
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+Astra      0  1  2  2  0  0  |    14   2.8
+Bolt       0  2  0  1  2  0  |    12   2.4
+Comet      3  1  0  0  0  1  |    19   3.8
+Dune       0  1  0  1  2  1  |     8   1.6
+Echo       2  1  1  0  0  1  |    17   3.4
+Flux       0  1  0  0  2  2  |     6   1.2
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Comet         -- 19 -- First place
+   Echo          -- 17 -- Second place
+   Astra         -- 14
+   Bolt          -- 12
+   Dune          --  8
+   Flux          --  6
+ Comet and Echo advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Comet         -- 3 -- First place
+   Echo          -- 2
+   Equal Support -- 0
+ Comet wins.
+   Runoff math:
+     5  ballots cast
+   − 0  Equal Support (no preference between the two finalists)
+     ─
+     5  voters with a preference  (majority = 3)
+           Comet 3 (60%)  ·  Echo 2 (40%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Comet

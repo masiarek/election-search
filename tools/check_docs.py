@@ -1,9 +1,11 @@
 """Validate site links, study totals, search records, reference evidence and trace IDs."""
 from pathlib import Path
 from html.parser import HTMLParser
+import csv
 import json
 import re
 
+import bv_reports
 from export_counts import cases
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -95,6 +97,30 @@ for item in catalog["cases"]:
         if bv["id"] == "BV2192":
             for page in ("index.html", "examples.html", "scores.html"):
                 assert link in pages[page].refs
+# Pair every BetterVoting results link with that election's verified report.
+expected = {}
+for bv, profile in bv_reports.PROFILES.items():
+    name = bv_reports.filename(bv)
+    bv_reports.check_report(bv, (bv_reports.REPORTS / name).read_text())
+    result = f'https://bettervoting.com/{profile["election"]}/results'
+    assert result not in expected, result
+    expected[result] = f'https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/{name}'
+
+linked = set()
+link_count = 0
+sources = {page: audit.refs for page, audit in pages.items()}
+sources["pilot.js"] = re.findall(r'href="([^"]+)"', (DOCS / "pilot.js").read_text())
+for page, links in sources.items():
+    for i, url in enumerate(links):
+        if url.startswith("https://bettervoting.com/") and url != "https://bettervoting.com/":
+            assert url in expected and links[i+1:i+2] == [expected[url]], (page, url)
+            linked.add(url)
+            link_count += 1
+assert linked == set(expected), set(expected) - linked
+with (DOCS / "bv-catalog.tsv").open() as tab:
+    for row in csv.reader(tab, delimiter="\t"):
+        assert expected[row[2]] == row[18] and bv_reports.filename(row[0]) in row[18], row[0]
+
 assert "pilot.html#methodology" in (DOCS / "index.html").read_text()
 assert "#methodology" in pages["pilot.html"].refs
 assert (DOCS / "simulator.wasm").read_bytes()[:4] == b"\0asm"
@@ -128,6 +154,9 @@ for key, title, names, rows, winner in inputs:
     report = (DOCS / "counts" / f"{key}.txt").read_text()
     assert report == reports[key] and report.startswith(title + "\n") and report.endswith(f"\n {winner}\n"), key
     assert f"Tabulating {len(rows)} ballots." in report, key
+    marks = "\n".join("  " + ",".join(map(str, row)) for row in [names, *rows])
+    assert f"ballots: |-\n{marks}\nexpected_winners:" in report, key
+    assert "TABULATION RESULTS" in report and "[Score Distribution]" in report, key
     for name, votes in zip(names, zip(*rows), strict=True):
         assert re.search(rf"^ +{name} +-- +{sum(votes)}\b", report, re.M), (key, name)
 
@@ -135,4 +164,5 @@ for name in ("scores.html", "examples.html"):
     assert {"star-ballot.png", "https://www.equalvote.org/star"} <= set(pages[name].refs)
 for n in range(1, 5):
     assert f"counts/brook-{n}.txt" in pages["scores.html"].refs
-print(f"Site links, anchors, search, 19 requirements, 10 events, 20 cases, {len(inputs)} STAR counts and 60 report views passed.")
+print(f"Site links, anchors, search, 19 requirements, 10 events, 20 cases and {len(inputs)} STAR counts passed.")
+print(f"{link_count} BetterVoting links verified across {len(expected)} complete election reports.")

@@ -30,7 +30,10 @@ Does a voter have to be able to break any tie in favor of their favorite? **No.*
 | [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html) | In instant runoff, that pair starts by adding one vote each to A and C, with none for B. That can change who drops out. |
 | [STAR](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/properties_and_limits/equally_weighted_vote.html) | Subtract each score from 5. Every total gains five stars and each head-to-head margin stays fixed. A tiebreak that counts five-star ratings needs its own check. |
 
-[See a STAR winner stay the same on BetterVoting · BV2219](https://bettervoting.com/36f4v2/results) · [Add the opposite pair · BV2220](https://bettervoting.com/q8q9m7/results). In both counts Comet wins.
+Comet wins both elections.
+
+- **Original ballots** · [BetterVoting · BV2219](https://bettervoting.com/36f4v2/results) · [Full tabulation](docs/cases_tabulated/bv2219_36f4v2_tabulated.txt)
+- **With the opposite pair** · [BetterVoting · BV2220](https://bettervoting.com/q8q9m7/results) · [Full tabulation](docs/cases_tabulated/bv2220_q8q9m7_tabulated.txt)
 
 ### A STAR tie that changes
 

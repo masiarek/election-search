@@ -1,5 +1,44 @@
 Trial 3-03094
-STAR Voting Library · Larry Hastings engine
+STAR Voting Library · Larry Hastings’s STAR engine
+The Library derives any other methods shown here from the star scores.
+Election Search can use different ballot conversions and tie rules.
+
+======================================================================
+SOURCE FILE:     3-03094.yaml
+TABULATED FILE:  3-03094_tabulated.txt
+======================================================================
+
+election_title: "Trial 3-03094"
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  A,B,C
+  1,4,2
+  0,3,4
+  5,0,3
+  1,5,0
+  4,0,2
+  0,2,1
+  1,5,0
+  0,3,4
+  5,0,1
+  1,3,5
+  4,0,3
+  0,3,4
+  0,5,2
+  5,3,4
+  2,5,0
+  5,0,4
+  0,4,2
+expected_winners: [C]
+
+# file: 3-03094.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== Trial 3-03094 ===
 
 --- Runoff (Preference) Matrix ---
 Head-to-head / pairwise comparison
@@ -10,6 +49,29 @@ Legend: For - Equal Support - Against
              A > |     ---      | 6 -  0 - 11 | 9 -  0 -  8 |
            * B > | 11 -  0 -  6 |    ---      | 7 -  0 - 10 |
            * C > |  8 -  0 -  9 |10 -  0 -  7 |    ---      |
+
+[Condorcet Winner]
+  No Condorcet winner (majority cycle: A > C > B > A)
+
+[Divergence from STAR]
+  STAR                   = C
+  Choose-One (Plurality) = B   (differs from STAR)
+  RCV-IRV                = B   (differs from STAR)
+  Approval               = B   (differs from STAR)
+  RCV-RR                 = B   (differs from STAR)
+  Note: no ballots had tied scores, so RCV-IRV vs STAR here is a genuine
+        method difference, not a tie-breaking artifact.
+  Note: Ranked Robin (RCV-RR) sides with RCV-IRV, so STAR is the outlier
+        here — STAR need not elect the Condorcet candidate.
+
+[Runoff Reversal]
+ - Score Round Winner(s) = (B)
+ - Runoff Round Winner   = (C)
+  Candidate B earned the highest total score, but
+  Candidate C won the automatic runoff — not a malfunction,
+  STAR working as designed: the runoff elects the finalist preferred
+  by the majority (of voters with a preference).
+
 
 --- STAR Voting Method (single winner) ---
 [STAR Voting]

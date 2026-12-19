@@ -1,5 +1,44 @@
 Trial 3-08502
-STAR Voting Library · Larry Hastings engine
+STAR Voting Library · Larry Hastings’s STAR engine
+The Library derives any other methods shown here from the star scores.
+Election Search can use different ballot conversions and tie rules.
+
+======================================================================
+SOURCE FILE:     3-08502.yaml
+TABULATED FILE:  3-08502_tabulated.txt
+======================================================================
+
+election_title: "Trial 3-08502"
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  A,B,C
+  4,2,0
+  5,0,2
+  1,4,2
+  1,4,2
+  2,1,5
+  0,5,3
+  5,4,3
+  4,2,0
+  1,0,2
+  0,5,4
+  2,1,4
+  1,0,2
+  5,2,3
+  2,0,5
+  5,1,4
+  3,1,5
+  4,1,3
+expected_winners: [C]
+
+# file: 3-08502.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== Trial 3-08502 ===
 
 --- Runoff (Preference) Matrix ---
 Head-to-head / pairwise comparison
@@ -10,6 +49,16 @@ Legend: For - Equal Support - Against
            * A > |     ---      |13 -  0 -  4 | 7 -  0 - 10 |
              B > |  4 -  0 - 13 |    ---      | 7 -  0 - 10 |
            * C > | 10 -  0 -  7 |10 -  0 -  7 |    ---      |
+
+[Condorcet Winner]
+  Condorcet Winner: C — matches the STAR winner
+
+[Condorcet Loser]
+  Condorcet Loser: B — loses every head-to-head matchup
+
+[Divergence from STAR]
+  STAR                   = C
+  Choose-One (Plurality) = A   (differs from STAR)
 
 --- STAR Voting Method (single winner) ---
 [STAR Voting]

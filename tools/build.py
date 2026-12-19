@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 from shutil import copyfile
 import markdown
+from bv_reports import filename as bv_filename
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
@@ -42,7 +43,8 @@ def cases():
             "[Approval](https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html) and "
             "[Plurality](https://masiarek.github.io/star-voting-library/06_Other/Plurality/index.html).",
             "[Download eight BetterVoting demonstrations · BV2309–BV2316](reference/bv-catalog.tsv) "
-            "as tab-separated catalog rows. Each includes a results link and a note about the count."]
+            "as tab-separated catalog rows. Each includes a results link and a full tabulation. "
+            "[Browse all election reports](https://github.com/masiarek/election-search/tree/main/docs/cases_tabulated)."]
     lib = f'https://github.com/masiarek/star-voting-library/blob/{manifest["library_revision"]}/'
     rust = f'https://github.com/masiarek/star-tabulation/blob/{manifest["counter_revision"]}/tests/data/cases/'
     for item in manifest["cases"]:
@@ -54,17 +56,16 @@ def cases():
             body.append("The existing STAR crate passed the winner and reference count checks. Election Search stops if a lot is needed.")
         else:
             body.append("Adapted case checked in the [integration tests](tests/research.rs).")
-        tabulation = "https://masiarek.github.io/star-voting-library/" + item["page"].removesuffix(".md") + ".html#what-the-engine-says"
-        links += f' · [Tabulated election]({tabulation})'
-        if item["method"] == "STAR":
-            src = Path(item["source"])
-            report = src.parent / "cases_tabulated" / (src.stem + "_tabulated.txt")
-            links += f' · [Larry Hastings’s STAR tabulation](https://masiarek.github.io/star-voting-library/{report})'
         if bv := item.get("bettervoting"):
             race = f' · race {bv["race"]}' if "race" in bv else ""
-            links += f' · [BetterVoting results · {bv["id"]}{race}](https://bettervoting.com/{bv["election"]}/results)'
+            body.append(f'[BetterVoting · {bv["id"]}{race}](https://bettervoting.com/{bv["election"]}/results)'
+                        f' · [Full tabulation](docs/cases_tabulated/{bv_filename(bv["id"])})')
             if "note" in bv:
                 body.append(bv["note"])
+        else:
+            src = Path(item["source"])
+            report = src.parent / "cases_tabulated" / (src.stem + "_tabulated.txt")
+            links += f' · [Full tabulation]({lib}{report})'
         body.append(links)
     (ROOT / "CASES.md").write_text("\n\n".join(body) + "\n")
 
@@ -75,6 +76,9 @@ def plain(html):
 
 def relink(m):
     path = m[1]
+    if path.startswith("docs/cases_tabulated/"):
+        bv = Path(path).name.split("_")[0].upper()
+        return f'aria-label="Full tabulation for {bv}" href="{GH}/blob/main/{path}'
     if path.endswith(".md"):
         path = PAGES[path[:-3]]
     elif path.startswith("reference/") or path.startswith("docs/counts/"):
@@ -143,12 +147,13 @@ def score_guide():
     panels = []
     for n in range(1, 5):
         key = f"brook-{n}"
-        bv = "6bry7c" if n == 3 else "tmxyhh"
-        label = "BV2192 · original" if n == 3 else f"BV2311 · race {[1, 2, 4].index(n) + 1}"
+        bv, election = ("BV2192", "6bry7c") if n == 3 else ("BV2311", "tmxyhh")
+        label = "original" if n == 3 else f"race {[1, 2, 4].index(n) + 1}"
         panels.append(
             f'<div data-stars="{n}" hidden>'
-            f'<a href="counts/{key}.txt">Open STAR count as text</a> · '
-            f'<a href="https://bettervoting.com/{bv}/results">BetterVoting · {label}</a>'
+            f'<a href="https://bettervoting.com/{election}/results">BetterVoting · {bv} · {label}</a> · '
+            f'<a href="{GH}/blob/main/docs/cases_tabulated/{bv_filename(bv)}" '
+            f'aria-label="Full tabulation for {bv}">Full tabulation</a>'
             f'<pre tabindex="0" aria-label="STAR count for option {n}">{escape(COUNTS[key])}</pre></div>')
     return ('''<div class="guide" hidden>
             <label for="star-choice">Stars for Brook when second</label>
@@ -220,7 +225,7 @@ def page(name, title, content, group="Overview"):
 <link rel="canonical" href="{path}">
 <link rel="icon" href="symbol.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
-<script defer src="search-index.js"></script>{extra}<script defer src="app.js"></script>
+{extra}<script defer src="app.js"></script>
 </head>
 <body class="{'home' if home else 'reading'}">
 <a class="skip" href="#main">Skip to content</a>
@@ -247,9 +252,9 @@ page("HOME", "Five voting methods, one electorate", (WEB / "home.html").read_tex
 for group, entries in GROUPS.items():
     for name, label in entries.items():
         html = markdown.markdown((ROOT / (name + ".md")).read_text(), extensions=["tables","toc","fenced_code","sane_lists"])
-        html = re.sub(r'href="([A-Z_]+\.md|(?:src|examples|reference|tests|tools|web|wasm|docs/counts)/[a-z0-9_./-]+)', relink, html)
+        html = re.sub(r'href="([A-Z_]+\.md|(?:src|examples|reference|tests|tools|web|wasm|docs/counts|docs/cases_tabulated)/[a-z0-9_./-]+)', relink, html)
         page(name, label, html, group)
-for asset in ["styles.css", "symbol.svg", "app.js", "star-ballot.png", "engine.mjs", "simulator.js"]:
+for asset in ["styles.css", "symbol.svg", "app.js", "star-ballot.png", "star-ballot.webp", "engine.mjs", "simulator.js"]:
     copyfile(WEB / asset, DOCS / asset)
 for item in (ROOT / "reference").iterdir():
     if item.suffix in (".csv", ".json", ".tsv") and item.name != "counts.json":

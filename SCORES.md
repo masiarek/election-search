@@ -8,9 +8,9 @@
 
 ## One election with two winners
 
-[BetterVoting · BV2192](https://bettervoting.com/6bry7c/results) has nine complete score ballots. [Case C01](CASES.md#c01) gives the source files.
+Nine voters give each candidate a score. [Case C01](CASES.md#c01) gives the source files.
 
-[Larry Hastings’s STAR tabulation](https://masiarek.github.io/star-voting-library/01_STAR/05_Practice/cases/cases_tabulated/ex05_center_squeeze_tabulated.txt) · [Worked example](https://masiarek.github.io/star-voting-library/01_STAR/05_Practice/cases/cases_pages/ex05_center_squeeze.html#what-the-engine-says) · [Follow the RCV-IRV transfers](https://masiarek.github.io/star-voting-library/01_STAR/05_Practice/cases/cases_tabulated/ex05_center_squeeze_RCV-IRV_tabulated.txt)
+[BetterVoting · BV2192](https://bettervoting.com/6bry7c/results) · [Full tabulation](docs/cases_tabulated/bv2192_6bry7c_tabulated.txt)
 
 The Library’s transfer report leaves zero scores unranked. Here they come last. The same two Brook ballots transfer in either count. Reading the scores from highest to lowest gives the ranking in the last column. The four rows cover all nine voters.
 
@@ -33,7 +33,10 @@ Seven voters put Brook second. Keep every mark except the score for Brook on tho
 
 <!-- score-guide -->
 
-Open a row for Larry Hastings’s STAR tabulation. [BV2311](https://bettervoting.com/tmxyhh/results) shows the three hypothetical counts in order, with 1, 2 and 4 stars. [BV2192](https://bettervoting.com/6bry7c/results) has the original 3-star ballots.
+Open a row for Larry Hastings’s STAR tabulation. Compare the original ballots with the three alternatives.
+
+- **3 stars, original** · [BetterVoting · BV2192](https://bettervoting.com/6bry7c/results) · [Full tabulation](docs/cases_tabulated/bv2192_6bry7c_tabulated.txt)
+- **1, 2 and 4 stars, in order** · [BetterVoting · BV2311](https://bettervoting.com/tmxyhh/results) · [Full tabulation](docs/cases_tabulated/bv2311_tmxyhh_tabulated.txt)
 
 | Stars for Brook when second | Avi | Brook | Cole | STAR | RCV-IRV |
 | --- | ---: | ---: | ---: | --- | --- |
@@ -42,7 +45,10 @@ Open a row for Larry Hastings’s STAR tabulation. [BV2311](https://bettervoting
 | [3 · original case](docs/counts/brook-3.txt) | 23 | 31 | 18 | Brook 5–4 over Avi | Avi 5–4 |
 | [4 · hypothetical](docs/counts/brook-4.txt) | 23 | 38 | 18 | Brook 5–4 over Avi | Avi 5–4 |
 
-The rankings alone are consistent with both agreement and disagreement. The four rows are selected scenarios. **Three rows out of four is not a probability.** The other marks were fixed for this illustration, and no distribution over scores has been supplied. See the same effect with Blair in [C04 and C05](CASES.md#c04). Compare the ballots on BetterVoting at [one star · BV2225](https://bettervoting.com/ywx39y/results) and [four stars · BV2226](https://bettervoting.com/82gg36/results). [STAR count · C04](https://masiarek.github.io/star-voting-library/method_comparisons/preference_vs_support/cases/cases_tabulated/bv2225_ywx39y_center_tolerated_tabulated.txt) · [STAR count · C05](https://masiarek.github.io/star-voting-library/method_comparisons/preference_vs_support/cases/cases_tabulated/bv2226_82gg36_center_supported_tabulated.txt)
+The rankings alone are consistent with both agreement and disagreement. The four rows are selected scenarios. **Three rows out of four is not a probability.** The other marks were fixed for this illustration, and no distribution over scores has been supplied. See the same effect with Blair in [C04 and C05](CASES.md#c04).
+
+- **Blair gets one star** · [BetterVoting · BV2225](https://bettervoting.com/ywx39y/results) · [Full tabulation](docs/cases_tabulated/bv2225_ywx39y_tabulated.txt)
+- **Blair gets four stars** · [BetterVoting · BV2226](https://bettervoting.com/82gg36/results) · [Full tabulation](docs/cases_tabulated/bv2226_82gg36_tabulated.txt)
 
 ## How to read a STAR ballot
 

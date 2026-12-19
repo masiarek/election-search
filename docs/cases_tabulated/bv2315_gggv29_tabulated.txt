@@ -1,0 +1,156 @@
+======================================================================
+BV2315 · Four candidates tied on 11 stars
+======================================================================
+https://bettervoting.com/gggv29/results
+5 synthetic ballots per race · One winner per race
+
+Race  Method            BetterVoting        Library recount
+1     STAR              Cara                Ada
+
+The first column of winners comes from the recorded BetterVoting results.
+The STAR Voting Library recounted each race using the ballots below.
+Larry Hastings’s STAR engine counts the scores and the automatic runoff.
+Any comparisons derived from stars use the Library’s conversion rules.
+For other races, read the separate count using that race’s own ballots.
+
+Race 1 · All four candidates have 11 stars. BetterVoting used five-star
+counts to advance Doug, drew Cara for the other spot, and elected Cara 3–2.
+Library case C12 first compares tied candidates head-to-head. Doug drops
+out. Ada, Ben and Cara each have one five-star score. The published C12
+order advances Ada and Ben. Ada wins 2–1 with two equal scores.
+
+Library revision f6e6993bc7d3c22493e06c96930e737b0253a97a
+
+======================================================================
+RACE 1 · STAR
+======================================================================
+BetterVoting winner    Cara
+Library winner         Ada
+BetterVoting tiebreak  draw
+BetterVoting priority  Cara > Ben > Ada > Doug
+Library priority       Ada > Ben > Cara > Doug
+
+======================================================================
+SOURCE FILE:     bv2315_gggv29_race_1.yaml
+TABULATED FILE:  bv2315_gggv29_race_1_tabulated.txt
+======================================================================
+
+election_title: "BV2315 · Race 1 · STAR"
+bv_test_id: BV2315
+bv_election_id: gggv29
+voting_method: STAR
+num_winners: 1
+lot_numbers: ["Ada", "Ben", "Cara", "Doug"]
+ballots: |-
+  Ada,Ben,Cara,Doug
+  5,4,2,1
+  4,2,5,0
+  2,5,4,0
+  0,0,0,5
+  0,0,0,5
+expected_winners: ["Ada"]
+
+# file: bv2315_gggv29_race_1.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== BV2315 · Race 1 · STAR ===
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+        Note: Ada, Ben, Cara and Doug tied at 11 in the Scoring Round, and the
+              lot rung (the ballots could not separate them) advanced Ada and
+              Ben. The * marks who advanced, not who scored highest.
+
+               |   * Ada    |  * Ben    |    Cara   |    Doug   |
+-----------------------------------------------------------------
+       * Ada > |    ---     |2 - 2 - 1  |1 - 2 - 2  |3 - 0 - 2  |
+       * Ben > | 1 - 2 - 2  |   ---     |2 - 2 - 1  |3 - 0 - 2  |
+        Cara > | 2 - 2 - 1  |1 - 2 - 2  |   ---     |3 - 0 - 2  |
+        Doug > | 2 - 0 - 3  |2 - 0 - 3  |2 - 0 - 3  |   ---     |
+
+[Condorcet Winner]
+  No Condorcet winner (majority cycle: Ada > Ben > Cara > Ada)
+
+[Condorcet Loser]
+  Condorcet Loser: Doug — loses every head-to-head matchup — elected by Choose-One (Plurality)!
+
+[Divergence from STAR]
+  STAR                   = Ada
+  Choose-One (Plurality) = Doug   (differs from STAR)
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 5 ballots.
+Count × Ada,Ben,Cara,Doug
+    2 ×   0,  0,   0,   5
+    1 ×   5,  4,   2,   1
+    1 ×   4,  2,   5,   0
+    1 ×   2,  5,   4,   0
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+Ada        1  1  0  1  0  2  |    11   2.2
+Ben        1  1  0  1  0  2  |    11   2.2
+Cara       1  1  0  1  0  2  |    11   2.2
+Doug       2  0  0  0  1  2  |    11   2.2
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Ada           -- 11 -- Tied for first place
+   Ben           -- 11 -- Tied for first place
+   Cara          -- 11 -- Tied for first place
+   Doug          -- 11 -- Tied for first place
+ There's a four-way tie for first.
+
+[STAR Voting: Scoring Round: First tiebreaker]
+ The two candidates preferred in the most head-to-head matchups advance.
+   Ada           -- 2 -- Tied for first place
+   Ben           -- 2 -- Tied for first place
+   Cara          -- 2 -- Tied for first place
+   Doug          -- 0
+   Equal Support -- 0
+ There's still a three-way tie for first.
+
+[STAR Voting: Scoring Round: Second tiebreaker]
+ The two candidates with the most votes of score 5 advance.
+   Ada           -- 1 -- Tied for first place
+   Ben           -- 1 -- Tied for first place
+   Cara          -- 1 -- Tied for first place
+ There's still a three-way tie for first.
+
+*(Ties are resolved by choosing the tied candidate with the highest-priority official lot number.)*
+    Lot-number priority order: ['Ada', 'Ben', 'Cara', 'Doug']
+
+[Tiebreaker: Lot Number Priority]
+  Tie among: ['Ada', 'Ben', 'Cara']
+  Resolved: ['Ada', 'Ben'] (selected by lot-number priority).
+
+[Lot-decided tie — rare]
+  ⚠ The ballots did not break this tie: the deterministic rungs
+    (pairwise / score, then five-star) all came back equal, so the
+    pre-published LOT order chose among the tied candidates — the
+    result here was set by lot, not by the votes. Usually the
+    "dead rung": no tied candidate held a score-5 vote (five-star
+    counts fives, not fours). Verify the tied candidates' 5-counts.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Ada           -- 2 -- First place
+   Ben           -- 1
+   Equal Support -- 2
+ Ada wins.
+   Runoff math:
+     5  ballots cast
+   − 2  Equal Support (no preference between the two finalists)
+     ─
+     3  voters with a preference  (majority = 2)
+           Ada 2 (67%)  ·  Ben 1 (33%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Ada

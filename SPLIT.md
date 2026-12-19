@@ -22,7 +22,9 @@ Let B take any number of the 60 first choices. Everyone in that group still pref
 
 **Does a vote become half as powerful?** Each ballot still adds one vote. Even a 60-voter group can divide 59–1 or 30–30. C loses in the first case and wins in the second. A candidate’s share of a group’s votes and a voter’s chance of changing the result are different quantities.
 
-More entrants can split both sides. Suppose one group divides 15, 12, 7, 5 and 21, while the other divides 9 and 31. The largest total is 31. The two groups still add to 60 and 40. [Watch it happen with seven apples and a banana on BetterVoting · BV2293](https://bettervoting.com/vq78wk/results).
+More entrants can split both sides. Suppose one group divides 15, 12, 7, 5 and 21, while the other divides 9 and 31. The largest total is 31. The two groups still add to 60 and 40. Compare seven apples and a banana across seven races.
+
+[BetterVoting · BV2293](https://bettervoting.com/vq78wk/results) · [Full tabulation](docs/cases_tabulated/bv2293_vq78wk_tabulated.txt)
 
 ## What do the other methods see?
 

@@ -1,5 +1,44 @@
 Trial 4-08944
-STAR Voting Library · Larry Hastings engine
+STAR Voting Library · Larry Hastings’s STAR engine
+The Library derives any other methods shown here from the star scores.
+Election Search can use different ballot conversions and tie rules.
+
+======================================================================
+SOURCE FILE:     4-08944.yaml
+TABULATED FILE:  4-08944_tabulated.txt
+======================================================================
+
+election_title: "Trial 4-08944"
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  A,B,C,D
+  1,5,4,3
+  1,2,3,5
+  3,5,2,1
+  1,4,5,3
+  4,5,1,0
+  1,5,4,3
+  2,5,0,4
+  1,4,0,2
+  3,2,4,1
+  1,2,3,5
+  2,5,0,3
+  3,2,1,5
+  1,2,3,4
+  2,5,4,3
+  5,2,3,0
+  4,2,3,0
+  2,5,1,4
+expected_winners: [B]
+
+# file: 4-08944.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== Trial 4-08944 ===
 
 --- Runoff (Preference) Matrix ---
 Head-to-head / pairwise comparison
@@ -11,6 +50,13 @@ Legend: For - Equal Support - Against
            * B > | 13 -  0 -  4 |    ---      |10 -  0 -  7 |13 -  0 -  4 |
              C > |  8 -  0 -  9 | 7 -  0 - 10 |    ---      | 9 -  0 -  8 |
            * D > | 12 -  0 -  5 | 4 -  0 - 13 | 8 -  0 -  9 |    ---      |
+
+[Condorcet Winner]
+  Condorcet Winner: B — matches the STAR winner
+
+[Divergence from STAR]
+  STAR     = B
+  Approval = D   (differs from STAR)
 
 --- STAR Voting Method (single winner) ---
 [STAR Voting]

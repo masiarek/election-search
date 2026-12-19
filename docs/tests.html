@@ -13,7 +13,7 @@
 <link rel="canonical" href="https://masiarek.github.io/election-search/tests.html">
 <link rel="icon" href="symbol.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
-<script defer src="search-index.js"></script><script defer src="app.js"></script>
+<script defer src="app.js"></script>
 </head>
 <body class="reading">
 <a class="skip" href="#main">Skip to content</a>
@@ -28,7 +28,8 @@
         <div class="meta"><span class="kicker">Project &nbsp; / &nbsp; Election Search</span>
         <button type="button" data-print hidden>Print page</button></div><h1 id="how-we-would-know-the-result-is-right">How we would know the result is right</h1>
 <p>A correct winner can hide a wrong count. <a href="cases.html#c12">C12</a> elects Ada even under a mistaken rule that picks the wrong second finalist. A check of the winner alone would miss the defect.</p>
-<p><a href="examples.html#four-candidates-on-11-stars">See how two counts of C12 pick different finalists</a> · <a href="https://bettervoting.com/rvp9tj/results">Compare C03 on BetterVoting</a></p>
+<p><a href="examples.html#four-candidates-on-11-stars">See how two counts of C12 pick different finalists</a></p>
+<p><strong>Compare C03</strong> · <a href="https://bettervoting.com/rvp9tj/results">BetterVoting · BV2313</a> · <a aria-label="Full tabulation for BV2313" href="https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2313_rvp9tj_tabulated.txt">Full tabulation</a></p>
 <h2 id="evidence">Evidence</h2>
 <p>On 19 December 2026, we ran <strong>24 selected checks against the existing Rust <a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html">STAR</a> counter</strong>. All passed. We also ran its command-line report for each of the 12 cases and inspected the decision paths. The selected input files correspond to the pinned Library YAML sources. This is evidence about the existing counter on those inputs. The prototype has its own <a href="https://github.com/masiarek/election-search/blob/main/tests/research.rs">Rust integration tests</a>. This is partial evidence for the proposed acceptance suite.</p>
 <div class="scroll" tabindex="0"><table>

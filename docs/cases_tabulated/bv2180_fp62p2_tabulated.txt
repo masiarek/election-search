@@ -1,0 +1,134 @@
+======================================================================
+BV2180 · Six flavors and a tie in both STAR rounds
+======================================================================
+https://bettervoting.com/fp62p2/results
+2 synthetic ballots per race · One winner per race
+
+Race  Method            BetterVoting        Library recount
+1     STAR              Strawberry          Strawberry
+
+The first column of winners comes from the recorded BetterVoting results.
+The STAR Voting Library recounted each race using the ballots below.
+Larry Hastings’s STAR engine counts the scores and the automatic runoff.
+Any comparisons derived from stars use the Library’s conversion rules.
+For other races, read the separate count using that race’s own ballots.
+
+Library revision f6e6993bc7d3c22493e06c96930e737b0253a97a
+
+======================================================================
+RACE 1 · STAR
+======================================================================
+BetterVoting winner    Strawberry
+Library winner         Strawberry
+BetterVoting tiebreak  five-star count
+
+======================================================================
+SOURCE FILE:     bv2180_fp62p2_race_1.yaml
+TABULATED FILE:  bv2180_fp62p2_race_1_tabulated.txt
+======================================================================
+
+election_title: "BV2180 · Race 1 · STAR"
+bv_test_id: BV2180
+bv_election_id: fp62p2
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Chocolate,Chocolate Chip,Fudge Brownie,Vanilla,Strawberry,Mango
+  4,5,4,1,2,0
+  1,0,0,4,5,4
+expected_winners: ["Strawberry"]
+
+# file: bv2180_fp62p2_race_1.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== BV2180 · Race 1 · STAR ===
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+        Note: Chocolate, Chocolate Chip and Vanilla tied at 5 in the Scoring
+              Round, and the five-star rung advanced Chocolate Chip. The *
+              marks who advanced, not who scored highest.
+
+                       |      Chocolate     | * Chocolate Chip  |   Fudge Brownie   |      Vanilla      |   * Strawberry    |       Mango       |
+-------------------------------------------------------------------------------------------------------------------------------------------------
+           Chocolate > |        ---         |    1 - 0 - 1      |    1 - 1 - 0      |    1 - 0 - 1      |    1 - 0 - 1      |    1 - 0 - 1      |
+    * Chocolate Chip > |     1 - 0 - 1      |       ---         |    1 - 1 - 0      |    1 - 0 - 1      |    1 - 0 - 1      |    1 - 0 - 1      |
+       Fudge Brownie > |     0 - 1 - 1      |    0 - 1 - 1      |       ---         |    1 - 0 - 1      |    1 - 0 - 1      |    1 - 0 - 1      |
+             Vanilla > |     1 - 0 - 1      |    1 - 0 - 1      |    1 - 0 - 1      |       ---         |    0 - 0 - 2      |    1 - 1 - 0      |
+        * Strawberry > |     1 - 0 - 1      |    1 - 0 - 1      |    1 - 0 - 1      |    2 - 0 - 0      |       ---         |    2 - 0 - 0      |
+               Mango > |     1 - 0 - 1      |    1 - 0 - 1      |    1 - 0 - 1      |    0 - 1 - 1      |    0 - 0 - 2      |       ---         |
+
+[Condorcet Winner]
+  No strict Condorcet winner; unbeaten candidates: Chocolate, Chocolate Chip, Strawberry (pairwise ties)
+
+[Condorcet Loser]
+  No strict Condorcet loser; jointly weak Condorcet losers: Fudge Brownie, Mango (winless — pairwise ties)
+
+[Divergence from STAR]
+  STAR                   = Strawberry
+  Choose-One (Plurality) = Chocolate Chip   (differs from STAR)
+  Approval               = Chocolate   (differs from STAR)
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 2 ballots.
+Chocolate,Chocolate Chip,Fudge Brownie,Vanilla,Strawberry,Mango
+        4,             5,            4,      1,         2,    0
+        1,             0,            0,      4,         5,    4
+
+[Score Distribution] (how many ballots gave each star rating)
+                     Score
+Candidate       5  4  3  2  1  0  | Total   Avg
+Chocolate       0  1  0  0  1  0  |     5   2.5
+Chocolate Chip  1  0  0  0  0  1  |     5   2.5
+Fudge Brownie   0  1  0  0  0  1  |     4   2.0
+Vanilla         0  1  0  0  1  0  |     5   2.5
+Strawberry      1  0  0  1  0  0  |     7   3.5
+Mango           0  1  0  0  0  1  |     4   2.0
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Strawberry     -- 7 -- First place
+   Chocolate      -- 5 -- Tied for second place
+   Chocolate Chip -- 5 -- Tied for second place
+   Vanilla        -- 5 -- Tied for second place
+   Fudge Brownie  -- 4
+   Mango          -- 4
+ Strawberry advances, but there's a three-way tie for second.
+
+[STAR Voting: Scoring Round: First tiebreaker]
+ The candidate preferred in the most head-to-head matchups advances.
+   Chocolate      -- 0 -- Tied for second place
+   Chocolate Chip -- 0 -- Tied for second place
+   Vanilla        -- 0 -- Tied for second place
+   Equal Support  -- 0
+ There's still a three-way tie for second.
+ Every head-to-head among the tied candidates is a draw, so none of them won a matchup.
+
+[STAR Voting: Scoring Round: Second tiebreaker]
+ The candidate with the most votes of score 5 advances.
+   Chocolate Chip -- 1 -- Second place
+   Chocolate      -- 0
+   Vanilla        -- 0
+ Strawberry and Chocolate Chip advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Chocolate Chip -- 1 -- Tied for first place
+   Strawberry     -- 1 -- Tied for first place
+   Equal Support  -- 0
+ There's a two-way tie for first.
+
+[STAR Voting: Automatic Runoff Round: First tiebreaker]
+ The highest-scoring candidate wins.
+   Strawberry     -- 7 -- First place
+   Chocolate Chip -- 5
+ Strawberry wins.
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Strawberry
