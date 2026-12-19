@@ -1,0 +1,62 @@
+Trial 3-03189
+STAR Voting Library · Larry Hastings engine
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+               |    * A     |     B     |   * C     |
+-----------------------------------------------------
+         * A > |    ---     |9 - 0 - 8  |9 - 0 - 8  |
+           B > | 8 - 0 - 9  |   ---     |9 - 0 - 8  |
+         * C > | 8 - 0 - 9  |8 - 0 - 9  |   ---     |
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 17 ballots.
+Count × A,B,C
+    2 × 4,1,5
+    2 × 3,5,2
+    1 × 3,1,5
+    1 × 2,3,1
+    1 × 0,5,3
+    1 × 4,1,0
+    1 × 4,5,3
+    1 × 5,3,4
+    1 × 3,4,5
+    1 × 1,0,5
+    1 × 4,2,1
+    1 × 1,4,5
+    1 × 5,4,2
+    1 × 3,0,5
+    1 × 2,3,0
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+A          2  5  5  2  2  1  |    51   3.0
+B          4  3  3  1  4  2  |    47   2.8
+C          7  1  2  3  2  2  |    53   3.1
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   C             -- 53 -- First place
+   A             -- 51 -- Second place
+   B             -- 47
+ C and A advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   A             -- 9 -- First place
+   C             -- 8
+   Equal Support -- 0
+ A wins.
+   Runoff math:
+     17  ballots cast
+   −  0  Equal Support (no preference between the two finalists)
+     ──
+     17  voters with a preference  (majority = 9)
+           A 9 (53%)  ·  C 8 (47%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ A

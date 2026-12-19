@@ -213,3 +213,10 @@ a{color:black}
 #matrix button[aria-pressed=true]{color:black;outline:1px solid black}
 .lab{padding:6px}
 }
+.ballot{max-width:610px;margin:22px auto;text-align:center;break-inside:avoid}
+.ballot .poster{display:block;position:relative;cursor:zoom-in}
+.ballot img{display:block;width:100%;height:auto;border-radius:10px}
+.ballot .poster span,.ballot figcaption{font-size:15px;line-height:1.5}
+.ballot .poster span{display:inline-block;margin-top:9px;font-weight:650}
+.ballot figcaption{color:var(--muted)}
+@media print{.ballot{max-width:95mm}.ballot .poster span{display:none}}

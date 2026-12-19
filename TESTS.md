@@ -2,6 +2,8 @@
 
 A correct winner can hide a wrong count. [C12](CASES.md#c12) elects Ada even under a mistaken rule that picks the wrong second finalist. A check of the winner alone would miss the defect.
 
+[See how two counts of C12 pick different finalists](EXAMPLES.md#four-candidates-on-11-stars) · [Compare C03 on BetterVoting](https://bettervoting.com/rvp9tj/results)
+
 ## Evidence
 
 On 19 December 2026, we ran **24 selected checks against the existing Rust STAR counter**. All passed. We also ran its command-line report for each of the 12 cases and inspected the decision paths. The selected input files correspond to the pinned Library YAML sources. This is evidence about the existing counter on those inputs. The prototype has its own [Rust integration tests](tests/research.rs). This is partial evidence for the proposed acceptance suite.
