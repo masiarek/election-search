@@ -61,10 +61,64 @@
 </tr>
 </tbody>
 </table></div>
-<p>The Rust prototype uses the same pinned STAR crate. It checks <a href="star.json">derived score rows and totals</a> for all 12 cases. C08, C09 and C12 stop before an external lot and C11 uses the source’s blank-as-zero convention. The other nine select the expected winner. Applying the Library lot order is tested in the upstream suite. The <a href="strategy.html">strategy experiment</a> uses a separate Rust example. The <a href="pilot.html">30,000-trial pilot</a>, <a href="ranked.html">exact nine-voter arithmetic</a>, <a href="monotonicity.html">monotonicity counts</a> and <a href="vse.html">independent VSE recount</a> have separate verification paths.</p>
-<p><strong>Open work</strong> includes direct weighted profile input, named lot-order replay in the client, general reduction, cross-version replay migrations, alternative preference models and a broader strategy search. The current replay verifies selected examples and the selected rate by rerunning the original plan. It does not certify every field in a report.</p>
+<p>Election Search uses the <a href="#what-is-the-pinned-star-crate">same STAR code pinned to one GitHub revision</a>. It checks <a href="star.json">derived score rows and totals</a> for all 12 cases. C08, C09 and C12 stop before an external lot and C11 uses the source’s blank-as-zero convention. The other nine select the expected winner. Applying the Library lot order is tested in the upstream suite. The <a href="strategy.html">strategy experiment</a> uses a separate Rust example. The <a href="pilot.html">30,000-trial pilot</a>, <a href="ranked.html">exact nine-voter arithmetic</a>, <a href="monotonicity.html">monotonicity counts</a> and <a href="vse.html">independent VSE recount</a> have separate verification paths.</p>
+<p><strong>Open work</strong> includes <a href="#what-is-direct-weighted-profile-input">direct weighted profile input</a>, named lot-order replay in the client, general reduction, cross-version replay migrations, alternative preference models and a broader strategy search. The current replay verifies selected examples and the selected rate by rerunning the original plan. It does not certify every field in a report.</p>
 <p>The reference count comparison does not check every intermediate tiebreak value. FT-05 adds this obligation. The selected cases deliberately exercise unusual behavior. Their proportions are unsuitable for estimating frequencies.</p>
 <p><a href="contributing.html#repeat-the-rust-checks">Reproduce the checks</a> · <a href="cases.html">Reference register</a> · <a href="cases.json">Machine-readable list</a></p>
+<h2 id="what-is-the-pinned-star-crate">What is the pinned STAR crate?</h2>
+<p>A <strong>crate</strong> is a Rust software package. <a href="https://github.com/masiarek/star-tabulation">star-tabulation</a> is the public library that counts STAR ballots. Election Search generates the voters, passes their scores to that library, then compares the result with the other four methods. Two programs using the same code can repeat the same mistake. The <a href="https://github.com/masiarek/election-search/blob/main/tools/pilot.py">independent Python count</a> checks the Rust results using a separate implementation.</p>
+<p><strong>Pinned</strong> means <a href="https://github.com/masiarek/election-search/blob/main/Cargo.toml">our dependency list</a> specifies <a href="https://github.com/masiarek/star-tabulation/tree/40ef9c387138b923dd7a38f0b6a46416f75f9077">one exact GitHub revision</a>. When the library changes, this study keeps using the original code until we deliberately update it. Cargo downloads the source directly from GitHub. As of 19 December 2026, this crate is available on GitHub and has no release on <a href="https://crates.io/">crates.io</a>, Rust’s public package registry.</p>
+<p>To use the same revision in another Rust project, run this in its project folder. <a href="https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html#specifying-dependencies-from-git-repositories">Cargo’s Git dependency guide</a> explains how the revision works.</p>
+<pre><code class="language-sh">cargo add star-tabulation --git https://github.com/masiarek/star-tabulation --rev 40ef9c387138b923dd7a38f0b6a46416f75f9077
+</code></pre>
+<h2 id="what-is-direct-weighted-profile-input">What is direct weighted profile input?</h2>
+<p>A <strong>profile</strong> is the collection of ballots in one election. A <strong>weight</strong> here is the number of voters who filled out an identical ballot. Each voter still contributes one ballot. In <a href="examples.html#a-star-result-worth-investigating">case C03</a>, five voters submit just two kinds of score ballots.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Voters</th>
+<th style="text-align: right;">Ann</th>
+<th style="text-align: right;">Bob</th>
+<th style="text-align: right;">Carl</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5 stars</td>
+<td style="text-align: right;">4 stars</td>
+<td style="text-align: right;">3 stars</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0 stars</td>
+<td style="text-align: right;">3 stars</td>
+<td style="text-align: right;">5 stars</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>Total stars</strong></td>
+<td style="text-align: right;"><strong>15</strong></td>
+<td style="text-align: right;"><strong>18</strong></td>
+<td style="text-align: right;"><strong>19</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Direct input</strong> would let you enter these two rows with counts of 3 and 2. Today the Election Search command reads <a href="ann.json">five individual rows</a>. The web page can already group matching ballots for display. <a href="fsd.html#inputs-and-rules">FR-01</a> calls for the two forms to produce identical counts.</p>
+<p>The STAR crate already accepts grouped ballots. Try this in <code>src/main.rs</code> after adding the crate above. Bob beats Carl 3–2 because the three voters in the first row prefer Bob.</p>
+<pre><code class="language-rust">use star_tabulation::{Ballot, Contest, TieFloor, tabulate};
+
+fn main() {
+    let contest = Contest::new(3, vec![
+        Ballot::times(3, vec![5, 4, 3]),
+        Ballot::times(2, vec![0, 3, 5]),
+    ]).with_floor(TieFloor::Irresolute);
+    let result = tabulate(&amp;contest).unwrap();
+    assert_eq!(result.total_scores, vec![15, 18, 19]);
+    assert_eq!(result.winner, 1);
+    println!(&quot;Winner: {}&quot;, [&quot;Ann&quot;, &quot;Bob&quot;, &quot;Carl&quot;][result.winner]);
+}
+</code></pre>
+<p>Run <code>cargo run</code> in that project. To compare the expanded ballots, run <code>cargo run --release --locked -- count reference/ann.json</code> in Election Search.</p>
 <h2 id="acceptance-tests">Acceptance tests</h2>
 <p>Each row is a proposed test with a positive control and a boundary or failure check. The story and requirement columns provide the traceability register. IDs belong to this project. No change to the STAR Secure specification is implied.</p>
 <div class="scroll" tabindex="0"><table>

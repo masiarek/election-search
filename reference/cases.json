@@ -9,7 +9,11 @@
       "page": "01_STAR/05_Practice/cases/cases_pages/ex05_center_squeeze.md",
       "note": "Brook 31, Avi 23, Cole 18. Brook wins the runoff 5–4. A strict ranking projection gives Avi the instant runoff and Brook both head-to-head wins. Only the STAR count was checked in Rust.",
       "method": "STAR",
-      "fixture": "ex05_center_squeeze"
+      "fixture": "ex05_center_squeeze",
+      "bettervoting": {
+        "id": "BV2192",
+        "election": "6bry7c"
+      }
     },
     {
       "id": "C02",
@@ -36,7 +40,11 @@
       "page": "method_comparisons/preference_vs_support/cases/cases_pages/bv2225_ywx39y_center_tolerated.md",
       "note": "Alex 81, Cole 75, Blair 60. Alex defeats Cole 21–15.",
       "method": "STAR",
-      "fixture": "bv2225_ywx39y_center_tolerated"
+      "fixture": "bv2225_ywx39y_center_tolerated",
+      "bettervoting": {
+        "id": "BV2225",
+        "election": "ywx39y"
+      }
     },
     {
       "id": "C05",
@@ -45,7 +53,11 @@
       "page": "method_comparisons/preference_vs_support/cases/cases_pages/bv2226_82gg36_center_supported.md",
       "note": "Blair 150, Alex 81, Cole 75. Blair defeats Alex 21–15. The rankings are identical to C04.",
       "method": "STAR",
-      "fixture": "bv2226_82gg36_center_supported"
+      "fixture": "bv2226_82gg36_center_supported",
+      "bettervoting": {
+        "id": "BV2226",
+        "election": "82gg36"
+      }
     },
     {
       "id": "C06",
@@ -54,7 +66,11 @@
       "page": "01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/bv2276_qhjyr2_second_finalist_tie.md",
       "note": "Ana 15, Ben 14, Cora 14, Dev 11. Cora beats Ben 3–2 for the slot. Ana wins 2–1 with two ballots showing Equal Support.",
       "method": "STAR",
-      "fixture": "bv2276_qhjyr2_second_finalist_tie"
+      "fixture": "bv2276_qhjyr2_second_finalist_tie",
+      "bettervoting": {
+        "id": "BV2276",
+        "election": "qhjyr2"
+      }
     },
     {
       "id": "C07",
@@ -99,7 +115,11 @@
       "page": "01_STAR/03_Criteria/tie_break_ladder/cases/cases_pages/bv2180_fp62p2_ice_cream_ladder.md",
       "note": "Strawberry leads with 7. Three candidates have 5 each. No head-to-head win separates them. Chocolate Chip advances on five-star ratings. A 1–1 runoff goes to Strawberry by total stars, 7–5. A source blank counts as zero.",
       "method": "STAR",
-      "fixture": "bv2180_fp62p2_ice_cream_ladder"
+      "fixture": "bv2180_fp62p2_ice_cream_ladder",
+      "bettervoting": {
+        "id": "BV2180",
+        "election": "fp62p2"
+      }
     },
     {
       "id": "C12",
@@ -116,7 +136,11 @@
       "source": "04_Approval/02_Examples/cases/approval_101_c3_b5.yaml",
       "page": "04_Approval/02_Examples/cases/cases_pages/approval_101_c3_b5.md",
       "note": "Ann 3, Bob 4, Cal 2. Bob wins. Five voters cast nine approvals.",
-      "method": "Approval"
+      "method": "Approval",
+      "bettervoting": {
+        "id": "BV135",
+        "election": "ff6mk3"
+      }
     },
     {
       "id": "C14",
@@ -172,7 +196,11 @@
       "source": "06_Other/Plurality/cases/lunch_choose_one_dead_tie.yaml",
       "page": "06_Other/Plurality/cases/cases_pages/lunch_choose_one_dead_tie.md",
       "note": "Sushi 2, Tacos 2, Pizza 1. Stop unresolved without a lot. The example’s published priority order selects Sushi.",
-      "method": "Plurality"
+      "method": "Plurality",
+      "bettervoting": {
+        "id": "BV2257",
+        "election": "q2rkfm"
+      }
     }
   ]
 }

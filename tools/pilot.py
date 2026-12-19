@@ -103,10 +103,16 @@ def study(size, stream):
     optimum, random_sum = 0, 0
     events = {k: [[0, 0] for _ in METHODS] for k in ("condorcet", "majority")}
     sample = {}
+    ranking_counts = Counter()
     for idx in range(1, TRIALS + 1):
         generation, trial, rows, expected, decision_ties = json.loads(next(stream))
         assert generation == seed and trial == idx and len(rows) == VOTERS and len(rows[0]) == size
         r = count(rows)
+        if size == 3:
+            ranking_counts.update(r["rankings"])
+            if trial in (3189, 3885):
+                saved = DEST.with_name(f"trial-3-{trial:05d}.json")
+                assert json.loads(saved.read_text()) == {"kind": "scores", "candidates": size, "rows": rows}
         winners, stars = r["winners"], r["stars"]
         assert winners == expected, (trial, winners, expected)
         assert decision_ties == [r["selection"]!="clear", winners[1] is None,
@@ -151,6 +157,9 @@ def study(size, stream):
                         examples.sort()
                         del examples[3:]
                         sample[case] = dict(rows=rows, **r)
+    if ranking_counts:
+        assert sum(ranking_counts.values()) == TRIALS * VOTERS
+        print("Three-candidate ballot distribution", dict(sorted(ranking_counts.items())))
     selected = {}
     for pair in pairs.values():
         for column in ("examples", "simple"):

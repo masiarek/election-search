@@ -29,7 +29,7 @@
         <button type="button" data-print hidden>Print page</button></div><h1 id="questions-the-library-should-answer">Questions the library should answer</h1>
 <p>These worked examples describe what a useful result would look like. All use invented ballots. A good result includes enough information to reproduce the count, including ties and the rules applied.</p>
 <h2 id="same-rankings">Same rankings</h2>
-<p><strong>Can the same rankings elect different winners?</strong> Yes. The nine voters in <a href="cases.html#c01">BV2192</a> score three candidates. Reading each row from highest to lowest gives a strict ranking with no tied or missing choices. Both ranked methods receive exactly those rankings.</p>
+<p><strong>Can the same rankings elect different winners?</strong> Yes. The nine voters in <a href="https://bettervoting.com/6bry7c/results">BV2192</a> score three candidates. Reading each row from highest to lowest gives a strict ranking with no tied or missing choices. Both ranked methods receive exactly those rankings.</p>
 <div class="scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -73,7 +73,7 @@
 </table></div>
 <p><strong><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a></strong> counts first choices. Avi starts with four, Cole three and Brook two. Brook drops out. One ballot moves to Avi and one to Cole. <strong>Avi wins 5–4.</strong></p>
 <p><strong>Ranked Robin</strong> compares candidates two at a time. Brook beats Avi 5–4 and Cole 6–3. Avi beats Cole 5–4. <strong>Brook wins both matchups</strong> and is the Condorcet winner, the candidate who beats every opponent. Neither count needs a tiebreak.</p>
-<p>The <a href="pilot.html">simulation</a> can find an example like this with filters for three candidates, at most nine voters, different winners and no tiebreaks. This example makes no claim to be the smallest possible.</p>
+<p><a href="cases.html#c01">Read the C01 case notes</a> · <a href="pilot.html">Compare the methods on simulated ballots</a></p>
 <h2 id="how-a-ballot-assumption-changes-the-answer">How a ballot assumption changes the answer</h2>
 <p>Keep the same nine sets of scores. STAR Voting means <strong>Score Then Automatic Runoff</strong>. The two highest star totals advance, and a ballot backs whichever finalist it scored higher.</p>
 <div class="scroll" tabindex="0"><table>
@@ -118,7 +118,7 @@
 </tbody>
 </table></div>
 <p>Both Approval counts are hypothetical. Seven voters gave Brook three stars. Moving the cutoff changes all seven approvals. The project must show that assumption with the result. Direct Approval ballots contain independent yes or no marks.</p>
-<p>Rankings alone leave the scores open. The <a href="cases.html#c04">Blair examples</a> hold every ranking fixed while changing second-place scores. The STAR winner changes. See <a href="https://masiarek.github.io/star-voting-library/07_Concepts/scores_and_ranks/preference_vs_support.html">Preference vs. Support</a>.</p>
+<p>Rankings alone leave the scores open. Compare <a href="https://bettervoting.com/ywx39y/results">BV2225</a> with <a href="https://bettervoting.com/82gg36/results">BV2226</a> on BetterVoting. Both use the same rankings. The voters who rank Blair second change their scores from one star to four. The STAR winner changes. See <a href="https://masiarek.github.io/star-voting-library/07_Concepts/scores_and_ranks/preference_vs_support.html">Preference vs. Support</a>.</p>
 <h2 id="runoff-reversal">Runoff reversal</h2>
 <p><strong>Can the leader in stars lose the automatic runoff?</strong> In <a href="cases.html#c02">C02</a>, each voter gives each candidate 0 to 5 stars.</p>
 <div class="scroll" tabindex="0"><table>

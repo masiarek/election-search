@@ -13,13 +13,56 @@ On 19 December 2026, we ran **24 selected checks against the existing Rust STAR 
 | [C13–C20](CASES.md#c13) · other methods | Adapted examples checked in Rust | C14 and C15 complete the last unranked name. C18 uses single elimination. C19 and C20 stop at a tie. |
 | Election Search · FT-01 through FT-19 | Proposed acceptance suite | Partial coverage. Reporting, filtering, profile limits and replay remain under review |
 
-The Rust prototype uses the same pinned STAR crate. It checks [derived score rows and totals](reference/star.json) for all 12 cases. C08, C09 and C12 stop before an external lot and C11 uses the source’s blank-as-zero convention. The other nine select the expected winner. Applying the Library lot order is tested in the upstream suite. The [strategy experiment](STRATEGY.md) uses a separate Rust example. The [30,000-trial pilot](PILOT.md), [exact nine-voter arithmetic](RANKED.md), [monotonicity counts](MONOTONICITY.md) and [independent VSE recount](VSE.md) have separate verification paths.
+Election Search uses the [same STAR code pinned to one GitHub revision](#what-is-the-pinned-star-crate). It checks [derived score rows and totals](reference/star.json) for all 12 cases. C08, C09 and C12 stop before an external lot and C11 uses the source’s blank-as-zero convention. The other nine select the expected winner. Applying the Library lot order is tested in the upstream suite. The [strategy experiment](STRATEGY.md) uses a separate Rust example. The [30,000-trial pilot](PILOT.md), [exact nine-voter arithmetic](RANKED.md), [monotonicity counts](MONOTONICITY.md) and [independent VSE recount](VSE.md) have separate verification paths.
 
-**Open work** includes direct weighted profile input, named lot-order replay in the client, general reduction, cross-version replay migrations, alternative preference models and a broader strategy search. The current replay verifies selected examples and the selected rate by rerunning the original plan. It does not certify every field in a report.
+**Open work** includes [direct weighted profile input](#what-is-direct-weighted-profile-input), named lot-order replay in the client, general reduction, cross-version replay migrations, alternative preference models and a broader strategy search. The current replay verifies selected examples and the selected rate by rerunning the original plan. It does not certify every field in a report.
 
 The reference count comparison does not check every intermediate tiebreak value. FT-05 adds this obligation. The selected cases deliberately exercise unusual behavior. Their proportions are unsuitable for estimating frequencies.
 
 [Reproduce the checks](CONTRIBUTING.md#repeat-the-rust-checks) · [Reference register](CASES.md) · [Machine-readable list](reference/cases.json)
+
+## What is the pinned STAR crate?
+
+A **crate** is a Rust software package. [star-tabulation](https://github.com/masiarek/star-tabulation) is the public library that counts STAR ballots. Election Search generates the voters, passes their scores to that library, then compares the result with the other four methods. Two programs using the same code can repeat the same mistake. The [independent Python count](tools/pilot.py) checks the Rust results using a separate implementation.
+
+**Pinned** means [our dependency list](https://github.com/masiarek/election-search/blob/main/Cargo.toml) specifies [one exact GitHub revision](https://github.com/masiarek/star-tabulation/tree/40ef9c387138b923dd7a38f0b6a46416f75f9077). When the library changes, this study keeps using the original code until we deliberately update it. Cargo downloads the source directly from GitHub. As of 19 December 2026, this crate is available on GitHub and has no release on [crates.io](https://crates.io/), Rust’s public package registry.
+
+To use the same revision in another Rust project, run this in its project folder. [Cargo’s Git dependency guide](https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html#specifying-dependencies-from-git-repositories) explains how the revision works.
+
+```sh
+cargo add star-tabulation --git https://github.com/masiarek/star-tabulation --rev 40ef9c387138b923dd7a38f0b6a46416f75f9077
+```
+
+## What is direct weighted profile input?
+
+A **profile** is the collection of ballots in one election. A **weight** here is the number of voters who filled out an identical ballot. Each voter still contributes one ballot. In [case C03](EXAMPLES.md#a-star-result-worth-investigating), five voters submit just two kinds of score ballots.
+
+| Voters | Ann | Bob | Carl |
+| ---: | ---: | ---: | ---: |
+| 3 | 5 stars | 4 stars | 3 stars |
+| 2 | 0 stars | 3 stars | 5 stars |
+| **Total stars** | **15** | **18** | **19** |
+
+**Direct input** would let you enter these two rows with counts of 3 and 2. Today the Election Search command reads [five individual rows](reference/ann.json). The web page can already group matching ballots for display. [FR-01](FSD.md#inputs-and-rules) calls for the two forms to produce identical counts.
+
+The STAR crate already accepts grouped ballots. Try this in `src/main.rs` after adding the crate above. Bob beats Carl 3–2 because the three voters in the first row prefer Bob.
+
+```rust
+use star_tabulation::{Ballot, Contest, TieFloor, tabulate};
+
+fn main() {
+    let contest = Contest::new(3, vec![
+        Ballot::times(3, vec![5, 4, 3]),
+        Ballot::times(2, vec![0, 3, 5]),
+    ]).with_floor(TieFloor::Irresolute);
+    let result = tabulate(&contest).unwrap();
+    assert_eq!(result.total_scores, vec![15, 18, 19]);
+    assert_eq!(result.winner, 1);
+    println!("Winner: {}", ["Ann", "Bob", "Carl"][result.winner]);
+}
+```
+
+Run `cargo run` in that project. To compare the expanded ballots, run `cargo run --release --locked -- count reference/ann.json` in Election Search.
 
 ## Acceptance tests
 

@@ -49,6 +49,16 @@ for key in reqs:
 assert re.findall(r"\| E(\d+) ·", spec) == list(map(str, range(1, 11)))
 for i in range(1, 21):
     assert f"c{i:02}" in pages["cases.html"].ids
+catalog = json.loads((DOCS / "cases.json").read_text())
+for item in catalog["cases"]:
+    if bv := item.get("bettervoting"):
+        link = f'https://bettervoting.com/{bv["election"]}/results'
+        assert link in pages["cases.html"].refs
+        if bv["id"] == "BV2192":
+            for page in ("index.html", "examples.html", "scores.html"):
+                assert link in pages[page].refs
+assert "pilot.html#methodology" in (DOCS / "index.html").read_text()
+assert "#methodology" in pages["pilot.html"].refs
 data = json.loads((DOCS / "pilot.json").read_text())
 assert [d["size"] for d in data["studies"]] == [3, 4, 5]
 for d in data["studies"]:

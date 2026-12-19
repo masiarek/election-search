@@ -4,7 +4,7 @@ These worked examples describe what a useful result would look like. All use inv
 
 ## Same rankings
 
-**Can the same rankings elect different winners?** Yes. The nine voters in [BV2192](CASES.md#c01) score three candidates. Reading each row from highest to lowest gives a strict ranking with no tied or missing choices. Both ranked methods receive exactly those rankings.
+**Can the same rankings elect different winners?** Yes. The nine voters in [BV2192](https://bettervoting.com/6bry7c/results) score three candidates. Reading each row from highest to lowest gives a strict ranking with no tied or missing choices. Both ranked methods receive exactly those rankings.
 
 | Voters | Ranking | Avi | Brook | Cole |
 | ---: | --- | ---: | ---: | ---: |
@@ -17,7 +17,7 @@ These worked examples describe what a useful result would look like. All use inv
 
 **Ranked Robin** compares candidates two at a time. Brook beats Avi 5–4 and Cole 6–3. Avi beats Cole 5–4. **Brook wins both matchups** and is the Condorcet winner, the candidate who beats every opponent. Neither count needs a tiebreak.
 
-The [simulation](PILOT.md) can find an example like this with filters for three candidates, at most nine voters, different winners and no tiebreaks. This example makes no claim to be the smallest possible.
+[Read the C01 case notes](CASES.md#c01) · [Compare the methods on simulated ballots](PILOT.md)
 
 ## How a ballot assumption changes the answer
 
@@ -32,7 +32,7 @@ Keep the same nine sets of scores. STAR Voting means **Score Then Automatic Runo
 
 Both Approval counts are hypothetical. Seven voters gave Brook three stars. Moving the cutoff changes all seven approvals. The project must show that assumption with the result. Direct Approval ballots contain independent yes or no marks.
 
-Rankings alone leave the scores open. The [Blair examples](CASES.md#c04) hold every ranking fixed while changing second-place scores. The STAR winner changes. See [Preference vs. Support](https://masiarek.github.io/star-voting-library/07_Concepts/scores_and_ranks/preference_vs_support.html).
+Rankings alone leave the scores open. Compare [BV2225](https://bettervoting.com/ywx39y/results) with [BV2226](https://bettervoting.com/82gg36/results) on BetterVoting. Both use the same rankings. The voters who rank Blair second change their scores from one star to four. The STAR winner changes. See [Preference vs. Support](https://masiarek.github.io/star-voting-library/07_Concepts/scores_and_ranks/preference_vs_support.html).
 
 ## Runoff reversal
 

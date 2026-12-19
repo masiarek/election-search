@@ -4,7 +4,7 @@
 
 ## One election with two winners
 
-[Library case C01](CASES.md#c01) has nine complete score ballots. Reading the scores from highest to lowest gives the ranking in the last column. The four rows cover all nine voters.
+[BetterVoting · BV2192](https://bettervoting.com/6bry7c/results) has nine complete score ballots. [Case C01](CASES.md#c01) gives the source files. Reading the scores from highest to lowest gives the ranking in the last column. The four rows cover all nine voters.
 
 | Voters | Avi | Brook | Cole | Derived ranking |
 | ---: | ---: | ---: | ---: | --- |

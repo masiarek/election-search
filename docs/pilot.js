@@ -64,7 +64,7 @@ function render(){
       ids.map(id=>example(id,d.examples[id],methods)).join("")+
       '<button id="print-all" type="button">Print these examples</button>';
   el("print-all").onclick=()=>{
-    document.querySelectorAll(".trial").forEach(t=>t.open=true);
+    document.querySelectorAll("#trials .trial").forEach(t=>t.open=true);
     window.print();
   };
 }

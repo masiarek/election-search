@@ -1,8 +1,70 @@
 # When do the five methods disagree?
 
-Explore **30,000 synthetic elections** counted in Rust. Choose a field size and two methods to see how often they picked different winners. Open a trial for its score ballots, rankings and counts. The first comparison uses [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html), or instant runoff, and Ranked Robin.
+Explore **[30,000 synthetic elections](#methodology)** counted in Rust. Choose a candidate count and two methods to see how often they picked different winners. Open a trial for its score ballots, rankings and counts. The first comparison uses [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html), or instant runoff, and Ranked Robin.
 
 <!-- pilot -->
+
+## Methodology
+
+A **synthetic election** is a contest with computer-generated ballots. All 17 ballots in one contest form its **preference profile**. We generated 10,000 profiles each for three, four and five candidates. That gives **30,000 elections** and 510,000 simulated ballots. Counting each profile five ways lets us compare the methods while keeping the voters fixed.
+
+### What distribution did we use?
+
+Imagine six cards marked 0 through 5 stars. Each voter shuffles a fresh set and deals one card to each candidate. This is **uniform sampling without replacement** within a ballot. If A gets 5 stars, B has five possible scores left. The next voter starts with all six cards again.
+
+With three candidates there are 6 × 5 × 4 = **120 equally likely score ballots**. Sort each ballot from highest to lowest and each of the six rankings has a 1 in 6 chance. Researchers call this independent, uniform ranking model [impartial culture](https://comsoc-community.github.io/prefsampling/reference/ordinal/impartial.html). Each voter draws independently. Grouped profiles have different probabilities because many more sequences of voters can produce a close split than a unanimous vote for A.
+
+Here’s what we observed. Compare one 17-voter election with all 10,000 three-candidate elections. A > B > C means the voter likes A best and C least.
+
+| Ranking | Trial 3-03189 | All 170,000 ballots | Share |
+| --- | ---: | ---: | ---: |
+| A > B > C | 3 | 28,299 | 16.65% |
+| A > C > B | 1 | 28,446 | 16.73% |
+| B > A > C | 5 | 28,260 | 16.62% |
+| B > C > A | 1 | 28,251 | 16.62% |
+| C > A > B | 5 | 28,257 | 16.62% |
+| C > B > A | 2 | 28,487 | 16.76% |
+
+**What can this tell us?** It measures how often the rules disagree under these assumptions. The model has no parties, ideological clusters, strategic voting or real voter records. Other [models of voter preferences](https://masiarek.github.io/star-voting-library/07_Concepts/topics/election_simulation_models.html) can give different rates.
+
+[Back to the comparison](#when-do-the-five-methods-disagree) · [Check the denominator](#why-the-denominator-matters) · [Repeat the study](#check-a-run)
+
+## How the simulated voters vote
+
+The first voter in trial 3-03189 gave **A 3 stars, B 1 star and C 5 stars**. Here is how that one ballot enters each count.
+
+| Method | What the count uses | This voter |
+| --- | --- | --- |
+| STAR Voting | All the scores | A 3, B 1, C 5 |
+| RCV-IRV and Ranked Robin | Candidates in descending score order | C > A > B |
+| Approval | Every candidate with at least 3 stars | A and C |
+| Plurality | The highest score | C |
+
+The three-star cutoff is a modeling choice. [Changing it can change the winner](STUDIES.md#four-outcomes). Distinct scores give every voter a complete ranking, so no ballots exhaust. With 17 voters every head-to-head vote has a winner. Our [separate tie study](STUDIES.md#ties) allows equal scores.
+
+## One profile, three winners
+
+We chose **trial 3-03189** because five methods pick three different winners without a tiebreak. It counts once in the study, just like every other trial.
+
+<!-- trial-profile -->
+
+| Method | Winner | How to check |
+| --- | --- | --- |
+| Plurality | **C** | C gets 7 first choices, B gets 6 and A gets 4. |
+| RCV-IRV | **B** | A drops out. Three ballots transfer to B and one to C. B wins 9–8. |
+| Ranked Robin | **A** | A beats B 9–8 and C 9–8 in separate matchups. |
+| STAR Voting | **A** | C leads with 53 stars, A has 51 and B has 47. A beats C 9–8 in the runoff. |
+| Approval | **A** | At 3 stars or more, A has 12 approvals. B and C each have 10. |
+
+[Download the 17 score ballots](reference/trial-3-03189.json) · [Try the count in Rust](#check-a-run)
+
+## Trial 3-03885
+
+**How can B win the instant runoff while A wins Ranked Robin?** A starts with 8 first choices, B with 5 and C with 4. RCV-IRV eliminates C. All four of C’s voters prefer B to A, so **B wins 9–8**.
+
+Ranked Robin finds a cycle. A beats C 13–4, C beats B 11–6 and B beats A 9–8. Each candidate wins one matchup. Add the winning and losing margins to break the tie. A scores +9 − 1 = **+8**. B scores +1 − 5 = −4 and C scores +5 − 9 = −4. **A wins the tiebreak.** Selecting “Exclude decision tiebreaks” therefore removes this trial.
+
+[Download these 17 ballots](reference/trial-3-03885.json) · [Return to the comparison](#when-do-the-five-methods-disagree)
 
 ## Why the denominator matters
 
@@ -12,17 +74,11 @@ Explore **30,000 synthetic elections** counted in Rust. Choose a field size and 
 | 4 | 816 / 6,510 · 12.53% | 821 / 6,538 · 12.56% | 3,457 of 10,000 |
 | 5 | 681 / 3,780 · 18.02% | 712 / 3,799 · 18.74% | 6,196 of 10,000 |
 
-Each pair uses only elections where both rules found a winner. With 17 voters and five candidates, a tied last place is common. A real jurisdiction may apply a different tiebreak. These percentages describe the remaining subset, and the subsets change across columns. The increase across field sizes cannot be attributed to more candidates alone.
+**Why 6.58%?** In 1,266 of the 10,000 three-candidate elections, at least one of RCV-IRV and Ranked Robin stopped at a tie. Both picked a winner in the other 8,734. They picked different winners 575 times. Dividing 575 by 8,734 gives 6.58%.
+
+Each pair uses only elections where both rules found a winner. Selecting **Exclude decision tiebreaks** also removes contests where either rule used a tiebreak to reach its decision. With 17 voters and five candidates, a tied last place is common. A real jurisdiction may apply a different tiebreak. These percentages describe the remaining subset, and the subsets change across columns. The increase across field sizes cannot be attributed to more candidates alone.
 
 For three names, the [exact ranking calculation](RANKED.md) can also be run with 17 voters. Its RCV-IRV versus Ranked Robin rate is **6.69%**, inside the pilot’s **6.08–7.12%** 95% Wilson interval. That comparison works because the generated scores induce uniformly random strict orders.
-
-## How the simulated voters vote
-
-For each of 17 voters we draw distinct whole stars from 0 through 5 for each candidate, without replacement within a ballot. Each ordered assignment is equally likely. A new voter starts with all six values available. STAR uses the original stars. Ranked Robin and RCV-IRV use the same descending order. Approval counts every score of 3 or higher. Plurality counts one favorite. All five methods share each trial.
-
-The trial numbers start at 1. To inspect trial 3-03885, run `cargo run --release -- simulate --trial 3885`. For a larger field add the appropriate candidate count and seed. SplitMix64 version 1 uses seeds 42, 10042 and 20042 for the three field sizes. There are 10,000 trials per size. We keep the three disagreements with the fewest distinct rankings, then the fewest distinct score rows, then the lowest trial ID. The examples illustrate patterns. They have no extra weight in the rates.
-
-The rule for distinct stars avoids inventing an order from a tie. It also rules out equal support in a runoff. The odd voter count rules out a tied head-to-head vote. A separate [tie study](STUDIES.md#ties) includes equal scores. A [score sensitivity example](SCORES.md) shows what the rankings alone leave unknown.
 
 ## How often does the STAR score leader lose?
 
@@ -50,10 +106,18 @@ This benchmark gives STAR direct access to the assumed utilities. Other methods 
 
 ## Check a run
 
+The [Rust generator](src/study.rs) uses the `strict-stars` model and SplitMix64 version 1. A seed is the starting number that lets you reproduce the same draws. The [pilot settings](examples/pilot.rs) use seeds 42, 10042 and 20042 for three, four and five candidates respectively. Trial numbers start at 1.
+
+Run these commands from the [Election Search repository](https://github.com/masiarek/election-search). The first two replay the same election from the seed and from the saved ballots. The last command regenerates all three groups and checks the results.
+
 ```sh
-cargo run --release -- simulate --candidates 3 --seed 42 --examples 3
-cargo run --release -- simulate --method star --against rcv-irv --candidates 5 --seed 20042
+cargo run --release --locked -- simulate --candidates 3 --seed 42 --trial 3189
+cargo run --release --locked -- count reference/trial-3-03189.json
+cargo run --release --locked -- simulate --candidates 3 --seed 42 --examples 3
+cargo run --release --locked -- simulate --method star --against rcv-irv --candidates 5 --seed 20042
 python3 -B tools/pilot.py
 ```
 
-The [Rust generator](examples/pilot.rs) supplies each trial to a [separate Python count](tools/pilot.py). All 150,000 method outcomes and decision-tie flags agreed. The raw counts and selected examples are in the [pilot data](reference/pilot.json). The trial model is a teaching example. [Study design](STUDIES.md) explains alternatives.
+The [separate Python count](tools/pilot.py) receives the ballots from Rust. All 150,000 method outcomes and decision-tie flags agreed. The [pilot data](reference/pilot.json) contains the totals and selected examples.
+
+**How we pick examples.** For each pair and filter, the comparison shows three disagreements. We favor fewer distinct rankings, then fewer distinct score rows, then the earliest trial number. The rates use every eligible election. [Study design](STUDIES.md) explains alternative experiments.

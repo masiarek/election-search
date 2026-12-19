@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Compare five methods · Election Search</title>
-<meta name="description" content="When do the five methods disagree? Explore 30,000 synthetic elections counted in Rust. Choose a field size and two methods to see how often they picked different winners.…">
+<meta name="description" content="When do the five methods disagree? Explore 30,000 synthetic elections counted in Rust. Choose a candidate count and two methods to see how often they picked different…">
 <meta name="theme-color" content="#073e39">
 <meta property="og:title" content="Compare five methods · Election Search">
-<meta property="og:description" content="When do the five methods disagree? Explore 30,000 synthetic elections counted in Rust. Choose a field size and two methods to see how often they picked different winners.…">
+<meta property="og:description" content="When do the five methods disagree? Explore 30,000 synthetic elections counted in Rust. Choose a candidate count and two methods to see how often they picked different…">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://masiarek.github.io/election-search/pilot.html">
 <link rel="canonical" href="https://masiarek.github.io/election-search/pilot.html">
@@ -27,7 +27,7 @@
 <main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Explore</h2><a href="pilot.html" aria-current="page">Compare five methods</a><a href="examples.html">Worked examples</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><h2>Research</h2><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
         <div class="meta"><span class="kicker">Explore &nbsp; / &nbsp; Election Search</span>
         <button type="button" data-print hidden>Print page</button></div><h1 id="when-do-the-five-methods-disagree">When do the five methods disagree?</h1>
-<p>Explore <strong>30,000 synthetic elections</strong> counted in Rust. Choose a field size and two methods to see how often they picked different winners. Open a trial for its score ballots, rankings and counts. The first comparison uses <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a>, or instant runoff, and Ranked Robin.</p>
+<p>Explore <strong><a href="#methodology">30,000 synthetic elections</a></strong> counted in Rust. Choose a candidate count and two methods to see how often they picked different winners. Open a trial for its score ballots, rankings and counts. The first comparison uses <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a>, or instant runoff, and Ranked Robin.</p>
 <section class="lab" aria-label="Compare methods" hidden>
   <div class="controls">
     <label>Candidates <select id="size"><option>3</option><option>4</option><option>5</option></select></label>
@@ -40,6 +40,141 @@
 </section>
 
 
+<h2 id="methodology">Methodology</h2>
+<p>A <strong>synthetic election</strong> is a contest with computer-generated ballots. All 17 ballots in one contest form its <strong>preference profile</strong>. We generated 10,000 profiles each for three, four and five candidates. That gives <strong>30,000 elections</strong> and 510,000 simulated ballots. Counting each profile five ways lets us compare the methods while keeping the voters fixed.</p>
+<h3 id="what-distribution-did-we-use">What distribution did we use?</h3>
+<p>Imagine six cards marked 0 through 5 stars. Each voter shuffles a fresh set and deals one card to each candidate. This is <strong>uniform sampling without replacement</strong> within a ballot. If A gets 5 stars, B has five possible scores left. The next voter starts with all six cards again.</p>
+<p>With three candidates there are 6 × 5 × 4 = <strong>120 equally likely score ballots</strong>. Sort each ballot from highest to lowest and each of the six rankings has a 1 in 6 chance. Researchers call this independent, uniform ranking model <a href="https://comsoc-community.github.io/prefsampling/reference/ordinal/impartial.html">impartial culture</a>. Each voter draws independently. Grouped profiles have different probabilities because many more sequences of voters can produce a close split than a unanimous vote for A.</p>
+<p>Here’s what we observed. Compare one 17-voter election with all 10,000 three-candidate elections. A &gt; B &gt; C means the voter likes A best and C least.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Ranking</th>
+<th style="text-align: right;">Trial 3-03189</th>
+<th style="text-align: right;">All 170,000 ballots</th>
+<th style="text-align: right;">Share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A &gt; B &gt; C</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">28,299</td>
+<td style="text-align: right;">16.65%</td>
+</tr>
+<tr>
+<td>A &gt; C &gt; B</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">28,446</td>
+<td style="text-align: right;">16.73%</td>
+</tr>
+<tr>
+<td>B &gt; A &gt; C</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">28,260</td>
+<td style="text-align: right;">16.62%</td>
+</tr>
+<tr>
+<td>B &gt; C &gt; A</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">28,251</td>
+<td style="text-align: right;">16.62%</td>
+</tr>
+<tr>
+<td>C &gt; A &gt; B</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">28,257</td>
+<td style="text-align: right;">16.62%</td>
+</tr>
+<tr>
+<td>C &gt; B &gt; A</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">28,487</td>
+<td style="text-align: right;">16.76%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What can this tell us?</strong> It measures how often the rules disagree under these assumptions. The model has no parties, ideological clusters, strategic voting or real voter records. Other <a href="https://masiarek.github.io/star-voting-library/07_Concepts/topics/election_simulation_models.html">models of voter preferences</a> can give different rates.</p>
+<p><a href="#when-do-the-five-methods-disagree">Back to the comparison</a> · <a href="#why-the-denominator-matters">Check the denominator</a> · <a href="#check-a-run">Repeat the study</a></p>
+<h2 id="how-the-simulated-voters-vote">How the simulated voters vote</h2>
+<p>The first voter in trial 3-03189 gave <strong>A 3 stars, B 1 star and C 5 stars</strong>. Here is how that one ballot enters each count.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What the count uses</th>
+<th>This voter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>STAR Voting</td>
+<td>All the scores</td>
+<td>A 3, B 1, C 5</td>
+</tr>
+<tr>
+<td>RCV-IRV and Ranked Robin</td>
+<td>Candidates in descending score order</td>
+<td>C &gt; A &gt; B</td>
+</tr>
+<tr>
+<td>Approval</td>
+<td>Every candidate with at least 3 stars</td>
+<td>A and C</td>
+</tr>
+<tr>
+<td>Plurality</td>
+<td>The highest score</td>
+<td>C</td>
+</tr>
+</tbody>
+</table></div>
+<p>The three-star cutoff is a modeling choice. <a href="studies.html#four-outcomes">Changing it can change the winner</a>. Distinct scores give every voter a complete ranking, so no ballots exhaust. With 17 voters every head-to-head vote has a winner. Our <a href="studies.html#ties">separate tie study</a> allows equal scores.</p>
+<h2 id="one-profile-three-winners">One profile, three winners</h2>
+<p>We chose <strong>trial 3-03189</strong> because five methods pick three different winners without a tiebreak. It counts once in the study, just like every other trial.</p>
+<details class="trial"><summary>See all 17 ballots and their rankings</summary><div class="trace"><div class="scroll" tabindex="0"><table aria-label="Trial 3-03189 scores in stars"><thead><tr><th>Voter</th><th>A</th><th>B</th><th>C</th><th>Ranking</th><th>Approves</th></tr></thead><tbody><tr><th scope="row">1</th><td>3</td><td>1</td><td>5</td><td>C &gt; A &gt; B</td><td>A, C</td></tr><tr><th scope="row">2</th><td>2</td><td>3</td><td>1</td><td>B &gt; A &gt; C</td><td>B</td></tr><tr><th scope="row">3</th><td>0</td><td>5</td><td>3</td><td>B &gt; C &gt; A</td><td>B, C</td></tr><tr><th scope="row">4</th><td>4</td><td>1</td><td>0</td><td>A &gt; B &gt; C</td><td>A</td></tr><tr><th scope="row">5</th><td>4</td><td>1</td><td>5</td><td>C &gt; A &gt; B</td><td>A, C</td></tr><tr><th scope="row">6</th><td>4</td><td>1</td><td>5</td><td>C &gt; A &gt; B</td><td>A, C</td></tr><tr><th scope="row">7</th><td>4</td><td>5</td><td>3</td><td>B &gt; A &gt; C</td><td>A, B, C</td></tr><tr><th scope="row">8</th><td>5</td><td>3</td><td>4</td><td>A &gt; C &gt; B</td><td>A, B, C</td></tr><tr><th scope="row">9</th><td>3</td><td>4</td><td>5</td><td>C &gt; B &gt; A</td><td>A, B, C</td></tr><tr><th scope="row">10</th><td>3</td><td>5</td><td>2</td><td>B &gt; A &gt; C</td><td>A, B</td></tr><tr><th scope="row">11</th><td>1</td><td>0</td><td>5</td><td>C &gt; A &gt; B</td><td>C</td></tr><tr><th scope="row">12</th><td>4</td><td>2</td><td>1</td><td>A &gt; B &gt; C</td><td>A</td></tr><tr><th scope="row">13</th><td>1</td><td>4</td><td>5</td><td>C &gt; B &gt; A</td><td>B, C</td></tr><tr><th scope="row">14</th><td>5</td><td>4</td><td>2</td><td>A &gt; B &gt; C</td><td>A, B</td></tr><tr><th scope="row">15</th><td>3</td><td>0</td><td>5</td><td>C &gt; A &gt; B</td><td>A, C</td></tr><tr><th scope="row">16</th><td>3</td><td>5</td><td>2</td><td>B &gt; A &gt; C</td><td>A, B</td></tr><tr><th scope="row">17</th><td>2</td><td>3</td><td>0</td><td>B &gt; A &gt; C</td><td>B</td></tr></tbody></table></div></div></details>
+
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Winner</th>
+<th>How to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plurality</td>
+<td><strong>C</strong></td>
+<td>C gets 7 first choices, B gets 6 and A gets 4.</td>
+</tr>
+<tr>
+<td>RCV-IRV</td>
+<td><strong>B</strong></td>
+<td>A drops out. Three ballots transfer to B and one to C. B wins 9–8.</td>
+</tr>
+<tr>
+<td>Ranked Robin</td>
+<td><strong>A</strong></td>
+<td>A beats B 9–8 and C 9–8 in separate matchups.</td>
+</tr>
+<tr>
+<td>STAR Voting</td>
+<td><strong>A</strong></td>
+<td>C leads with 53 stars, A has 51 and B has 47. A beats C 9–8 in the runoff.</td>
+</tr>
+<tr>
+<td>Approval</td>
+<td><strong>A</strong></td>
+<td>At 3 stars or more, A has 12 approvals. B and C each have 10.</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="trial-3-03189.json">Download the 17 score ballots</a> · <a href="#check-a-run">Try the count in Rust</a></p>
+<h2 id="trial-3-03885">Trial 3-03885</h2>
+<p><strong>How can B win the instant runoff while A wins Ranked Robin?</strong> A starts with 8 first choices, B with 5 and C with 4. RCV-IRV eliminates C. All four of C’s voters prefer B to A, so <strong>B wins 9–8</strong>.</p>
+<p>Ranked Robin finds a cycle. A beats C 13–4, C beats B 11–6 and B beats A 9–8. Each candidate wins one matchup. Add the winning and losing margins to break the tie. A scores +9 − 1 = <strong>+8</strong>. B scores +1 − 5 = −4 and C scores +5 − 9 = −4. <strong>A wins the tiebreak.</strong> Selecting “Exclude decision tiebreaks” therefore removes this trial.</p>
+<p><a href="trial-3-03885.json">Download these 17 ballots</a> · <a href="#when-do-the-five-methods-disagree">Return to the comparison</a></p>
 <h2 id="why-the-denominator-matters">Why the denominator matters</h2>
 <div class="scroll" tabindex="0"><table>
 <thead>
@@ -71,12 +206,9 @@
 </tr>
 </tbody>
 </table></div>
-<p>Each pair uses only elections where both rules found a winner. With 17 voters and five candidates, a tied last place is common. A real jurisdiction may apply a different tiebreak. These percentages describe the remaining subset, and the subsets change across columns. The increase across field sizes cannot be attributed to more candidates alone.</p>
+<p><strong>Why 6.58%?</strong> In 1,266 of the 10,000 three-candidate elections, at least one of RCV-IRV and Ranked Robin stopped at a tie. Both picked a winner in the other 8,734. They picked different winners 575 times. Dividing 575 by 8,734 gives 6.58%.</p>
+<p>Each pair uses only elections where both rules found a winner. Selecting <strong>Exclude decision tiebreaks</strong> also removes contests where either rule used a tiebreak to reach its decision. With 17 voters and five candidates, a tied last place is common. A real jurisdiction may apply a different tiebreak. These percentages describe the remaining subset, and the subsets change across columns. The increase across field sizes cannot be attributed to more candidates alone.</p>
 <p>For three names, the <a href="ranked.html">exact ranking calculation</a> can also be run with 17 voters. Its RCV-IRV versus Ranked Robin rate is <strong>6.69%</strong>, inside the pilot’s <strong>6.08–7.12%</strong> 95% Wilson interval. That comparison works because the generated scores induce uniformly random strict orders.</p>
-<h2 id="how-the-simulated-voters-vote">How the simulated voters vote</h2>
-<p>For each of 17 voters we draw distinct whole stars from 0 through 5 for each candidate, without replacement within a ballot. Each ordered assignment is equally likely. A new voter starts with all six values available. STAR uses the original stars. Ranked Robin and RCV-IRV use the same descending order. Approval counts every score of 3 or higher. Plurality counts one favorite. All five methods share each trial.</p>
-<p>The trial numbers start at 1. To inspect trial 3-03885, run <code>cargo run --release -- simulate --trial 3885</code>. For a larger field add the appropriate candidate count and seed. SplitMix64 version 1 uses seeds 42, 10042 and 20042 for the three field sizes. There are 10,000 trials per size. We keep the three disagreements with the fewest distinct rankings, then the fewest distinct score rows, then the lowest trial ID. The examples illustrate patterns. They have no extra weight in the rates.</p>
-<p>The rule for distinct stars avoids inventing an order from a tie. It also rules out equal support in a runoff. The odd voter count rules out a tied head-to-head vote. A separate <a href="studies.html#ties">tie study</a> includes equal scores. A <a href="scores.html">score sensitivity example</a> shows what the rankings alone leave unknown.</p>
 <h2 id="how-often-does-the-star-score-leader-lose">How often does the STAR score leader lose?</h2>
 <p>Here the leader must be unique, both finalists determined, and the runoff decisive. The denominator excludes tied leads and unresolved finalist selections.</p>
 <div class="scroll" tabindex="0"><table>
@@ -160,11 +292,16 @@
 </table></div>
 <p>This benchmark gives STAR direct access to the assumed utilities. Other methods see only part of that information. These are descriptive values on a selected sample. Small gaps cannot establish superiority. A more informative study would generate underlying preferences independently of the marks, vary strategy and report paired uncertainty.</p>
 <h2 id="check-a-run">Check a run</h2>
-<pre><code class="language-sh">cargo run --release -- simulate --candidates 3 --seed 42 --examples 3
-cargo run --release -- simulate --method star --against rcv-irv --candidates 5 --seed 20042
+<p>The <a href="https://github.com/masiarek/election-search/blob/main/src/study.rs">Rust generator</a> uses the <code>strict-stars</code> model and SplitMix64 version 1. A seed is the starting number that lets you reproduce the same draws. The <a href="https://github.com/masiarek/election-search/blob/main/examples/pilot.rs">pilot settings</a> use seeds 42, 10042 and 20042 for three, four and five candidates respectively. Trial numbers start at 1.</p>
+<p>Run these commands from the <a href="https://github.com/masiarek/election-search">Election Search repository</a>. The first two replay the same election from the seed and from the saved ballots. The last command regenerates all three groups and checks the results.</p>
+<pre><code class="language-sh">cargo run --release --locked -- simulate --candidates 3 --seed 42 --trial 3189
+cargo run --release --locked -- count reference/trial-3-03189.json
+cargo run --release --locked -- simulate --candidates 3 --seed 42 --examples 3
+cargo run --release --locked -- simulate --method star --against rcv-irv --candidates 5 --seed 20042
 python3 -B tools/pilot.py
 </code></pre>
-<p>The <a href="https://github.com/masiarek/election-search/blob/main/examples/pilot.rs">Rust generator</a> supplies each trial to a <a href="https://github.com/masiarek/election-search/blob/main/tools/pilot.py">separate Python count</a>. All 150,000 method outcomes and decision-tie flags agreed. The raw counts and selected examples are in the <a href="pilot.json">pilot data</a>. The trial model is a teaching example. <a href="studies.html">Study design</a> explains alternatives.</p>
+<p>The <a href="https://github.com/masiarek/election-search/blob/main/tools/pilot.py">separate Python count</a> receives the ballots from Rust. All 150,000 method outcomes and decision-tie flags agreed. The <a href="pilot.json">pilot data</a> contains the totals and selected examples.</p>
+<p><strong>How we pick examples.</strong> For each pair and filter, the comparison shows three disagreements. We favor fewer distinct rankings, then fewer distinct score rows, then the earliest trial number. The rates use every eligible election. <a href="studies.html">Study design</a> explains alternative experiments.</p>
         <p class="end"><a href="https://github.com/masiarek/election-search/blob/main/PILOT.md">Read source on GitHub ↗</a></p></article></div></main>
 <footer><div class="frame"><span>Election Search · Synthetic research examples</span><a href="guide.html">Rust guide</a><a href="decisions.html">Decisions</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></footer>
 <dialog aria-label="Search this library"><form method="dialog">
