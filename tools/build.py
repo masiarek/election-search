@@ -220,7 +220,7 @@ def page(name, title, content, group="Overview"):
 <link rel="canonical" href="{path}">
 <link rel="icon" href="symbol.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
-<script defer src="search-index.js"></script>{extra}<script defer src="app.js"></script>
+{extra}<script defer src="app.js"></script>
 </head>
 <body class="{'home' if home else 'reading'}">
 <a class="skip" href="#main">Skip to content</a>
@@ -249,7 +249,7 @@ for group, entries in GROUPS.items():
         html = markdown.markdown((ROOT / (name + ".md")).read_text(), extensions=["tables","toc","fenced_code","sane_lists"])
         html = re.sub(r'href="([A-Z_]+\.md|(?:src|examples|reference|tests|tools|web|wasm|docs/counts)/[a-z0-9_./-]+)', relink, html)
         page(name, label, html, group)
-for asset in ["styles.css", "symbol.svg", "app.js", "star-ballot.png", "engine.mjs", "simulator.js"]:
+for asset in ["styles.css", "symbol.svg", "app.js", "star-ballot.png", "star-ballot.webp", "engine.mjs", "simulator.js"]:
     copyfile(WEB / asset, DOCS / asset)
 for item in (ROOT / "reference").iterdir():
     if item.suffix in (".csv", ".json", ".tsv") and item.name != "counts.json":
