@@ -80,7 +80,7 @@ export function showRounds(root, x, download) {
   root.innerHTML = `<div class="find-line"><h3>RCV-IRV rounds</h3>
     <a href="${guide}">How to read the count</a>
     <button type="button">Download RCVis JSON</button></div>
-    <p class="key">All ${voters} ballots rank every candidate and stay active. Exhausted ballots · 0.
+    <p class="key">All ${voters} ballots rank every candidate and stay active. <a href="reporting.html#why-does-the-finder-show-zero-exhausted-ballots">Exhausted ballots · 0</a>.
     A majority takes ${Math.floor(voters / 2) + 1} votes. ${rounds.length === 1 ? "The winner has a majority immediately." : "Gain shows incoming transfers since the previous round."}</p>
     ${rounds.length > 1 ? `<div class="follow"><label>Follow a ballot <select></select></label>
       <p class="key" aria-live="polite"></p></div>` : ""}

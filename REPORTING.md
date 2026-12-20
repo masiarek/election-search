@@ -107,7 +107,13 @@ Open **RCV-IRV rounds** in the [generator](#finder) to see the active count, eac
 
 **Which winner has the stronger case?** A beats D head-to-head. D has more first choices and more stars. D and B lead the score round with 23 stars each and D wins their runoff 5–4. The two methods compare different finalists.
 
-The generator ranks every candidate, so zero ballots exhaust. For an example with short ballots, see the [Library’s five-round reporting guide](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV_IRV_reporting.html). It explains how a winner can have 61% of the final vote with 47 votes out of 100.
+### Why does the finder show zero exhausted ballots?
+
+This generator supplies a complete ranking for each voter. Even a ballot with equal stars receives an order covering every candidate. Whenever someone is still running, every ballot has a highest remaining choice. A tied elimination can stop the simulation with the election unresolved. All the ballots can still be active.
+
+In an actual report, first check whether the ballot had a vote in the deciding round. A vote for the losing finalist counts in that round. A ballot with no usable candidate left contributes to neither finalist. The number of lower rankings that never became votes answers a separate question.
+
+[Change one ballot and watch the final tally move from 9–8 to 10–8](https://masiarek.github.io/rcv-irv-library/exhaustion.html#change-one-ballot) · [Compare active ballots, exhausted ballots and equal scores](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/exhausted_ballots_301.html) · [See how 47 votes out of 100 become 61% of the final vote](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV_IRV_reporting.html)
 
 ## Stress tests for a reporting proposal
 

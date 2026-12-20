@@ -10,6 +10,12 @@ Choose **3 to 10 candidates**. Above six, some scores must tie. The finder then 
 
 [3–5 candidates](FIELD_EXAMPLES.md) · [6 candidates](SIX_CANDIDATES.md) · [7–10 candidates](ABOVE_SIX.md) · [All 19 illustrated references](https://masiarek.github.io/star-voting-library/method_comparisons/winner_tests/index.html)
 
+## Can a ballot run out of choices here?
+
+**Every ballot in this finder ranks everyone.** When a candidate leaves, the vote can skip a second choice who is already out and reach a third. A vote for a losing finalist stays in the final tally. Some backups may never receive a vote, but every ballot stays active.
+
+[Follow ballot 7 through a transfer to rank three](REPORTING.md#rcv-irv-rounds-and-transfers). Then [change one ballot in a race with a three-rank limit](https://masiarek.github.io/rcv-irv-library/exhaustion.html#change-one-ballot). That is where a voter can fill every space and still have no remaining choice.
+
 ## What does “better” mean?
 
 **Choose the question first.** The finder compares the two winners on the same original ballots. Choose **RCV-IRV** or **STAR**, then select a test. **Either** shows any disagreement. Try a different test and the search restarts from the same seed.
