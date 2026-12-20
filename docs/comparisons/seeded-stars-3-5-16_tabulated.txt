@@ -6,7 +6,7 @@ Synthetic ballots · https://masiarek.github.io/election-search/star-irv.html?ca
 STAR          A   A beats B 2–1 in the runoff. Equal support on 2 of 5 ballots.
 RCV-IRV       B   3 of 5 votes in round 1.
 
-B reaches the STAR runoff. First choices in RCV-IRV give A 1 and B 3. A has 15 stars and B has 18. Comparing just these two, 2 voters prefer A and 1 prefers B. 2 ballots give equal support. A beats every rival head-to-head on the original scores.
+A (STAR) beats B (RCV-IRV) 2–1 head-to-head with 2 equal-support ballots. A beats every rival. B has more stars, 18 to 15. These tests use the original scores.
 
 [Grouped ballots]
 Count × A,B,C    Ranking

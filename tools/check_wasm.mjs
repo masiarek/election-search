@@ -6,7 +6,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { cliArgs, engine, simulate, simulateParallel, wilson } from "../web/engine.mjs";
 import { rcvis, traceBallot } from "../web/irv.mjs";
-import { pairCsv, letter } from "../web/reports.mjs";
+import { pairCsv, letter, evidence, qualifies } from "../web/reports.mjs";
+import { diagrams } from "../web/graphics.mjs";
+import { captions } from "../web/replay.mjs";
 import assert from "node:assert/strict";
 
 const [wasmPath, binary] = process.argv.slice(2);
@@ -220,6 +222,14 @@ for (const model of pairModels) {
       for (const example of [x, y]) {
         const { result: r, profile, trial } = example;
         verifyRounds(example);
+        const graphic = diagrams(example);
+        const script = captions(example);
+        assert.equal(script.length, 3 + r.rounds.length);
+        for (const [i, drawing] of [graphic.star, graphic.irv].entries()) {
+          assert.ok(drawing.includes(">" + letter(r.decisions[i].winner) + " wins</text>"));
+          assert.doesNotMatch(drawing, /undefined|NaN|Infinity|(?:width|height)="-/);
+          assert.ok(drawing.includes(`data-step="${i === 0 ? 2 : script.length - 1}"`));
+        }
         const url = finderLink(plan, trial, r);
         assert.ok(url.startsWith("star-irv.html?"));
         assert.notEqual(r.decisions[0].winner, r.decisions[1].winner);
@@ -244,6 +254,44 @@ assert.equal(replay(call, focused, 5), null);
 assert.equal(match(focused, 181, true).trial, [...Array(181).keys()].map(i => i + 1)
   .filter(i => replay(call, focused, i, true)).at(-1));
 const seeded = searchPlan("star-irv", "3-5", "seeded-stars");
+// Independently compare the unmodified scores on each row. Include windows
+// with more hits than WASM returns to exercise both directions of paging.
+for (const plan of [focused, seeded, searchPlan("star-irv", "3-5", "left-to-right")]) {
+  const end = 500, matches = [];
+  for (let trial = 1; trial <= end; trial++) {
+    const x = replay(call, plan, trial, true);
+    if (x) matches.push(x);
+  }
+  for (const favor of ["star", "irv"]) for (const test of ["all", "pair", "stars"]) {
+    const filter = { favor, test };
+    const expected = matches.filter(({ result, profile }) => {
+      const winners = result.decisions.map(d => d.winner);
+      const a = winners[Number(favor === "irv")], b = winners[Number(favor === "star")];
+      const margin = j => profile.rows.reduce((n, row) => n + Math.sign(row[a] - row[j]), 0);
+      if (test === "all") return profile.rows[0].every((_, j) => j === a || margin(j) > 0);
+      if (test === "pair") return margin(b) > 0;
+      return profile.rows.reduce((n, row) => n + row[a] - row[b], 0) > 0;
+    }).map(x => x.trial);
+    assert.deepEqual(matches.filter(x => qualifies(x, filter)).map(x => x.trial), expected);
+    for (const back of [false, true]) {
+      const seen = [];
+      let start = back ? end : 1;
+      while (start > 0 && start <= end) {
+        const limit = back ? start : end - start + 1;
+        const hit = [...findNext(call, plan, start, { filter, pairOnly: true, limit, back })].at(-1)?.found;
+        if (!hit) break;
+        seen.push(hit.trial);
+        start = hit.trial + (back ? -1 : 1);
+      }
+      assert.deepEqual(back ? seen.reverse() : seen, expected);
+    }
+  }
+}
+assert.equal(replay(call, focused, 5, true, {favor: "irv", test: "all"}), null);
+assert.ok(replay(call, focused, 5, true, {favor: "irv", test: "pair"}));
+assert.ok(replay(call, focused, 45, true, {favor: "irv", test: "stars"}));
+assert.equal(evidence(replay(call, seeded, 99, true)).all, -1);
+console.log("Verified six winner filters in both directions on 1,500 trials, including equal scores.");
 const equal = replay(call, seeded, 16, true);
 assert.match(printReport(equal, "full", "test"), /A beats B 2–1 in the runoff. Equal support on 2 of 5 ballots/);
 assert.deepEqual(equal.check.counts, { winners: [3, 1, 0], unresolved: 0 });

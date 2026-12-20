@@ -4,7 +4,7 @@ Synthetic ballots · https://masiarek.github.io/election-search/star-irv.html?ca
 STAR          B   B beats A 3–2 in the runoff.
 RCV-IRV       C   3 of 5 votes in round 2.
 
-C misses the STAR runoff. First choices in RCV-IRV give B 2 and C 2. B has 14 stars and C has 12. Comparing just these two, 2 voters prefer B and 3 prefer C. No one beats every rival on the original scores.
+C (RCV-IRV) beats B (STAR) 3–2 head-to-head. No one beats every rival. B has more stars, 14 to 12.
 
 [Grouped ballots]
 Count × A,B,C    Ranking

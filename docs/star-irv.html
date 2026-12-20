@@ -13,7 +13,7 @@
 <link rel="canonical" href="https://masiarek.github.io/election-search/star-irv.html">
 <link rel="icon" href="symbol.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
-<script type="module" src="finder.js"></script><script defer src="app.js"></script>
+<link rel="stylesheet" href="replay.css"><script type="module" src="finder.js"></script><script defer src="app.js"></script>
 </head>
 <body class="reading">
 <a class="skip" href="#main">Skip to content</a>
@@ -33,6 +33,22 @@
 <section class="lab finder" id="finder" aria-label="Election example generator">
   <p role="status" class="key" id="find-status">Finding examples requires JavaScript and WebAssembly. A worked example follows below.</p>
   <form id="find-form" hidden>
+    <div class="find-evidence">
+      <fieldset>
+        <legend>Which winner looks better?</legend>
+        <label><input type="radio" name="favor" value="any" checked> Either</label>
+        <label><input type="radio" name="favor" value="irv"> RCV-IRV</label>
+        <label><input type="radio" name="favor" value="star"> STAR</label>
+      </fieldset>
+      <label>By which test?
+        <select id="find-test" disabled>
+          <option value="all">Beats every rival</option>
+          <option value="pair">Beats the other winner</option>
+          <option value="stars">More stars than the other winner</option>
+        </select>
+      </label>
+      <a href="#what-does-better-mean">What does “better” mean?</a>
+    </div>
     <label>Candidates
       <select id="find-candidates"><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select>
     </label>
@@ -61,6 +77,10 @@
     <div id="winners"></div>
     <p class="key" id="find-filter"></p>
     <p class="key" id="find-ties" hidden></p>
+    <details id="replay">
+      <summary>Watch STAR and RCV-IRV</summary>
+      <div class="replay"></div>
+    </details>
     <details id="ballot-view" open>
       <summary>Ballots and rankings</summary>
       <div class="scroll" tabindex="0">
@@ -98,20 +118,60 @@
 </section>
 
 
+<h2 id="what-does-better-mean">What does “better” mean?</h2>
+<p><strong>Choose the question first.</strong> The finder compares the two winners on the same original ballots. Choose <strong>RCV-IRV</strong> or <strong>STAR</strong>, then select a test. <strong>Either</strong> shows any disagreement. Try a different test and the search restarts from the same seed.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>What the winner must do</th>
+<th>What it leaves open</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="star-irv.html?favor=irv&amp;test=all#finder">Beats every rival</a></td>
+<td>Win a separate one-on-one comparison against each other candidate. This is the <a href="learn.html#words-used-on-this-site">Condorcet winner</a>.</td>
+<td>The winner can have fewer total stars. Sometimes nobody wins every matchup.</td>
+</tr>
+<tr>
+<td><a href="star-irv.html?favor=irv&amp;test=pair#finder">Beats the other winner</a></td>
+<td>Get more preference votes than the other method’s winner when comparing just those two.</td>
+<td>A third candidate may beat both. A cycle is possible too.</td>
+</tr>
+<tr>
+<td><a href="star-irv.html?favor=irv&amp;test=stars#finder">More stars than the other winner</a></td>
+<td>Earn a larger sum of stars across all voters than the other winner.</td>
+<td>A larger sum can come from a minority with strong preferences. Another candidate may have even more stars.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A 5–4 ballot and a 5–0 ballot</strong> each give the higher-scored candidate one head-to-head vote. In the star totals they give that candidate an advantage of one and five stars respectively. Equal stars contribute equally to the totals and give neither candidate a preference vote. A tie fails the selected test. The <a href="#equal-stars">order added to tied scores</a> can change the RCV-IRV winner, but it never supplies evidence for these tests.</p>
+<p><a href="star-irv.html?favor=irv&amp;test=all#finder">Find an RCV-IRV winner who beats everyone</a> · <a href="star-irv.html?favor=star&amp;test=all#finder">Try the same test for STAR</a> · <a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/properties_and_limits/STAR_three_winner_notions.html">Compare three meanings of “winner”</a></p>
+<p><strong>Can the RCV-IRV winner even have more stars?</strong> Yes. A leads with 13 stars, C earns 12 and B earns 11. STAR sends A and C to the runoff, where C wins 3–2. In RCV-IRV, C has just one first choice. That voter ranks A next, so A beats B 3–2. <strong>A leads on total stars. C beats A directly.</strong> B beats C, so nobody wins every matchup.</p>
+<p><a href="star-irv.html?candidates=3&amp;voters=5&amp;trial=45&amp;favor=irv&amp;test=stars#replay"><img alt="Play both counts. A leads in stars but loses the runoff to C. C transfers one vote to A in RCV-IRV." loading="lazy" src="comparisons/strict-stars-3-5-45.svg" /></a></p>
+<p><a href="star-irv.html?candidates=3&amp;voters=5&amp;trial=45&amp;favor=irv&amp;test=stars#finder">Trial 45</a> · <a href="comparisons/strict-stars-3-5-45_tabulated.txt">Full tabulation</a></p>
+<p>The finder deliberately selects cases that fit the question. <strong>Rate of all disagreements</strong> counts the broader set of disagreements in the simulator. It does not measure how often a winner passes the selected test.</p>
 <h2 id="standard-examples">Standard examples</h2>
-<p><strong>Which winner looks better?</strong> Try three tests. Who has more first choices? Who has more total stars? Which candidate would beat every rival in a separate one-on-one vote? The last is the <a href="learn.html#words-used-on-this-site">Condorcet winner</a>. These tests can favor different candidates. Total stars measure support on the stated scale. A 5–4 preference counts just as much as a 5–0 preference in a head-to-head vote.</p>
-<p>Each example uses five synthetic voters. Open a trial to try the controls. Each saved report includes the ballots, Larry Hastings’s STAR count, the one-on-one comparisons and the Rust RCV-IRV count.</p>
+<p>Each picture shows the same five synthetic voters counted two ways. <strong>Select a picture to play it.</strong> Each STAR bar adds up stars. Each tile shows one ballot in the runoff. An equals sign means the voter scored the two finalists equally. In RCV-IRV, each band follows ballots to their next remaining choice. A wider band carries more votes.</p>
+<p>The pictures use Election Search’s Rust counts. Each <strong>Full tabulation</strong> includes the ballots, Larry Hastings’s independent STAR count, the one-on-one comparisons and the Rust RCV-IRV count. <a href="#what-does-better-mean">What makes a winner look better?</a></p>
 <h3 id="1-the-highest-score-or-the-head-to-head-winner">1. The highest score or the head-to-head winner?</h3>
-<p><strong>STAR elects A. RCV-IRV elects B.</strong> A leads with 14 stars. C has 13 and B has 11. That keeps B out of the STAR runoff, where A beats C 3–2. Only one voter puts A first. When RCV-IRV eliminates A, that voter transfers to B. <strong>B has the stronger head-to-head case</strong>, beating both A and C 3–2. <strong>A has the stronger score case</strong>, with three more stars than B.</p>
+<p><strong>STAR elects A.</strong> A leads with 14 stars. C has 13 and B has 11. That keeps B out of the runoff, where A beats C 3–2.</p>
+<p><strong>RCV-IRV elects B.</strong> B and C start with two first choices each. Only one voter puts A first. That ballot ranks A above B above C. When A drops out, it moves to B, who beats C 3–2.</p>
+<p><strong>Which result looks better?</strong> B also beats A 3–2 in a separate comparison, so B wins against every rival. A has the stronger score case, with three more stars than B. <a href="star-irv.html?candidates=3&amp;voters=5&amp;favor=irv&amp;test=all&amp;trial=3#finder">Browse more RCV-IRV wins against every rival</a>.</p>
+<p><a href="star-irv.html?candidates=3&amp;voters=5&amp;trial=3#replay"><img alt="Play both counts. A wins the STAR runoff 3–2. A’s ballot transfers to B for a 3–2 RCV-IRV win." loading="lazy" src="comparisons/strict-stars-3-5-3.svg" /></a></p>
 <p><a href="star-irv.html?candidates=3&amp;voters=5&amp;trial=3#finder">Trial 3</a> · <a href="comparisons/strict-stars-3-5-3_tabulated.txt">Full tabulation</a></p>
 <h3 id="2-a-compromise-with-one-first-choice">2. A compromise with one first choice</h3>
 <p><strong>STAR elects C. RCV-IRV elects A.</strong> C has 15 stars, A has 13 and B has 12. C beats each rival 3–2. <strong>Both total support and head-to-head wins favor C.</strong> The first choices tell a different story. A and B each have two. C has one, so RCV-IRV eliminates C and the ballot moves to A. That gives A a majority against B. <a href="spatial.html#a-small-example-of-center-squeeze">See how center squeeze works</a>.</p>
+<p><a href="star-irv.html?candidates=3&amp;voters=5&amp;trial=8#replay"><img alt="Play both counts. C wins STAR 3–2. C’s ballot moves to A, who wins RCV-IRV 3–2." loading="lazy" src="comparisons/strict-stars-3-5-8.svg" /></a></p>
 <p><a href="star-irv.html?candidates=3&amp;voters=5&amp;trial=8#finder">Trial 8</a> · <a href="comparisons/strict-stars-3-5-8_tabulated.txt">Full tabulation</a></p>
 <h3 id="3-a-majority-misses-the-star-runoff">3. A majority misses the STAR runoff</h3>
 <p><strong>RCV-IRV elects A immediately.</strong> Three voters put A first. All three give A just three stars and the other two give A zero. With nine stars, A finishes behind B (11) and C (10). <strong>STAR elects B</strong> over C, 3–2. A wins the first-choice and head-to-head tests. B leads in total stars. <a href="criteria.html">What does the majority criterion test?</a></p>
+<p><a href="star-irv.html?candidates=3&amp;voters=5&amp;trial=182#replay"><img alt="Play both counts. B wins STAR 3–2. A wins RCV-IRV with three first choices." loading="lazy" src="comparisons/strict-stars-3-5-182.svg" /></a></p>
 <p><a href="star-irv.html?candidates=3&amp;voters=5&amp;trial=182#finder">Trial 182</a> · <a href="comparisons/strict-stars-3-5-182_tabulated.txt">Full tabulation</a></p>
 <h3 id="4-every-candidate-loses-a-matchup">4. Every candidate loses a matchup</h3>
-<p><strong>STAR elects B. RCV-IRV elects C.</strong> B leads with 14 stars and beats A 3–2. C beats B 3–2, but A beats C 3–2. This is a cycle. B and C each start with two first choices. If you compare just the two winners, C has the edge. A different opponent reverses that advantage.</p>
+<p><strong>STAR elects B. RCV-IRV elects C.</strong> B leads with 14 stars and beats A 3–2. B and C each start with two first choices. A’s single ballot moves to C, who beats B 3–2. A beats C 3–2 in a separate comparison. This is a cycle. B leads on stars and C wins the comparison between the two winners. Neither beats every rival.</p>
+<p><a href="star-irv.html?candidates=3&amp;voters=5&amp;trial=5#replay"><img alt="Play both counts. B wins STAR 3–2. A’s ballot moves to C, who wins RCV-IRV 3–2." loading="lazy" src="comparisons/strict-stars-3-5-5.svg" /></a></p>
 <p><a href="star-irv.html?candidates=3&amp;voters=5&amp;trial=5#finder">Trial 5</a> · <a href="comparisons/strict-stars-3-5-5_tabulated.txt">Full tabulation</a></p>
 <h2 id="equal-stars">Equal stars</h2>
 <p>A voter gives <strong>A 5, B 4, C 5</strong>. That tells us <strong>A = C &gt; B</strong>. <a href="https://www.starvoting.org/faq">STAR keeps both fives</a>. If A and C meet in the runoff, this ballot counts as equal support. Neither gets a preference vote. If A and B meet, it counts for A.</p>
@@ -124,13 +184,16 @@
 </ul>
 <p>The <a href="simulate.html">general simulator</a> also offers scores with ties and <strong>no</strong> added ranking. It excludes an ambiguous election from a strict RCV-IRV comparison. The <a href="spatial.html">spatial model</a> has separate information about voter distances and uses that order before rounding scores. A tie between two scores on one ballot is different from a tie for last place in an election. The latter still stops the RCV-IRV count here.</p>
 <h3 id="5-one-tied-ballot-changes-the-winner">5. One tied ballot changes the winner</h3>
-<p><strong>STAR elects A over B, 3–2.</strong> The voter with 5, 4, 5 favors A over B either way. The seeded ranking puts C first, so RCV-IRV starts A 1, B 2, C 2. A drops out and C wins 3–2. Put A above C instead and C drops out. A wins 3–2. <strong>The disagreement depends entirely on that one assumption.</strong></p>
+<p><strong>STAR elects A over B, 3–2.</strong> The voter with 5, 4, 5 favors A over B either way. The seeded ranking puts C first, so RCV-IRV starts A 1, B 2, C 2. A drops out and C wins 3–2. Put A above C instead and C drops out. A wins 3–2. <strong>The disagreement depends entirely on that one assumption.</strong> The original scores favor A over C by 19 stars to 13 and by three preferences to one, with one equal.</p>
+<p><a href="star-irv.html?candidates=3&amp;voters=5&amp;model=seeded-stars&amp;trial=116#replay"><img alt="Play both counts. A wins STAR over B. A’s ballot moves to C, who wins RCV-IRV." loading="lazy" src="comparisons/seeded-stars-3-5-116.svg" /></a></p>
 <p><a href="star-irv.html?candidates=3&amp;voters=5&amp;model=seeded-stars&amp;trial=116#finder">Trial 116</a> · <a href="comparisons/seeded-stars-3-5-116_tabulated.txt">Full tabulation</a></p>
 <h3 id="6-one-tied-ballot-leaves-the-winner-unchanged">6. One tied ballot leaves the winner unchanged</h3>
-<p><strong>STAR elects C. RCV-IRV elects A under both possible orders.</strong> The voter with 5, 3, 3 puts A first. A stays in the race, so the order between B and C never affects that ballot’s transfer. C and A tie at 15 stars. C wins their runoff 3–2 and beats B too. A wins the final against B 3–2.</p>
+<p><strong>STAR elects C. RCV-IRV elects A under both possible orders.</strong> The voter with 5, 3, 3 puts A first. A stays in the race, so that ballot stays with A. C and A tie at 15 stars. C wins their runoff 3–2. A starts with more first choices and beats B 3–2 after C drops out. <strong>C has the edge against A, yet nobody beats every rival.</strong> On the original scores C and B tie 2–2 with one equal.</p>
+<p><a href="star-irv.html?candidates=3&amp;voters=5&amp;model=seeded-stars&amp;trial=99#replay"><img alt="Play both counts. C beats A in the STAR runoff. C’s ballot moves to A in RCV-IRV." loading="lazy" src="comparisons/seeded-stars-3-5-99.svg" /></a></p>
 <p><a href="star-irv.html?candidates=3&amp;voters=5&amp;model=seeded-stars&amp;trial=99#finder">Trial 99</a> · <a href="comparisons/seeded-stars-3-5-99_tabulated.txt">Full tabulation</a></p>
 <h3 id="7-two-tied-ballots-create-a-first-choice-majority">7. Two tied ballots create a first-choice majority</h3>
-<p>B leads A by 18 stars to 15. <strong>STAR elects A</strong> by two preferences to one, with two equal-support ballots. Both of those voters gave A and B the same top score. The seeded rankings put B first on both, giving <strong>B three first choices and the RCV-IRV win</strong>. Of the four ways to order those two ties, only that one elects B. The other three elect A. The apparent majority for B depends on preferences the scores do not express.</p>
+<p>B leads A by 18 stars to 15. <strong>STAR elects A</strong> by two preferences to one, with two equal-support ballots. Both of those voters gave A and B the same top score. The seeded rankings put B first on both, giving <strong>B three first choices and the RCV-IRV win</strong>. Of the four ways to order those two ties, only that one elects B. The other three elect A. <strong>B leads on total stars. A beats every rival on expressed preferences.</strong> The first-choice majority for B depends on the assumed order.</p>
+<p><a href="star-irv.html?candidates=3&amp;voters=5&amp;model=seeded-stars&amp;trial=16#replay"><img alt="Play both counts. A beats B by 2–1 with two equal. B wins three first choices after the ties are ordered." loading="lazy" src="comparisons/seeded-stars-3-5-16.svg" /></a></p>
 <p><a href="star-irv.html?candidates=3&amp;voters=5&amp;model=seeded-stars&amp;trial=16#finder">Trial 16</a> · <a href="comparisons/seeded-stars-3-5-16_tabulated.txt">Full tabulation</a></p>
 <h2 id="how-many-cases-exist">How many cases exist?</h2>
 <p><strong>Three candidates and five voters give exactly 14,149,812 disagreements</strong> under the distinct-stars rules. Keep candidate names fixed. One ballot has 6 × 5 × 4 = 120 possible score rows. Allow repeated rows and ignore voter order. Choosing five rows this way gives 124 choose 5, or 225,150,024 profiles. If we kept only rankings, there would be just six orders and 252 profiles. <a href="scores.html#what-if-only-the-rankings-survived">Why the stars matter</a></p>

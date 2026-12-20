@@ -6,7 +6,7 @@ Synthetic ballots · https://masiarek.github.io/election-search/reporting.html#l
 STAR          T   T beats A 2–1 in the runoff. Equal support on 2 of 5 ballots.
 RCV-IRV       A   3 of 5 votes in round 1.
 
-A reaches the STAR runoff. First choices in RCV-IRV give T 0 and A 3. T has 21 stars and A has 20. Comparing just these two, 2 voters prefer T and 1 prefers A. 2 ballots give equal support. No one beats every rival on the original scores.
+T (STAR) beats A (RCV-IRV) 2–1 head-to-head with 2 equal-support ballots. No one beats every rival. T has more stars, 21 to 20. These tests use the original scores.
 
 [Grouped ballots]
 Count × A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z

@@ -259,7 +259,7 @@ def page(name, title, content, group="Overview"):
              "SPLIT": '<script defer src="split.js"></script>',
              "SIMULATE": '<script type="module" src="simulator.js"></script>'}.get(name, "")
     if name in FINDERS:
-        extra = '<script type="module" src="finder.js"></script>'
+        extra = '<link rel="stylesheet" href="replay.css"><script type="module" src="finder.js"></script>'
     html = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -303,9 +303,10 @@ for group, entries in GROUPS.items():
     for name, label in entries.items():
         html = markdown.markdown((ROOT / (name + ".md")).read_text(), extensions=["tables","toc","fenced_code","sane_lists"])
         html = re.sub(r'href="([A-Z_]+\.md|(?:src|examples|reference|tests|tools|web|wasm|docs/counts|docs/comparisons|docs/cases_tabulated)/[a-z0-9_./-]+)', relink, html)
-        page(name, label, html, group)
+        page(name, label, html.replace('src="docs/comparisons/', 'loading="lazy" src="comparisons/'), group)
 for asset in ["styles.css", "symbol.svg", "app.js", "star-ballot.png", "star-ballot.webp", "engine.mjs", "simulator.js",
-              "worker.js", "finder.js", "reports.mjs", "pairwise.mjs", "irv.mjs", "hastings.js"]:
+              "worker.js", "finder.js", "reports.mjs", "pairwise.mjs", "irv.mjs", "hastings.js",
+              "graphics.mjs", "replay.mjs", "replay.css", "watch.html", "watch.mjs"]:
     copyfile(WEB / asset, DOCS / asset)
 for item in (ROOT / "reference").iterdir():
     if item.suffix in (".csv", ".json", ".tsv") and item.name != "counts.json":
@@ -321,4 +322,4 @@ for script, data in [("pilot", "pilot"), ("split", "splitting")]:
 (DOCS / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: " + SITE + "sitemap.xml\n")
 (DOCS / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"<url><loc>{SITE}{path}</loc></url>\n" for path in ["", *PAGES.values()]) + "</urlset>\n")
-print(f"Built {len(PAGES)+1} pages and {len(INDEX)} searchable sections.")
+print(f"Built {len(PAGES)+1} pages, the embedded player and {len(INDEX)} searchable sections.")

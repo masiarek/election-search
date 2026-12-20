@@ -1,0 +1,68 @@
+/* The diagrams share their geometry with the printable SVGs. */
+.find-evidence{grid-column:1/-1;display:flex;gap:10px 18px;flex-wrap:wrap;align-items:end;border-bottom:1px solid var(--line);padding-bottom:14px}
+.find-evidence fieldset{border:0;min-width:0;display:flex;margin:0;padding:0;gap:3px}
+.find-evidence legend,.find-evidence>a{font-size:14px;font-weight:650;color:var(--green)}
+.find-evidence legend{margin-bottom:5px;padding:0}
+#find-form .find-evidence fieldset label{background:#f0f5f3;padding:10px 12px;border-radius:6px;line-height:23px;border:1px solid transparent}
+#find-form .find-evidence fieldset label:has(:checked){background:var(--green);color:white}
+.find-evidence fieldset input{position:absolute;width:1px;opacity:0}
+.find-evidence label:has(:focus-visible){outline:3px solid #b2592a;outline-offset:2px}
+.find-evidence label{cursor:pointer}
+.find-evidence>label{flex:auto}
+.find-evidence select{display:block}
+.find-evidence>a{margin-bottom:10px}
+#replay{scroll-margin-top:1em;border-block-start:1px solid var(--line);margin-top:18px}
+#replay>summary{padding:12px 0;color:var(--green);font-size:18px;font-weight:650}
+.replay{container-type:inline-size;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.playbar,.watch-nav,.watch-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.playbar{margin-bottom:14px}
+.playbar button,.watch-nav button{font-size:14px;line-height:1.4;padding:8px 12px}
+.playbar .back,.playbar .forward{font-size:18px;padding:5px 11px}
+.playbar .export{margin-left:auto}
+.playbar button:disabled{cursor:default;opacity:.49}
+.playbar .position{min-width:35px;font:600 14px/1.2 Arial,sans-serif;text-align:center;font-variant-numeric:tabular-nums}
+.pictures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.pictures svg{display:block;width:100%;height:auto}
+.pictures .waiting{visibility:hidden}
+.bands{overflow-x:auto}
+.long{display:block}
+.long>div:first-child{max-width:390px;margin:0 auto 14px}
+.long .bands svg{width:auto;min-width:100%}
+.scene{background:#edf4f1;margin-top:14px;padding:12px 14px;border-radius:9px;min-height:5.6em;font-size:15px}
+.scene strong{color:var(--green);display:block}
+.one-vote{padding-top:12px;font-size:15px}
+.one-vote summary{font-weight:600;color:var(--green)}
+.one-vote label{display:inline-block;margin:8px 9px 0 0;font-size:14px}
+.one-vote select{font-size:16px;padding:4px;margin-left:3px}
+.watch{background:#fffdfa;margin:auto;max-width:820px}
+.watch main{padding:14px}
+.watch-nav{justify-content:space-between;margin-bottom:14px}
+.watch-links,.watch p{font-size:15px;line-height:1.45;margin:12px 0 0}
+.watch-links{gap:10px 20px}
+@media(prefers-reduced-motion:no-preference){
+  .pictures .entering{animation:count-in .5s ease-out backwards}
+  .pictures .grow.entering,.pictures .sweep.entering{animation:count-across .6s ease-in-out backwards}
+  @keyframes count-in{from{opacity:0;transform:translateY(4px)}}
+  @keyframes count-across{from{clip-path:inset(0 100% 0 0);opacity:.3}to{clip-path:inset(0 0 0 0);opacity:1}}
+  .pictures .entering{transform-box:fill-box}
+}
+@container(max-width:555px){
+  .pictures{grid-template-columns:minmax(0,1fr)}
+  .pictures:not(.long)>div{max-width:390px;margin:auto;width:100%}
+  .playbar{gap:6px}
+  .playbar button{padding:7px 9px}
+  .playbar .export{margin-left:0}
+}
+@media(max-width:720px){
+  .find-evidence{display:block}
+  .find-evidence fieldset{margin-bottom:8px}
+  .find-evidence>a{display:inline-block;margin:7px 0 0}
+  #find-form .find-evidence fieldset label{padding:7px 10px;flex:1;text-align:center;white-space:nowrap}
+}
+@media print{
+  .playbar,.one-vote,.scene,.watch-nav{display:none}
+  .pictures .waiting{visibility:visible}
+  .pictures .entering{animation:none}
+  .pictures{break-inside:avoid;grid-template-columns:1fr 1fr}
+  .long .bands svg{min-width:0;width:100%}
+}

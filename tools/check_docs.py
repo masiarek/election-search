@@ -61,13 +61,19 @@ class Audit(HTMLParser):
 pages = {p.name: Audit(p) for p in DOCS.glob("*.html")}
 search = json.loads((DOCS / "search-index.js").read_text().split("=", 1)[1].strip()[:-1])
 pages["index.html"].refs.extend(s["link"] for s in search)
-assert len(pages) == 26 and len(search) >= 100
+assert len(pages) == 27 and len(search) >= 100
+assert "watch.mjs" in pages["watch.html"].refs
+assert {"find-test", "what-does-better-mean"} <= pages["star-irv.html"].ids
+for saved in (DOCS / "comparisons").glob("*_tabulated.txt"):
+    diagram = "comparisons/" + saved.name.replace("_tabulated.txt", ".svg")
+    assert any(diagram in page.refs and "comparisons/" + saved.name in page.refs
+               for page in pages.values()), f"Missing illustrated example for {saved.name}"
 assert "large-pairs" in pages["reporting.html"].ids and "large-fields" in pages["reporting.html"].ids
 assert "tied-scores.html" in pages["star-irv.html"].refs
 assert all("irv-rounds" in pages[page].ids for page in ("reporting.html", "find.html", "star-irv.html"))
 assert {"find-candidates", "find-voters", "find-model", "find-prev", "equal-stars"} <= pages["star-irv.html"].ids
 for name in ("find.html", "reporting.html", "star-irv.html"):
-    assert {"finder", "find-next", "find-report", "run-lh"} <= pages[name].ids
+    assert {"finder", "find-next", "find-report", "run-lh", "replay"} <= pages[name].ids
     assert "finder.js" in pages[name].refs
 assert {"balance-try", "balance-result", "reverse"} <= pages["pillars.html"].ids
 assert {"switchers", "chance", "split-verdict", "results-body"} <= pages["split.html"].ids

@@ -4,7 +4,7 @@ Synthetic ballots · https://masiarek.github.io/election-search/star-irv.html?ca
 STAR          D   D beats B 5–4 in the runoff.
 RCV-IRV       A   5 of 9 votes in round 3.
 
-A misses the STAR runoff. First choices in RCV-IRV give D 4 and A 2. D has 23 stars and A has 20. Comparing just these two, 4 voters prefer D and 5 prefer A. No one beats every rival on the original scores.
+A (RCV-IRV) beats D (STAR) 5–4 head-to-head. No one beats every rival. D has more stars, 23 to 20.
 
 [Grouped ballots]
 Count × A,B,C,D    Ranking

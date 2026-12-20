@@ -1,6 +1,7 @@
 import { engine, METHODS } from "./engine.mjs";
 import { pairwise } from "./pairwise.mjs";
 import { showRounds } from "./irv.mjs";
+import { mountReplay } from "./replay.mjs";
 import { comparisons, sizes, searchPlan, replay, findNext, report, checkHastings,
   pairModels, pairParams, pairVoters, comparison, sensitivity,
   letter, grouped, winnerNotes, yaml } from "./reports.mjs";
@@ -9,6 +10,14 @@ const el = id => document.getElementById(id);
 const mode = el("find-mode"), size = el("find-size"), status = el("find-status");
 const candidates = el("find-candidates"), voters = el("find-voters"), model = el("find-model");
 const previous = el("find-prev"), pairOnly = !!previous;
+const favor = el("find-form").elements.favor, test = el("find-test");
+const focus = () => pairOnly && favor.value !== "any" ? { favor: favor.value, test: test.value } : null;
+const panel = el("replay");
+let player;
+panel.ontoggle = () => { if (!panel.open) player?.stop(); };
+window.addEventListener("hashchange", () => {
+  if (location.hash === "#replay") panel.open = true;
+});
 const methods = pairOnly ? [0, 1] : [0, 2, 1];
 const formats = pairOnly ? {
   brief: "Both winners, STAR scores and the deciding votes.",
@@ -30,11 +39,12 @@ function syncModel() {
   if (large && model.value === "strict-stars") model.value = "left-to-right";
   model.querySelector('[value="strict-stars"]').disabled = large;
   el("field-limit").hidden = !large;
+  test.disabled = !focus();
 }
 
 function download(text, name) {
   const a = document.createElement("a");
-  const type = name.endsWith(".csv") ? "text/csv" : name.endsWith(".json") ? "application/json" : "text/plain";
+  const type = { svg: "image/svg+xml", csv: "text/csv", json: "application/json" }[name.split(".").at(-1)] || "text/plain";
   a.href = URL.createObjectURL(new Blob([text], { type: type + ";charset=utf-8" }));
   a.download = name;
   a.click();
@@ -53,7 +63,11 @@ async function copy(button, value) {
 }
 
 function params(x) {
-  if (pairOnly) return pairParams(x.plan, x.trial);
+  if (pairOnly) {
+    const query = pairParams(x.plan, x.trial);
+    if (focus()) for (const [key, value] of Object.entries(focus())) query.set(key, value);
+    return query;
+  }
   return new URLSearchParams({ mode: mode.value, size: size.value, trial: x.trial });
 }
 function exampleUrl() {
@@ -129,6 +143,7 @@ function show(x, navigation) {
   const rate = new URLSearchParams({ event: p.event, a: p.pair[0], b: p.pair[1], model: p.model,
     candidates: p.candidates, voters: p.voters, trials: 10000, seed: p.seed, plain: Number(p.no_tiebreaks) });
   el("frequency").href = "simulate.html?" + rate + "#simulator";
+  el("frequency").textContent = focus() ? "Rate of all disagreements" : "How often?";
   const notes = winnerNotes(r);
   el("trial-label").textContent = "Trial " + x.trial.toLocaleString("en-US") + " · Seed " + p.seed;
   el("winners").innerHTML = methods.map(i => `<div>
@@ -148,6 +163,8 @@ function show(x, navigation) {
   el("find-stars").textContent = "Total stars    " + names.map((name, i) => name + " " + r.stars[i]).join("  ·  ");
   if (pairOnly) pairwise(el("find-pairs"), x, download);
   showRounds(el("irv-rounds"), x, download);
+  if (hash === "#replay") panel.open = true;
+  player = mountReplay(panel.querySelector(".replay"), x, download);
   el("found").hidden = false;
   el("find-next").disabled = false;
   status.classList.add("visually-hidden");
@@ -165,6 +182,8 @@ function show(x, navigation) {
 async function search(navigation, requested = null, back = false) {
   const id = ++generation;
   const old = current;
+  player?.stop();
+  const filter = focus();
   clearTimeout(timer);
   lh = "";
   pending = false;
@@ -183,14 +202,14 @@ async function search(navigation, requested = null, back = false) {
     if (requested !== null) {
       const trial = Number(requested);
       if (Number.isSafeInteger(trial) && trial >= 1 && trial <= plan.trials) {
-        const x = replay(call, plan, trial, pairOnly);
+        const x = replay(call, plan, trial, pairOnly, filter);
         if (x) { show(x, navigation); return; }
       }
       status.textContent = "This link does not identify a matching election. Start a new search to see the first match.";
       button.textContent = "Start search";
     } else {
       let t = performance.now();
-      for (const { found, next } of findNext(call, plan, from, { pairOnly, back })) {
+      for (const { found, next } of findNext(call, plan, from, { pairOnly, back, filter })) {
         if (found) {
           if (from === 1 && !back) firstTrial = found.trial;
           show(found, navigation);
@@ -246,6 +265,11 @@ function restore() {
       select.value = query.get(field) ?? fallback;
       if (!select.value) { select.value = fallback; valid = false; }
     }
+    const side = query.get("favor") ?? "any";
+    favor.value = "any";
+    favor.value = side;
+    test.value = query.get("test") ?? "all";
+    if (favor.value !== side || !test.value) { valid = false; test.value = "all"; }
     if (Number(candidates.value) > 6 && query.get("model") === "strict-stars") valid = false;
     syncModel();
     search("replace", valid ? query.get("trial") : "invalid");
@@ -266,6 +290,7 @@ try {
     document.querySelector('[data-format="rounds"]').textContent = "Round by round";
   }
   el("find-form").hidden = false;
+  panel.open = pairOnly;
   el("ballot-view").open = !review;
   el("find-form").onchange = () => {
     if (pairOnly) syncModel();

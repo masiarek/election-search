@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Watch both counts · Election Search</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="replay.css">
+<base target="_blank">
+<script type="module" src="watch.mjs"></script>
+</head>
+<body class="watch">
+<main>
+<div class="watch-nav">
+  <strong role="status">Trial 3 · Five synthetic voters</strong>
+  <button type="button" id="another" class="primary" disabled>Next example →</button>
+</div>
+<div class="replay"><img src="comparisons/strict-stars-3-5-3.svg" style="max-width:100%;height:auto" alt="A wins the STAR runoff. A’s one first choice transfers to B in RCV-IRV."></div>
+<p id="why"></p>
+<div class="watch-links">
+  <a id="trial" href="star-irv.html?candidates=3&amp;voters=5&amp;trial=3#replay" rel="noopener">Trial 3</a>
+  <a id="full" href="comparisons/strict-stars-3-5-3_tabulated.txt" rel="noopener">Full tabulation</a>
+  <a href="star-irv.html#what-does-better-mean" rel="noopener">What does “better” mean?</a>
+  <button type="button" id="restart" hidden>Return to Trial 3</button>
+</div>
+</main>
+</body>
+</html>

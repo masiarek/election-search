@@ -42,9 +42,27 @@ export function finderLink(plan, trial, r) {
   return mode ? "find.html?" + new URLSearchParams({ mode, size, trial }) + "#tabulation" : null;
 }
 
-export function replay(call, plan, trial, pairOnly = false) {
+// Evidence about the two winners comes from the original marks. In
+// particular, a preference inserted to make a ranking cannot win this test.
+export function evidence(x) {
+  const { stars, decisions } = x.result, [s, i] = decisions.map(d => d.winner);
+  const p = scorePairs(x);
+  const all = p.findIndex((row, a) => row.every((v, b) => b === a || v > p[b][a]));
+  return { s, i, all, forStar: p[s][i], forIrv: p[i][s], equal: x.profile.rows.length - p[s][i] - p[i][s],
+    stars: Math.sign(stars[s] - stars[i]), pair: Math.sign(p[s][i] - p[i][s]) };
+}
+
+export function qualifies(x, filter) {
+  if (!filter || filter.favor === "any") return true;
+  const e = evidence(x), star = filter.favor === "star";
+  if (filter.test === "all") return e.all === (star ? e.s : e.i);
+  return e[filter.test] === (star ? 1 : -1);
+}
+
+export function replay(call, plan, trial, pairOnly = false, filter) {
   const x = call({ op: "election", plan, trial });
   if (x.verdict !== "hit" || (!pairOnly && x.result.decisions.slice(0, 3).some(d => d.winner === null))) return null;
+  if (!qualifies(x, filter)) return null;
   let check = null;
   if (x.profile.rankings) {
     check = call({ op: "completions", plan, trial });
@@ -56,20 +74,22 @@ export function replay(call, plan, trial, pairOnly = false) {
   return { ...x, plan, trial, pairOnly, check };
 }
 
-// The WASM range returns only its first three hits. Resume just past
-// the last hit if all three were rejected for an undecided third method.
-export function* findNext(call, plan, start, { limit = 100000, pairOnly = false, back = false } = {}) {
+// The WASM range returns the first three hits and the last one. Resume
+// beside the last inspected hit whenever there may be unexamined matches.
+export function* findNext(call, plan, start, { limit = 100000, pairOnly = false, back = false, filter } = {}) {
   const last = back ? Math.max(1, start - limit + 1) : Math.min(start + limit - 1, plan.trials);
+  const span = filter && filter.favor !== "any" ? 31 : 255;
   while (back ? start >= last : start <= last) {
-    const low = back ? Math.max(start - 255, last) : start;
-    const end = back ? start : Math.min(start + 255, last);
+    const low = back ? Math.max(start - span, last) : start;
+    const end = back ? start : Math.min(start + span, last);
     const r = call({ op: "trials", plan, start: low, end });
-    // Previous is only offered for a pair. Every hit qualifies there.
-    for (const trial of back ? (r.hits ? [r.last_hit] : []) : r.examples) {
-      const x = replay(call, plan, trial, pairOnly);
+    const more = r.hits > r.examples.length;
+    const trials = back ? (more ? [r.last_hit] : r.examples.reverse()) : r.examples;
+    for (const trial of trials) {
+      const x = replay(call, plan, trial, pairOnly, filter);
       if (x) { yield { found: x }; return; }
     }
-    start = back ? low - 1 : (r.hits > r.examples.length ? r.examples.at(-1) : end) + 1;
+    start = back ? (more ? r.last_hit : low) - 1 : (more ? r.examples.at(-1) : end) + 1;
     yield { next: start };
   }
 }
@@ -143,20 +163,16 @@ export function pairCsv(x) {
 }
 
 export function comparison(x) {
-  const r = x.result, [s, i] = r.decisions.map(d => d.winner);
-  const a = letter(s), b = letter(i), p = scorePairs(x);
-  const equal = x.plan.voters - p[s][i] - p[i][s];
-  const winner = ids(r.stars).find(u => p[u].every((v, j) => u === j || v > p[j][u]));
-  const scores = `${a} has ${r.stars[s]} stars and ${b} has ${r.stars[i]}.`;
-  const votes = `Comparing just these two, ${p[s][i]} ${p[s][i] === 1 ? "voter prefers" : "voters prefer"} ${a} and ${p[i][s]} ${p[i][s] === 1 ? "prefers" : "prefer"} ${b}.` +
-    (equal ? ` ${equal} ${equal === 1 ? "ballot gives" : "ballots give"} equal support.` : "");
-  const why = winner === undefined ? "No one beats every rival on the original scores." :
-    `${letter(winner)} beats every rival head-to-head on the original scores.`;
-  const out = r.rounds.findIndex(round => round[s] === null);
-  const path = (r.finalists.includes(i) ? `${b} reaches the STAR runoff.` : `${b} misses the STAR runoff.`) +
-    ` First choices in RCV-IRV give ${a} ${r.first[s]} and ${b} ${r.first[i]}.` +
-    (out > 0 ? ` ${a} drops out after round ${out}.` : "");
-  return [path, scores, votes, why].join(" ");
+  const { s, i, forStar, forIrv, equal, all, stars, pair } = evidence(x);
+  const totals = x.result.stars;
+  const name = sign => sign > 0 ? `${letter(s)} (STAR)` : `${letter(i)} (RCV-IRV)`;
+  const direct = pair ? `${name(pair)} beats ${name(-pair)} ${Math.max(forStar, forIrv)}–${Math.min(forStar, forIrv)} head-to-head` :
+    `${name(1)} and ${name(-1)} tie ${forStar}–${forIrv} head-to-head`;
+  const points = stars ? `${letter(stars > 0 ? s : i)} has more stars, ${Math.max(totals[s], totals[i])} to ${Math.min(totals[s], totals[i])}.` :
+    `Both winners have ${totals[s]} stars.`;
+  const field = all < 0 ? "No one beats every rival." : `${letter(all)} beats every rival.`;
+  return direct + (equal ? ` with ${equal} equal-support ${equal === 1 ? "ballot" : "ballots"}` : "") +
+    `. ${field} ${points}` + (x.profile.rankings ? " These tests use the original scores." : "");
 }
 
 export function sensitivity(x) {

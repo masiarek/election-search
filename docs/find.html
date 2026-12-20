@@ -13,7 +13,7 @@
 <link rel="canonical" href="https://masiarek.github.io/election-search/find.html">
 <link rel="icon" href="symbol.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
-<script type="module" src="finder.js"></script><script defer src="app.js"></script>
+<link rel="stylesheet" href="replay.css"><script type="module" src="finder.js"></script><script defer src="app.js"></script>
 </head>
 <body class="reading">
 <a class="skip" href="#main">Skip to content</a>
@@ -28,7 +28,7 @@
         <div class="meta"><span class="kicker">Start &nbsp; / &nbsp; Election Search</span>
         <button type="button" data-print hidden>Print page</button></div><h1 id="same-ballots-three-winners">Same ballots, three winners</h1>
 <p>Can <a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html">STAR</a>, <a href="https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html">Ranked Robin</a> and <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a> all disagree? <strong>Yes, even with five voters.</strong> Choose a comparison, then use <strong>Next example</strong> to find another election. Each row shows stars and the ranking those stars imply.</p>
-<p>For just two counts, <a href="star-irv.html">compare STAR and RCV-IRV</a>. Choose the number of candidates and voters, try equal stars or go back to a previous example.</p>
+<p>Open <strong>Watch STAR and RCV-IRV</strong> to play those two counts. Ranked Robin’s pairwise matrix is in the full tabulation. The <a href="star-irv.html#finder">two-method finder</a> also lets you look for a winner who <a href="star-irv.html#what-does-better-mean">beats every rival or earns more stars</a>.</p>
 <section class="lab finder" id="finder" aria-label="Election example generator">
   <p role="status" class="key" id="find-status">Finding examples requires JavaScript and WebAssembly. A worked example follows below.</p>
   <form id="find-form" hidden>
@@ -63,6 +63,10 @@
     <div id="winners"></div>
     <p class="key" id="find-filter"></p>
     <p class="key" id="find-ties" hidden></p>
+    <details id="replay">
+      <summary>Watch STAR and RCV-IRV</summary>
+      <div class="replay"></div>
+    </details>
     <details id="ballot-view" open>
       <summary>Ballots and rankings</summary>
       <div class="scroll" tabindex="0">

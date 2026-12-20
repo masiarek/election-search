@@ -7,6 +7,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { engine } from "../web/engine.mjs";
+import { illustration } from "../web/graphics.mjs";
 import { searchPlan, replay, pairParams, checkHastings, report, yaml } from "../web/reports.mjs";
 
 const [python, path] = process.argv.slice(2);
@@ -14,7 +15,7 @@ const out = "docs/comparisons";
 const call = await engine(readFileSync("docs/simulator.wasm"));
 const label = "[Larry Hastings’s STAR engine · STAR Voting Library f6e6993]";
 const cases = [
-  ["strict-stars", 3, [3, 5, 8, 182]], ["seeded-stars", 3, [16, 99, 116]],
+  ["strict-stars", 3, [3, 5, 8, 45, 182]], ["seeded-stars", 3, [16, 99, 116]],
   ["left-to-right", 3, [6]], ["left-to-right", 7, [9]], ["left-to-right", 10, [37]],
   ["left-to-right", 26, [127]], ["strict-stars", 4, [8], 9],
 ];
@@ -54,6 +55,9 @@ for (const [model, candidates, trials, voters = 5] of cases) {
     const text = report(x, "full", link, label + "\n" + independent);
     if (python) writeFileSync(file, text);
     else assert.equal(text, saved, file);
+    const image = file.replace("_tabulated.txt", ".svg");
+    if (python) writeFileSync(image, illustration(x));
+    else assert.equal(illustration(x), readFileSync(image, "utf8"), image);
   }
 }
-console.log(`Verified ${cases.reduce((n, c) => n + c[2].length, 0)} full tabulations against the Rust counts.`);
+console.log(`Verified ${cases.reduce((n, c) => n + c[2].length, 0)} full tabulations and illustrations against the Rust counts.`);

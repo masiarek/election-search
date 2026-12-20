@@ -6,7 +6,7 @@ Synthetic ballots · https://masiarek.github.io/election-search/star-irv.html?ca
 STAR          F   F beats E 3–2 in the runoff.
 RCV-IRV       C   3 of 5 votes in round 1.
 
-C misses the STAR runoff. First choices in RCV-IRV give F 0 and C 3. F has 17 stars and C has 16. Comparing just these two, 2 voters prefer F and 2 prefer C. 1 ballot gives equal support. No one beats every rival on the original scores.
+F (STAR) and C (RCV-IRV) tie 2–2 head-to-head with 1 equal-support ballot. No one beats every rival. F has more stars, 17 to 16. These tests use the original scores.
 
 [Grouped ballots]
 Count × A,B,C,D,E,F,G

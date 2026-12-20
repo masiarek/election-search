@@ -13,7 +13,7 @@
 <link rel="canonical" href="https://masiarek.github.io/election-search/reporting.html">
 <link rel="icon" href="symbol.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
-<script type="module" src="finder.js"></script><script defer src="app.js"></script>
+<link rel="stylesheet" href="replay.css"><script type="module" src="finder.js"></script><script defer src="app.js"></script>
 </head>
 <body class="reading">
 <a class="skip" href="#main">Skip to content</a>
@@ -31,6 +31,7 @@
 <p><a href="#finder">Compare three formats</a> · <a href="#why-did-c-advance">Read a count by hand</a> · <a href="#large-fields">26 candidates</a> · <a href="#which-report-would-you-publish">Review the proposals</a> · <a href="#a-reusable-request-for-a-person-or-an-ai">Copy a reporting request</a></p>
 <h2 id="one-election-three-reports">One election, three reports</h2>
 <p>Try <strong>Brief result</strong>, <strong>Both rounds</strong> and <strong>Full tabulation</strong> without changing the election. The full version also shows how <a href="https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html">Ranked Robin</a> compares every pair and how <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a> transfers votes in instant runoff. Choose <strong>Include Larry Hastings’s STAR report</strong> to check the count with a second engine.</p>
+<p>Open <strong>Watch STAR and RCV-IRV</strong> to play the same election step by step. Each STAR bar measures stars. The runoff counts voters. The bands in the RCV-IRV diagram follow ballots between rounds. <strong>Save diagram</strong> downloads both counts as a printable image. <strong>Next example</strong> updates the picture and the report together.</p>
 <section class="lab finder" id="finder" aria-label="Election example generator">
   <p role="status" class="key" id="find-status">Finding examples requires JavaScript and WebAssembly. A worked example follows below.</p>
   <form id="find-form" hidden>
@@ -65,6 +66,10 @@
     <div id="winners"></div>
     <p class="key" id="find-filter"></p>
     <p class="key" id="find-ties" hidden></p>
+    <details id="replay">
+      <summary>Watch STAR and RCV-IRV</summary>
+      <div class="replay"></div>
+    </details>
     <details id="ballot-view" open>
       <summary>Ballots and rankings</summary>
       <div class="scroll" tabindex="0">
@@ -278,6 +283,10 @@
 <h2 id="large-fields">Large fields</h2>
 <p><strong>With 26 candidates, start with the two finalists.</strong> There are 26 × 25 ÷ 2 = 325 distinct head-to-head comparisons. STAR uses the runoff between the two finalists to decide the winner once they qualify. A reader can check that decision without scanning all 325 pairs.</p>
 <p>In this five-voter example T earns 21 stars and A earns 20. <strong>T wins the runoff 2–1 with two equal-support ballots.</strong> Switch from <strong>Original stars</strong> to <strong>RCV-IRV rankings</strong> below. The <a href="tied-scores.html">left-to-right rule</a> puts A ahead of T on both tied ballots. Now the comparison reads T 2, A 3. A also has three first choices and wins RCV-IRV immediately. The extra two preferences come from the rule that filled in the rankings.</p>
+<details><summary>See the 26-candidate diagram</summary>
+<img loading="lazy" src="comparisons/left-to-right-26-5-127.svg" alt="T beats A by 2–1 with two equal. A wins three first choices in RCV-IRV.">
+</details>
+
 <p><a href="#large-fields">26-candidate trial 127</a> · <a href="comparisons/left-to-right-26-5-127_tabulated.txt">Full tabulation</a></p>
 <div class="pairwise" id="large-pairs"></div>
 
@@ -285,6 +294,7 @@
 <h2 id="rcv-irv-rounds-and-transfers">RCV-IRV rounds and transfers</h2>
 <p>Open <strong>RCV-IRV rounds</strong> in the <a href="#finder">generator</a> to see the active count, each candidate’s share, eliminations and where the votes went. The <strong>Download RCVis JSON</strong> button saves these results for <a href="https://rcvis.com/">RCVis</a>, the independent chart tool used in <a href="https://fairvote.org/how-to-display-rcv-election-results/">FairVote’s examples</a>. The export contains the Rust round totals and transfers. A chart displays that count. To check the count independently, start with the rankings in the full report.</p>
 <p><strong>Follow ballot 7.</strong> It ranks C &gt; B &gt; A &gt; D. In the nine-voter example B goes out first. The ballot stays with C. When C goes out, the count skips B and reaches A. The other C ballot also transfers to A. The final is <strong>A 5, D 4</strong>, with all nine ballots still active. Exhausting ballot 7 just because B was out would incorrectly turn the result into a 4–4 tie.</p>
+<p><a href="star-irv.html?candidates=4&amp;voters=9&amp;trial=8#replay"><img alt="Play both counts. D wins the STAR runoff. B’s one vote and C’s two transfer to A in RCV-IRV." loading="lazy" src="comparisons/strict-stars-4-9-8.svg" /></a></p>
 <p><a href="star-irv.html?candidates=4&amp;voters=9&amp;trial=8#irv-rounds">Nine-voter trial 8</a> · <a href="comparisons/strict-stars-4-9-8_tabulated.txt">Full tabulation</a></p>
 <p><strong>Which winner has the stronger case?</strong> A beats D head-to-head. D has more first choices and more stars. D and B lead the score round with 23 stars each and D wins their runoff 5–4. The two methods compare different finalists.</p>
 <p>The generator ranks every candidate, so zero ballots exhaust. For an example with short ballots, see the <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV_IRV_reporting.html">Library’s five-round reporting guide</a>. It explains how a winner can have 61% of the final vote with 47 votes out of 100.</p>

@@ -6,7 +6,7 @@ Synthetic ballots · https://masiarek.github.io/election-search/star-irv.html?ca
 STAR          H   H beats G 3–2 in the runoff.
 RCV-IRV       A   3 of 5 votes in round 1.
 
-A misses the STAR runoff. First choices in RCV-IRV give H 0 and A 3. H has 19 stars and A has 16. Comparing just these two, 2 voters prefer H and 2 prefer A. 1 ballot gives equal support. No one beats every rival on the original scores.
+H (STAR) and A (RCV-IRV) tie 2–2 head-to-head with 1 equal-support ballot. No one beats every rival. H has more stars, 19 to 16. These tests use the original scores.
 
 [Grouped ballots]
 Count × A,B,C,D,E,F,G,H,I,J

@@ -8,15 +8,43 @@ Choose **3 to 10 candidates**. Above six, some scores must tie. The finder then 
 
 <!-- finder -->
 
+## What does “better” mean?
+
+**Choose the question first.** The finder compares the two winners on the same original ballots. Choose **RCV-IRV** or **STAR**, then select a test. **Either** shows any disagreement. Try a different test and the search restarts from the same seed.
+
+| Test | What the winner must do | What it leaves open |
+| --- | --- | --- |
+| [Beats every rival](STAR_IRV.md?favor=irv&test=all#finder) | Win a separate one-on-one comparison against each other candidate. This is the [Condorcet winner](LEARN.md#words-used-on-this-site). | The winner can have fewer total stars. Sometimes nobody wins every matchup. |
+| [Beats the other winner](STAR_IRV.md?favor=irv&test=pair#finder) | Get more preference votes than the other method’s winner when comparing just those two. | A third candidate may beat both. A cycle is possible too. |
+| [More stars than the other winner](STAR_IRV.md?favor=irv&test=stars#finder) | Earn a larger sum of stars across all voters than the other winner. | A larger sum can come from a minority with strong preferences. Another candidate may have even more stars. |
+
+**A 5–4 ballot and a 5–0 ballot** each give the higher-scored candidate one head-to-head vote. In the star totals they give that candidate an advantage of one and five stars respectively. Equal stars contribute equally to the totals and give neither candidate a preference vote. A tie fails the selected test. The [order added to tied scores](#equal-stars) can change the RCV-IRV winner, but it never supplies evidence for these tests.
+
+[Find an RCV-IRV winner who beats everyone](STAR_IRV.md?favor=irv&test=all#finder) · [Try the same test for STAR](STAR_IRV.md?favor=star&test=all#finder) · [Compare three meanings of “winner”](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/properties_and_limits/STAR_three_winner_notions.html)
+
+**Can the RCV-IRV winner even have more stars?** Yes. A leads with 13 stars, C earns 12 and B earns 11. STAR sends A and C to the runoff, where C wins 3–2. In RCV-IRV, C has just one first choice. That voter ranks A next, so A beats B 3–2. **A leads on total stars. C beats A directly.** B beats C, so nobody wins every matchup.
+
+[![Play both counts. A leads in stars but loses the runoff to C. C transfers one vote to A in RCV-IRV.](docs/comparisons/strict-stars-3-5-45.svg)](STAR_IRV.md?candidates=3&voters=5&trial=45&favor=irv&test=stars#replay)
+
+[Trial 45](STAR_IRV.md?candidates=3&voters=5&trial=45&favor=irv&test=stars#finder) · [Full tabulation](docs/comparisons/strict-stars-3-5-45_tabulated.txt)
+
+The finder deliberately selects cases that fit the question. **Rate of all disagreements** counts the broader set of disagreements in the simulator. It does not measure how often a winner passes the selected test.
+
 ## Standard examples
 
-**Which winner looks better?** Try three tests. Who has more first choices? Who has more total stars? Which candidate would beat every rival in a separate one-on-one vote? The last is the [Condorcet winner](LEARN.md#words-used-on-this-site). These tests can favor different candidates. Total stars measure support on the stated scale. A 5–4 preference counts just as much as a 5–0 preference in a head-to-head vote.
+Each picture shows the same five synthetic voters counted two ways. **Select a picture to play it.** Each STAR bar adds up stars. Each tile shows one ballot in the runoff. An equals sign means the voter scored the two finalists equally. In RCV-IRV, each band follows ballots to their next remaining choice. A wider band carries more votes.
 
-Each example uses five synthetic voters. Open a trial to try the controls. Each saved report includes the ballots, Larry Hastings’s STAR count, the one-on-one comparisons and the Rust RCV-IRV count.
+The pictures use Election Search’s Rust counts. Each **Full tabulation** includes the ballots, Larry Hastings’s independent STAR count, the one-on-one comparisons and the Rust RCV-IRV count. [What makes a winner look better?](#what-does-better-mean)
 
 ### 1. The highest score or the head-to-head winner?
 
-**STAR elects A. RCV-IRV elects B.** A leads with 14 stars. C has 13 and B has 11. That keeps B out of the STAR runoff, where A beats C 3–2. Only one voter puts A first. When RCV-IRV eliminates A, that voter transfers to B. **B has the stronger head-to-head case**, beating both A and C 3–2. **A has the stronger score case**, with three more stars than B.
+**STAR elects A.** A leads with 14 stars. C has 13 and B has 11. That keeps B out of the runoff, where A beats C 3–2.
+
+**RCV-IRV elects B.** B and C start with two first choices each. Only one voter puts A first. That ballot ranks A above B above C. When A drops out, it moves to B, who beats C 3–2.
+
+**Which result looks better?** B also beats A 3–2 in a separate comparison, so B wins against every rival. A has the stronger score case, with three more stars than B. [Browse more RCV-IRV wins against every rival](STAR_IRV.md?candidates=3&voters=5&favor=irv&test=all&trial=3#finder).
+
+[![Play both counts. A wins the STAR runoff 3–2. A’s ballot transfers to B for a 3–2 RCV-IRV win.](docs/comparisons/strict-stars-3-5-3.svg)](STAR_IRV.md?candidates=3&voters=5&trial=3#replay)
 
 [Trial 3](STAR_IRV.md?candidates=3&voters=5&trial=3#finder) · [Full tabulation](docs/comparisons/strict-stars-3-5-3_tabulated.txt)
 
@@ -24,17 +52,23 @@ Each example uses five synthetic voters. Open a trial to try the controls. Each 
 
 **STAR elects C. RCV-IRV elects A.** C has 15 stars, A has 13 and B has 12. C beats each rival 3–2. **Both total support and head-to-head wins favor C.** The first choices tell a different story. A and B each have two. C has one, so RCV-IRV eliminates C and the ballot moves to A. That gives A a majority against B. [See how center squeeze works](SPATIAL.md#a-small-example-of-center-squeeze).
 
+[![Play both counts. C wins STAR 3–2. C’s ballot moves to A, who wins RCV-IRV 3–2.](docs/comparisons/strict-stars-3-5-8.svg)](STAR_IRV.md?candidates=3&voters=5&trial=8#replay)
+
 [Trial 8](STAR_IRV.md?candidates=3&voters=5&trial=8#finder) · [Full tabulation](docs/comparisons/strict-stars-3-5-8_tabulated.txt)
 
 ### 3. A majority misses the STAR runoff
 
 **RCV-IRV elects A immediately.** Three voters put A first. All three give A just three stars and the other two give A zero. With nine stars, A finishes behind B (11) and C (10). **STAR elects B** over C, 3–2. A wins the first-choice and head-to-head tests. B leads in total stars. [What does the majority criterion test?](CRITERIA.md)
 
+[![Play both counts. B wins STAR 3–2. A wins RCV-IRV with three first choices.](docs/comparisons/strict-stars-3-5-182.svg)](STAR_IRV.md?candidates=3&voters=5&trial=182#replay)
+
 [Trial 182](STAR_IRV.md?candidates=3&voters=5&trial=182#finder) · [Full tabulation](docs/comparisons/strict-stars-3-5-182_tabulated.txt)
 
 ### 4. Every candidate loses a matchup
 
-**STAR elects B. RCV-IRV elects C.** B leads with 14 stars and beats A 3–2. C beats B 3–2, but A beats C 3–2. This is a cycle. B and C each start with two first choices. If you compare just the two winners, C has the edge. A different opponent reverses that advantage.
+**STAR elects B. RCV-IRV elects C.** B leads with 14 stars and beats A 3–2. B and C each start with two first choices. A’s single ballot moves to C, who beats B 3–2. A beats C 3–2 in a separate comparison. This is a cycle. B leads on stars and C wins the comparison between the two winners. Neither beats every rival.
+
+[![Play both counts. B wins STAR 3–2. A’s ballot moves to C, who wins RCV-IRV 3–2.](docs/comparisons/strict-stars-3-5-5.svg)](STAR_IRV.md?candidates=3&voters=5&trial=5#replay)
 
 [Trial 5](STAR_IRV.md?candidates=3&voters=5&trial=5#finder) · [Full tabulation](docs/comparisons/strict-stars-3-5-5_tabulated.txt)
 
@@ -53,19 +87,25 @@ The [general simulator](SIMULATE.md) also offers scores with ties and **no** add
 
 ### 5. One tied ballot changes the winner
 
-**STAR elects A over B, 3–2.** The voter with 5, 4, 5 favors A over B either way. The seeded ranking puts C first, so RCV-IRV starts A 1, B 2, C 2. A drops out and C wins 3–2. Put A above C instead and C drops out. A wins 3–2. **The disagreement depends entirely on that one assumption.**
+**STAR elects A over B, 3–2.** The voter with 5, 4, 5 favors A over B either way. The seeded ranking puts C first, so RCV-IRV starts A 1, B 2, C 2. A drops out and C wins 3–2. Put A above C instead and C drops out. A wins 3–2. **The disagreement depends entirely on that one assumption.** The original scores favor A over C by 19 stars to 13 and by three preferences to one, with one equal.
+
+[![Play both counts. A wins STAR over B. A’s ballot moves to C, who wins RCV-IRV.](docs/comparisons/seeded-stars-3-5-116.svg)](STAR_IRV.md?candidates=3&voters=5&model=seeded-stars&trial=116#replay)
 
 [Trial 116](STAR_IRV.md?candidates=3&voters=5&model=seeded-stars&trial=116#finder) · [Full tabulation](docs/comparisons/seeded-stars-3-5-116_tabulated.txt)
 
 ### 6. One tied ballot leaves the winner unchanged
 
-**STAR elects C. RCV-IRV elects A under both possible orders.** The voter with 5, 3, 3 puts A first. A stays in the race, so the order between B and C never affects that ballot’s transfer. C and A tie at 15 stars. C wins their runoff 3–2 and beats B too. A wins the final against B 3–2.
+**STAR elects C. RCV-IRV elects A under both possible orders.** The voter with 5, 3, 3 puts A first. A stays in the race, so that ballot stays with A. C and A tie at 15 stars. C wins their runoff 3–2. A starts with more first choices and beats B 3–2 after C drops out. **C has the edge against A, yet nobody beats every rival.** On the original scores C and B tie 2–2 with one equal.
+
+[![Play both counts. C beats A in the STAR runoff. C’s ballot moves to A in RCV-IRV.](docs/comparisons/seeded-stars-3-5-99.svg)](STAR_IRV.md?candidates=3&voters=5&model=seeded-stars&trial=99#replay)
 
 [Trial 99](STAR_IRV.md?candidates=3&voters=5&model=seeded-stars&trial=99#finder) · [Full tabulation](docs/comparisons/seeded-stars-3-5-99_tabulated.txt)
 
 ### 7. Two tied ballots create a first-choice majority
 
-B leads A by 18 stars to 15. **STAR elects A** by two preferences to one, with two equal-support ballots. Both of those voters gave A and B the same top score. The seeded rankings put B first on both, giving **B three first choices and the RCV-IRV win**. Of the four ways to order those two ties, only that one elects B. The other three elect A. The apparent majority for B depends on preferences the scores do not express.
+B leads A by 18 stars to 15. **STAR elects A** by two preferences to one, with two equal-support ballots. Both of those voters gave A and B the same top score. The seeded rankings put B first on both, giving **B three first choices and the RCV-IRV win**. Of the four ways to order those two ties, only that one elects B. The other three elect A. **B leads on total stars. A beats every rival on expressed preferences.** The first-choice majority for B depends on the assumed order.
+
+[![Play both counts. A beats B by 2–1 with two equal. B wins three first choices after the ties are ordered.](docs/comparisons/seeded-stars-3-5-16.svg)](STAR_IRV.md?candidates=3&voters=5&model=seeded-stars&trial=16#replay)
 
 [Trial 16](STAR_IRV.md?candidates=3&voters=5&model=seeded-stars&trial=16#finder) · [Full tabulation](docs/comparisons/seeded-stars-3-5-16_tabulated.txt)
 

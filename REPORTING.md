@@ -8,6 +8,8 @@
 
 Try **Brief result**, **Both rounds** and **Full tabulation** without changing the election. The full version also shows how [Ranked Robin](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html) compares every pair and how [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html) transfers votes in instant runoff. Choose **Include Larry Hastings’s STAR report** to check the count with a second engine.
 
+Open **Watch STAR and RCV-IRV** to play the same election step by step. Each STAR bar measures stars. The runoff counts voters. The bands in the RCV-IRV diagram follow ballots between rounds. **Save diagram** downloads both counts as a printable image. **Next example** updates the picture and the report together.
+
 <!-- finder -->
 
 ## Why did C advance?
@@ -83,6 +85,10 @@ Equal scores for just the finalists can appear on a ballot that strongly favors 
 
 In this five-voter example T earns 21 stars and A earns 20. **T wins the runoff 2–1 with two equal-support ballots.** Switch from **Original stars** to **RCV-IRV rankings** below. The [left-to-right rule](TIED_SCORES.md) puts A ahead of T on both tied ballots. Now the comparison reads T 2, A 3. A also has three first choices and wins RCV-IRV immediately. The extra two preferences come from the rule that filled in the rankings.
 
+<details><summary>See the 26-candidate diagram</summary>
+<img src="docs/comparisons/left-to-right-26-5-127.svg" alt="T beats A by 2–1 with two equal. A wins three first choices in RCV-IRV.">
+</details>
+
 [26-candidate trial 127](#large-fields) · [Full tabulation](docs/comparisons/left-to-right-26-5-127_tabulated.txt)
 
 <div class="pairwise" id="large-pairs"></div>
@@ -94,6 +100,8 @@ Choose a name to see its record against 25 rivals. Expand the table for individu
 Open **RCV-IRV rounds** in the [generator](#finder) to see the active count, each candidate’s share, eliminations and where the votes went. The **Download RCVis JSON** button saves these results for [RCVis](https://rcvis.com/), the independent chart tool used in [FairVote’s examples](https://fairvote.org/how-to-display-rcv-election-results/). The export contains the Rust round totals and transfers. A chart displays that count. To check the count independently, start with the rankings in the full report.
 
 **Follow ballot 7.** It ranks C > B > A > D. In the nine-voter example B goes out first. The ballot stays with C. When C goes out, the count skips B and reaches A. The other C ballot also transfers to A. The final is **A 5, D 4**, with all nine ballots still active. Exhausting ballot 7 just because B was out would incorrectly turn the result into a 4–4 tie.
+
+[![Play both counts. D wins the STAR runoff. B’s one vote and C’s two transfer to A in RCV-IRV.](docs/comparisons/strict-stars-4-9-8.svg)](STAR_IRV.md?candidates=4&voters=9&trial=8#replay)
 
 [Nine-voter trial 8](STAR_IRV.md?candidates=4&voters=9&trial=8#irv-rounds) · [Full tabulation](docs/comparisons/strict-stars-4-9-8_tabulated.txt)
 
