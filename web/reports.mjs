@@ -1,6 +1,7 @@
 // Search and display a common, fully specified score profile. Only Rust
 // chooses the finalists, breaks ties, eliminates candidates or picks winners.
 import { cliArgs, METHODS } from "./engine.mjs";
+import { schulze } from "./schulze.mjs";
 
 export const comparisons = {
   three: [0, 1, 2], "star-rr": [0, 2], "star-irv": [0, 1], "rr-irv": [2, 1],
@@ -56,6 +57,10 @@ export function qualifies(x, filter) {
   if (!filter || filter.favor === "any") return true;
   const e = evidence(x), star = filter.favor === "star";
   if (filter.test === "all") return e.all === (star ? e.s : e.i);
+  if (filter.test === "schulze") {
+    const { winners } = schulze(scorePairs(x));
+    return winners.length === 1 && winners[0] === (star ? e.s : e.i);
+  }
   return e[filter.test] === (star ? 1 : -1);
 }
 
@@ -160,6 +165,30 @@ export function pairCsv(x) {
     }
   }
   return lines.join("\n") + "\n";
+}
+
+// The Library's winning-votes rule, applied before and after ordering equal scores.
+export function schulzeCheck(x, full = false) {
+  function explain(votes, basis) {
+    const { winners, paths } = schulze(votes);
+    const result = winners.length === 1 ? "elects " + letter(winners[0]) :
+      "ties " + winners.map(letter).join(", ");
+    const lines = [`Schulze on ${basis} ${result}.`];
+    if (full) {
+      const cw = votes.findIndex((row, i) => row.every((v, j) => i === j || v > votes[j][i]));
+      if (cw !== -1) lines.push(`${letter(cw)} beats every rival directly.`);
+      else {
+        lines.push("No direct Condorcet winner. Strongest path, row to column (winning votes).",
+          "    " + paths.map((_, j) => letter(j).padStart(4)).join(""));
+        for (const [i, row] of paths.entries()) lines.push(letter(i).padEnd(4) +
+          row.map((v, j) => String(i === j ? "·" : v).padStart(4)).join(""));
+      }
+    }
+    return lines.join("\n");
+  }
+  const counts = [explain(scorePairs(x), "original scores")];
+  if (x.profile.rankings) counts.push(explain(x.result.pairs, "completed rankings"));
+  return counts.join(full ? "\n\n" : " ");
 }
 
 export function comparison(x) {
@@ -329,7 +358,8 @@ export function report(x, format, url, hastings = "") {
       (wide ? "\n        " + g.order.replaceAll(" > ", ">") : "    " + g.order) +
       (g.tied ? "  (assumed order within ties)" : ""))].join("\n"));
   sections.push(hastings || "[STAR · Election Search Rust count]\n" + starText(x, false), matrixText(x));
-  if (!x.pairOnly) sections.push(robinText(r));
+  if (x.pairOnly) sections.push("[Schulze cross-check · winning votes]\n" + schulzeCheck(x, true));
+  else sections.push(robinText(r));
   sections.push(irvText(x),
     "[STAR input · YAML]\n" + yaml(x).trimEnd(),
     "[Replay · " + plan.model + ", splitmix64-v1]\n" +

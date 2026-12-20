@@ -1,0 +1,111 @@
+Election Search · 3 candidates · 11 voters · trial 1274
+Synthetic ballots · https://masiarek.github.io/election-search/star-irv.html?candidates=3&voters=11&trial=1274
+
+STAR          B   B beats A 6–5 in the runoff.
+RCV-IRV       C   7 of 11 votes in round 2.
+
+C (RCV-IRV) beats B (STAR) 7–4 head-to-head. No one beats every rival. B has more stars, 30 to 27.
+
+[Grouped ballots]
+Count × A,B,C    Ranking
+    1 × 1,2,4    C > B > A
+    1 × 1,5,0    B > A > C
+    1 × 4,0,1    A > C > B
+    1 × 4,3,5    C > A > B
+    1 × 4,2,3    A > C > B
+    1 × 3,4,1    B > A > C
+    1 × 5,2,3    A > C > B
+    1 × 2,3,4    C > B > A
+    1 × 2,0,4    C > A > B
+    1 × 4,5,2    B > A > C
+    1 × 1,4,0    B > A > C
+
+[Larry Hastings’s STAR engine · STAR Voting Library f6e6993]
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 11 ballots.
+A,B,C
+1,2,4
+1,5,0
+4,0,1
+4,3,5
+4,2,3
+3,4,1
+5,2,3
+2,3,4
+2,0,4
+4,5,2
+1,4,0
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+A          1  4  1  2  3  0  |    31   2.8
+B          2  2  2  3  0  2  |    30   2.7
+C          1  3  2  1  2  2  |    27   2.5
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   A             -- 31 -- First place
+   B             -- 30 -- Second place
+   C             -- 27
+ A and B advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   B             -- 6 -- First place
+   A             -- 5
+   Equal Support -- 0
+ B wins.
+   Runoff math:
+     11  ballots cast
+   −  0  Equal Support (no preference between the two finalists)
+     ──
+     11  voters with a preference  (majority = 6)
+           B 6 (55%)  ·  A 5 (45%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ B
+
+[Pairwise matrix · original scores, row against column]
+For / Equal Support / Against     * STAR finalist
+          *A       *B        C
+*A         —    5/0/6    7/0/4
+*B     6/0/5        —    4/0/7
+ C     4/0/7    7/0/4        —
+
+[Schulze cross-check · winning votes]
+Schulze on original scores elects A.
+No direct Condorcet winner. Strongest path, row to column (winning votes).
+       A   B   C
+A      ·   7   7
+B      6   ·   6
+C      6   7   ·
+
+[RCV-IRV · instant runoff · Election Search Rust count]
+  All 11 rankings are complete. Majority 6. Exhausted 0.
+  Round 1   A 3   B 4   C 4
+    Eliminate A. Transfers   C +3.
+  Round 2   B 4   C 7
+  C wins.
+
+[STAR input · YAML]
+election_title: "Election Search · 3 candidates · 11 voters · trial 1274"
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  A,B,C
+  1,2,4
+  1,5,0
+  4,0,1
+  4,3,5
+  4,2,3
+  3,4,1
+  5,2,3
+  2,3,4
+  2,0,4
+  4,5,2
+  1,4,0
+
+[Replay · strict-stars, splitmix64-v1]
+cargo run --release -- simulate --model strict-stars --candidates 3 --voters 11 --trials 10000000 --seed 42 --event different --method star --against rcv-irv --trial 1274 --json

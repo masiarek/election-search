@@ -89,7 +89,7 @@ In this five-voter example T earns 21 stars and A earns 20. **T wins the runoff 
 <img src="docs/comparisons/left-to-right-26-5-127.svg" alt="T beats A by 2–1 with two equal. A wins three first choices in RCV-IRV.">
 </details>
 
-[26-candidate trial 127](#large-fields) · [Full tabulation](docs/comparisons/left-to-right-26-5-127_tabulated.txt)
+[26-candidate trial 127](#large-fields) · [BetterVoting · BV2331](https://bettervoting.com/qb6m82/results) · [Full tabulation](docs/cases_tabulated/bv2331_qb6m82_tabulated.txt) · [Simulation report](docs/comparisons/left-to-right-26-5-127_tabulated.txt)
 
 <div class="pairwise" id="large-pairs"></div>
 
@@ -103,7 +103,7 @@ Open **RCV-IRV rounds** in the [generator](#finder) to see the active count, eac
 
 [![Play both counts. D wins the STAR runoff. B’s one vote and C’s two transfer to A in RCV-IRV.](docs/comparisons/strict-stars-4-9-8.svg)](STAR_IRV.md?candidates=4&voters=9&trial=8#replay)
 
-[Nine-voter trial 8](STAR_IRV.md?candidates=4&voters=9&trial=8#irv-rounds) · [Full tabulation](docs/comparisons/strict-stars-4-9-8_tabulated.txt)
+[Nine-voter trial 8](STAR_IRV.md?candidates=4&voters=9&trial=8#irv-rounds) · [BetterVoting · BV2329](https://bettervoting.com/mfrmc9/results) · [Full tabulation](docs/cases_tabulated/bv2329_mfrmc9_tabulated.txt) · [Simulation report](docs/comparisons/strict-stars-4-9-8_tabulated.txt)
 
 **Which winner has the stronger case?** A beats D head-to-head. D has more first choices and more stars. D and B lead the score round with 23 stars each and D wins their runoff 5–4. The two methods compare different finalists.
 

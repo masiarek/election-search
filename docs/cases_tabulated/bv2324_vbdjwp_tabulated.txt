@@ -1,0 +1,223 @@
+======================================================================
+BV2324 · Two ties on two ballots give B a first-choice majority
+======================================================================
+https://bettervoting.com/vbdjwp/results
+5 synthetic ballots per race · One winner per race
+
+Race  Method            Winner
+1     STAR              A
+2     RCV-IRV           B
+3     RCV-IRV           A
+
+“Winner” means BetterVoting and the STAR Voting Library agree.
+Larry Hastings’s STAR engine counts the scores and the automatic runoff.
+Any comparisons derived from stars use the Library’s conversion rules.
+For other races, read the separate count using that race’s own ballots.
+
+Race 2 · RCV-IRV uses seeded order within ties. The rankings include all
+candidates, including those with zero stars.
+
+Race 3 · RCV-IRV uses left to right within ties. The rankings include all
+candidates, including those with zero stars.
+
+Library revision f6e6993bc7d3c22493e06c96930e737b0253a97a
+
+======================================================================
+RACE 1 · STAR
+======================================================================
+Winner                   A
+
+======================================================================
+SOURCE FILE:     bv2324_vbdjwp_race_1.yaml
+TABULATED FILE:  bv2324_vbdjwp_race_1_tabulated.txt
+======================================================================
+
+election_title: "BV2324 · Race 1 · STAR"
+bv_test_id: BV2324
+bv_election_id: vbdjwp
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  A,B,C
+  0,5,4
+  4,4,2
+  3,2,5
+  3,3,0
+  5,4,2
+expected_winners: ["A"]
+
+# file: bv2324_vbdjwp_race_1.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== BV2324 · Race 1 · STAR ===
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+               |    * A     |   * B     |     C     |
+-----------------------------------------------------
+         * A > |    ---     |2 - 2 - 1  |3 - 0 - 2  |
+         * B > | 1 - 2 - 2  |   ---     |4 - 0 - 1  |
+           C > | 2 - 0 - 3  |1 - 0 - 4  |   ---     |
+
+[Condorcet Winner]
+  Condorcet Winner: A — matches the STAR winner
+
+[Condorcet Loser]
+  Condorcet Loser: C — loses every head-to-head matchup
+
+[Runoff Reversal]
+ - Score Round Winner(s) = (B)
+ - Runoff Round Winner   = (A)
+  Candidate B earned the highest total score, but
+  Candidate A won the automatic runoff — not a malfunction,
+  STAR working as designed: the runoff elects the finalist preferred
+  by the majority (of voters with a preference).
+
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 5 ballots.
+A,B,C
+0,5,4
+4,4,2
+3,2,5
+3,3,0
+5,4,2
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+A          1  1  2  0  0  1  |    15   3.0
+B          1  2  1  1  0  0  |    18   3.6
+C          1  1  0  2  0  1  |    13   2.6
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   B             -- 18 -- First place
+   A             -- 15 -- Second place
+   C             -- 13
+ B and A advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   A             -- 2 -- First place
+   B             -- 1
+   Equal Support -- 2
+ A wins.
+   Runoff math:
+     5  ballots cast
+   − 2  Equal Support (no preference between the two finalists)
+     ─
+     3  voters with a preference  (majority = 2)
+           A 2 (67%)  ·  B 1 (33%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ A
+
+======================================================================
+RACE 2 · RCV-IRV · seeded order within ties
+======================================================================
+Winner                   B
+BetterVoting eliminated  Nobody
+
+======================================================================
+SOURCE FILE:     bv2324_vbdjwp_race_2.yaml
+TABULATED FILE:  bv2324_vbdjwp_race_2_tabulated.txt
+======================================================================
+
+election_title: "BV2324 · Race 2 · RCV-IRV · seeded order within ties"
+bv_test_id: BV2324
+bv_election_id: vbdjwp
+voting_method: RCV_IRV
+num_winners: 1
+ballots: |-
+  1:B>C>A
+  2:B>A>C
+  1:C>A>B
+  1:A>B>C
+expected_winners: ["B"]
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+--- RCV / Instant-Runoff Voting (single winner) ---
+  BV2324 · Race 2 · RCV-IRV · seeded order within ties
+ Tabulating 5 ballots (ranked ballots).
+
+FINAL RESULT
+Candidate      Votes  Status
+-----------  -------  --------
+B                  3  Elected
+A                  1  Rejected
+C                  1  Rejected
+
+
+Winner(s) — RCV / Instant-Runoff Voting (single winner)
+  B
+
+--- Smith Set (the generalized Condorcet winner) ---
+The smallest group whose every member beats every candidate outside it —
+the honest answer to "who is even in contention?".
+   Smith set (1 of 3): B
+   Outside (2):        C, A
+   One member ⇒ B is the Condorcet winner, beating every rival head-to-head.
+   RCV-IRV winner B is INSIDE the Smith set. ✓
+      Not guaranteed — RCV-IRV is not Smith-efficient — but it holds here.
+   More: 07_Concepts/topics/smith_set.md
+
+======================================================================
+RACE 3 · RCV-IRV · left to right within ties
+======================================================================
+Winner                   A
+BetterVoting eliminated  Nobody
+
+======================================================================
+SOURCE FILE:     bv2324_vbdjwp_race_3.yaml
+TABULATED FILE:  bv2324_vbdjwp_race_3_tabulated.txt
+======================================================================
+
+election_title: "BV2324 · Race 3 · RCV-IRV · left to right within ties"
+bv_test_id: BV2324
+bv_election_id: vbdjwp
+voting_method: RCV_IRV
+num_winners: 1
+ballots: |-
+  1:B>C>A
+  3:A>B>C
+  1:C>A>B
+expected_winners: ["A"]
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+--- RCV / Instant-Runoff Voting (single winner) ---
+  BV2324 · Race 3 · RCV-IRV · left to right within ties
+ Tabulating 5 ballots (ranked ballots).
+
+FINAL RESULT
+Candidate      Votes  Status
+-----------  -------  --------
+A                  3  Elected
+B                  1  Rejected
+C                  1  Rejected
+
+
+Winner(s) — RCV / Instant-Runoff Voting (single winner)
+  A
+
+--- Smith Set (the generalized Condorcet winner) ---
+The smallest group whose every member beats every candidate outside it —
+the honest answer to "who is even in contention?".
+   Smith set (1 of 3): A
+   Outside (2):        B, C
+   One member ⇒ A is the Condorcet winner, beating every rival head-to-head.
+   RCV-IRV winner A is INSIDE the Smith set. ✓
+      Not guaranteed — RCV-IRV is not Smith-efficient — but it holds here.
+   More: 07_Concepts/topics/smith_set.md

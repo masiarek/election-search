@@ -15,6 +15,7 @@ const out = "docs/comparisons";
 const call = await engine(readFileSync("docs/simulator.wasm"));
 const label = "[Larry Hastings’s STAR engine · STAR Voting Library f6e6993]";
 const cases = [
+  ["strict-stars", 3, [1274], 11],
   ["strict-stars", 3, [3, 5, 8, 45, 182]], ["seeded-stars", 3, [16, 99, 116]],
   ["left-to-right", 3, [6]], ["left-to-right", 7, [9]], ["left-to-right", 10, [37]],
   ["left-to-right", 26, [127]], ["strict-stars", 4, [8], 9],

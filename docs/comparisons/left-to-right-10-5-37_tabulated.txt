@@ -115,6 +115,24 @@ For / Equal Support / Against     * STAR finalist
  I         —    2/2/1
  J     1/2/2        —
 
+[Schulze cross-check · winning votes]
+Schulze on original scores elects A.
+No direct Condorcet winner. Strongest path, row to column (winning votes).
+       A   B   C   D   E   F   G   H   I   J
+A      ·   3   3   3   3   4   3   3   3   3
+B      0   ·   3   0   0   4   0   0   0   0
+C      0   3   ·   0   0   3   0   0   0   0
+D      0   3   3   ·   0   3   0   0   0   0
+E      0   3   3   3   ·   3   0   0   0   3
+F      0   3   3   0   0   ·   0   0   0   0
+G      2   4   3   4   3   4   ·   3   3   3
+H      2   3   4   4   4   4   3   ·   3   3
+I      2   3   4   3   3   3   3   3   ·   3
+J      0   3   3   3   0   3   0   0   0   ·
+
+Schulze on completed rankings elects A.
+A beats every rival directly.
+
 [RCV-IRV · instant runoff · Election Search Rust count]
   All 5 rankings are complete. Majority 3. Exhausted 0.
   Round 1   A 3   B 0   C 0   D 0   E 0   F 1   G 0   H 0   I 1   J 0

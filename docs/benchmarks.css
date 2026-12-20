@@ -1,0 +1,31 @@
+[data-study]{margin:1.4em 0;scroll-margin-top:1em;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:white;font-variant-numeric:tabular-nums}
+.study-settings,.study-links{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.study-settings{padding:16px;background:var(--pale)}
+.study-settings label{font-size:.84rem;font-weight:650;color:var(--muted);flex:1 1 92px;min-width:0}
+.study-settings label:has(select[name=model]){flex:3 1 246px}
+.study-settings label:has(select[name=subset]){flex:2 1 168px}
+.study-settings select{display:block;width:100%;margin-top:4px;color:var(--ink);padding:.42em}
+.study-result{padding:clamp(12px,3vw,24px);line-height:1.42}
+.study-result p{margin:0 0 16px}
+.study-result p:last-child{margin-bottom:0}
+.study-result .study-label{color:var(--muted);margin-bottom:5px;font-weight:600}
+.study-result .study-headline{font:700 clamp(1.6rem,4vw,2.3rem)/1.05 Georgia,serif;color:var(--green);margin-bottom:10px}
+.study-bars{margin:1.3em 0 .8em}
+.bar-head,.bar-row,.metric-row{display:grid;align-items:center;grid-template-columns:13% 1fr 1fr;gap:clamp(8px,3vw,26px);width:100%;text-align:left;padding:10px;border:0;border-top:1px solid var(--line);border-radius:0;font-size:1rem;font-weight:650}
+.metric-row{grid-template-columns:34% 1fr 1fr}
+.bar-head{background:#f5f8f7;color:var(--muted);font-size:.85rem;line-height:1.27}
+.bar-row[aria-pressed=true]{background:var(--pale);box-shadow:inset 4px 0 var(--green)}
+.bar-row strong{font-size:1.25em;text-align:center}
+.study-bars small{display:block;font-size:.82em;font-weight:450;color:var(--muted)}
+.track,.track i{display:block;height:8px;border-radius:3px;background:#e3eaea;margin:5px 0}
+.track i{background:var(--green)}
+.track.gap i{background:var(--rust)}
+.study-result details{margin:1em 0}
+.study-note{border-left:4px solid var(--rust);padding:.8em;background:#fff7eb}
+.study-links{font-size:.93em;font-weight:600}
+@media(max-width:550px){
+ .bar-head,.bar-row,.metric-row{font-size:14px;padding:9px 6px;gap:9px}
+ .bar-head{font-size:12px}
+ .study-result{font-size:15px}
+}
+@media print{[data-study]{overflow:visible} .study-settings,.study-links{display:none} .bar-row,.metric-row{break-inside:avoid;print-color-adjust:exact}

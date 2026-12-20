@@ -307,6 +307,40 @@ For / Equal Support / Against     * STAR finalist
  Y         —    3/0/2
  Z     2/0/3        —
 
+[Schulze cross-check · winning votes]
+Schulze on original scores elects T.
+No direct Condorcet winner. Strongest path, row to column (winning votes).
+       A   B   C   D   E   F   G   H   I   J   K   L   M   N   O   P   Q   R   S   T   U   V   W   X   Y   Z
+A      ·   4   4   3   3   4   5   3   4   3   3   4   4   3   4   3   3   3   3   0   3   4   3   3   3   4
+B      0   ·   0   0   0   0   2   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+C      0   2   ·   0   0   0   4   0   0   0   0   0   0   0   3   0   0   0   0   0   0   0   0   0   0   0
+D      0   3   3   ·   3   3   3   0   3   0   0   3   3   0   3   0   3   0   0   0   3   0   3   3   0   2
+E      0   3   3   3   ·   3   3   0   3   0   0   3   3   0   3   0   3   0   0   0   3   0   3   3   0   2
+F      0   4   3   3   3   ·   4   0   3   0   0   3   3   0   3   0   3   0   0   0   3   0   3   3   0   2
+G      0   0   0   0   0   0   ·   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+H      0   4   3   3   3   3   5   ·   3   3   0   3   4   3   4   3   4   3   0   0   4   3   4   3   3   3
+I      0   3   3   3   3   3   4   0   ·   0   0   3   3   0   3   0   3   0   0   0   3   0   3   3   0   2
+J      0   4   4   3   4   4   4   3   3   ·   0   4   4   3   4   3   3   3   0   0   4   3   3   3   3   3
+K      0   4   4   4   4   4   4   3   4   3   ·   4   4   3   4   3   3   4   0   0   4   3   4   4   3   4
+L      0   4   4   3   3   3   4   0   3   0   0   ·   4   0   3   0   3   0   0   0   3   0   3   3   0   2
+M      0   2   2   2   2   2   3   0   2   0   0   2   ·   0   2   0   2   0   0   0   2   0   2   2   0   2
+N      0   3   3   3   3   3   3   0   3   0   0   3   3   ·   3   0   3   3   0   0   3   3   3   3   0   2
+O      0   2   0   0   0   0   2   0   0   0   0   0   0   0   ·   0   0   0   0   0   0   0   0   0   0   0
+P      0   4   4   4   3   4   4   3   3   3   0   3   4   3   4   ·   3   3   0   0   3   4   3   3   3   3
+Q      0   3   3   3   3   3   3   0   3   0   0   3   3   0   3   0   ·   0   0   0   3   0   3   3   0   2
+R      0   4   4   3   3   4   4   0   3   0   0   3   4   0   3   0   3   ·   0   0   3   3   3   3   0   2
+S      0   4   4   4   3   3   5   3   3   3   3   4   4   3   5   3   3   3   ·   0   3   4   3   3   3   3
+T      2   4   5   4   4   5   5   3   3   3   2   4   4   3   4   3   3   3   2   ·   4   4   4   4   3   4
+U      0   3   3   3   3   3   3   0   3   0   0   3   3   0   3   0   3   0   0   0   ·   0   3   3   0   2
+V      0   4   3   3   3   3   4   0   3   0   0   3   4   0   4   0   3   0   0   0   3   ·   3   3   0   2
+W      0   4   3   3   3   3   3   0   3   0   0   3   3   0   3   0   3   0   0   0   3   0   ·   3   0   2
+X      0   3   3   3   3   3   3   0   3   0   0   3   3   0   3   0   3   0   0   0   3   0   3   ·   0   2
+Y      0   3   3   4   3   3   4   3   3   3   0   3   3   3   4   3   3   3   0   0   3   3   3   3   ·   3
+Z      0   3   3   3   3   3   3   0   3   0   0   3   3   0   4   0   3   0   0   0   3   0   3   3   0   ·
+
+Schulze on completed rankings elects A.
+A beats every rival directly.
+
 [RCV-IRV · instant runoff · Election Search Rust count]
   All 5 rankings are complete. Majority 3. Exhausted 0.
   Round 1   A 3   B 0   C 0   D 0   E 0   F 0   G 0   H 1   I 0   J 0   K 0   L 0   M 0   N 1   O 0   P 0   Q 0   R 0   S 0   T 0   U 0   V 0   W 0   X 0   Y 0   Z 0

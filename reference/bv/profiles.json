@@ -519,5 +519,523 @@
         "ballots": ["A,B,C", "1,0,0", "1,0,0", "1,0,0", "1,0,0", "0,1,0", "0,1,0", "0,0,1", "0,0,1", "0,0,1"]
       }
     ]
+  },
+  "BV2318": {
+    "election": "jkq3r2",
+    "title": "A leads in stars, B wins both matchups",
+    "voters": 5,
+    "trial": "strict-stars-3-5-3",
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "A",
+        "ballots": [
+          "A,B,C",
+          "5,2,1",
+          "3,4,1",
+          "3,0,5",
+          "0,1,4",
+          "3,4,2"
+        ]
+      },
+      {
+        "method": "IRV",
+        "winner": "B",
+        "eliminated": [
+          "A"
+        ],
+        "ballots": [
+          "1:A>B>C",
+          "2:B>A>C",
+          "1:C>A>B",
+          "1:C>B>A"
+        ]
+      }
+    ]
+  },
+  "BV2319": {
+    "election": "hmb9bj",
+    "title": "C beats both rivals with one first choice",
+    "voters": 5,
+    "trial": "strict-stars-3-5-8",
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "C",
+        "ballots": [
+          "A,B,C",
+          "0,3,1",
+          "2,0,5",
+          "1,4,2",
+          "5,2,3",
+          "5,3,4"
+        ]
+      },
+      {
+        "method": "IRV",
+        "winner": "A",
+        "eliminated": [
+          "C"
+        ],
+        "ballots": [
+          "2:B>C>A",
+          "1:C>A>B",
+          "2:A>C>B"
+        ]
+      }
+    ]
+  },
+  "BV2320": {
+    "election": "y8mtpb",
+    "title": "A has three first choices and misses the STAR runoff",
+    "voters": 5,
+    "trial": "strict-stars-3-5-182",
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "B",
+        "ballots": [
+          "A,B,C",
+          "3,0,2",
+          "0,4,3",
+          "3,2,1",
+          "0,5,2",
+          "3,0,2"
+        ]
+      },
+      {
+        "method": "IRV",
+        "winner": "A",
+        "eliminated": [],
+        "ballots": [
+          "2:A>C>B",
+          "2:B>C>A",
+          "1:A>B>C"
+        ]
+      }
+    ]
+  },
+  "BV2321": {
+    "election": "8w38g2",
+    "title": "Three 3–2 victories form a cycle",
+    "voters": 5,
+    "trial": "strict-stars-3-5-5",
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "B",
+        "ballots": [
+          "A,B,C",
+          "2,4,1",
+          "3,1,4",
+          "5,3,4",
+          "0,2,3",
+          "3,4,0"
+        ]
+      },
+      {
+        "method": "IRV",
+        "winner": "C",
+        "eliminated": [
+          "A"
+        ],
+        "ballots": [
+          "2:B>A>C",
+          "1:C>A>B",
+          "1:A>C>B",
+          "1:C>B>A"
+        ]
+      }
+    ]
+  },
+  "BV2322": {
+    "election": "qgbbk3",
+    "title": "One tied ballot changes the RCV-IRV winner",
+    "voters": 5,
+    "trial": "seeded-stars-3-5-116",
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "A",
+        "ballots": [
+          "A,B,C",
+          "3,4,0",
+          "2,1,4",
+          "5,3,4",
+          "5,4,5",
+          "4,5,0"
+        ]
+      },
+      {
+        "method": "IRV",
+        "winner": "C",
+        "eliminated": [
+          "A"
+        ],
+        "ballots": [
+          "2:B>A>C",
+          "2:C>A>B",
+          "1:A>C>B"
+        ],
+        "label": "seeded order within ties",
+        "note": "RCV-IRV uses seeded order within ties. The rankings include all candidates, including those with zero stars."
+      },
+      {
+        "method": "IRV",
+        "winner": "A",
+        "eliminated": [
+          "C"
+        ],
+        "ballots": [
+          "2:B>A>C",
+          "1:C>A>B",
+          "2:A>C>B"
+        ],
+        "label": "left to right within ties",
+        "note": "RCV-IRV uses left to right within ties. The rankings include all candidates, including those with zero stars."
+      }
+    ]
+  },
+  "BV2323": {
+    "election": "txd83f",
+    "title": "One tied ballot leaves the RCV-IRV winner unchanged",
+    "voters": 5,
+    "trial": "seeded-stars-3-5-99",
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "C",
+        "ballots": [
+          "A,B,C",
+          "1,4,3",
+          "5,3,3",
+          "0,4,1",
+          "5,1,3",
+          "4,0,5"
+        ]
+      },
+      {
+        "method": "IRV",
+        "winner": "A",
+        "eliminated": [
+          "C"
+        ],
+        "ballots": [
+          "2:B>C>A",
+          "2:A>C>B",
+          "1:C>A>B"
+        ],
+        "label": "seeded order within ties",
+        "note": "RCV-IRV uses seeded order within ties. The rankings include all candidates, including those with zero stars."
+      },
+      {
+        "method": "IRV",
+        "winner": "A",
+        "eliminated": [
+          "C"
+        ],
+        "ballots": [
+          "2:B>C>A",
+          "1:A>B>C",
+          "1:A>C>B",
+          "1:C>A>B"
+        ],
+        "label": "left to right within ties",
+        "note": "RCV-IRV uses left to right within ties. The rankings include all candidates, including those with zero stars."
+      }
+    ]
+  },
+  "BV2324": {
+    "election": "vbdjwp",
+    "title": "Two ties on two ballots give B a first-choice majority",
+    "voters": 5,
+    "trial": "seeded-stars-3-5-16",
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "A",
+        "ballots": [
+          "A,B,C",
+          "0,5,4",
+          "4,4,2",
+          "3,2,5",
+          "3,3,0",
+          "5,4,2"
+        ]
+      },
+      {
+        "method": "IRV",
+        "winner": "B",
+        "eliminated": [],
+        "ballots": [
+          "1:B>C>A",
+          "2:B>A>C",
+          "1:C>A>B",
+          "1:A>B>C"
+        ],
+        "label": "seeded order within ties",
+        "note": "RCV-IRV uses seeded order within ties. The rankings include all candidates, including those with zero stars."
+      },
+      {
+        "method": "IRV",
+        "winner": "A",
+        "eliminated": [],
+        "ballots": [
+          "1:B>C>A",
+          "3:A>B>C",
+          "1:C>A>B"
+        ],
+        "label": "left to right within ties",
+        "note": "RCV-IRV uses left to right within ties. The rankings include all candidates, including those with zero stars."
+      }
+    ]
+  },
+  "BV2325": {
+    "election": "kw384x",
+    "title": "A leads in stars and loses the runoff to C",
+    "voters": 5,
+    "trial": "strict-stars-3-5-45",
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "C",
+        "ballots": [
+          "A,B,C",
+          "4,0,2",
+          "4,2,0",
+          "1,3,2",
+          "4,1,5",
+          "0,5,3"
+        ]
+      },
+      {
+        "method": "IRV",
+        "winner": "A",
+        "eliminated": [
+          "C"
+        ],
+        "ballots": [
+          "1:A>C>B",
+          "1:A>B>C",
+          "2:B>C>A",
+          "1:C>A>B"
+        ]
+      }
+    ]
+  },
+  "BV2326": {
+    "election": "vtbtpv",
+    "title": "Two voters prefer C and three score the finalists equally",
+    "voters": 5,
+    "trial": "left-to-right-3-5-6",
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "C",
+        "ballots": [
+          "A,B,C",
+          "0,3,4",
+          "2,1,2",
+          "3,0,4",
+          "4,2,4",
+          "5,3,5"
+        ]
+      },
+      {
+        "method": "IRV",
+        "winner": "A",
+        "eliminated": [],
+        "ballots": [
+          "1:C>B>A",
+          "3:A>C>B",
+          "1:C>A>B"
+        ],
+        "label": "left to right within ties",
+        "note": "RCV-IRV uses left to right within ties. The rankings include all candidates, including those with zero stars."
+      }
+    ]
+  },
+  "BV2327": {
+    "election": "89ycdc",
+    "title": "Seven candidates share six possible star scores",
+    "voters": 5,
+    "trial": "left-to-right-7-5-9",
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "F",
+        "ballots": [
+          "A,B,C,D,E,F,G",
+          "3,0,1,1,5,4,1",
+          "2,2,5,3,5,1,1",
+          "2,1,4,0,1,3,1",
+          "2,4,5,5,4,5,1",
+          "2,5,1,0,2,4,3"
+        ]
+      },
+      {
+        "method": "IRV",
+        "winner": "C",
+        "eliminated": [],
+        "ballots": [
+          "1:E>F>A>C>D>G>B",
+          "1:C>E>D>A>B>F>G",
+          "1:C>F>A>B>E>G>D",
+          "1:C>D>F>B>E>A>G",
+          "1:B>F>G>A>E>C>D"
+        ],
+        "label": "left to right within ties",
+        "note": "RCV-IRV uses left to right within ties. The rankings include all candidates, including those with zero stars."
+      }
+    ]
+  },
+  "BV2328": {
+    "election": "t3md6d",
+    "title": "Ten candidates and a majority from column order",
+    "voters": 5,
+    "trial": "left-to-right-10-5-37",
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "H",
+        "ballots": [
+          "A,B,C,D,E,F,G,H,I,J",
+          "5,5,0,5,4,3,5,4,3,3",
+          "4,1,4,2,3,0,3,4,0,0",
+          "5,4,0,2,2,2,5,3,4,5",
+          "1,1,3,0,3,5,2,4,5,2",
+          "1,1,2,2,2,0,3,4,5,4"
+        ]
+      },
+      {
+        "method": "IRV",
+        "winner": "A",
+        "eliminated": [],
+        "ballots": [
+          "1:A>B>D>G>E>H>F>I>J>C",
+          "1:A>C>H>E>G>D>B>F>I>J",
+          "1:A>G>J>B>I>H>D>E>F>C",
+          "1:F>I>H>C>E>G>J>A>B>D",
+          "1:I>H>J>G>C>D>E>A>B>F"
+        ],
+        "label": "left to right within ties",
+        "note": "RCV-IRV uses left to right within ties. The rankings include all candidates, including those with zero stars."
+      }
+    ]
+  },
+  "BV2329": {
+    "election": "mfrmc9",
+    "title": "Four candidates and three rounds of RCV-IRV",
+    "voters": 9,
+    "trial": "strict-stars-4-9-8",
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "D",
+        "ballots": [
+          "A,B,C,D",
+          "0,3,1,5",
+          "2,1,3,5",
+          "0,3,1,4",
+          "5,3,4,1",
+          "3,4,2,0",
+          "2,1,3,0",
+          "3,4,5,1",
+          "4,2,1,3",
+          "1,2,0,4"
+        ]
+      },
+      {
+        "method": "IRV",
+        "winner": "A",
+        "eliminated": [
+          "B",
+          "C"
+        ],
+        "ballots": [
+          "2:D>B>C>A",
+          "1:D>C>A>B",
+          "1:A>C>B>D",
+          "1:B>A>C>D",
+          "1:C>A>B>D",
+          "1:C>B>A>D",
+          "1:A>D>B>C",
+          "1:D>B>A>C"
+        ]
+      }
+    ]
+  },
+  "BV2330": {
+    "election": "dbtr8y",
+    "title": "A wins by strongest paths, B by STAR, C by RCV-IRV",
+    "voters": 11,
+    "trial": "strict-stars-3-11-1274",
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "B",
+        "ballots": [
+          "A,B,C",
+          "1,2,4",
+          "1,5,0",
+          "4,0,1",
+          "4,3,5",
+          "4,2,3",
+          "3,4,1",
+          "5,2,3",
+          "2,3,4",
+          "2,0,4",
+          "4,5,2",
+          "1,4,0"
+        ]
+      },
+      {
+        "method": "IRV",
+        "winner": "C",
+        "eliminated": [
+          "A"
+        ],
+        "ballots": [
+          "2:C>B>A",
+          "4:B>A>C",
+          "3:A>C>B",
+          "2:C>A>B"
+        ]
+      }
+    ]
+  },
+  "BV2331": {
+    "election": "qb6m82",
+    "title": "Reading a large field from A to Z",
+    "voters": 5,
+    "trial": "left-to-right-26-5-127",
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "T",
+        "ballots": [
+          "A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z",
+          "3,1,1,3,0,3,0,3,2,1,4,2,1,5,4,5,0,2,5,4,5,4,2,3,5,0",
+          "5,5,2,2,2,1,0,2,4,4,5,3,1,5,0,3,1,3,4,3,0,2,0,5,3,4",
+          "2,0,2,4,3,1,0,5,4,4,4,2,5,0,0,2,4,2,1,4,3,1,2,1,5,2",
+          "5,0,2,0,5,4,0,1,1,5,2,3,0,0,0,5,5,5,4,5,0,3,5,0,2,1",
+          "5,0,0,0,1,2,4,5,0,4,4,2,1,4,3,1,1,3,5,5,3,4,2,1,0,4"
+        ]
+      },
+      {
+        "method": "IRV",
+        "winner": "A",
+        "eliminated": [],
+        "ballots": [
+          "1:N>P>S>U>Y>K>O>T>V>A>D>F>H>X>I>L>R>W>B>C>J>M>E>G>Q>Z",
+          "1:A>B>K>N>X>I>J>S>Z>L>P>R>T>Y>C>D>E>H>V>F>M>Q>G>O>U>W",
+          "1:H>M>Y>D>I>J>K>Q>T>E>U>A>C>L>P>R>W>Z>F>S>V>X>B>G>N>O",
+          "1:A>E>J>P>Q>R>T>W>F>S>L>V>C>K>Y>H>I>Z>B>D>G>M>N>O>U>X",
+          "1:A>H>S>T>G>J>K>N>V>Z>O>R>U>F>L>W>E>M>P>Q>X>B>C>D>I>Y"
+        ],
+        "label": "left to right within ties",
+        "note": "RCV-IRV uses left to right within ties. The rankings include all candidates, including those with zero stars."
+      }
+    ]
   }
 }

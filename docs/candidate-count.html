@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Disagreement by field size · Election Search</title>
+<meta name="description" content="Do more candidates mean more disagreement? STAR and RCV-IRV chose different winners 6.68% of the time with three candidates and 26.03% with six, among elections both methods…">
+<meta name="theme-color" content="#073e39">
+<meta property="og:title" content="Disagreement by field size · Election Search">
+<meta property="og:description" content="Do more candidates mean more disagreement? STAR and RCV-IRV chose different winners 6.68% of the time with three candidates and 26.03% with six, among elections both methods…">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://masiarek.github.io/election-search/candidate-count.html">
+<link rel="canonical" href="https://masiarek.github.io/election-search/candidate-count.html">
+<link rel="icon" href="symbol.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="benchmarks.css"><script type="module" src="benchmarks.js"></script><script defer src="app.js"></script>
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame bar">
+<a class="brand" href="index.html"><img width="35" height="35" alt="" src="symbol.svg">Election Search</a>
+<nav class="major" aria-label="Main"><a href="learn.html">Start here</a><a href="simulate.html">Simulate</a>
+<a href="pilot.html">Compare</a><a href="fsd.html">Requirements</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></nav>
+<button class="search" hidden id="search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg>Search <kbd>/</kbd></button>
+<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><a href="find.html">Find an example</a><a href="star-irv.html">STAR vs RCV-IRV</a><a href="candidate-count.html" aria-current="page">Disagreement by field size</a><a href="best.html">Which winner?</a><a href="walkthrough.html">Video walkthrough</a><a href="tied-scores.html">Equal stars to ranks</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="reporting.html">STAR reporting</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html">Five goals for voting</a><a href="split.html">Vote splitting</a><h2>Research</h2><a href="spatial.html">Voters on a line</a><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
+</div></header>
+<main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><a href="find.html">Find an example</a><a href="star-irv.html">STAR vs RCV-IRV</a><a href="candidate-count.html" aria-current="page">Disagreement by field size</a><a href="best.html">Which winner?</a><a href="walkthrough.html">Video walkthrough</a><a href="tied-scores.html">Equal stars to ranks</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="reporting.html">STAR reporting</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html">Five goals for voting</a><a href="split.html">Vote splitting</a><h2>Research</h2><a href="spatial.html">Voters on a line</a><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
+        <div class="meta"><span class="kicker">Start &nbsp; / &nbsp; Election Search</span>
+        <button type="button" data-print hidden>Print page</button></div><h1 id="do-more-candidates-mean-more-disagreement">Do more candidates mean more disagreement?</h1>
+<p><a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html">STAR</a> and <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a> chose different winners <strong>6.68%</strong> of the time with three candidates and <strong>26.03%</strong> with six, among elections both methods decided. That’s one simulation with 17 voters and distinct stars. Change the voter count and the pattern can reverse.</p>
+<h2 id="change-the-number-of-candidates">Change the number of candidates</h2>
+<p>Select a row to inspect a field size. The orange bar measures disagreement. The green bar shows how many trials could answer the question. Choose <strong>Equal stars</strong> or <strong>Voters on a line</strong> to go beyond six candidates.</p>
+<div data-study id="chart">Loading the saved counts. The table below also works without JavaScript.</div>
+
+<h2 id="why-two-percentages-matter">Why two percentages matter</h2>
+<p>With 17 voters, the disagreement rate rose as the field grew, even as the number of usable trials fell. Each row starts with 10,000 new synthetic elections.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Candidates</th>
+<th style="text-align: right;">Both decided</th>
+<th style="text-align: right;">Different winners</th>
+<th style="text-align: right;">Disagreement</th>
+<th style="text-align: right;">Unresolved by either or both</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">8,881</td>
+<td style="text-align: right;">593</td>
+<td style="text-align: right;">6.68%</td>
+<td style="text-align: right;">1,119</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6,428</td>
+<td style="text-align: right;">805</td>
+<td style="text-align: right;">12.52%</td>
+<td style="text-align: right;">3,572</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3,790</td>
+<td style="text-align: right;">755</td>
+<td style="text-align: right;">19.92%</td>
+<td style="text-align: right;">6,210</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1,698</td>
+<td style="text-align: right;">442</td>
+<td style="text-align: right;">26.03%</td>
+<td style="text-align: right;">8,302</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Which field finds the next example fastest?</strong> Four candidates gave 805 examples in 10,000 attempts. Six gave only 442. The finder must skip unresolved trials. A higher percentage among decided elections can still mean more waiting. <a href="star-irv.html?candidates=4&amp;voters=17#finder">Find an example with four candidates</a>.</p>
+<p><strong>Try five voters.</strong> With distinct scores the number of disagreements drops from 668 in 10,000 trials at four candidates to seven at five. Several candidates can tie for last with no first choices. Our RCV-IRV counter stops if the next elimination is tied, even when another rule might remove everyone tied at zero. That leaves an unusually selective set of decisions. <a href="candidate-count.html?candidates=5&amp;voters=5&amp;model=strict-stars#chart">See the five-voter results</a>.</p>
+<h2 id="what-changes-after-six">What changes after six?</h2>
+<p>A voter has six whole-star choices from 0 to 5. At six candidates, requiring distinct scores forces every voter to use the full scale. At seven, every ballot must repeat at least one score. The tie may be far below first place. A comparison that switches ballot models at seven changes two things at once.</p>
+<p>To compare all eight field sizes, keep one model throughout. Try <a href="candidate-count.html?candidates=7&amp;voters=101&amp;model=seeded-stars#chart">101 voters with seeded ordering</a> and <a href="candidate-count.html?candidates=7&amp;voters=101&amp;model=left-to-right#chart">the same scores ordered left to right</a>. Or use <a href="candidate-count.html?candidates=7&amp;voters=101&amp;model=spatial#chart">distance on a line</a>, where the ranking comes from distance before rounding to stars.</p>
+<h2 id="how-the-study-works">How the study works</h2>
+<p>Each setting runs trials 1 through 10,000 with seed 42. There are seven electorate sizes and 28 combinations of field size and ballot model per electorate, or 196 settings. Each trial gives the same voters to both methods. Different field sizes sample new elections. We do not insert one candidate into a fixed race. The two ordering rules share exactly the same scores for each trial.</p>
+<p>We divide different winners by elections with <strong>two decided results</strong>. The 95% Wilson intervals describe sampling variation within that model. They cannot correct for the cases that drop out or predict actual elections. For election rules, assumptions and ties, read <a href="best.html#are-we-comparing-the-same-preferences">how we compare winners</a>.</p>
+<p><a href="simulate.html?event=different&amp;a=0&amp;b=1&amp;model=strict-stars&amp;candidates=3&amp;voters=17&amp;trials=10000&amp;seed=42&amp;plain=0#simulator">Run the default simulation</a> · <a href="benchmarks.json">Download all counts</a> · <a href="https://github.com/masiarek/election-search/blob/main/examples/benchmarks.rs">Read the Rust calculation</a> · <a href="walkthrough.html">Presentation guide</a></p>
+        <p class="end"><a href="https://github.com/masiarek/election-search/blob/main/CANDIDATE_COUNT.md">Read source on GitHub ↗</a></p></article></div></main>
+<footer><div class="frame"><span>Election Search · Synthetic research examples</span><a href="learn.html">Start here</a><a href="guide.html">Rust guide</a><a href="decisions.html">Decisions</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></footer>
+<dialog aria-label="Search this library"><form method="dialog">
+<label for="query">Search Election Search</label><button aria-label="Close search">Close</button></form>
+<input type="search" id="query" placeholder="Try runoff, majority, C03 or FR-16" autocomplete="off">
+<div id="matches" aria-live="polite"></div></dialog>
+</body></html>

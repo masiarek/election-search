@@ -2,7 +2,7 @@
 
 [STAR](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html) uses scores to choose two finalists. [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html) (instant runoff) eliminates the candidate with the fewest first choices and transfers those ballots. **Next example** finds a new election where they choose different winners.
 
-[Seven worked examples](#standard-examples) · [Equal stars](TIED_SCORES.md) · [Follow one ballot](REPORTING.md#rcv-irv-rounds-and-transfers) · [Round reports](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV_IRV_reporting.html) · [How many cases exist?](#how-many-cases-exist) · [More candidates](#do-more-candidates-make-it-easier)
+[How often by candidate count?](CANDIDATE_COUNT.md#chart) · [Which winner?](BEST.md#benchmark) · [Seven worked examples](#standard-examples) · [Equal stars](TIED_SCORES.md) · [Follow one ballot](REPORTING.md#rcv-irv-rounds-and-transfers) · [Round reports](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV_IRV_reporting.html) · [How many cases exist?](#how-many-cases-exist) · [More candidates](#do-more-candidates-make-it-easier)
 
 Choose **3 to 10 candidates**. Above six, some scores must tie. The finder then uses [left-to-right order inside ties](TIED_SCORES.md) unless you select the seeded rule. With many candidates, try five voters for a quick example or 101 for more transfers.
 
@@ -15,6 +15,7 @@ Choose **3 to 10 candidates**. Above six, some scores must tie. The finder then 
 | Test | What the winner must do | What it leaves open |
 | --- | --- | --- |
 | [Beats every rival](STAR_IRV.md?favor=irv&test=all#finder) | Win a separate one-on-one comparison against each other candidate. This is the [Condorcet winner](LEARN.md#words-used-on-this-site). | The winner can have fewer total stars. Sometimes nobody wins every matchup. |
+| [Sole Schulze winner](STAR_IRV.md?favor=star&test=schulze#finder) | Win the [strongest-path comparison](BEST.md#when-no-one-beats-every-rival) on the original scores. | Multiple winners do not qualify. |
 | [Beats the other winner](STAR_IRV.md?favor=irv&test=pair#finder) | Get more preference votes than the other method’s winner when comparing just those two. | A third candidate may beat both. A cycle is possible too. |
 | [More stars than the other winner](STAR_IRV.md?favor=irv&test=stars#finder) | Earn a larger sum of stars across all voters than the other winner. | A larger sum can come from a minority with strong preferences. Another candidate may have even more stars. |
 
@@ -24,16 +25,16 @@ Choose **3 to 10 candidates**. Above six, some scores must tie. The finder then 
 
 **Can the RCV-IRV winner have more stars than the STAR winner?** Yes. In this election A has the most stars, but STAR elects C.
 
-- **STAR:** A (13 stars) and C (12) reach the runoff. B (11) is out. In the runoff, 3 of 5 voters prefer C, so **C wins 3–2**.
-- **RCV-IRV:** First choices are A 2, B 2 and C 1, so C is eliminated. That one ballot ranks A next and moves to A. **A beats B 3–2.**
+- **STAR** sends A (13 stars) and C (12) to the runoff. B (11) is out. In the runoff, 3 of 5 voters prefer C, so **C wins 3–2**.
+- **RCV-IRV** starts with A 2, B 2 and C 1, so C is eliminated. That one ballot ranks A next and moves to A. **A beats B 3–2.**
 
-**How can both happen?** The voters go in a circle. C beats A, A beats B and B beats C, each 3–2. Nobody beats every rival, so each method has a reason for its winner: A has the most stars, and C beats A head-to-head.
+**How can both happen?** The voters go in a circle. C beats A, A beats B and B beats C, each 3–2. Nobody beats every rival, so the two tests point in different directions. A has the most stars and C beats A head-to-head.
 
 [![Play both counts. A leads in stars but loses the runoff to C. C transfers one vote to A in RCV-IRV.](docs/comparisons/strict-stars-3-5-45.svg)](STAR_IRV.md?candidates=3&voters=5&trial=45&favor=irv&test=stars#replay)
 
-[Trial 45](STAR_IRV.md?candidates=3&voters=5&trial=45&favor=irv&test=stars#finder) · [Full tabulation](docs/comparisons/strict-stars-3-5-45_tabulated.txt)
+[Trial 45](STAR_IRV.md?candidates=3&voters=5&trial=45&favor=irv&test=stars#finder) · [BetterVoting · BV2325](https://bettervoting.com/kw384x/results) · [Full tabulation](docs/cases_tabulated/bv2325_kw384x_tabulated.txt) · [Simulation report](docs/comparisons/strict-stars-3-5-45_tabulated.txt)
 
-**The finder picks these cases on purpose**, so they are not typical. The **Rate of all disagreements** link runs 10,000 simulated elections and counts how often STAR and RCV-IRV choose different winners. It does not count how often the winner passes the test you selected.
+**The finder selects examples on purpose.** A selected example cannot tell us how often a pattern occurs. The **Rate of all disagreements** link runs 10,000 simulated elections and counts how often STAR and RCV-IRV choose different winners. It does not count how often the winner passes the test you selected.
 
 ## Standard examples
 
@@ -51,7 +52,7 @@ The pictures use Election Search’s Rust counts. Each **Full tabulation** inclu
 
 [![Play both counts. A wins the STAR runoff 3–2. A’s ballot transfers to B for a 3–2 RCV-IRV win.](docs/comparisons/strict-stars-3-5-3.svg)](STAR_IRV.md?candidates=3&voters=5&trial=3#replay)
 
-[Trial 3](STAR_IRV.md?candidates=3&voters=5&trial=3#finder) · [Full tabulation](docs/comparisons/strict-stars-3-5-3_tabulated.txt)
+[Trial 3](STAR_IRV.md?candidates=3&voters=5&trial=3#finder) · [BetterVoting · BV2318](https://bettervoting.com/jkq3r2/results) · [Full tabulation](docs/cases_tabulated/bv2318_jkq3r2_tabulated.txt) · [Simulation report](docs/comparisons/strict-stars-3-5-3_tabulated.txt)
 
 ### 2. A compromise with one first choice
 
@@ -59,7 +60,7 @@ The pictures use Election Search’s Rust counts. Each **Full tabulation** inclu
 
 [![Play both counts. C wins STAR 3–2. C’s ballot moves to A, who wins RCV-IRV 3–2.](docs/comparisons/strict-stars-3-5-8.svg)](STAR_IRV.md?candidates=3&voters=5&trial=8#replay)
 
-[Trial 8](STAR_IRV.md?candidates=3&voters=5&trial=8#finder) · [Full tabulation](docs/comparisons/strict-stars-3-5-8_tabulated.txt)
+[Trial 8](STAR_IRV.md?candidates=3&voters=5&trial=8#finder) · [BetterVoting · BV2319](https://bettervoting.com/hmb9bj/results) · [Full tabulation](docs/cases_tabulated/bv2319_hmb9bj_tabulated.txt) · [Simulation report](docs/comparisons/strict-stars-3-5-8_tabulated.txt)
 
 ### 3. A majority misses the STAR runoff
 
@@ -67,7 +68,7 @@ The pictures use Election Search’s Rust counts. Each **Full tabulation** inclu
 
 [![Play both counts. B wins STAR 3–2. A wins RCV-IRV with three first choices.](docs/comparisons/strict-stars-3-5-182.svg)](STAR_IRV.md?candidates=3&voters=5&trial=182#replay)
 
-[Trial 182](STAR_IRV.md?candidates=3&voters=5&trial=182#finder) · [Full tabulation](docs/comparisons/strict-stars-3-5-182_tabulated.txt)
+[Trial 182](STAR_IRV.md?candidates=3&voters=5&trial=182#finder) · [BetterVoting · BV2320](https://bettervoting.com/y8mtpb/results) · [Full tabulation](docs/cases_tabulated/bv2320_y8mtpb_tabulated.txt) · [Simulation report](docs/comparisons/strict-stars-3-5-182_tabulated.txt)
 
 ### 4. Every candidate loses a matchup
 
@@ -75,7 +76,7 @@ The pictures use Election Search’s Rust counts. Each **Full tabulation** inclu
 
 [![Play both counts. B wins STAR 3–2. A’s ballot moves to C, who wins RCV-IRV 3–2.](docs/comparisons/strict-stars-3-5-5.svg)](STAR_IRV.md?candidates=3&voters=5&trial=5#replay)
 
-[Trial 5](STAR_IRV.md?candidates=3&voters=5&trial=5#finder) · [Full tabulation](docs/comparisons/strict-stars-3-5-5_tabulated.txt)
+[Trial 5](STAR_IRV.md?candidates=3&voters=5&trial=5#finder) · [BetterVoting · BV2321](https://bettervoting.com/8w38g2/results) · [Full tabulation](docs/cases_tabulated/bv2321_8w38g2_tabulated.txt) · [Simulation report](docs/comparisons/strict-stars-3-5-5_tabulated.txt)
 
 ## Equal stars
 
@@ -96,7 +97,7 @@ The [general simulator](SIMULATE.md) also offers scores with ties and **no** add
 
 [![Play both counts. A wins STAR over B. A’s ballot moves to C, who wins RCV-IRV.](docs/comparisons/seeded-stars-3-5-116.svg)](STAR_IRV.md?candidates=3&voters=5&model=seeded-stars&trial=116#replay)
 
-[Trial 116](STAR_IRV.md?candidates=3&voters=5&model=seeded-stars&trial=116#finder) · [Full tabulation](docs/comparisons/seeded-stars-3-5-116_tabulated.txt)
+[Trial 116](STAR_IRV.md?candidates=3&voters=5&model=seeded-stars&trial=116#finder) · [BetterVoting · BV2322](https://bettervoting.com/qgbbk3/results) · [Full tabulation](docs/cases_tabulated/bv2322_qgbbk3_tabulated.txt) · [Simulation report](docs/comparisons/seeded-stars-3-5-116_tabulated.txt)
 
 ### 6. One tied ballot leaves the winner unchanged
 
@@ -104,7 +105,7 @@ The [general simulator](SIMULATE.md) also offers scores with ties and **no** add
 
 [![Play both counts. C beats A in the STAR runoff. C’s ballot moves to A in RCV-IRV.](docs/comparisons/seeded-stars-3-5-99.svg)](STAR_IRV.md?candidates=3&voters=5&model=seeded-stars&trial=99#replay)
 
-[Trial 99](STAR_IRV.md?candidates=3&voters=5&model=seeded-stars&trial=99#finder) · [Full tabulation](docs/comparisons/seeded-stars-3-5-99_tabulated.txt)
+[Trial 99](STAR_IRV.md?candidates=3&voters=5&model=seeded-stars&trial=99#finder) · [BetterVoting · BV2323](https://bettervoting.com/txd83f/results) · [Full tabulation](docs/cases_tabulated/bv2323_txd83f_tabulated.txt) · [Simulation report](docs/comparisons/seeded-stars-3-5-99_tabulated.txt)
 
 ### 7. Two tied ballots create a first-choice majority
 
@@ -112,7 +113,7 @@ B leads A by 18 stars to 15. **STAR elects A** by two preferences to one, with t
 
 [![Play both counts. A beats B by 2–1 with two equal. B wins three first choices after the ties are ordered.](docs/comparisons/seeded-stars-3-5-16.svg)](STAR_IRV.md?candidates=3&voters=5&model=seeded-stars&trial=16#replay)
 
-[Trial 16](STAR_IRV.md?candidates=3&voters=5&model=seeded-stars&trial=16#finder) · [Full tabulation](docs/comparisons/seeded-stars-3-5-16_tabulated.txt)
+[Trial 16](STAR_IRV.md?candidates=3&voters=5&model=seeded-stars&trial=16#finder) · [BetterVoting · BV2324](https://bettervoting.com/vbdjwp/results) · [Full tabulation](docs/cases_tabulated/bv2324_vbdjwp_tabulated.txt) · [Simulation report](docs/comparisons/seeded-stars-3-5-16_tabulated.txt)
 
 ## How many cases exist?
 
@@ -130,6 +131,8 @@ The simulation draws each voter independently. A profile with five different bal
 **Next example** samples numbered trials and skips agreements and unresolved results. **Previous** searches back toward trial 1, including after you reopen a shared link. A search pauses after 100,000 trials without a match. The limit is ten million trials per setting. Profiles can repeat. Use **Copy link** to save a result and **How often?** to count hits and exclusions over the first 10,000 trials of the same sequence.
 
 ## Do more candidates make it easier?
+
+[Compare 3–10 candidates on one chart](CANDIDATE_COUNT.md#chart). Change the number of voters and see which elections drop out.
 
 **It depends on how many voters there are.** Each setting below uses 10,000 synthetic elections with distinct scores and seed 42. “Found” counts disagreements. “Decided” counts all elections with two clear winners, including agreements.
 

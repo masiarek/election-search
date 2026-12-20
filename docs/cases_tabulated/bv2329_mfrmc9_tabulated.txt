@@ -1,0 +1,223 @@
+======================================================================
+BV2329 · Four candidates and three rounds of RCV-IRV
+======================================================================
+https://bettervoting.com/mfrmc9/results
+9 synthetic ballots per race · One winner per race
+
+Race  Method            Winner
+1     STAR              D
+2     RCV-IRV           A
+
+“Winner” means BetterVoting and the STAR Voting Library agree.
+Larry Hastings’s STAR engine counts the scores and the automatic runoff.
+Any comparisons derived from stars use the Library’s conversion rules.
+For other races, read the separate count using that race’s own ballots.
+
+Library revision f6e6993bc7d3c22493e06c96930e737b0253a97a
+
+======================================================================
+RACE 1 · STAR
+======================================================================
+Winner                   D
+
+======================================================================
+SOURCE FILE:     bv2329_mfrmc9_race_1.yaml
+TABULATED FILE:  bv2329_mfrmc9_race_1_tabulated.txt
+======================================================================
+
+election_title: "BV2329 · Race 1 · STAR"
+bv_test_id: BV2329
+bv_election_id: mfrmc9
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  A,B,C,D
+  0,3,1,5
+  2,1,3,5
+  0,3,1,4
+  5,3,4,1
+  3,4,2,0
+  2,1,3,0
+  3,4,5,1
+  4,2,1,3
+  1,2,0,4
+expected_winners: ["D"]
+
+# file: bv2329_mfrmc9_race_1.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== BV2329 · Race 1 · STAR ===
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+               |      A     |   * B     |     C     |   * D     |
+-----------------------------------------------------------------
+           A > |    ---     |4 - 0 - 5  |4 - 0 - 5  |5 - 0 - 4  |
+         * B > | 5 - 0 - 4  |   ---     |5 - 0 - 4  |4 - 0 - 5  |
+           C > | 5 - 0 - 4  |4 - 0 - 5  |   ---     |4 - 0 - 5  |
+         * D > | 4 - 0 - 5  |5 - 0 - 4  |5 - 0 - 4  |   ---     |
+
+[Condorcet Winner]
+  No Condorcet winner (majority cycle: A > D > B > A)
+
+[Divergence from STAR]
+  STAR     = D
+  RCV-IRV  = A   (differs from STAR)
+  Approval = B   (differs from STAR)
+  Note: no ballots had tied scores, so RCV-IRV vs STAR here is a genuine
+        method difference, not a tie-breaking artifact.
+  Note: Ranked Robin (RCV-RR) agrees with STAR, so RCV-IRV is the lone
+        outlier — the classic center-squeeze signature.
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 9 ballots.
+A,B,C,D
+0,3,1,5
+2,1,3,5
+0,3,1,4
+5,3,4,1
+3,4,2,0
+2,1,3,0
+3,4,5,1
+4,2,1,3
+1,2,0,4
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+A          1  1  2  2  1  2  |    20   2.2
+B          0  2  3  2  2  0  |    23   2.6
+C          1  1  2  1  3  1  |    20   2.2
+D          2  2  1  0  2  2  |    23   2.6
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   B             -- 23 -- First place
+   D             -- 23 -- Second place
+   A             -- 20
+   C             -- 20
+ B and D advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   D             -- 5 -- First place
+   B             -- 4
+   Equal Support -- 0
+ D wins.
+   Runoff math:
+     9  ballots cast
+   − 0  Equal Support (no preference between the two finalists)
+     ─
+     9  voters with a preference  (majority = 5)
+           D 5 (56%)  ·  B 4 (44%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ D
+
+======================================================================
+RACE 2 · RCV-IRV
+======================================================================
+Winner                   A
+BetterVoting eliminated  B → C
+
+======================================================================
+SOURCE FILE:     bv2329_mfrmc9_race_2.yaml
+TABULATED FILE:  bv2329_mfrmc9_race_2_tabulated.txt
+======================================================================
+
+election_title: "BV2329 · Race 2 · RCV-IRV"
+bv_test_id: BV2329
+bv_election_id: mfrmc9
+voting_method: RCV_IRV
+num_winners: 1
+ballots: |-
+  2:D>B>C>A
+  1:D>C>A>B
+  1:A>C>B>D
+  1:B>A>C>D
+  1:C>A>B>D
+  1:C>B>A>D
+  1:A>D>B>C
+  1:D>B>A>C
+expected_winners: ["A"]
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+--- RCV / Instant-Runoff Voting (single winner) ---
+  BV2329 · Race 2 · RCV-IRV
+ Tabulating 9 ballots (ranked ballots).
+
+ROUND 1
+Candidate      Votes  Status
+-----------  -------  --------
+D                  4  Hopeful
+C                  2  Hopeful
+A                  2  Hopeful
+B                  1  Rejected
+
+ROUND 2
+Candidate      Votes  Status
+-----------  -------  --------
+D                  4  Hopeful
+A                  3  Hopeful
+C                  2  Rejected
+B                  0  Rejected
+
+FINAL RESULT
+Candidate      Votes  Status
+-----------  -------  --------
+A                  5  Elected
+D                  4  Rejected
+C                  0  Rejected
+B                  0  Rejected
+
+
+Winner(s) — RCV / Instant-Runoff Voting (single winner)
+  A
+
+--- Transfers and inactive ballots (what the round tables leave out) ---
+The tables above give each candidate's round total but not where a
+transferred vote came FROM, nor how many ballots stopped counting.
+Both are recomputed from the ballots, using the eliminations the
+count above actually made.
+
+ROUND 1 — 9 of 9 ballots still active; majority = 5
+   B eliminated with 1:
+      → A                         1
+
+ROUND 2 — 9 of 9 ballots still active; majority = 5
+   C eliminated with 2:
+      → A                         2
+
+FINAL ROUND — 9 of 9 ballots still active; majority = 5
+   A                         5  (55.6% of the still-active)  ← elected
+   D                         4  (44.4% of the still-active)
+   Never exhausted, never transferred:
+      4 ballots held by D carried a lower ranking that was never read
+      (the count stopped here, so those preferences did nothing).
+
+Inactive ballots at the final round: 0 of 9 (0.0%).
+   A's 5 is a majority of the 9 still active AND of all 9 cast (55.6%).
+
+--- Smith Set (the generalized Condorcet winner) ---
+The smallest group whose every member beats every candidate outside it —
+the honest answer to "who is even in contention?".
+   Smith set (4 of 4): D, B, C, A
+   Outside (0):        —
+   More than one member ⇒ NO Condorcet winner: the top of the tournament is a
+   cycle, so the strongest "candidate" is a set, not a person. Which member of
+   the set should win is exactly what Minimax / Ranked Pairs / Schulze disagree
+   about — see 05_Ranked_Robin/01_Learn/cycle_resolution.md.
+   Note: the Copeland leaders (D, B) are only part of the set — the
+   win–loss table's top block understates how wide the contention is.
+   RCV-IRV winner A is INSIDE the Smith set. ✓
+      Not guaranteed — RCV-IRV is not Smith-efficient — but it holds here.
+   More: 07_Concepts/topics/smith_set.md

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video walkthrough · Election Search</title>
+<meta name="description" content="Can the candidate who beats everyone lose? A five-minute screen recording. Start with the same rankings under Ranked Robin and RCV-IRV . Once viewers see why counting rules…">
+<meta name="theme-color" content="#073e39">
+<meta property="og:title" content="Video walkthrough · Election Search">
+<meta property="og:description" content="Can the candidate who beats everyone lose? A five-minute screen recording. Start with the same rankings under Ranked Robin and RCV-IRV . Once viewers see why counting rules…">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://masiarek.github.io/election-search/walkthrough.html">
+<link rel="canonical" href="https://masiarek.github.io/election-search/walkthrough.html">
+<link rel="icon" href="symbol.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script defer src="app.js"></script>
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame bar">
+<a class="brand" href="index.html"><img width="35" height="35" alt="" src="symbol.svg">Election Search</a>
+<nav class="major" aria-label="Main"><a href="learn.html">Start here</a><a href="simulate.html">Simulate</a>
+<a href="pilot.html">Compare</a><a href="fsd.html">Requirements</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></nav>
+<button class="search" hidden id="search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg>Search <kbd>/</kbd></button>
+<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><a href="find.html">Find an example</a><a href="star-irv.html">STAR vs RCV-IRV</a><a href="candidate-count.html">Disagreement by field size</a><a href="best.html">Which winner?</a><a href="walkthrough.html" aria-current="page">Video walkthrough</a><a href="tied-scores.html">Equal stars to ranks</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="reporting.html">STAR reporting</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html">Five goals for voting</a><a href="split.html">Vote splitting</a><h2>Research</h2><a href="spatial.html">Voters on a line</a><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
+</div></header>
+<main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><a href="find.html">Find an example</a><a href="star-irv.html">STAR vs RCV-IRV</a><a href="candidate-count.html">Disagreement by field size</a><a href="best.html">Which winner?</a><a href="walkthrough.html" aria-current="page">Video walkthrough</a><a href="tied-scores.html">Equal stars to ranks</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="reporting.html">STAR reporting</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html">Five goals for voting</a><a href="split.html">Vote splitting</a><h2>Research</h2><a href="spatial.html">Voters on a line</a><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
+        <div class="meta"><span class="kicker">Start &nbsp; / &nbsp; Election Search</span>
+        <button type="button" data-print hidden>Print page</button></div><h1 id="can-the-candidate-who-beats-everyone-lose">Can the candidate who beats everyone lose?</h1>
+<p><strong>A five-minute screen recording.</strong> Start with the same rankings under <a href="https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html">Ranked Robin</a> and <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a>. Once viewers see why counting rules matter, bring in <a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html">STAR Voting</a> and reveal the scores behind the rankings.</p>
+<h2 id="000110-keep-the-rankings-fixed">0:00–1:10 · Keep the rankings fixed</h2>
+<p>Open <a href="spatial.html#a-small-example-of-center-squeeze">nine voters and three candidates</a>. Show the first choices and pause before revealing the transfers.</p>
+<blockquote>
+<p>B has only two first choices. If we eliminate B, who wins? Now imagine two separate votes. Five voters prefer B to A. Six prefer B to C. Would you want B to stay in?</p>
+</blockquote>
+<p>RCV-IRV drops B and elects A. Ranked Robin elects B. Both methods saw exactly the same rankings.</p>
+<p><a href="https://bettervoting.com/322jt2/results">BetterVoting · BV2317</a> · <a aria-label="Full tabulation for BV2317" href="https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2317_322jt2_tabulated.txt">Full tabulation</a></p>
+<h2 id="110210-show-the-case-for-star">1:10–2:10 · Show the case for STAR</h2>
+<p><a href="star-irv.html?candidates=3&amp;voters=5&amp;trial=8#replay">Play BV2319</a>. Pause when the finalists appear. Point first to total stars, then to people in the runoff.</p>
+<blockquote>
+<p>C has only one first choice, but enough support across the room to earn 15 stars. In the runoff, three people prefer C to A. C also beats B. Watch what happens when we count first choices instead.</p>
+</blockquote>
+<p><a href="https://bettervoting.com/hmb9bj/results">BetterVoting · BV2319</a> · <a aria-label="Full tabulation for BV2319" href="https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2319_hmb9bj_tabulated.txt">Full tabulation</a></p>
+<h2 id="210310-give-the-counterexample-equal-time">2:10–3:10 · Give the counterexample equal time</h2>
+<p><a href="star-irv.html?candidates=3&amp;voters=5&amp;trial=3#replay">Play BV2318</a>. Show the five ballots before starting the replay. Use the same colors and scale as before.</p>
+<blockquote>
+<p>This time B beats both rivals but finishes third in stars. Look at A against B. Two voters give A a three-star advantage each. Three voters give B a one-star advantage each. A has three more stars, yet B wins the head-to-head vote. Which result would you choose?</p>
+</blockquote>
+<p><a href="https://bettervoting.com/jkq3r2/results">BetterVoting · BV2318</a> · <a aria-label="Full tabulation for BV2318" href="https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2318_jkq3r2_tabulated.txt">Full tabulation</a></p>
+<h2 id="310420-zoom-out">3:10–4:20 · Zoom out</h2>
+<p><a href="candidate-count.html?candidates=3&amp;voters=17&amp;model=strict-stars#chart">Show the 17-voter chart</a>. Point at both bars. Then <a href="best.html?candidates=3&amp;voters=17&amp;model=strict-stars#benchmark">compare the winners</a>.</p>
+<blockquote>
+<p>We made up 10,000 elections with three candidates and distinct scores. Both rules picked a winner in 8,881. They disagreed in 593. When a candidate beat every rival, STAR found that person about 99% of the time and RCV-IRV about 97%. Those figures describe these simulated ballots. Let’s change the assumptions.</p>
+</blockquote>
+<h2 id="420500-let-the-viewer-try-it">4:20–5:00 · Let the viewer try it</h2>
+<p><a href="star-irv.html?candidates=3&amp;voters=5&amp;model=seeded-stars&amp;trial=16#replay">Open the tied ballot example</a>. Compare races 2 and 3. Finish on the <strong>Next example</strong> button.</p>
+<blockquote>
+<p>These two voters scored A and B equally. We supplied the extra order to make a ranking. Changing just that order changes who wins. Try the next example and decide which result you prefer.</p>
+</blockquote>
+<p><a href="https://bettervoting.com/vbdjwp/results">BetterVoting · BV2324</a> · <a aria-label="Full tabulation for BV2324" href="https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2324_vbdjwp_tabulated.txt">Full tabulation</a></p>
+<h2 id="links-for-the-description">Links for the description</h2>
+<p><a href="star-irv.html?candidates=3&amp;voters=5&amp;trial=8#replay">Replay the five ballots</a> · <a href="star-irv.html#finder">Find another example</a> · <a href="candidate-count.html#chart">How often do they disagree?</a> · <a href="best.html#benchmark">What does better mean?</a> · <a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/reporting/report_styles.html">Compare report styles</a></p>
+<p>Save <a href="best.html#when-no-one-beats-every-rival">Schulze and the three-way cycle</a> for a follow-up. Keep the detailed reports in the description so viewers can check the counts at their own pace.</p>
+        <p class="end"><a href="https://github.com/masiarek/election-search/blob/main/WALKTHROUGH.md">Read source on GitHub ↗</a></p></article></div></main>
+<footer><div class="frame"><span>Election Search · Synthetic research examples</span><a href="learn.html">Start here</a><a href="guide.html">Rust guide</a><a href="decisions.html">Decisions</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></footer>
+<dialog aria-label="Search this library"><form method="dialog">
+<label for="query">Search Election Search</label><button aria-label="Close search">Close</button></form>
+<input type="search" id="query" placeholder="Try runoff, majority, C03 or FR-16" autocomplete="off">
+<div id="matches" aria-live="polite"></div></dialog>
+</body></html>

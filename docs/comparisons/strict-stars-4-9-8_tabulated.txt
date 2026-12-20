@@ -73,6 +73,15 @@ For / Equal Support / Against     * STAR finalist
  C     5/0/4    4/0/5        —    4/0/5
 *D     4/0/5    5/0/4    5/0/4        —
 
+[Schulze cross-check · winning votes]
+Schulze on original scores ties A, B, C, D.
+No direct Condorcet winner. Strongest path, row to column (winning votes).
+       A   B   C   D
+A      ·   5   5   5
+B      5   ·   5   5
+C      5   5   ·   5
+D      5   5   5   ·
+
 [RCV-IRV · instant runoff · Election Search Rust count]
   All 9 rankings are complete. Majority 5. Exhausted 0.
   Round 1   A 2   B 1   C 2   D 4

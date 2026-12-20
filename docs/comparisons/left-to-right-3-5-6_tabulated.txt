@@ -64,6 +64,13 @@ For / Equal Support / Against     * STAR finalist
  B     1/0/4        —    0/0/5
 *C     2/3/0    5/0/0        —
 
+[Schulze cross-check · winning votes]
+Schulze on original scores elects C.
+C beats every rival directly.
+
+Schulze on completed rankings elects A.
+A beats every rival directly.
+
 [RCV-IRV · instant runoff · Election Search Rust count]
   All 5 rankings are complete. Majority 3. Exhausted 0.
   Round 1   A 3   B 0   C 2

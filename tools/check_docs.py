@@ -61,7 +61,7 @@ class Audit(HTMLParser):
 pages = {p.name: Audit(p) for p in DOCS.glob("*.html")}
 search = json.loads((DOCS / "search-index.js").read_text().split("=", 1)[1].strip()[:-1])
 pages["index.html"].refs.extend(s["link"] for s in search)
-assert len(pages) == 27 and len(search) >= 100
+assert len(pages) == 30 and len(search) >= 100
 assert "watch.mjs" in pages["watch.html"].refs
 assert {"find-test", "what-does-better-mean"} <= pages["star-irv.html"].ids
 for saved in (DOCS / "comparisons").glob("*_tabulated.txt"):

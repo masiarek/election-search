@@ -21,7 +21,7 @@ The voter gave **C = D = F**, then **B = E**, then A, then G. Left to right prod
 
 [![Play both counts. F beats E 3–2 in STAR. C wins three first choices in RCV-IRV.](docs/comparisons/left-to-right-7-5-9.svg)](STAR_IRV.md?candidates=7&voters=5&model=left-to-right&trial=9#replay)
 
-[Trial 9](STAR_IRV.md?candidates=7&voters=5&model=left-to-right&trial=9#finder) · [Full tabulation](docs/comparisons/left-to-right-7-5-9_tabulated.txt)
+[Trial 9](STAR_IRV.md?candidates=7&voters=5&model=left-to-right&trial=9#finder) · [BetterVoting · BV2327](https://bettervoting.com/89ycdc/results) · [Full tabulation](docs/cases_tabulated/bv2327_89ycdc_tabulated.txt) · [Simulation report](docs/comparisons/left-to-right-7-5-9_tabulated.txt)
 
 ## How much can the assumption change?
 
@@ -29,13 +29,13 @@ The voter gave **C = D = F**, then **B = E**, then A, then G. Left to right prod
 
 [![Play both counts. C beats A by 2–0 with three equal. A has three first choices in RCV-IRV.](docs/comparisons/left-to-right-3-5-6.svg)](STAR_IRV.md?candidates=3&voters=5&model=left-to-right&trial=6#replay)
 
-[Trial 6](STAR_IRV.md?candidates=3&voters=5&model=left-to-right&trial=6#finder) · [Full tabulation](docs/comparisons/left-to-right-3-5-6_tabulated.txt)
+[Trial 6](STAR_IRV.md?candidates=3&voters=5&model=left-to-right&trial=6#finder) · [BetterVoting · BV2326](https://bettervoting.com/vtbtpv/results) · [Full tabulation](docs/cases_tabulated/bv2326_vtbtpv_tabulated.txt) · [Simulation report](docs/comparisons/left-to-right-3-5-6_tabulated.txt)
 
 **Ten candidates.** A gets three first choices, all from ties. H has 19 stars and wins the STAR runoff against G, 3–2. H has the stronger score total. The two winners tie 2–2 with one equal on their original scores. A’s majority depends on column order. The seeded order leaves a tie for last place, so the simulator stops.
 
 [![Play both counts. H beats G 3–2 in STAR. A has three first choices in RCV-IRV.](docs/comparisons/left-to-right-10-5-37.svg)](STAR_IRV.md?candidates=10&voters=5&model=left-to-right&trial=37#replay)
 
-[Trial 37](STAR_IRV.md?candidates=10&voters=5&model=left-to-right&trial=37#finder) · [Full tabulation](docs/comparisons/left-to-right-10-5-37_tabulated.txt)
+[Trial 37](STAR_IRV.md?candidates=10&voters=5&model=left-to-right&trial=37#finder) · [BetterVoting · BV2328](https://bettervoting.com/t3md6d/results) · [Full tabulation](docs/cases_tabulated/bv2328_t3md6d_tabulated.txt) · [Simulation report](docs/comparisons/left-to-right-10-5-37_tabulated.txt)
 
 ## Choose a rule for a simulation
 

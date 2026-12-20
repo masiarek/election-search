@@ -3,7 +3,7 @@ import { pairwise } from "./pairwise.mjs";
 import { showRounds } from "./irv.mjs";
 import { mountReplay } from "./replay.mjs";
 import { comparisons, sizes, searchPlan, replay, findNext, report, checkHastings,
-  pairModels, pairParams, pairVoters, comparison, sensitivity,
+  pairModels, pairParams, pairVoters, comparison, sensitivity, schulzeCheck,
   letter, grouped, winnerNotes, yaml } from "./reports.mjs";
 
 const el = id => document.getElementById(id);
@@ -144,12 +144,17 @@ function show(x, navigation) {
     candidates: p.candidates, voters: p.voters, trials: 10000, seed: p.seed, plain: Number(p.no_tiebreaks) });
   el("frequency").href = "simulate.html?" + rate + "#simulator";
   el("frequency").textContent = focus() ? "Rate of all disagreements" : "How often?";
+  if (pairOnly) {
+    const q = new URLSearchParams({ candidates: p.candidates, voters: p.voters, model: p.model });
+    el("candidate-rates").href = "candidate-count.html?" + q + "#chart";
+    el("winner-tests").href = "best.html?" + q + "#benchmark";
+  }
   const notes = winnerNotes(r);
   el("trial-label").textContent = "Trial " + x.trial.toLocaleString("en-US") + " · Seed " + p.seed;
   el("winners").innerHTML = methods.map(i => `<div>
     <span>${METHODS[i]}</span><strong>${letter(r.decisions[i].winner)} wins</strong>
     <p>${notes[i]}</p></div>`).join("");
-  el("find-filter").textContent = pairOnly ? comparison(x) : p.event === "different" ?
+  el("find-filter").textContent = pairOnly ? comparison(x) + " " + schulzeCheck(x) : p.event === "different" ?
     "The selected pair must disagree. We show a third winner for context. The frequency study only requires the selected pair to decide." :
     p.no_tiebreaks ? "Three winners. No method needed a tiebreak to decide the result." :
     "Each candidate wins one matchup. Ranked Robin breaks the cycle by adding each candidate’s head-to-head margins.";
