@@ -109,11 +109,11 @@ The standalone exporter checks totals and winners and saves the inputs and full 
 
 ## Draw the STAR card for a Library case
 
-The STAR card is the one STAR picture for this site and the [STAR Voting Library](https://masiarek.github.io/star-voting-library/). It prints every number: total stars, one runoff tile per ballot, and each finalist's runoff count with its share of the voters who had a preference. [The card tool](tools/star_card.mjs) reads a Library case's ballots, counts them with the Rust client and draws the card with candidate names.
+The [card tool](tools/star_card.mjs) reads a single-winner STAR case from the [STAR Voting Library](https://masiarek.github.io/star-voting-library/). It accepts a literal `ballots` block with comma-separated scores and supports a `Count:` header for grouped ballots. The Rust client must resolve the winner. The picture shows total stars, both runoff counts, equal support and each finalist’s share of the voters who expressed a preference. Up to 17 ballots appear as individual tiles. Larger elections use a proportional bar.
 
 ```sh
 cargo build --release --locked
-node tools/star_card.mjs ../star-voting-library/<case dir>/cases/<stem>.yaml ../star-voting-library/<case dir>/cases/img/<stem>_star.svg
+node tools/star_card.mjs ../star-voting-library/method_comparisons/center_squeeze/cases/center_squeeze_star.yaml target/center.svg
 ```
 
 ## Changing a baseline

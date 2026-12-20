@@ -8,8 +8,10 @@ const ink = "#172f36", muted = "#4b6468", line = "#dae5e2";
 const color = i => colors[i % colors.length];
 const w = 344;
 const num = v => Math.round(v * 100) / 100;
+const xml = value => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+  .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 const text = (x, y, str, size = 14, fill = ink, weight = 600, anchor = "start") =>
-  `<text x="${num(x)}" y="${num(y)}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}">${str}</text>`;
+  `<text x="${num(x)}" y="${num(y)}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}">${xml(str)}</text>`;
 const rect = (x, y, width, height, fill, radius = 0, opacity = 1) =>
   `<rect x="${num(x)}" y="${num(y)}" width="${num(width)}" height="${num(height)}" rx="${radius}" fill="${fill}" opacity="${opacity}"/>`;
 const step = (i, contents, effect = "appear", delay = 0) =>
@@ -203,16 +205,29 @@ ${text(total - 20, 33, "Election Search  /  Synthetic", 13, muted, 600, "end")}
 // The STAR half of the card on its own, for a fixed election such as a Library case.
 // x needs profile.rows, result (stars, finalists, runoff, decisions) and optional names.
 export function starCard(x, caption = "", source = "") {
+  if (x.result.decisions[0].winner == null || !x.result.finalists || !x.result.runoff)
+    throw new Error("STAR is unresolved. A winner card requires two finalists and a decided runoff.");
   const r = x.result, name = nameOf(x), [a, b] = r.finalists, [left, right, equal] = r.runoff;
   const h = 297 + (r.stars.length - 3) * 31 + (x.names ? 22 : 0), total = w + 36;
+  // Leave room for the BV number on the first line. Preserve the short-card layout.
+  const lines = [caption], available = total - 50 - wide(source, 13);
+  if (wide(caption, 15) > available) {
+    lines[0] = "";
+    for (const word of caption.split(/\s+(?!ballots$)/)) {
+      const next = (lines.at(-1) + " " + word).trim();
+      if (lines.at(-1) && wide(next, 15) > (lines.length === 1 ? available : total - 40)) lines.push(word);
+      else lines[lines.length - 1] = next;
+    }
+  }
+  const y = 52 + 20 * (lines.length - 1), height = y + h + 20;
   const winner = name(r.decisions[0].winner);
-  const title = `STAR. Total stars ${r.stars.map((v, i) => name(i) + " " + v).join(", ")}. ` +
-    `${name(a)} and ${name(b)} advance. Runoff ${name(a)} ${left}, ${name(b)} ${right}, equal support ${equal}. ${winner} wins.`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${h + 72}" width="${total}" height="${h + 72}" font-family="Arial, sans-serif" role="img" aria-label="${title}">
+  const title = xml(`STAR. Total stars ${r.stars.map((v, i) => name(i) + " " + v).join(", ")}. ` +
+    `${name(a)} and ${name(b)} advance. Runoff ${name(a)} ${left}, ${name(b)} ${right}, equal support ${equal}. ${winner} wins.`);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${height}" width="${total}" height="${height}" font-family="Arial, sans-serif" role="img" aria-label="${title}">
 <title>${title}</title>
-${rect(0, 0, total, h + 72, "#e8f0ee", 15)}
-${text(19, 33, caption, 15, ink, 600)}
+${rect(0, 0, total, height, "#e8f0ee", 15)}
+${lines.map((line, i) => text(19, 33 + 20 * i, line, 15, ink, 600)).join("")}
 ${text(total - 20, 33, source, 13, muted, 600, "end")}
-<g transform="translate(18 52)">${scoreChart(x, h)}</g>
+<g transform="translate(18 ${y})">${scoreChart(x, h)}</g>
 </svg>\n`;
 }

@@ -14,6 +14,27 @@ import assert from "node:assert/strict";
 const [wasmPath, binary] = process.argv.slice(2);
 if (!wasmPath || !binary) throw new Error("usage: node tools/check_wasm.mjs <simulator.wasm> <election-search binary>");
 const call = await engine(readFileSync(wasmPath));
+// Keep the named Library card in sync with the 27-ballot example in the
+// exhaustion guide. An unresolved count must never become a winner graphic.
+{
+  const dir = mkdtempSync(join(tmpdir(), "star-card-check-"));
+  const input = join(dir, "case.yaml"), output = join(dir, "card.svg");
+  function card(ballots) {
+    writeFileSync(input, "voting_method: STAR\nnum_winners: 1\nballots: |-\n  " + ballots.join("\n  "));
+    execFileSync(process.execPath, ["tools/star_card.mjs", input, output, binary], { stdio: "pipe" });
+    return readFileSync(output, "utf8");
+  }
+  try {
+    const picture = card(["Count:Left,Center,Right", "12:5,4,3  # Left first", "9:3,4,5", "6:4,5,3"]);
+    assert.match(picture, /Total stars Left 111, Center 114, Right 99/);
+    assert.match(picture, /Runoff Center 15, Left 12, equal support 0. Center wins/);
+    assert.match(card(["A & B,C,D", "3 × 5,2,0", "0,4,1"]), /A &amp; B wins/);
+    assert.throws(() => card(["A,B,C", "5,0,1", "0,5,1"]), /STAR is unresolved/);
+    assert.throws(() => card(["A,B,C", "3,3,3"]), /STAR is unresolved/);
+  } finally {
+    rmSync(dir, { recursive: true });
+  }
+}
 const cli = args => JSON.parse(execFileSync(binary, [...args, "--json"], { encoding: "utf8", maxBuffer: 1 << 26 }));
 const base = { model: "strict-stars", candidates: 3, voters: 17, cutoff: 3, trials: 1000, seed: 42,
   pair: [0, 1], event: "reversal", examples: 0, no_tiebreaks: false };
