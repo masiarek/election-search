@@ -12,14 +12,16 @@ Select a row to inspect a field size. The orange bar measures disagreement. The 
 
 ## Why two percentages matter
 
-With 17 voters, the disagreement rate rose as the field grew, even as the number of usable trials fell. Each row starts with 10,000 new synthetic elections.
+With 17 voters and distinct stars, the disagreement rate rose as the field grew, even as the number of usable trials fell. Each row starts with 10,000 synthetic elections. Select a candidate count for an illustrated example.
 
 | Candidates | Both decided | Different winners | Disagreement | Unresolved by either or both |
 |---:|---:|---:|---:|---:|
-| 3 | 8,881 | 593 | 6.68% | 1,119 |
-| 4 | 6,428 | 805 | 12.52% | 3,572 |
-| 5 | 3,790 | 755 | 19.92% | 6,210 |
-| 6 | 1,698 | 442 | 26.03% | 8,302 |
+| [3](FIELD_EXAMPLES.md#3-candidates) | 8,881 | 593 | 6.68% | 1,119 |
+| [4](FIELD_EXAMPLES.md#4-candidates) | 6,428 | 805 | 12.52% | 3,572 |
+| [5](FIELD_EXAMPLES.md#5-candidates) | 3,790 | 755 | 19.92% | 6,210 |
+| [6](SIX_CANDIDATES.md#6-candidates) | 1,698 | 442 | 26.03% | 8,302 |
+
+**[Continue to 7–10 candidates with 17 voters](ABOVE_SIX.md?candidates=7&voters=17&model=seeded-stars#chart)**. The larger fields allow equal stars. To compare every size under one rule, [allow equal stars for all eight sizes](CANDIDATE_COUNT.md?candidates=7&voters=17&model=seeded-stars#chart).
 
 **Which field finds the next example fastest?** Four candidates gave 805 examples in 10,000 attempts. Six gave only 442. The finder must skip unresolved trials. A higher percentage among decided elections can still mean more waiting. [Find an example with four candidates](STAR_IRV.md?candidates=4&voters=17#finder).
 

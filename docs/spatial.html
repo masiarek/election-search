@@ -79,12 +79,28 @@
 <td style="text-align: right;">85.44% (82,502 of 96,559)</td>
 </tr>
 <tr>
+<td style="text-align: right;"><a href="above-six.html#7-candidates">7</a></td>
+<td style="text-align: right;">21.68% (20,509 of 94,590)</td>
+<td style="text-align: right;">66.37% (41,193 of 62,062)</td>
+<td style="text-align: right;">0.00% (0 of 100,000)</td>
+<td style="text-align: right;">31.34% (28,014 of 89,383)</td>
+<td style="text-align: right;">89.50% (85,997 of 96,086)</td>
+</tr>
+<tr>
 <td style="text-align: right;"><a href="above-six.html#8-candidates">8</a></td>
 <td style="text-align: right;">25.34% (23,727 of 93,634)</td>
 <td style="text-align: right;">67.56% (31,119 of 46,058)</td>
 <td style="text-align: right;">0.00% (0 of 100,000)</td>
 <td style="text-align: right;">33.77% (29,802 of 88,243)</td>
 <td style="text-align: right;">92.23% (88,384 of 95,828)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="above-six.html#9-candidates">9</a></td>
+<td style="text-align: right;">28.80% (26,739 of 92,832)</td>
+<td style="text-align: right;">68.73% (21,404 of 31,143)</td>
+<td style="text-align: right;">0.00% (0 of 100,000)</td>
+<td style="text-align: right;">36.03% (31,431 of 87,231)</td>
+<td style="text-align: right;">94.13% (89,945 of 95,554)</td>
 </tr>
 <tr>
 <td style="text-align: right;"><a href="above-six.html#10-candidates">10</a></td>
@@ -158,7 +174,7 @@
 </ol>
 <h3 id="why-a-condorcet-winner-always-exists-here">Why a Condorcet winner always exists here</h3>
 <p>Line up an odd number of voters from left to right. The voter in the middle is the <strong>median voter</strong>. Take the candidate nearest the median voter and any rival to the right. The median voter and everyone to their left prefer our candidate. That is more than half the voters. The same holds for rivals on the left. So the median voter’s favourite beats every rival one-on-one. This is the <a href="https://en.wikipedia.org/wiki/Median_voter_theorem">median voter theorem</a>.</p>
-<p>All the studies on this page use odd numbers of voters. <a href="https://github.com/masiarek/election-search/blob/main/tests/research.rs">The tests</a> check for a Condorcet winner and a Ranked Robin win across six field sizes. With an even number of voters a head-to-head tie can leave the election without a strict Condorcet winner.</p>
+<p>All the studies on this page use odd numbers of voters. <a href="https://github.com/masiarek/election-search/blob/main/tests/research.rs">The tests</a> check for a Condorcet winner and a Ranked Robin win across eight field sizes. With an even number of voters a head-to-head tie can leave the election without a strict Condorcet winner.</p>
 <h2 id="a-small-example-of-center-squeeze">A small example of center squeeze</h2>
 <p><strong>How can B beat both rivals one-on-one and still go out first?</strong> Nine voters choose among A on the left, B in the middle and C on the right. Two put B first. The other seven put B second. RCV-IRV eliminates B before any of those seven ballots can reach B. That’s <a href="https://masiarek.github.io/star-voting-library/07_Concepts/topics/center_squeeze/index.html">center squeeze</a>.</p>
 <p><a href="https://bettervoting.com/322jt2/results">BetterVoting · BV2317</a> · <a aria-label="Full tabulation for BV2317" href="https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2317_322jt2_tabulated.txt">Full tabulation</a></p>
@@ -610,10 +626,22 @@ Winner — Choose-One / Plurality Voting Method (single winner)
 <td style="text-align: right;">26,626 (54.34%)</td>
 </tr>
 <tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">41,193</td>
+<td style="text-align: right;">2,076 (5.04%)</td>
+<td style="text-align: right;">19,379 (47.04%)</td>
+</tr>
+<tr>
 <td style="text-align: right;">8</td>
 <td style="text-align: right;">31,119</td>
 <td style="text-align: right;">977 (3.14%)</td>
 <td style="text-align: right;">12,747 (40.96%)</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">21,404</td>
+<td style="text-align: right;">465 (2.17%)</td>
+<td style="text-align: right;">7,652 (35.75%)</td>
 </tr>
 <tr>
 <td style="text-align: right;">10</td>
@@ -678,6 +706,15 @@ Winner — Choose-One / Plurality Voting Method (single winner)
 <td style="text-align: right;">27.01%</td>
 </tr>
 <tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">20,509</td>
+<td style="text-align: right;">7,675</td>
+<td style="text-align: right;">12,834</td>
+<td style="text-align: right;">1,560</td>
+<td style="text-align: right;">60.15%</td>
+<td style="text-align: right;">31.41%</td>
+</tr>
+<tr>
 <td style="text-align: right;">8</td>
 <td style="text-align: right;">23,727</td>
 <td style="text-align: right;">9,029</td>
@@ -685,6 +722,15 @@ Winner — Choose-One / Plurality Voting Method (single winner)
 <td style="text-align: right;">1,668</td>
 <td style="text-align: right;">60.90%</td>
 <td style="text-align: right;">35.58%</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">26,739</td>
+<td style="text-align: right;">10,535</td>
+<td style="text-align: right;">16,204</td>
+<td style="text-align: right;">1,881</td>
+<td style="text-align: right;">61.70%</td>
+<td style="text-align: right;">39.09%</td>
 </tr>
 <tr>
 <td style="text-align: right;">10</td>
@@ -931,6 +977,51 @@ Winner — Choose-One / Plurality Voting Method (single winner)
 <td>3,441 tie unresolved</td>
 </tr>
 <tr>
+<td style="text-align: right;"><a href="above-six.html#7-candidates">7</a></td>
+<td>STAR</td>
+<td style="text-align: right;">20,509</td>
+<td style="text-align: right;">94,590</td>
+<td style="text-align: right;">21.68%</td>
+<td>21.42% to 21.95%</td>
+<td>5,410 tie unresolved</td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="above-six.html#7-candidates">7</a></td>
+<td>RCV-IRV</td>
+<td style="text-align: right;">41,193</td>
+<td style="text-align: right;">62,062</td>
+<td style="text-align: right;">66.37%</td>
+<td>66.00% to 66.74%</td>
+<td>37,938 tie unresolved</td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="above-six.html#7-candidates">7</a></td>
+<td>Ranked Robin</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">100,000</td>
+<td style="text-align: right;">0.00%</td>
+<td>0.00% to 0.004%</td>
+<td>none</td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="above-six.html#7-candidates">7</a></td>
+<td>Approval</td>
+<td style="text-align: right;">28,014</td>
+<td style="text-align: right;">89,383</td>
+<td style="text-align: right;">31.34%</td>
+<td>31.04% to 31.65%</td>
+<td>10,617 tie unresolved</td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="above-six.html#7-candidates">7</a></td>
+<td>Plurality</td>
+<td style="text-align: right;">85,997</td>
+<td style="text-align: right;">96,086</td>
+<td style="text-align: right;">89.50%</td>
+<td>89.30% to 89.69%</td>
+<td>3,914 tie unresolved</td>
+</tr>
+<tr>
 <td style="text-align: right;"><a href="above-six.html#8-candidates">8</a></td>
 <td>STAR</td>
 <td style="text-align: right;">23,727</td>
@@ -974,6 +1065,51 @@ Winner — Choose-One / Plurality Voting Method (single winner)
 <td style="text-align: right;">92.23%</td>
 <td>92.06% to 92.40%</td>
 <td>4,172 tie unresolved</td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="above-six.html#9-candidates">9</a></td>
+<td>STAR</td>
+<td style="text-align: right;">26,739</td>
+<td style="text-align: right;">92,832</td>
+<td style="text-align: right;">28.80%</td>
+<td>28.51% to 29.10%</td>
+<td>7,168 tie unresolved</td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="above-six.html#9-candidates">9</a></td>
+<td>RCV-IRV</td>
+<td style="text-align: right;">21,404</td>
+<td style="text-align: right;">31,143</td>
+<td style="text-align: right;">68.73%</td>
+<td>68.21% to 69.24%</td>
+<td>68,857 tie unresolved</td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="above-six.html#9-candidates">9</a></td>
+<td>Ranked Robin</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">100,000</td>
+<td style="text-align: right;">0.00%</td>
+<td>0.00% to 0.004%</td>
+<td>none</td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="above-six.html#9-candidates">9</a></td>
+<td>Approval</td>
+<td style="text-align: right;">31,431</td>
+<td style="text-align: right;">87,231</td>
+<td style="text-align: right;">36.03%</td>
+<td>35.71% to 36.35%</td>
+<td>12,769 tie unresolved</td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="above-six.html#9-candidates">9</a></td>
+<td>Plurality</td>
+<td style="text-align: right;">89,945</td>
+<td style="text-align: right;">95,554</td>
+<td style="text-align: right;">94.13%</td>
+<td>93.98% to 94.28%</td>
+<td>4,446 tie unresolved</td>
 </tr>
 <tr>
 <td style="text-align: right;"><a href="above-six.html#10-candidates">10</a></td>
@@ -1150,6 +1286,33 @@ Winner — Choose-One / Plurality Voting Method (single winner)
 <td>37 tie unresolved of 10,000</td>
 </tr>
 <tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">41,193</td>
+<td style="text-align: right;">62,062</td>
+<td style="text-align: right;">66.37%</td>
+<td>66.00% to 66.74%</td>
+<td>37,938 tie unresolved of 100,000</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">1,001</td>
+<td style="text-align: right;">66,077</td>
+<td style="text-align: right;">94,772</td>
+<td style="text-align: right;">69.72%</td>
+<td>69.43% to 70.01%</td>
+<td>5,228 tie unresolved of 100,000</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">10,001</td>
+<td style="text-align: right;">6,974</td>
+<td style="text-align: right;">9,940</td>
+<td style="text-align: right;">70.16%</td>
+<td>69.25% to 71.05%</td>
+<td>60 tie unresolved of 10,000</td>
+</tr>
+<tr>
 <td style="text-align: right;">8</td>
 <td style="text-align: right;">101</td>
 <td style="text-align: right;">31,119</td>
@@ -1175,6 +1338,33 @@ Winner — Choose-One / Plurality Voting Method (single winner)
 <td style="text-align: right;">70.45%</td>
 <td>69.54% to 71.34%</td>
 <td>76 tie unresolved of 10,000</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">21,404</td>
+<td style="text-align: right;">31,143</td>
+<td style="text-align: right;">68.73%</td>
+<td>68.21% to 69.24%</td>
+<td>68,857 tie unresolved of 100,000</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">1,001</td>
+<td style="text-align: right;">62,306</td>
+<td style="text-align: right;">88,308</td>
+<td style="text-align: right;">70.56%</td>
+<td>70.25% to 70.86%</td>
+<td>11,692 tie unresolved of 100,000</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">10,001</td>
+<td style="text-align: right;">6,975</td>
+<td style="text-align: right;">9,852</td>
+<td style="text-align: right;">70.80%</td>
+<td>69.89% to 71.69%</td>
+<td>148 tie unresolved of 10,000</td>
 </tr>
 <tr>
 <td style="text-align: right;">10</td>
@@ -1254,12 +1444,28 @@ Winner — Choose-One / Plurality Voting Method (single winner)
 <td style="text-align: right;">88.42% (88,091 of 99,629)</td>
 </tr>
 <tr>
+<td style="text-align: right;"><a href="above-six.html#7-candidates">7</a></td>
+<td style="text-align: right;">18.14% (18,010 of 99,281)</td>
+<td style="text-align: right;">69.72% (66,077 of 94,772)</td>
+<td style="text-align: right;">0.00% (0 of 100,000)</td>
+<td style="text-align: right;">24.66% (24,339 of 98,705)</td>
+<td style="text-align: right;">92.15% (91,742 of 99,556)</td>
+</tr>
+<tr>
 <td style="text-align: right;"><a href="above-six.html#8-candidates">8</a></td>
 <td style="text-align: right;">21.13% (20,944 of 99,099)</td>
 <td style="text-align: right;">70.20% (64,526 of 91,911)</td>
 <td style="text-align: right;">0.00% (0 of 100,000)</td>
 <td style="text-align: right;">25.43% (25,067 of 98,558)</td>
 <td style="text-align: right;">94.62% (94,151 of 99,505)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="above-six.html#9-candidates">9</a></td>
+<td style="text-align: right;">23.97% (23,729 of 99,010)</td>
+<td style="text-align: right;">70.56% (62,306 of 88,308)</td>
+<td style="text-align: right;">0.00% (0 of 100,000)</td>
+<td style="text-align: right;">26.32% (25,874 of 98,302)</td>
+<td style="text-align: right;">96.18% (95,638 of 99,433)</td>
 </tr>
 <tr>
 <td style="text-align: right;"><a href="above-six.html#10-candidates">10</a></td>

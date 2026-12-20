@@ -19,7 +19,9 @@ At each field size, all five methods count the same 100,000 simulated elections 
 | [4](FIELD_EXAMPLES.md#4-candidates) | 9.28% (9,034 of 97,323) | 51.31% (48,545 of 94,619) | 0.00% (0 of 100,000) | 23.96% (22,204 of 92,688) | 66.22% (64,726 of 97,741) |
 | [5](FIELD_EXAMPLES.md#5-candidates) | 13.67% (13,180 of 96,400) | 60.35% (52,791 of 87,476) | 0.00% (0 of 100,000) | 26.22% (23,972 of 91,441) | 78.33% (76,028 of 97,064) |
 | [6](SIX_CANDIDATES.md#6-candidates) | 17.97% (17,151 of 95,466) | 64.42% (48,996 of 76,057) | 0.00% (0 of 100,000) | 28.55% (25,817 of 90,428) | 85.44% (82,502 of 96,559) |
+| [7](ABOVE_SIX.md#7-candidates) | 21.68% (20,509 of 94,590) | 66.37% (41,193 of 62,062) | 0.00% (0 of 100,000) | 31.34% (28,014 of 89,383) | 89.50% (85,997 of 96,086) |
 | [8](ABOVE_SIX.md#8-candidates) | 25.34% (23,727 of 93,634) | 67.56% (31,119 of 46,058) | 0.00% (0 of 100,000) | 33.77% (29,802 of 88,243) | 92.23% (88,384 of 95,828) |
+| [9](ABOVE_SIX.md#9-candidates) | 28.80% (26,739 of 92,832) | 68.73% (21,404 of 31,143) | 0.00% (0 of 100,000) | 36.03% (31,431 of 87,231) | 94.13% (89,945 of 95,554) |
 | [10](ABOVE_SIX.md#10-candidates) | 32.30% (29,687 of 91,913) | 69.40% (12,713 of 18,318) | 0.00% (0 of 100,000) | 38.34% (33,006 of 86,077) | 95.50% (90,937 of 95,222) |
 <!-- /spatial:headline -->
 
@@ -65,7 +67,7 @@ These rules let anyone rebuild the same ballots. The code is in [the study modul
 
 Line up an odd number of voters from left to right. The voter in the middle is the **median voter**. Take the candidate nearest the median voter and any rival to the right. The median voter and everyone to their left prefer our candidate. That is more than half the voters. The same holds for rivals on the left. So the median voter’s favourite beats every rival one-on-one. This is the [median voter theorem](https://en.wikipedia.org/wiki/Median_voter_theorem).
 
-All the studies on this page use odd numbers of voters. [The tests](tests/research.rs) check for a Condorcet winner and a Ranked Robin win across six field sizes. With an even number of voters a head-to-head tie can leave the election without a strict Condorcet winner.
+All the studies on this page use odd numbers of voters. [The tests](tests/research.rs) check for a Condorcet winner and a Ranked Robin win across eight field sizes. With an even number of voters a head-to-head tie can leave the election without a strict Condorcet winner.
 
 ## A small example of center squeeze
 
@@ -128,7 +130,9 @@ To reproduce these ballots in Rust, run `cargo run --release -- simulate --model
 | 4 | 48,545 | 11,809 (24.33%) | 36,736 (75.67%) |
 | 5 | 52,791 | 6,225 (11.79%) | 33,185 (62.86%) |
 | 6 | 48,996 | 3,698 (7.55%) | 26,626 (54.34%) |
+| 7 | 41,193 | 2,076 (5.04%) | 19,379 (47.04%) |
 | 8 | 31,119 | 977 (3.14%) | 12,747 (40.96%) |
+| 9 | 21,404 | 465 (2.17%) | 7,652 (35.75%) |
 | 10 | 12,713 | 203 (1.60%) | 3,899 (30.67%) |
 <!-- /spatial:why-irv -->
 
@@ -143,7 +147,9 @@ With three candidates, round 1 is also the round with three left. Both columns c
 | 4 | 9,034 | 3,007 | 6,027 | 1,054 | 56.04% | 15.87% |
 | 5 | 13,180 | 4,803 | 8,377 | 1,229 | 57.91% | 21.93% |
 | 6 | 17,151 | 6,315 | 10,836 | 1,500 | 58.61% | 27.01% |
+| 7 | 20,509 | 7,675 | 12,834 | 1,560 | 60.15% | 31.41% |
 | 8 | 23,727 | 9,029 | 14,698 | 1,668 | 60.90% | 35.58% |
+| 9 | 26,739 | 10,535 | 16,204 | 1,881 | 61.70% | 39.09% |
 | 10 | 29,687 | 11,845 | 17,842 | 2,004 | 61.95% | 41.98% |
 <!-- /spatial:why-star -->
 
@@ -195,11 +201,21 @@ Every rate with its numerator, denominator, 95% [Wilson interval](LEARN.md#more-
 | [6](SIX_CANDIDATES.md#6-candidates) | Ranked Robin | 0 | 100,000 | 0.00% | 0.00% to 0.004% | none |
 | [6](SIX_CANDIDATES.md#6-candidates) | Approval | 25,817 | 90,428 | 28.55% | 28.26% to 28.85% | 9,572 tie unresolved |
 | [6](SIX_CANDIDATES.md#6-candidates) | Plurality | 82,502 | 96,559 | 85.44% | 85.22% to 85.66% | 3,441 tie unresolved |
+| [7](ABOVE_SIX.md#7-candidates) | STAR | 20,509 | 94,590 | 21.68% | 21.42% to 21.95% | 5,410 tie unresolved |
+| [7](ABOVE_SIX.md#7-candidates) | RCV-IRV | 41,193 | 62,062 | 66.37% | 66.00% to 66.74% | 37,938 tie unresolved |
+| [7](ABOVE_SIX.md#7-candidates) | Ranked Robin | 0 | 100,000 | 0.00% | 0.00% to 0.004% | none |
+| [7](ABOVE_SIX.md#7-candidates) | Approval | 28,014 | 89,383 | 31.34% | 31.04% to 31.65% | 10,617 tie unresolved |
+| [7](ABOVE_SIX.md#7-candidates) | Plurality | 85,997 | 96,086 | 89.50% | 89.30% to 89.69% | 3,914 tie unresolved |
 | [8](ABOVE_SIX.md#8-candidates) | STAR | 23,727 | 93,634 | 25.34% | 25.06% to 25.62% | 6,366 tie unresolved |
 | [8](ABOVE_SIX.md#8-candidates) | RCV-IRV | 31,119 | 46,058 | 67.56% | 67.14% to 67.99% | 53,942 tie unresolved |
 | [8](ABOVE_SIX.md#8-candidates) | Ranked Robin | 0 | 100,000 | 0.00% | 0.00% to 0.004% | none |
 | [8](ABOVE_SIX.md#8-candidates) | Approval | 29,802 | 88,243 | 33.77% | 33.46% to 34.09% | 11,757 tie unresolved |
 | [8](ABOVE_SIX.md#8-candidates) | Plurality | 88,384 | 95,828 | 92.23% | 92.06% to 92.40% | 4,172 tie unresolved |
+| [9](ABOVE_SIX.md#9-candidates) | STAR | 26,739 | 92,832 | 28.80% | 28.51% to 29.10% | 7,168 tie unresolved |
+| [9](ABOVE_SIX.md#9-candidates) | RCV-IRV | 21,404 | 31,143 | 68.73% | 68.21% to 69.24% | 68,857 tie unresolved |
+| [9](ABOVE_SIX.md#9-candidates) | Ranked Robin | 0 | 100,000 | 0.00% | 0.00% to 0.004% | none |
+| [9](ABOVE_SIX.md#9-candidates) | Approval | 31,431 | 87,231 | 36.03% | 35.71% to 36.35% | 12,769 tie unresolved |
+| [9](ABOVE_SIX.md#9-candidates) | Plurality | 89,945 | 95,554 | 94.13% | 93.98% to 94.28% | 4,446 tie unresolved |
 | [10](ABOVE_SIX.md#10-candidates) | STAR | 29,687 | 91,913 | 32.30% | 32.00% to 32.60% | 8,087 tie unresolved |
 | [10](ABOVE_SIX.md#10-candidates) | RCV-IRV | 12,713 | 18,318 | 69.40% | 68.73% to 70.06% | 81,682 tie unresolved |
 | [10](ABOVE_SIX.md#10-candidates) | Ranked Robin | 0 | 100,000 | 0.00% | 0.00% to 0.004% | none |
@@ -228,9 +244,15 @@ Could the 18,318 elections that remain be unusual? More voters make such ties ra
 | 6 | 101 | 48,996 | 76,057 | 64.42% | 64.08% to 64.76% | 23,943 tie unresolved of 100,000 |
 | 6 | 1,001 | 66,391 | 96,944 | 68.48% | 68.19% to 68.78% | 3,056 tie unresolved of 100,000 |
 | 6 | 10,001 | 6,898 | 9,963 | 69.24% | 68.32% to 70.13% | 37 tie unresolved of 10,000 |
+| 7 | 101 | 41,193 | 62,062 | 66.37% | 66.00% to 66.74% | 37,938 tie unresolved of 100,000 |
+| 7 | 1,001 | 66,077 | 94,772 | 69.72% | 69.43% to 70.01% | 5,228 tie unresolved of 100,000 |
+| 7 | 10,001 | 6,974 | 9,940 | 70.16% | 69.25% to 71.05% | 60 tie unresolved of 10,000 |
 | 8 | 101 | 31,119 | 46,058 | 67.56% | 67.14% to 67.99% | 53,942 tie unresolved of 100,000 |
 | 8 | 1,001 | 64,526 | 91,911 | 70.20% | 69.91% to 70.50% | 8,089 tie unresolved of 100,000 |
 | 8 | 10,001 | 6,991 | 9,924 | 70.45% | 69.54% to 71.34% | 76 tie unresolved of 10,000 |
+| 9 | 101 | 21,404 | 31,143 | 68.73% | 68.21% to 69.24% | 68,857 tie unresolved of 100,000 |
+| 9 | 1,001 | 62,306 | 88,308 | 70.56% | 70.25% to 70.86% | 11,692 tie unresolved of 100,000 |
+| 9 | 10,001 | 6,975 | 9,852 | 70.80% | 69.89% to 71.69% | 148 tie unresolved of 10,000 |
 | 10 | 101 | 12,713 | 18,318 | 69.40% | 68.73% to 70.06% | 81,682 tie unresolved of 100,000 |
 | 10 | 1,001 | 59,321 | 83,952 | 70.66% | 70.35% to 70.97% | 16,048 tie unresolved of 100,000 |
 | 10 | 10,001 | 6,981 | 9,818 | 71.10% | 70.20% to 71.99% | 182 tie unresolved of 10,000 |
@@ -245,7 +267,9 @@ With 1,001 voters and 100,000 elections at each size, the methods keep the same 
 | [4](FIELD_EXAMPLES.md#4-candidates) | 7.65% (7,628 of 99,669) | 56.10% (55,743 of 99,366) | 0.00% (0 of 100,000) | 22.19% (22,015 of 99,190) | 70.46% (70,292 of 99,767) |
 | [5](FIELD_EXAMPLES.md#5-candidates) | 11.47% (11,416 of 99,555) | 64.89% (63,918 of 98,496) | 0.00% (0 of 100,000) | 22.96% (22,745 of 99,066) | 82.06% (81,799 of 99,676) |
 | [6](SIX_CANDIDATES.md#6-candidates) | 14.89% (14,808 of 99,442) | 68.48% (66,391 of 96,944) | 0.00% (0 of 100,000) | 23.47% (23,216 of 98,938) | 88.42% (88,091 of 99,629) |
+| [7](ABOVE_SIX.md#7-candidates) | 18.14% (18,010 of 99,281) | 69.72% (66,077 of 94,772) | 0.00% (0 of 100,000) | 24.66% (24,339 of 98,705) | 92.15% (91,742 of 99,556) |
 | [8](ABOVE_SIX.md#8-candidates) | 21.13% (20,944 of 99,099) | 70.20% (64,526 of 91,911) | 0.00% (0 of 100,000) | 25.43% (25,067 of 98,558) | 94.62% (94,151 of 99,505) |
+| [9](ABOVE_SIX.md#9-candidates) | 23.97% (23,729 of 99,010) | 70.56% (62,306 of 88,308) | 0.00% (0 of 100,000) | 26.32% (25,874 of 98,302) | 96.18% (95,638 of 99,433) |
 | [10](ABOVE_SIX.md#10-candidates) | 26.56% (26,249 of 98,847) | 70.66% (59,321 of 83,952) | 0.00% (0 of 100,000) | 26.85% (26,348 of 98,136) | 97.33% (96,754 of 99,411) |
 <!-- /spatial:voters-1001 -->
 

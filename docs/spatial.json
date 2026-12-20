@@ -283,6 +283,74 @@
      }
     },
     {
+     "candidates": 7,
+     "method": "STAR",
+     "hits": 20509,
+     "eligible": 94590,
+     "percent": 21.681995982662013,
+     "wilson95": [
+      21.420542024692605,
+      21.945749930665436
+     ],
+     "reasons": {
+      "first method unresolved": 5410
+     }
+    },
+    {
+     "candidates": 7,
+     "method": "RCV-IRV",
+     "hits": 41193,
+     "eligible": 62062,
+     "percent": 66.37394863201315,
+     "wilson95": [
+      66.00126293740351,
+      66.74460745168084
+     ],
+     "reasons": {
+      "first method unresolved": 37938
+     }
+    },
+    {
+     "candidates": 7,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0038413112583039633
+     ],
+     "reasons": {}
+    },
+    {
+     "candidates": 7,
+     "method": "Approval",
+     "hits": 28014,
+     "eligible": 89383,
+     "percent": 31.341530268619312,
+     "wilson95": [
+      31.038229647596456,
+      31.646434609875712
+     ],
+     "reasons": {
+      "first method unresolved": 10617
+     }
+    },
+    {
+     "candidates": 7,
+     "method": "Plurality",
+     "hits": 85997,
+     "eligible": 96086,
+     "percent": 89.50003122203026,
+     "wilson95": [
+      89.30461836418164,
+      89.69228583253347
+     ],
+     "reasons": {
+      "first method unresolved": 3914
+     }
+    },
+    {
      "candidates": 8,
      "method": "STAR",
      "hits": 23727,
@@ -348,6 +416,74 @@
      ],
      "reasons": {
       "first method unresolved": 4172
+     }
+    },
+    {
+     "candidates": 9,
+     "method": "STAR",
+     "hits": 26739,
+     "eligible": 92832,
+     "percent": 28.803645294725953,
+     "wilson95": [
+      28.513219467366905,
+      29.095825292079475
+     ],
+     "reasons": {
+      "first method unresolved": 7168
+     }
+    },
+    {
+     "candidates": 9,
+     "method": "RCV-IRV",
+     "hits": 21404,
+     "eligible": 31143,
+     "percent": 68.72812510034358,
+     "wilson95": [
+      68.21095468299188,
+      69.24067589541626
+     ],
+     "reasons": {
+      "first method unresolved": 68857
+     }
+    },
+    {
+     "candidates": 9,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0038413112583039633
+     ],
+     "reasons": {}
+    },
+    {
+     "candidates": 9,
+     "method": "Approval",
+     "hits": 31431,
+     "eligible": 87231,
+     "percent": 36.03191525948344,
+     "wilson95": [
+      35.71394246835108,
+      36.35111824308104
+     ],
+     "reasons": {
+      "first method unresolved": 12769
+     }
+    },
+    {
+     "candidates": 9,
+     "method": "Plurality",
+     "hits": 89945,
+     "eligible": 95554,
+     "percent": 94.13002072126756,
+     "wilson95": [
+      93.97919802721233,
+      94.27729533062833
+     ],
+     "reasons": {
+      "first method unresolved": 4446
      }
     },
     {
@@ -1008,6 +1144,74 @@
      }
     },
     {
+     "candidates": 7,
+     "method": "STAR",
+     "hits": 18010,
+     "eligible": 99281,
+     "percent": 18.14042968946727,
+     "wilson95": [
+      17.901960808958727,
+      18.381363945869943
+     ],
+     "reasons": {
+      "first method unresolved": 719
+     }
+    },
+    {
+     "candidates": 7,
+     "method": "RCV-IRV",
+     "hits": 66077,
+     "eligible": 94772,
+     "percent": 69.72206980964842,
+     "wilson95": [
+      69.42875477764852,
+      70.01378608994395
+     ],
+     "reasons": {
+      "first method unresolved": 5228
+     }
+    },
+    {
+     "candidates": 7,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0038413112583039633
+     ],
+     "reasons": {}
+    },
+    {
+     "candidates": 7,
+     "method": "Approval",
+     "hits": 24339,
+     "eligible": 98705,
+     "percent": 24.65832531280077,
+     "wilson95": [
+      24.39042292498869,
+      24.928200148031323
+     ],
+     "reasons": {
+      "first method unresolved": 1295
+     }
+    },
+    {
+     "candidates": 7,
+     "method": "Plurality",
+     "hits": 91742,
+     "eligible": 99556,
+     "percent": 92.15115111093255,
+     "wilson95": [
+      91.98246186252058,
+      92.31658760383857
+     ],
+     "reasons": {
+      "first method unresolved": 444
+     }
+    },
+    {
      "candidates": 8,
      "method": "STAR",
      "hits": 20944,
@@ -1073,6 +1277,74 @@
      ],
      "reasons": {
       "first method unresolved": 495
+     }
+    },
+    {
+     "candidates": 9,
+     "method": "STAR",
+     "hits": 23729,
+     "eligible": 99010,
+     "percent": 23.966266033733966,
+     "wilson95": [
+      23.701383245412107,
+      24.23316889350254
+     ],
+     "reasons": {
+      "first method unresolved": 990
+     }
+    },
+    {
+     "candidates": 9,
+     "method": "RCV-IRV",
+     "hits": 62306,
+     "eligible": 88308,
+     "percent": 70.55532907550844,
+     "wilson95": [
+      70.2538212184184,
+      70.85504866844535
+     ],
+     "reasons": {
+      "first method unresolved": 11692
+     }
+    },
+    {
+     "candidates": 9,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0038413112583039633
+     ],
+     "reasons": {}
+    },
+    {
+     "candidates": 9,
+     "method": "Approval",
+     "hits": 25874,
+     "eligible": 98302,
+     "percent": 26.32092938088747,
+     "wilson95": [
+      26.046569036148888,
+      26.59714032114196
+     ],
+     "reasons": {
+      "first method unresolved": 1698
+     }
+    },
+    {
+     "candidates": 9,
+     "method": "Plurality",
+     "hits": 95638,
+     "eligible": 99433,
+     "percent": 96.18335964921103,
+     "wilson95": [
+      96.06247493979977,
+      96.30067603381049
+     ],
+     "reasons": {
+      "first method unresolved": 567
      }
     },
     {
@@ -1209,6 +1481,20 @@
      }
     },
     {
+     "candidates": 7,
+     "method": "RCV-IRV",
+     "hits": 6974,
+     "eligible": 9940,
+     "percent": 70.16096579476861,
+     "wilson95": [
+      69.25382998947018,
+      71.05252461803113
+     ],
+     "reasons": {
+      "first method unresolved": 60
+     }
+    },
+    {
      "candidates": 8,
      "method": "RCV-IRV",
      "hits": 6991,
@@ -1220,6 +1506,20 @@
      ],
      "reasons": {
       "first method unresolved": 76
+     }
+    },
+    {
+     "candidates": 9,
+     "method": "RCV-IRV",
+     "hits": 6975,
+     "eligible": 9852,
+     "percent": 70.79780755176614,
+     "wilson95": [
+      69.89199023843001,
+      71.68741236379435
+     ],
+     "reasons": {
+      "first method unresolved": 148
      }
     },
     {
@@ -1319,6 +1619,25 @@
     }
    },
    {
+    "candidates": 7,
+    "star": {
+     "decided": 94590,
+     "missed": 20509,
+     "not_finalist": 7675,
+     "lost_runoff": 12834,
+     "lost_on_tiebreak": 1560,
+     "equal_in_lost": 779639,
+     "equal_in_all": 3001084,
+     "runoffs": 94590
+    },
+    "irv": {
+     "decided": 62062,
+     "missed": 41193,
+     "out_first_round": 2076,
+     "out_three_left": 19379
+    }
+   },
+   {
     "candidates": 8,
     "star": {
      "decided": 93634,
@@ -1335,6 +1654,25 @@
      "missed": 31119,
      "out_first_round": 977,
      "out_three_left": 12747
+    }
+   },
+   {
+    "candidates": 9,
+    "star": {
+     "decided": 92832,
+     "missed": 26739,
+     "not_finalist": 10535,
+     "lost_runoff": 16204,
+     "lost_on_tiebreak": 1881,
+     "equal_in_lost": 1009830,
+     "equal_in_all": 3665454,
+     "runoffs": 92832
+    },
+    "irv": {
+     "decided": 31143,
+     "missed": 21404,
+     "out_first_round": 465,
+     "out_three_left": 7652
     }
    },
    {

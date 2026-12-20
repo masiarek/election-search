@@ -262,7 +262,7 @@ for (const plan of [focused, seeded, searchPlan("star-irv", "3-5", "left-to-righ
     const x = replay(call, plan, trial, true);
     if (x) matches.push(x);
   }
-  for (const favor of ["star", "irv"]) for (const test of ["all", "pair", "stars"]) {
+  for (const favor of ["star", "irv"]) for (const test of ["all", "pair", "stars", "schulze"]) {
     const filter = { favor, test };
     const expected = matches.filter(({ result, profile }) => {
       const winners = result.decisions.map(d => d.winner);
@@ -270,6 +270,17 @@ for (const plan of [focused, seeded, searchPlan("star-irv", "3-5", "left-to-righ
       const margin = j => profile.rows.reduce((n, row) => n + Math.sign(row[a] - row[j]), 0);
       if (test === "all") return profile.rows[0].every((_, j) => j === a || margin(j) > 0);
       if (test === "pair") return margin(b) > 0;
+      if (test === "schulze") {
+        // For three candidates every simple path is direct or goes through the third.
+        // Count strict preferences from the stars, leaving equal scores tied.
+        const ids = [0, 1, 2];
+        const votes = (i, j) => profile.rows.filter(row => row[i] > row[j]).length;
+        const edge = (i, j) => votes(i, j) > votes(j, i) ? votes(i, j) : 0;
+        const strength = (i, j, k = 3 - i - j) =>
+          Math.max(edge(i, j), Math.min(edge(i, k), edge(k, j)));
+        const unbeaten = ids.filter(i => ids.every(j => i === j || strength(i, j) >= strength(j, i)));
+        return unbeaten.length === 1 && unbeaten[0] === a;
+      }
       return profile.rows.reduce((n, row) => n + row[a] - row[b], 0) > 0;
     }).map(x => x.trial);
     assert.deepEqual(matches.filter(x => qualifies(x, filter)).map(x => x.trial), expected);
@@ -291,7 +302,7 @@ assert.equal(replay(call, focused, 5, true, {favor: "irv", test: "all"}), null);
 assert.ok(replay(call, focused, 5, true, {favor: "irv", test: "pair"}));
 assert.ok(replay(call, focused, 45, true, {favor: "irv", test: "stars"}));
 assert.equal(evidence(replay(call, seeded, 99, true)).all, -1);
-console.log("Verified six winner filters in both directions on 1,500 trials, including equal scores.");
+console.log("Verified eight winner filters in both directions on 1,500 trials, including equal scores.");
 const equal = replay(call, seeded, 16, true);
 assert.match(printReport(equal, "full", "test"), /A beats B 2–1 in the runoff. Equal support on 2 of 5 ballots/);
 assert.deepEqual(equal.check.counts, { winners: [3, 1, 0], unresolved: 0 });

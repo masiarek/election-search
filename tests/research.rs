@@ -489,7 +489,7 @@ fn spatial_worked_examples_match_the_rankings_and_scores() {
 #[test]
 fn spatial_odd_electorates_always_have_a_condorcet_winner() {
     // On a line, the median voter's favourite beats every rival when the voter count is odd.
-    for candidates in [3, 4, 5, 6, 8, 10] {
+    for candidates in 3..=10 {
         for voters in [17, 101] {
             let r = run(spatial(candidates, voters, Event::CondorcetMiss, 2)).unwrap();
             assert_eq!((r.selected.hits, r.selected.eligible), (0, 1000));

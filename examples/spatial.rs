@@ -43,7 +43,7 @@ struct Size {
 
 fn main() {
     let mut sizes = Vec::new();
-    for candidates in [3, 4, 5, 6, 8, 10] {
+    for candidates in 3..=10 {
         let plan = Plan {
             model: Model::Spatial,
             candidates,

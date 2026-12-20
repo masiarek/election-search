@@ -62,6 +62,11 @@ pages = {p.name: Audit(p) for p in DOCS.glob("*.html")}
 search = json.loads((DOCS / "search-index.js").read_text().split("=", 1)[1].strip()[:-1])
 pages["index.html"].refs.extend(s["link"] for s in search)
 assert len(pages) == 33 and len(search) >= 100
+for page in ("candidate-count.html", "above-six.html", "best.html"):
+    assert any(link.startswith("benchmarks.js?v=") for link in pages[page].refs), page
+    assert any(link.startswith("benchmarks.css?v=") for link in pages[page].refs), page
+assert 'data-study="large" id="chart"' in (DOCS / "above-six.html").read_text()
+assert "above-six.html?candidates=7&voters=101&model=seeded-stars#chart" in pages["candidate-count.html"].refs
 assert "watch.mjs" in pages["watch.html"].refs
 assert {"find-test", "what-does-better-mean"} <= pages["star-irv.html"].ids
 for saved in (DOCS / "comparisons").glob("*_tabulated.txt"):
@@ -97,6 +102,44 @@ for page, audit in pages.items():
         if anchor:
             assert anchor in pages[name].ids, (page, link)
 
+def check_benchmarks():
+    """Reconcile the paired study, the tie-order experiment and the printed tables."""
+    data = json.loads((DOCS / "benchmarks.json").read_text())
+    assert (data["seed"], data["trials"]) == (42, 10000)
+    cells = {(c["candidates"], c["voters"]): c for c in data["cells"]}
+    assert len(cells) == len(data["cells"]) == 56
+    for n in range(3, 11):
+        for v in (3, 5, 7, 9, 11, 17, 101):
+            cell = cells[n, v]
+            models, order = cell["models"], cell["sensitivity"]
+            expected = {"seeded-stars", "left-to-right", "spatial"}
+            if n <= 6:
+                expected.add("strict-stars")
+            assert set(models) == expected
+            left, seeded = models["left-to-right"], models["seeded-stars"]
+            assert left["star_decided"] == seeded["star_decided"]
+            assert order["changed"] <= order["both"]
+            assert order["both"] + order["left_only"] == left["irv_decided"]
+            assert order["both"] + order["seeded_only"] == seeded["irv_decided"]
+            for counts in models.values():
+                assert counts["pair_star"] + counts["pair_irv"] <= counts["different"] <= counts["both"]
+                assert counts["both"] <= min(counts["star_decided"], counts["irv_decided"])
+                assert counts["star_decided"] + counts["irv_decided"] - counts["both"] <= data["trials"]
+                for key, value in counts["score_schulze"].items():
+                    assert value == counts["score_cw"][key] + counts["schulze_no_cw"][key]
+            if n == 6:
+                row = models["strict-stars"]
+                rate = row["different"] / row["both"]
+                line = f'| {row["both"]:,} | {row["different"]:,} | {rate:.2%} |'
+                assert f'voters={v}&model=strict-stars#chart) {line}' in (ROOT / "SIX_CANDIDATES.md").read_text()
+            if n > 6 and v == 101:
+                line = (f'| [{n}](#{n}-candidates) | {seeded["different"]:,} / {seeded["both"]:,} | '
+                        f'{left["different"]:,} / {left["both"]:,} | {order["changed"]:,} / {order["both"]:,} |')
+                assert line in (ROOT / "ABOVE_SIX.md").read_text()
+    print("Verified 196 paired comparisons, tie orders and the six- and seven-to-ten-candidate tables.")
+
+
+check_benchmarks()
 spec, tests = [(ROOT / name).read_text() for name in ("FSD.md", "TESTS.md")]
 reqs = re.findall(r"\*\*FR-(\d+)", spec)
 assert reqs == [f"{i:02}" for i in range(1, 20)]

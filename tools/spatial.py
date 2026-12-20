@@ -23,7 +23,7 @@ DATA = ROOT / "reference/spatial.json"
 PAGE = ROOT / "SPATIAL.md"
 METHODS = ["STAR", "RCV-IRV", "Ranked Robin", "Approval", "Plurality"]
 FLAGS = ["star", "rcv-irv", "rr", "approval", "plurality"]
-FIELDS = [3, 4, 5, 6, 8, 10]
+FIELDS = list(range(3, 11))
 SEED = 42
 STUDIES = {
     "spatial": dict(model="spatial", voters=101, trials=100_000, candidates=FIELDS, methods=[0, 1, 2, 3, 4]),
@@ -74,6 +74,12 @@ def collect(binary):
 
 def consistent(data):
     """The example's totals must equal the client's for the same trials."""
+    for name, study in STUDIES.items():
+        measured = data["studies"][name]["cells"]
+        assert [(c["candidates"], c["method"]) for c in measured] == [
+            (n, METHODS[m]) for n in study["candidates"] for m in study["methods"]
+        ], name
+    assert [s["candidates"] for s in data["why"]["sizes"]] == FIELDS
     cells = {(c["candidates"], c["method"]): c for c in data["studies"]["spatial"]["cells"]}
     for size in data["why"]["sizes"]:
         for key, method in [("star", "STAR"), ("irv", "RCV-IRV")]:
@@ -230,4 +236,5 @@ def main():
     print(f"Spatial study: measured {cells} cells and rewrote the SPATIAL.md tables.")
 
 
-main()
+if __name__ == "__main__":
+    main()
