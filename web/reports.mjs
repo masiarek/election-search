@@ -8,6 +8,10 @@ export const comparisons = {
 };
 export const sizes = ["3-5", "3-9", "3-17", "4-11", "4-17"];
 export const pairModels = ["strict-stars", "left-to-right", "seeded-stars", "spatial"];
+/** Models whose rankings follow each voter's distance to the candidates. */
+export const distanceModels = {
+  spatial: "Voters on a line", clustered: "Voters in groups on a map", map: "Voters in one group on a map",
+};
 export const pairVoters = [3, 5, 7, 9, 11, 17, 101];
 export function searchPlan(mode, size, model = "strict-stars") {
   const [candidates, voters] = size.split("-").map(Number);
@@ -69,7 +73,7 @@ export function replay(call, plan, trial, pairOnly = false, filter) {
   if (x.verdict !== "hit" || (!pairOnly && x.result.decisions.slice(0, 3).some(d => d.winner === null))) return null;
   if (!qualifies(x, filter)) return null;
   let check = null;
-  if (plan.model === "spatial") check = { spatial: true };
+  if (plan.model in distanceModels) check = { spatial: true, label: distanceModels[plan.model] };
   else if (x.profile.rankings) {
     check = call({ op: "completions", plan, trial });
     // Keep the scores and trial fixed even if changing the order makes
@@ -207,7 +211,7 @@ export function comparison(x) {
 
 export function sensitivity(x) {
   if (!x.check) return "";
-  if (x.check.spatial) return "Voters on a line. RCV-IRV ranks by distance before rounding. STAR uses rounded scores. Equal stars can hide a real difference in distance.";
+  if (x.check.spatial) return (x.check.label || "Voters on a line") + ". RCV-IRV ranks by distance before rounding. STAR uses rounded scores. Equal stars can hide a real difference in distance.";
   const { counts, limit } = x.check;
   const n = x.profile.rows.filter(row => new Set(row).size < row.length).length;
   if (!n) return "All scores on each ballot are distinct. No order had to be added.";

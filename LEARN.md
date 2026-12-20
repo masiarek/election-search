@@ -54,13 +54,15 @@ Real voters may share opinions or cluster around popular candidates. The uniform
 
 Election Search also has a **spatial model** for comparison. Voters and candidates stand on a left–right line, and each voter prefers nearer candidates. [Voters on a line](SPATIAL.md) uses it to answer a [research question](#research-questions-worth-asking) below.
 
+For realistic electorates, the simulator starts with **voters in groups on a map**. Voters form groups on two issues and prefer nearer candidates. Majority cycles then occur, but rarely, as in real elections. [Voter models](MODELS.md) compares all eight models and states the rules.
+
 ### One example is not a frequency
 
 Finding one election where the star leader loses proves that it **can** happen. It says nothing about how **often**. To estimate a frequency, choose a voter model, draw many samples and say which elections qualify.
 
 ### Watch the denominator
 
-In 1,000 simulated elections with 17 voters and three candidates, STAR’s runoff overturned the star leader **165 times**. But the result is 165 out of **947**, not out of 1,000. In 53 elections two candidates tied for the most stars, so there was no single leader to overturn. Those elections leave the denominator. In other runs, a tied runoff or an unresolved tiebreak can also take an election out of the calculation. [Repeat this run](SIMULATE.md?event=reversal&trials=1000&seed=42#simulator).
+In 1,000 simulated elections with 17 voters and three candidates, STAR’s runoff overturned the star leader **165 times**. But the result is 165 out of **947**, not out of 1,000. In 53 elections two candidates tied for the most stars, so there was no single leader to overturn. Those elections leave the denominator. In other runs, a tied runoff or an unresolved tiebreak can also take an election out of the calculation. [Repeat this run](SIMULATE.md?event=reversal&model=strict-stars&trials=1000&seed=42#simulator).
 
 ### More elections, smaller error
 
@@ -89,7 +91,7 @@ A **seed** is the starting number for the random generator. The same settings an
 | 4,000,000 | 16.77% | 14.54% to 19.28% |
 | 5,000,000 | 18.10% | 15.77% to 20.68% |
 
-The answers scatter between 16.5% and 19.8%. All five intervals contain 17.57%, the much more precise 100,000-election estimate. Over many independent samples of a fixed size, the Wilson interval aims to include the model’s true rate about 95% of the time. It cannot tell us how realistic the model is. [Try it yourself](SIMULATE.md#simulator) with the **Run again with a new seed** button.
+The answers scatter between 16.5% and 19.8%. All five intervals contain 17.57%, the much more precise 100,000-election estimate. Over many independent samples of a fixed size, the Wilson interval aims to include the model’s true rate about 95% of the time. It cannot tell us how realistic the model is. [Try it yourself](SIMULATE.md?event=reversal&model=strict-stars&trials=1000&seed=42#simulator) with the **Run again with a new seed** button.
 
 ### Check the simulator against known answers
 
@@ -197,7 +199,7 @@ Select a term to read an explanation or see a worked example in the STAR Voting 
 | [Runoff reversal](https://masiarek.github.io/star-voting-library/01_STAR/02_Examples/runoff_overturns_leader/index.html) | The candidate with the most stars loses the STAR runoff to the other finalist. |
 | [Condorcet winner](https://masiarek.github.io/star-voting-library/07_Concepts/topics/condorcet/index.html) | A candidate who beats every rival one-on-one. Sometimes there is none. |
 | [Condorcet cycle](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/cycle_resolution.html#the-problem-majority-rule-can-eat-its-own-tail) | A beats B, B beats C and C beats A. |
-| [Spatial model](https://masiarek.github.io/star-voting-library/07_Concepts/topics/spatial_voting_model.html#the-picture) | Voters prefer candidates closer to them. In our simulation, everyone has a position on a line. |
+| [Spatial model](https://masiarek.github.io/star-voting-library/07_Concepts/topics/spatial_voting_model.html#the-picture) | Voters prefer candidates closer to them. In our simulations, everyone has a position on a line or on a [two-issue map](MODELS.md). |
 | [Median voter](https://masiarek.github.io/star-voting-library/07_Concepts/topics/spatial_voting_model.html#the-one-theorem-to-know-the-median-voter) | The voter in the middle when we line up an odd number of voters by position. |
 | [Center squeeze](https://masiarek.github.io/star-voting-library/07_Concepts/topics/center_squeeze/index.html) | A broadly liked middle candidate is eliminated early for lack of first choices. |
 | [Spoiler](https://masiarek.github.io/star-voting-library/07_Concepts/topics/spoiler_effect.html#what-it-is) | A losing candidate whose presence changes who wins. |

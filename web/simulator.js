@@ -113,6 +113,8 @@ function answer(total, exact, timing = "") {
       "<p>STAR keeps equal scores. The ranked counts and first choices use <a href='tied-scores.html'>left-to-right order inside ties</a>. This favors earlier columns. Distinct scores require six or fewer candidates.</p>" : "") +
     (p.model === "seeded-stars" ?
       "<p>STAR keeps equal scores. The ranked counts and first choices use a <a href='star-irv.html#equal-stars'>reproducible simulated order</a> inside each voter’s ties. This assumption can change the result.</p>" : "") +
+    (p.model === "clustered" || p.model === "map" ?
+      `<p>Voters ${p.model === "map" ? "form one group" : "form groups"} on a two-issue map and rank candidates by distance. Stars follow distance, so nearby candidates can round to equal stars. <a href='models.html'>How the voter models differ</a>.</p>` : "") +
     (exact === null ? "" : `<p>The exact rate for this model is <b>${pct(exact)}</b>. ` +
       (!ci ? "" : exact >= ci[0] && exact <= ci[1] ? "It lies inside the interval." : "It lies outside the interval.") + "</p>") +
     (timing ? `<p class="key">${timing}</p>` : "");
@@ -190,7 +192,7 @@ function election(plan, trial) {
   const example = call({ op: "election", plan, trial });
   const { profile: p, result: r } = example;
   const n = p.candidates, names = [...Array(n).keys()].map(letter);
-  // Spatial and tied-score models carry a separate ranking.
+  // Distance and tied-score models carry a separate ranking.
   const order = i => p.rankings ? p.rankings[i] : null;
   const groups = new Map();
   p.rows.forEach((row, i) => {

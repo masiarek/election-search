@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voter models · Election Search</title>
+<meta name="description" content="Voter models · How realistic are the invented voters? Every rate on this site comes from invented voters, so every rate depends on how they were invented. Election Search…">
+<meta name="theme-color" content="#073e39">
+<meta property="og:title" content="Voter models · Election Search">
+<meta property="og:description" content="Voter models · How realistic are the invented voters? Every rate on this site comes from invented voters, so every rate depends on how they were invented. Election Search…">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://masiarek.github.io/election-search/models.html">
+<link rel="canonical" href="https://masiarek.github.io/election-search/models.html">
+<link rel="icon" href="symbol.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script defer src="app.js"></script>
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame bar">
+<a class="brand" href="index.html"><img width="35" height="35" alt="" src="symbol.svg">Election Search</a>
+<nav class="major" aria-label="Main"><a href="learn.html">Start here</a><a href="simulate.html">Simulate</a>
+<a href="pilot.html">Compare</a><a href="fsd.html">Requirements</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></nav>
+<button class="search" hidden id="search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg>Search <kbd>/</kbd></button>
+<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><a href="find.html">Find an example</a><a href="star-irv.html">STAR vs RCV-IRV</a><a href="candidate-count.html">Disagreement by field size</a><a href="field-examples.html">3–5 candidates</a><a href="six-candidates.html">Six candidates</a><a href="above-six.html">7–10 candidates</a><a href="best.html">Which winner?</a><a href="walkthrough.html">Video walkthrough</a><a href="tied-scores.html">Equal stars to ranks</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="reporting.html">STAR reporting</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html">Five goals for voting</a><a href="split.html">Vote splitting</a><h2>Research</h2><a href="models.html" aria-current="page">Voter models</a><a href="spatial.html">Voters on a line</a><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
+</div></header>
+<main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><a href="find.html">Find an example</a><a href="star-irv.html">STAR vs RCV-IRV</a><a href="candidate-count.html">Disagreement by field size</a><a href="field-examples.html">3–5 candidates</a><a href="six-candidates.html">Six candidates</a><a href="above-six.html">7–10 candidates</a><a href="best.html">Which winner?</a><a href="walkthrough.html">Video walkthrough</a><a href="tied-scores.html">Equal stars to ranks</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="reporting.html">STAR reporting</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html">Five goals for voting</a><a href="split.html">Vote splitting</a><h2>Research</h2><a href="models.html" aria-current="page">Voter models</a><a href="spatial.html">Voters on a line</a><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
+        <div class="meta"><span class="kicker">Research &nbsp; / &nbsp; Election Search</span>
+        <button type="button" data-print hidden>Print page</button></div><h1 id="voter-models-how-realistic-are-the-invented-voters">Voter models · How realistic are the invented voters?</h1>
+<p>Every rate on this site comes from invented voters, so every rate depends on how they were invented. Election Search offers eight voter models. <strong>For questions about real electorates, use voters in groups on a map</strong> (<code>clustered</code>). The simulator now starts with it. The other models stay for the jobs they do best: exact mathematics, tie handling and center squeeze.</p>
+<p>Every model feeds the same five counts: <a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html">STAR</a>, <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a>, <a href="https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html">Ranked Robin</a>, <a href="https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html">Approval</a> and <a href="https://masiarek.github.io/star-voting-library/06_Other/Plurality/index.html">Plurality</a>. Only the invented voters change.</p>
+<p><a href="simulate.html?event=condorcet-miss&amp;a=0&amp;model=clustered&amp;candidates=5&amp;voters=101&amp;trials=10000&amp;seed=42#simulator">Try groups on a map</a> · <a href="#groups-on-a-map-the-rules">The rules</a> · <a href="#who-misses-the-condorcet-winner-with-groups-on-a-map">Who misses the Condorcet winner?</a> · <a href="#read-more-in-the-library">Read more in the Library</a></p>
+<h2 id="one-test-of-realism-elections-with-no-condorcet-winner">One test of realism: elections with no Condorcet winner</h2>
+<p>A <strong><a href="learn.html#words-used-on-this-site">Condorcet winner</a></strong> beats every rival one-on-one. Sometimes there is none: A beats B, B beats C and C beats A. This is a <strong>majority cycle</strong>, like rock, paper, scissors.</p>
+<p>In real elections cycles are rare but not impossible. The review the Library relies on puts them at roughly 1% to 10% of races, and the first known cycle in a ranked US public election came only in 2021 (<a href="https://masiarek.github.io/star-voting-library/07_Concepts/topics/condorcet/condorcet_criterion_claim_check.html">the evidence, claim-checked</a>). A voter model that floods elections with cycles, or never produces one, tests the methods on elections unlike real ones.</p>
+<p><strong>Groups on a map land in between.</strong> With 101 voters, 0.22% of three-candidate elections have no Condorcet winner, rising to 2.67% with ten candidates. Random rankings (impartial culture) give 8.78% to 48.21%. Voters on a line give none.</p>
+<!-- models:cycles -->
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Candidates</th>
+<th style="text-align: right;">Rankings only</th>
+<th style="text-align: right;">Distinct stars</th>
+<th style="text-align: right;">Voters on a line</th>
+<th style="text-align: right;">One group on a map</th>
+<th style="text-align: right;">Groups on a map</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">8.78% (8,784 of 100,000)</td>
+<td style="text-align: right;">8.73% (8,733 of 100,000)</td>
+<td style="text-align: right;">0.00% (0 of 100,000)</td>
+<td style="text-align: right;">0.15% (148 of 100,000)</td>
+<td style="text-align: right;">0.22% (216 of 100,000)</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">17.43% (17,432 of 100,000)</td>
+<td style="text-align: right;">17.36% (17,357 of 100,000)</td>
+<td style="text-align: right;">0.00% (0 of 100,000)</td>
+<td style="text-align: right;">0.34% (341 of 100,000)</td>
+<td style="text-align: right;">0.49% (489 of 100,000)</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">25.01% (25,008 of 100,000)</td>
+<td style="text-align: right;">24.85% (24,849 of 100,000)</td>
+<td style="text-align: right;">0.00% (0 of 100,000)</td>
+<td style="text-align: right;">0.56% (559 of 100,000)</td>
+<td style="text-align: right;">0.82% (820 of 100,000)</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">31.33% (31,333 of 100,000)</td>
+<td style="text-align: right;">31.10% (31,103 of 100,000)</td>
+<td style="text-align: right;">0.00% (0 of 100,000)</td>
+<td style="text-align: right;">0.85% (847 of 100,000)</td>
+<td style="text-align: right;">1.20% (1,202 of 100,000)</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">36.55% (36,552 of 100,000)</td>
+<td style="text-align: right;">six at most</td>
+<td style="text-align: right;">0.00% (0 of 100,000)</td>
+<td style="text-align: right;">1.13% (1,130 of 100,000)</td>
+<td style="text-align: right;">1.54% (1,538 of 100,000)</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">41.11% (41,111 of 100,000)</td>
+<td style="text-align: right;">six at most</td>
+<td style="text-align: right;">0.00% (0 of 100,000)</td>
+<td style="text-align: right;">1.40% (1,400 of 100,000)</td>
+<td style="text-align: right;">1.90% (1,903 of 100,000)</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">45.00% (45,001 of 100,000)</td>
+<td style="text-align: right;">six at most</td>
+<td style="text-align: right;">0.00% (0 of 100,000)</td>
+<td style="text-align: right;">1.65% (1,647 of 100,000)</td>
+<td style="text-align: right;">2.27% (2,271 of 100,000)</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">48.21% (48,206 of 100,000)</td>
+<td style="text-align: right;">six at most</td>
+<td style="text-align: right;">0.00% (0 of 100,000)</td>
+<td style="text-align: right;">1.87% (1,866 of 100,000)</td>
+<td style="text-align: right;">2.67% (2,667 of 100,000)</td>
+</tr>
+</tbody>
+</table></div>
+<!-- /models:cycles -->
+
+<p>Each cell counts the elections with no Condorcet winner, out of 100,000 elections with 101 voters and seed 42. With an odd number of voters and strict rankings no one-on-one contest can tie, so each of these elections is a majority cycle. Distinct stars allow six candidates at most.</p>
+<ul>
+<li><strong>Random voters flood the elections with cycles.</strong> With ten candidates, 48.21% of random-ranking elections have no Condorcet winner. Distinct stars give nearly the same rates, because they too make every ranking equally likely.</li>
+<li><strong>A line never produces one.</strong> With an odd number of voters, the favourite of the voter in the middle beats everyone (<a href="spatial.html#why-a-condorcet-winner-always-exists-here">why</a>).</li>
+<li><strong>On a map, cycles appear but stay rare.</strong> Groups add about half as many again as one group: 216 against 148 with three candidates, 2,667 against 1,866 with ten.</li>
+<li><strong>Compared with real elections,</strong> groups on a map sit below the review’s 1% to 10% for three to five candidates and inside it for six to ten (1.20% to 2.67%). We did not tune the model to match. See <a href="#an-honest-caveat">the caveat</a>.</li>
+</ul>
+<h3 id="more-voters">More voters</h3>
+<!-- models:cycles-1001 -->
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Candidates</th>
+<th style="text-align: right;">Rankings only</th>
+<th style="text-align: right;">Voters on a line</th>
+<th style="text-align: right;">One group on a map</th>
+<th style="text-align: right;">Groups on a map</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">8.91% (8,915 of 100,000)</td>
+<td style="text-align: right;">0.00% (0 of 100,000)</td>
+<td style="text-align: right;">0.02% (16 of 100,000)</td>
+<td style="text-align: right;">0.07% (72 of 100,000)</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">17.57% (17,569 of 100,000)</td>
+<td style="text-align: right;">0.00% (0 of 100,000)</td>
+<td style="text-align: right;">0.05% (48 of 100,000)</td>
+<td style="text-align: right;">0.20% (198 of 100,000)</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">25.16% (25,165 of 100,000)</td>
+<td style="text-align: right;">0.00% (0 of 100,000)</td>
+<td style="text-align: right;">0.06% (57 of 100,000)</td>
+<td style="text-align: right;">0.34% (335 of 100,000)</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">31.74% (31,739 of 100,000)</td>
+<td style="text-align: right;">0.00% (0 of 100,000)</td>
+<td style="text-align: right;">0.09% (86 of 100,000)</td>
+<td style="text-align: right;">0.48% (476 of 100,000)</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">36.71% (36,707 of 100,000)</td>
+<td style="text-align: right;">0.00% (0 of 100,000)</td>
+<td style="text-align: right;">0.10% (102 of 100,000)</td>
+<td style="text-align: right;">0.66% (657 of 100,000)</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">41.66% (41,663 of 100,000)</td>
+<td style="text-align: right;">0.00% (0 of 100,000)</td>
+<td style="text-align: right;">0.12% (117 of 100,000)</td>
+<td style="text-align: right;">0.83% (828 of 100,000)</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">45.28% (45,278 of 100,000)</td>
+<td style="text-align: right;">0.00% (0 of 100,000)</td>
+<td style="text-align: right;">0.17% (170 of 100,000)</td>
+<td style="text-align: right;">1.00% (1,001 of 100,000)</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">48.90% (48,898 of 100,000)</td>
+<td style="text-align: right;">0.00% (0 of 100,000)</td>
+<td style="text-align: right;">0.19% (191 of 100,000)</td>
+<td style="text-align: right;">1.13% (1,133 of 100,000)</td>
+</tr>
+</tbody>
+</table></div>
+<!-- /models:cycles-1001 -->
+
+<p>The same count with 1,001 voters per election.</p>
+<p>With ten times as many voters, the random models barely change: impartial culture’s cycles never fade. <strong>One group fades almost to nothing</strong>: 16 of 100,000 three-candidate elections and 191 with ten. A single bell-shaped crowd is symmetric around its middle, so in a large electorate the candidate nearest the middle usually beats everyone. <strong>Groups keep four to seven times as many cycles</strong>: 72 with three candidates and 1,133 with ten. Real electorates are lumpy, with parties, regions and communities, and the groups keep that lumpiness at any size. This is the main reason to use them.</p>
+<p>At this size groups on a map stay at 0.07% to 1.13%, at the low end of the review’s range or below it.</p>
+<h2 id="the-eight-models">The eight models</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>How voters are invented</th>
+<th>What it is good for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Groups on a map</strong> (<code>clustered</code>)</td>
+<td>Voters form groups on two issues and prefer nearer candidates. <a href="#groups-on-a-map-the-rules">Rules</a></td>
+<td>Questions about realistic electorates. Cycles occur, but rarely.</td>
+</tr>
+<tr>
+<td><strong>One group on a map</strong> (<code>map</code>)</td>
+<td>The same map, with every voter in one bell-shaped crowd.</td>
+<td>A control: what the groups add.</td>
+</tr>
+<tr>
+<td><strong>Voters on a line</strong> (<code>spatial</code>)</td>
+<td>Voters and candidates on a left–right line. <a href="spatial.html#the-voter-model">Rules</a></td>
+<td><a href="spatial.html">Center squeeze</a>. A Condorcet winner always exists with an odd number of voters, so it never tests a cycle.</td>
+</tr>
+<tr>
+<td><strong>Distinct stars</strong> (<code>strict-stars</code>)</td>
+<td>Each voter deals six cards marked 0 to 5 stars at random. <a href="learn.html#a-model-is-an-assumption">Rules</a></td>
+<td>Testing counting rules, and comparison with <a href="ranked.html">exact mathematics</a>. The command-line default, so published commands still reproduce.</td>
+</tr>
+<tr>
+<td><strong>Stars with ties</strong> (<code>stars</code>)</td>
+<td>Each candidate gets 0–5 stars independently.</td>
+<td>Tie handling.</td>
+</tr>
+<tr>
+<td><strong>Ties left to right</strong> (<code>left-to-right</code>) and <strong>seeded ties</strong> (<code>seeded-stars</code>)</td>
+<td>The same stars, with an order inside each voter’s ties. <a href="tied-scores.html">Rules</a></td>
+<td>How an assumed order changes RCV-IRV.</td>
+</tr>
+<tr>
+<td><strong>Rankings only</strong> (<code>rankings</code>)</td>
+<td>Every ranking equally likely: <a href="https://en.wikipedia.org/wiki/Impartial_culture">impartial culture</a>.</td>
+<td>Exact answers and the two <a href="monotonicity.html">monotonicity</a> searches.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The random models are a deliberate stress test. No voter shares anything with any other, so the electorate has no structure for a method to find. The map models give voters shared positions, and with them a candidate most voters can live with.</p>
+<h2 id="groups-on-a-map-the-rules">Groups on a map: the rules</h2>
+<p>Picture a map with two issues. Left to right is the first issue, such as the economy. Down to up is the second, such as social questions. It counts half as much.</p>
+<ol>
+<li><strong>Voters join groups.</strong> Voters arrive one at a time. On each issue, a new voter picks one of the earlier voters at random and joins that voter’s group. Sometimes the new voter starts a group of their own instead. Big groups attract more members, so a few groups are large and many are small. With 101 voters there are about five groups per issue on average.</li>
+<li><strong>Groups differ by issue.</strong> A voter’s group on the economy is chosen separately from their group on social questions. Two voters can agree on one issue and disagree on the other. These <strong>cross-cutting</strong> groups are what let cycles happen.</li>
+<li><strong>Voters stand near their group.</strong> Each group has a centre. Each voter stands near it, with a spread half the size of the spread between centres.</li>
+<li><strong>Candidates come from the same groups.</strong> Each candidate joins the group of a randomly chosen voter on each issue and stands near its centre.</li>
+<li><strong>Voters prefer nearer candidates.</strong> Each voter ranks candidates by distance on the map, nearest first. Stars follow distance: 5 for the nearest, 0 for the farthest, the rest in a straight line between, rounded to a whole star.</li>
+</ol>
+<p><strong>One group on a map</strong> follows the same rules with every voter and candidate in a single group.</p>
+<h3 id="the-exact-rules">The exact rules</h3>
+<p>These details let anyone rebuild the same ballots. The code is in <a href="https://github.com/masiarek/election-search/blob/main/src/study.rs">the study module</a>.</p>
+<ol>
+<li>Each election has its own random stream (<code>splitmix64-v1</code>), started from the seed plus the election number, as for every other model.</li>
+<li>Voters come first, in order. On each issue, voter number <em>i</em>, counting from 0, draws a whole number <em>r</em> from 0 to <em>i</em>. If <em>r</em> &lt; <em>i</em> the voter joins the group of voter <em>r</em> on that issue. If <em>r</em> = <em>i</em> the voter starts a new group. This is a <a href="https://en.wikipedia.org/wiki/Chinese_restaurant_process">Chinese restaurant process</a> with concentration 1. The expected number of groups is 1 + ½ + ⅓ + … + 1/<em>n</em>: 5.2 with 101 voters and 7.5 with 1,001.</li>
+<li>A new group’s centre is a bell-curve draw: the sum of twelve uniform draws from [0, 1), minus 6. It has mean 0 and standard deviation 1. Each voter’s position is the centre plus their own bell-curve draw divided by 2.</li>
+<li>Candidates come next, in order A, B, C and so on. On each issue, a candidate joins the group of a voter drawn uniformly from all voters, and stands at its centre plus their own bell-curve draw divided by 2.</li>
+<li>Positions on issue 2 are halved. All positions are whole numbers of tiny steps of 2⁻³⁴, so every computer and every browser draws the same ballots.</li>
+<li>The squared distance is computed exactly. A voter ranks candidates by it, nearest first. An exact tie, which practically never happens, keeps alphabetical order.</li>
+<li>Stars are 5 × (farthest − distance) ÷ (farthest − nearest), rounded to the nearest whole star, with halves rounded up. Here a distance is the whole-number square root of the squared distance. Two nearby candidates can round to the same stars while the ranking still separates them, as <a href="spatial.html#when-equal-stars-hide-a-preference">on the line</a>.</li>
+</ol>
+<h3 id="how-it-compares-with-the-model-in-the-star-paper">How it compares with the model in the STAR paper</h3>
+<p><a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/reference/wolk_quinn_ogren_2023.html">Wolk, Quinn and Ogren (2023)</a>, the peer-reviewed STAR study, chose a clustered spatial model for the same reason: impartial culture produces too many cycles and a single bell curve too few. Their model is richer. It draws any number of issues with decreasing weights, bundles related issues into views and lets voters form groups within each view (<a href="https://masiarek.github.io/star-voting-library/03_STAR_PR/01_Learn/simulating_pr.html#how-the-clustered-spatial-model-is-built">how that model is built</a>). Ours keeps two of its ideas: groups that grow by joining earlier voters, and separate groups for separate issues. It fixes two issues weighted 1 and ½, so it can run in the browser and be described in seven rules.</p>
+<h3 id="an-honest-caveat">An honest caveat</h3>
+<p>Choosing a model because its cycle rate looks realistic is a calibration choice, not a neutral one. We fixed the group rule, the half-size spread and the half-weight second issue before measuring, and did not tune them to hit a target. The model is still a model. Stars that follow distance assume every voter uses the full 0–5 scale and scores honestly. The <a href="https://masiarek.github.io/star-voting-library/07_Concepts/topics/election_simulation_models.html#the-standing-caveat-results-are-conditional-on-the-model">Library’s caution</a> applies here too: every conclusion is conditional on the model.</p>
+<h2 id="who-misses-the-condorcet-winner-with-groups-on-a-map">Who misses the Condorcet winner with groups on a map?</h2>
+<p>When a Condorcet winner exists, how often does each method elect someone else? 100,000 elections with 101 voters, seed 42. The first number in parentheses counts misses. The second counts elections where a Condorcet winner existed and the method decided a winner.</p>
+<!-- models:misses -->
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Candidates</th>
+<th style="text-align: right;">STAR</th>
+<th style="text-align: right;">RCV-IRV</th>
+<th style="text-align: right;">Ranked Robin</th>
+<th style="text-align: right;">Approval</th>
+<th style="text-align: right;">Plurality</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3.06% (3,051 of 99,741)</td>
+<td style="text-align: right;">7.62% (7,534 of 98,839)</td>
+<td style="text-align: right;">0.00% (0 of 99,784)</td>
+<td style="text-align: right;">15.97% (15,601 of 97,702)</td>
+<td style="text-align: right;">20.67% (20,329 of 98,362)</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">7.04% (6,994 of 99,350)</td>
+<td style="text-align: right;">16.28% (15,488 of 95,131)</td>
+<td style="text-align: right;">0.00% (0 of 99,511)</td>
+<td style="text-align: right;">25.02% (23,777 of 95,044)</td>
+<td style="text-align: right;">34.38% (33,440 of 97,258)</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">10.47% (10,364 of 98,974)</td>
+<td style="text-align: right;">24.08% (21,000 of 87,219)</td>
+<td style="text-align: right;">0.00% (0 of 99,180)</td>
+<td style="text-align: right;">31.73% (29,555 of 93,157)</td>
+<td style="text-align: right;">44.80% (43,096 of 96,205)</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">13.33% (13,130 of 98,536)</td>
+<td style="text-align: right;">31.24% (23,585 of 75,492)</td>
+<td style="text-align: right;">0.00% (0 of 98,798)</td>
+<td style="text-align: right;">37.05% (33,916 of 91,539)</td>
+<td style="text-align: right;">52.88% (50,271 of 95,058)</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">16.09% (15,794 of 98,138)</td>
+<td style="text-align: right;">37.75% (23,344 of 61,844)</td>
+<td style="text-align: right;">0.00% (0 of 98,462)</td>
+<td style="text-align: right;">41.54% (37,417 of 90,076)</td>
+<td style="text-align: right;">59.38% (55,818 of 93,998)</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">18.62% (18,192 of 97,702)</td>
+<td style="text-align: right;">43.85% (20,560 of 46,887)</td>
+<td style="text-align: right;">0.00% (0 of 98,097)</td>
+<td style="text-align: right;">45.29% (40,094 of 88,534)</td>
+<td style="text-align: right;">64.42% (59,771 of 92,780)</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">20.87% (20,296 of 97,237)</td>
+<td style="text-align: right;">49.04% (15,941 of 32,505)</td>
+<td style="text-align: right;">0.00% (0 of 97,729)</td>
+<td style="text-align: right;">48.46% (42,203 of 87,097)</td>
+<td style="text-align: right;">68.66% (62,883 of 91,591)</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">22.83% (22,083 of 96,738)</td>
+<td style="text-align: right;">53.29% (11,011 of 20,662)</td>
+<td style="text-align: right;">0.00% (0 of 97,333)</td>
+<td style="text-align: right;">51.44% (43,924 of 85,390)</td>
+<td style="text-align: right;">71.83% (64,988 of 90,479)</td>
+</tr>
+</tbody>
+</table></div>
+<!-- /models:misses -->
+
+<ul>
+<li><strong>Center squeeze is much rarer with groups.</strong> With three candidates, RCV-IRV misses the Condorcet winner in 7.62% of decided elections here, against 33.90% <a href="spatial.html#the-answer-in-one-table">on a line</a>. Candidates come from the voters’ own groups, so the Condorcet winner is less often squeezed between two rivals. The rate still rises to 53.29% with ten candidates.</li>
+<li><strong>STAR misses less often than RCV-IRV at every size</strong>, from 3.06% with three candidates to 22.83% with ten. On a line the STAR rates were 4.02% and 32.30%.</li>
+<li><strong>Ranked Robin never misses</strong>, because it elects any Condorcet winner.</li>
+<li><strong>Approval</strong> at 3 stars or more misses more often than RCV-IRV up to eight candidates and less often at nine and ten. <strong>Plurality</strong> misses most at every size, from 20.67% to 71.83%.</li>
+<li><strong>Watch the denominators.</strong> With ten candidates, ties for last place stopped 78,766 of the 100,000 RCV-IRV counts. Its 53.29% comes from the 20,662 decided elections that had a Condorcet winner. STAR decided 96,738 of them.</li>
+</ul>
+<h3 id="full-counts">Full counts</h3>
+<p>Every rate with its numerator, denominator, 95% <a href="learn.html#more-elections-smaller-error">Wilson interval</a> and the elections left out. “No Condorcet winner” elections have nothing to miss. “Tie unresolved” means the method’s own tiebreak steps could not settle a tie. Election Search reports these and never draws lots.</p>
+<!-- models:full -->
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Candidates</th>
+<th>Method</th>
+<th style="text-align: right;">Missed</th>
+<th style="text-align: right;">Eligible</th>
+<th style="text-align: right;">Rate</th>
+<th>95% interval</th>
+<th>Left out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">3</td>
+<td>STAR</td>
+<td style="text-align: right;">3,051</td>
+<td style="text-align: right;">99,741</td>
+<td style="text-align: right;">3.06%</td>
+<td>2.95% to 3.17%</td>
+<td>43 tie unresolved, 216 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>RCV-IRV</td>
+<td style="text-align: right;">7,534</td>
+<td style="text-align: right;">98,839</td>
+<td style="text-align: right;">7.62%</td>
+<td>7.46% to 7.79%</td>
+<td>949 tie unresolved, 212 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Ranked Robin</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">99,784</td>
+<td style="text-align: right;">0.00%</td>
+<td>0.00% to 0.004%</td>
+<td>7 tie unresolved, 209 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Approval</td>
+<td style="text-align: right;">15,601</td>
+<td style="text-align: right;">97,702</td>
+<td style="text-align: right;">15.97%</td>
+<td>15.74% to 16.20%</td>
+<td>2,109 tie unresolved, 189 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Plurality</td>
+<td style="text-align: right;">20,329</td>
+<td style="text-align: right;">98,362</td>
+<td style="text-align: right;">20.67%</td>
+<td>20.42% to 20.92%</td>
+<td>1,428 tie unresolved, 210 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>STAR</td>
+<td style="text-align: right;">6,994</td>
+<td style="text-align: right;">99,350</td>
+<td style="text-align: right;">7.04%</td>
+<td>6.88% to 7.20%</td>
+<td>162 tie unresolved, 488 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>RCV-IRV</td>
+<td style="text-align: right;">15,488</td>
+<td style="text-align: right;">95,131</td>
+<td style="text-align: right;">16.28%</td>
+<td>16.05% to 16.52%</td>
+<td>4,413 tie unresolved, 456 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Ranked Robin</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">99,511</td>
+<td style="text-align: right;">0.00%</td>
+<td>0.00% to 0.004%</td>
+<td>489 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Approval</td>
+<td style="text-align: right;">23,777</td>
+<td style="text-align: right;">95,044</td>
+<td style="text-align: right;">25.02%</td>
+<td>24.74% to 25.29%</td>
+<td>4,505 tie unresolved, 451 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Plurality</td>
+<td style="text-align: right;">33,440</td>
+<td style="text-align: right;">97,258</td>
+<td style="text-align: right;">34.38%</td>
+<td>34.08% to 34.68%</td>
+<td>2,265 tie unresolved, 477 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>STAR</td>
+<td style="text-align: right;">10,364</td>
+<td style="text-align: right;">98,974</td>
+<td style="text-align: right;">10.47%</td>
+<td>10.28% to 10.66%</td>
+<td>209 tie unresolved, 817 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>RCV-IRV</td>
+<td style="text-align: right;">21,000</td>
+<td style="text-align: right;">87,219</td>
+<td style="text-align: right;">24.08%</td>
+<td>23.79% to 24.36%</td>
+<td>12,082 tie unresolved, 699 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>Ranked Robin</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">99,180</td>
+<td style="text-align: right;">0.00%</td>
+<td>0.00% to 0.004%</td>
+<td>4 tie unresolved, 816 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>Approval</td>
+<td style="text-align: right;">29,555</td>
+<td style="text-align: right;">93,157</td>
+<td style="text-align: right;">31.73%</td>
+<td>31.43% to 32.03%</td>
+<td>6,098 tie unresolved, 745 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>Plurality</td>
+<td style="text-align: right;">43,096</td>
+<td style="text-align: right;">96,205</td>
+<td style="text-align: right;">44.80%</td>
+<td>44.48% to 45.11%</td>
+<td>3,001 tie unresolved, 794 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>STAR</td>
+<td style="text-align: right;">13,130</td>
+<td style="text-align: right;">98,536</td>
+<td style="text-align: right;">13.33%</td>
+<td>13.11% to 13.54%</td>
+<td>264 tie unresolved, 1,200 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>RCV-IRV</td>
+<td style="text-align: right;">23,585</td>
+<td style="text-align: right;">75,492</td>
+<td style="text-align: right;">31.24%</td>
+<td>30.91% to 31.57%</td>
+<td>23,605 tie unresolved, 903 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Ranked Robin</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">98,798</td>
+<td style="text-align: right;">0.00%</td>
+<td>0.00% to 0.004%</td>
+<td>4 tie unresolved, 1,198 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Approval</td>
+<td style="text-align: right;">33,916</td>
+<td style="text-align: right;">91,539</td>
+<td style="text-align: right;">37.05%</td>
+<td>36.74% to 37.36%</td>
+<td>7,354 tie unresolved, 1,107 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Plurality</td>
+<td style="text-align: right;">50,271</td>
+<td style="text-align: right;">95,058</td>
+<td style="text-align: right;">52.88%</td>
+<td>52.57% to 53.20%</td>
+<td>3,796 tie unresolved, 1,146 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>STAR</td>
+<td style="text-align: right;">15,794</td>
+<td style="text-align: right;">98,138</td>
+<td style="text-align: right;">16.09%</td>
+<td>15.87% to 16.32%</td>
+<td>327 tie unresolved, 1,535 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>RCV-IRV</td>
+<td style="text-align: right;">23,344</td>
+<td style="text-align: right;">61,844</td>
+<td style="text-align: right;">37.75%</td>
+<td>37.37% to 38.13%</td>
+<td>37,221 tie unresolved, 935 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>Ranked Robin</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">98,462</td>
+<td style="text-align: right;">0.00%</td>
+<td>0.00% to 0.004%</td>
+<td>3 tie unresolved, 1,535 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>Approval</td>
+<td style="text-align: right;">37,417</td>
+<td style="text-align: right;">90,076</td>
+<td style="text-align: right;">41.54%</td>
+<td>41.22% to 41.86%</td>
+<td>8,546 tie unresolved, 1,378 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>Plurality</td>
+<td style="text-align: right;">55,818</td>
+<td style="text-align: right;">93,998</td>
+<td style="text-align: right;">59.38%</td>
+<td>59.07% to 59.70%</td>
+<td>4,539 tie unresolved, 1,463 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>STAR</td>
+<td style="text-align: right;">18,192</td>
+<td style="text-align: right;">97,702</td>
+<td style="text-align: right;">18.62%</td>
+<td>18.38% to 18.87%</td>
+<td>402 tie unresolved, 1,896 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>RCV-IRV</td>
+<td style="text-align: right;">20,560</td>
+<td style="text-align: right;">46,887</td>
+<td style="text-align: right;">43.85%</td>
+<td>43.40% to 44.30%</td>
+<td>52,252 tie unresolved, 861 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Ranked Robin</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">98,097</td>
+<td style="text-align: right;">0.00%</td>
+<td>0.00% to 0.004%</td>
+<td>1 tie unresolved, 1,902 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Approval</td>
+<td style="text-align: right;">40,094</td>
+<td style="text-align: right;">88,534</td>
+<td style="text-align: right;">45.29%</td>
+<td>44.96% to 45.61%</td>
+<td>9,771 tie unresolved, 1,695 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Plurality</td>
+<td style="text-align: right;">59,771</td>
+<td style="text-align: right;">92,780</td>
+<td style="text-align: right;">64.42%</td>
+<td>64.11% to 64.73%</td>
+<td>5,422 tie unresolved, 1,798 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>STAR</td>
+<td style="text-align: right;">20,296</td>
+<td style="text-align: right;">97,237</td>
+<td style="text-align: right;">20.87%</td>
+<td>20.62% to 21.13%</td>
+<td>502 tie unresolved, 2,261 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>RCV-IRV</td>
+<td style="text-align: right;">15,941</td>
+<td style="text-align: right;">32,505</td>
+<td style="text-align: right;">49.04%</td>
+<td>48.50% to 49.59%</td>
+<td>66,731 tie unresolved, 764 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>Ranked Robin</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">97,729</td>
+<td style="text-align: right;">0.00%</td>
+<td>0.00% to 0.004%</td>
+<td>1 tie unresolved, 2,270 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>Approval</td>
+<td style="text-align: right;">42,203</td>
+<td style="text-align: right;">87,097</td>
+<td style="text-align: right;">48.46%</td>
+<td>48.12% to 48.79%</td>
+<td>10,902 tie unresolved, 2,001 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>Plurality</td>
+<td style="text-align: right;">62,883</td>
+<td style="text-align: right;">91,591</td>
+<td style="text-align: right;">68.66%</td>
+<td>68.36% to 68.96%</td>
+<td>6,268 tie unresolved, 2,141 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>STAR</td>
+<td style="text-align: right;">22,083</td>
+<td style="text-align: right;">96,738</td>
+<td style="text-align: right;">22.83%</td>
+<td>22.56% to 23.09%</td>
+<td>611 tie unresolved, 2,651 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>RCV-IRV</td>
+<td style="text-align: right;">11,011</td>
+<td style="text-align: right;">20,662</td>
+<td style="text-align: right;">53.29%</td>
+<td>52.61% to 53.97%</td>
+<td>78,766 tie unresolved, 572 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>Ranked Robin</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">97,333</td>
+<td style="text-align: right;">0.00%</td>
+<td>0.000% to 0.004%</td>
+<td>3 tie unresolved, 2,664 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>Approval</td>
+<td style="text-align: right;">43,924</td>
+<td style="text-align: right;">85,390</td>
+<td style="text-align: right;">51.44%</td>
+<td>51.10% to 51.77%</td>
+<td>12,248 tie unresolved, 2,362 no Condorcet winner</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>Plurality</td>
+<td style="text-align: right;">64,988</td>
+<td style="text-align: right;">90,479</td>
+<td style="text-align: right;">71.83%</td>
+<td>71.53% to 72.12%</td>
+<td>7,038 tie unresolved, 2,483 no Condorcet winner</td>
+</tr>
+</tbody>
+</table></div>
+<!-- /models:full -->
+
+<h2 id="try-it">Try it</h2>
+<p><a href="simulate.html?event=condorcet-miss&amp;a=0&amp;model=clustered&amp;candidates=5&amp;voters=101&amp;trials=10000&amp;seed=42#simulator">Run 10,000 elections with five candidates</a> in the browser, then switch <strong>Ballots</strong> to compare models. Open an example to see each voter’s stars beside their ranking.</p>
+<p>In Rust, repeat any cell:</p>
+<pre><code class="language-sh">cargo run --release -- simulate --model clustered --event condorcet-miss --method star --candidates 5 --voters 101 --trials 100000 --examples 0
+</code></pre>
+<p>Use <code>--method rr</code> to count the elections with no Condorcet winner. Ranked Robin elects a Condorcet winner whenever one exists, so the elections it leaves out are exactly those without one. <code>python3 -B tools/models.py</code> remeasures every table on this page and saves <a href="models.json">the data</a>.</p>
+<h2 id="read-more-in-the-library">Read more in the Library</h2>
+<p>The <a href="https://masiarek.github.io/star-voting-library/">STAR Voting Library</a> explains the models in more depth:</p>
+<ul>
+<li><a href="https://masiarek.github.io/star-voting-library/07_Concepts/topics/election_simulation_models.html">Election simulation models</a> · the full menu, from impartial culture to spatial models, and why results are conditional on the model</li>
+<li><a href="https://masiarek.github.io/star-voting-library/07_Concepts/topics/spatial_voting_model.html">The spatial model</a> · voters and candidates as points on a map, the median voter and center squeeze</li>
+<li><a href="https://masiarek.github.io/star-voting-library/07_Concepts/topics/statistical_cultures.html">Statistical cultures</a> · what the random models are called and what their parameters do</li>
+<li><a href="https://masiarek.github.io/star-voting-library/07_Concepts/topics/euclidean_spaces.html">The six Euclidean spaces</a> · the shapes simulated electorates are drawn from</li>
+<li><a href="https://masiarek.github.io/star-voting-library/07_Concepts/topics/vse_sim.html">vse-sim, read from source</a> · the hierarchical-cluster model behind the published VSE charts</li>
+<li><a href="https://masiarek.github.io/star-voting-library/03_STAR_PR/01_Learn/simulating_pr.html#how-the-clustered-spatial-model-is-built">Simulating proportional systems</a> · how the STAR paper’s clustered model is built</li>
+<li><a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/reference/wolk_quinn_ogren_2023.html">Wolk, Quinn and Ogren (2023)</a> · why the STAR paper chose a clustered model</li>
+</ul>
+        <p class="end"><a href="https://github.com/masiarek/election-search/blob/main/MODELS.md">Read source on GitHub ↗</a></p></article></div></main>
+<footer><div class="frame"><span>Election Search · Synthetic research examples</span><a href="learn.html">Start here</a><a href="guide.html">Rust guide</a><a href="decisions.html">Decisions</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></footer>
+<dialog aria-label="Search this library"><form method="dialog">
+<label for="query">Search Election Search</label><button aria-label="Close search">Close</button></form>
+<input type="search" id="query" placeholder="Try runoff, majority, C03 or FR-16" autocomplete="off">
+<div id="matches" aria-live="polite"></div></dialog>
+</body></html>

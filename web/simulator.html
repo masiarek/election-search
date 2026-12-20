@@ -16,12 +16,14 @@
     <label id="sim-a-label">Method <select id="sim-a"></select></label>
     <label id="sim-b-label">Compared with <select id="sim-b"></select></label>
     <label class="model">Ballots <select id="sim-model">
+      <option value="clustered" selected>Voters in groups on a map: stars and rankings</option>
       <option value="strict-stars">0–5 stars, distinct scores</option>
       <option value="stars">0–5 stars, ties allowed</option>
       <option value="left-to-right">Equal stars ranked left to right</option>
       <option value="seeded-stars">Equal stars with a seeded ranking</option>
       <option value="rankings">Rankings only</option>
       <option value="spatial">Voters on a line: stars and rankings</option>
+      <option value="map">Voters in one group on a map: stars and rankings</option>
     </select></label>
     <label>Candidates <select id="sim-candidates"><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
     <label>Voters <input id="sim-voters" type="number" min="2" max="1001" value="17" inputmode="numeric" required></label>

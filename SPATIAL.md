@@ -69,6 +69,8 @@ Line up an odd number of voters from left to right. The voter in the middle is t
 
 All the studies on this page use odd numbers of voters. [The tests](tests/research.rs) check for a Condorcet winner and a Ranked Robin win across eight field sizes. With an even number of voters a head-to-head tie can leave the election without a strict Condorcet winner.
 
+A line is the easiest map to reason about, but it can never test a majority cycle. On a two-issue map where voters form groups, cycles do occur, though rarely. [Voter models](MODELS.md) compares how often each model produces one and repeats this question with voters in groups.
+
 ## A small example of center squeeze
 
 **How can B beat both rivals one-on-one and still go out first?** Nine voters choose among A on the left, B in the middle and C on the right. Two put B first. The other seven put B second. RCV-IRV eliminates B before any of those seven ballots can reach B. That’s [center squeeze](https://masiarek.github.io/star-voting-library/07_Concepts/topics/center_squeeze/index.html).
