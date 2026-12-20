@@ -94,6 +94,11 @@ python3 -B tools/check_reference.py ../reference-library ../reference-counter
 .venv/bin/python -B tools/check_docs.py
 </code></pre>
 <p>The standalone exporter checks totals and winners and saves the inputs and full engine output in <a href="https://github.com/masiarek/election-search/blob/main/reference/counts.json">the report file</a>. The reader can display Brook’s four scenarios without a network request. Some Library comparisons derive other ballots from stars. Use the separately listed races to check what BetterVoting counted.</p>
+<h2 id="draw-the-star-card-for-a-library-case">Draw the STAR card for a Library case</h2>
+<p>The STAR card is the one STAR picture for this site and the <a href="https://masiarek.github.io/star-voting-library/">STAR Voting Library</a>. It prints every number: total stars, one runoff tile per ballot, and each finalist's runoff count with its share of the voters who had a preference. <a href="https://github.com/masiarek/election-search/blob/main/tools/star_card.mjs">The card tool</a> reads a Library case's ballots, counts them with the Rust client and draws the card with candidate names.</p>
+<pre><code class="language-sh">cargo build --release --locked
+node tools/star_card.mjs ../star-voting-library/&lt;case dir&gt;/cases/&lt;stem&gt;.yaml ../star-voting-library/&lt;case dir&gt;/cases/img/&lt;stem&gt;_star.svg
+</code></pre>
 <h2 id="changing-a-baseline">Changing a baseline</h2>
 <p>Propose a revision change separately. Compare the ballot, method, tie rules and expected trace with the prior version. Document the reason for every changed result. Preserve the previous inputs in version history. Record the exact commands and observations in <a href="tests.html#evidence">Tests</a>. Updating the test answer to match a new result requires an independent explanation.</p>
         <p class="end"><a href="https://github.com/masiarek/election-search/blob/main/CONTRIBUTING.md">Read source on GitHub ↗</a></p></article></div></main>

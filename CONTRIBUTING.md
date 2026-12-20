@@ -107,6 +107,15 @@ The [BetterVoting report exporter](tools/bv_reports.py) runs the Library engine 
 
 The standalone exporter checks totals and winners and saves the inputs and full engine output in [the report file](https://github.com/masiarek/election-search/blob/main/reference/counts.json). The reader can display Brook’s four scenarios without a network request. Some Library comparisons derive other ballots from stars. Use the separately listed races to check what BetterVoting counted.
 
+## Draw the STAR card for a Library case
+
+The STAR card is the one STAR picture for this site and the [STAR Voting Library](https://masiarek.github.io/star-voting-library/). It prints every number: total stars, one runoff tile per ballot, and each finalist's runoff count with its share of the voters who had a preference. [The card tool](tools/star_card.mjs) reads a Library case's ballots, counts them with the Rust client and draws the card with candidate names.
+
+```sh
+cargo build --release --locked
+node tools/star_card.mjs ../star-voting-library/<case dir>/cases/<stem>.yaml ../star-voting-library/<case dir>/cases/img/<stem>_star.svg
+```
+
 ## Changing a baseline
 
 Propose a revision change separately. Compare the ballot, method, tie rules and expected trace with the prior version. Document the reason for every changed result. Preserve the previous inputs in version history. Record the exact commands and observations in [Tests](TESTS.md#evidence). Updating the test answer to match a new result requires an independent explanation.
