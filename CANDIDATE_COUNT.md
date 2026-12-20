@@ -35,6 +35,8 @@ To compare all eight field sizes, keep one model throughout. Try [101 voters wit
 
 ## How the study works
 
+For comparison, [Wolk, Quinn and Ogren (2023)](https://link.springer.com/article/10.1007/s10602-022-09389-3#Sec8) ask how much satisfaction the winning candidate delivers in a model of voters’ preferences. Here we ask whether two methods name the same winner. Two winners can be equally popular, and two methods can agree on a winner who scores poorly by another measure.
+
 Each setting runs trials 1 through 10,000 with seed 42. There are seven electorate sizes and 28 combinations of field size and ballot model per electorate, or 196 settings. Each trial gives the same voters to both methods. Different field sizes sample new elections. We do not insert one candidate into a fixed race. The two ordering rules share exactly the same scores for each trial.
 
 We divide different winners by elections with **two decided results**. The 95% Wilson intervals describe sampling variation within that model. They cannot correct for the cases that drop out or predict actual elections. For election rules, assumptions and ties, read [how we compare winners](BEST.md#are-we-comparing-the-same-preferences).

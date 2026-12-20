@@ -1274,5 +1274,171 @@
         "note": "RCV-IRV uses seeded order within ties. The rankings include all candidates, including those with zero stars."
       }
     ]
+  },
+  "BV2206": {
+    "election": "7mckyg",
+    "title": "Aster and Bluebell both get five stars",
+    "voters": 57,
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "Clover",
+        "ballots": ["Aster,Bluebell,Clover", "5,5,0", "5,5,0", "5,5,0", "5,5,0", "5,5,0", "5,5,0", "5,5,0", "5,5,0", "5,5,0", "5,0,0", "5,0,0", "5,0,0", "5,0,0", "5,0,0", "5,0,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4"]
+      }
+    ]
+  },
+  "BV2207": {
+    "election": "b6xrdr",
+    "title": "Nine voters lower only Aster",
+    "voters": 57,
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "Bluebell",
+        "ballots": ["Aster,Bluebell,Clover", "5,0,0", "5,0,0", "5,0,0", "5,0,0", "5,0,0", "5,0,0", "4,5,0", "4,5,0", "4,5,0", "4,5,0", "4,5,0", "4,5,0", "4,5,0", "4,5,0", "4,5,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4"]
+      }
+    ]
+  },
+  "BV2227": {
+    "election": "3xgkck",
+    "title": "The compromise leaves first",
+    "voters": 34,
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "Center",
+        "ballots": ["Left,Center,Right", "5,3,0", "5,3,0", "5,3,0", "5,3,0", "5,3,0", "5,3,0", "5,3,0", "5,3,0", "5,3,0", "5,3,0", "5,3,0", "5,3,0", "3,5,0", "3,5,0", "3,5,0", "3,5,0", "0,5,3", "0,5,3", "0,5,3", "0,5,3", "0,5,3", "0,3,5", "0,3,5", "0,3,5", "0,3,5", "0,3,5", "0,3,5", "0,3,5", "0,3,5", "0,3,5", "0,3,5", "0,3,5", "0,3,5", "0,3,5"]
+      },
+      {
+        "method": "IRV",
+        "winner": "Right",
+        "eliminated": ["Center"],
+        "ballots": ["13:Right>Center>Left", "12:Left>Center>Right", "5:Center>Right>Left", "4:Center>Left>Right"]
+      },
+      {
+        "method": "RankedRobin",
+        "winner": "Center",
+        "ballots": ["13:Right>Center>Left", "12:Left>Center>Right", "5:Center>Right>Left", "4:Center>Left>Right"]
+      }
+    ]
+  },
+  "BV2228": {
+    "election": "bgcmxx",
+    "title": "Two voters put Center first",
+    "voters": 34,
+    "races": [
+      {
+        "method": "IRV",
+        "winner": "Center",
+        "eliminated": ["Left"],
+        "ballots": ["13:Right>Center>Left", "10:Left>Center>Right", "6:Center>Left>Right", "5:Center>Right>Left"]
+      }
+    ]
+  },
+  "BV2338": {
+    "election": "vch6mr",
+    "title": "Favorite Betrayal and Later-No-Harm — one voter at a time",
+    "voters": 9,
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "Bess",
+        "label": "Bess gets three more stars",
+        "ballots": ["Amir,Bess,Cato", "5,3,0", "5,0,0", "5,0,0", "5,0,0", "2,5,0", "2,5,0", "0,1,5", "0,1,5", "0,1,5"]
+      },
+      {
+        "method": "IRV",
+        "winner": "Amir",
+        "label": "Cato only",
+        "eliminated": ["Bess"],
+        "ballots": ["4:Amir>Bess", "2:Cato>Bess", "2:Bess>Amir", "1:Cato"]
+      },
+      {
+        "method": "IRV",
+        "winner": "Bess",
+        "label": "Bess then Cato",
+        "eliminated": ["Cato"],
+        "ballots": ["4:Amir>Bess", "2:Cato>Bess", "2:Bess>Amir", "1:Bess>Cato"]
+      }
+    ]
+  },
+  "BV2339": {
+    "election": "6q238g",
+    "title": "Favorite Betrayal in STAR — can Aster keep five stars?",
+    "voters": 57,
+    "races": [
+      {
+        "method": "STAR",
+        "winner": "Clover",
+        "label": "Aster at five",
+        "ballots": ["Aster,Bluebell,Clover", "5,5,0", "5,5,0", "5,5,0", "5,5,0", "5,0,0", "5,0,0", "5,0,0", "5,0,0", "5,0,0", "5,0,0", "4,5,0", "4,5,0", "4,5,0", "4,5,0", "4,5,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4"]
+      },
+      {
+        "method": "STAR",
+        "winner": "Bluebell",
+        "label": "Aster at three",
+        "ballots": ["Aster,Bluebell,Clover", "5,5,0", "5,5,0", "5,5,0", "5,0,0", "5,0,0", "5,0,0", "5,0,0", "5,0,0", "5,0,0", "4,5,0", "4,5,0", "4,5,0", "4,5,0", "4,5,0", "3,5,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,1,0", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4", "0,0,4"]
+      }
+    ]
+  },
+  "BV2340": {
+    "election": "373gyv",
+    "title": "Blue, Pink, Gold — would a fourth space count?",
+    "voters": 18,
+    "races": [
+      {
+        "method": "IRV",
+        "winner": "Purple",
+        "label": "Three spaces",
+        "eliminated": ["Gold", "Pink", "Blue"],
+        "ballots": ["6:Purple>Green>Blue", "5:Green>Blue>Purple", "3:Blue>Purple>Green", "2:Pink>Green>Purple", "1:Blue>Pink>Gold", "1:Gold>Green>Purple"]
+      },
+      {
+        "method": "IRV",
+        "winner": "Purple",
+        "label": "Add Purple fourth",
+        "eliminated": ["Gold", "Pink", "Blue"],
+        "ballots": ["6:Purple>Green>Blue", "5:Green>Blue>Purple", "3:Blue>Purple>Green", "2:Pink>Green>Purple", "1:Blue>Pink>Gold>Purple", "1:Gold>Green>Purple"]
+      }
+    ]
+  },
+  "BV2341": {
+    "election": "vbqj9g",
+    "title": "Four colors — what if all 20 voters filled three spaces?",
+    "voters": 20,
+    "races": [
+      {
+        "method": "IRV",
+        "winner": "Purple",
+        "label": "Add Purple next",
+        "eliminated": ["Pink", "Blue"],
+        "ballots": ["7:Purple>Green>Blue", "5:Green>Blue>Pink", "2:Blue>Green>Purple", "2:Blue>Pink>Purple", "2:Pink>Purple>Green", "1:Blue>Purple>Green", "1:Pink>Green>Purple"]
+      },
+      {
+        "method": "IRV",
+        "winner": "Green",
+        "label": "Add Green next",
+        "eliminated": ["Pink", "Blue"],
+        "ballots": ["7:Purple>Green>Blue", "5:Green>Blue>Pink", "2:Pink>Green>Purple", "2:Blue>Green>Purple", "2:Blue>Pink>Green", "1:Blue>Purple>Green", "1:Pink>Purple>Green"]
+      }
+    ]
+  },
+  "BV2342": {
+    "election": "h78yqh",
+    "title": "Three ice cream flavors — Approval and Choose-One",
+    "voters": 3,
+    "races": [
+      {
+        "method": "Approval",
+        "winner": "Vanilla",
+        "ballots": ["Chocolate,Vanilla,Strawberry", "1,1,0", "1,1,0", "0,1,1"],
+        "note": "The report preserves the initial three practice ballots. New submissions in the live draft can change the totals."
+      },
+      {
+        "method": "Plurality",
+        "winner": "Chocolate",
+        "ballots": ["Chocolate,Vanilla,Strawberry", "1,0,0", "1,0,0", "0,1,0"]
+      }
+    ]
   }
 }

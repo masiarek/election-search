@@ -6,6 +6,8 @@ This checks one [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Othe
 
 [Read the six-color strategy legend](#what-the-six-colors-mean) · [Skip to the replication](#which-results-changed)
 
+For the later peer-reviewed study, see [Wolk, Quinn and Ogren (2023), section 5](https://link.springer.com/article/10.1007/s10602-022-09389-3#Sec8) and the [Library’s reading guide](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/reference/wolk_quinn_ogren_2023.html). The six-color graphic below appeared in a 2020 article. Reproducing that chart and reproducing the 2023 study are separate tasks.
+
 ## What the six colors mean
 
 In the [five-method chart in Sara Wolk’s article](https://sarawolk.medium.com/2020-vision-could-star-voting-slay-the-electability-dragon-a4eddb5ade75), **each row is a voting method**. Each color changes how voters fill out their ballots. Farther right means higher average voter satisfaction efficiency (VSE) under that model. The chart uses the label IRV for [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html).

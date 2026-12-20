@@ -1,0 +1,167 @@
+======================================================================
+BV2207 · Nine voters lower only Aster
+======================================================================
+https://bettervoting.com/b6xrdr/results
+57 synthetic ballots per race · One winner per race
+
+Race  Method            Winner
+1     STAR              Bluebell
+
+“Winner” means BetterVoting and the STAR Voting Library agree.
+Larry Hastings’s STAR engine counts the scores and the automatic runoff.
+Any comparisons derived from stars use the Library’s conversion rules.
+For other races, read the separate count using that race’s own ballots.
+
+Library revision f6e6993bc7d3c22493e06c96930e737b0253a97a
+
+======================================================================
+RACE 1 · STAR
+======================================================================
+Winner                   Bluebell
+
+======================================================================
+SOURCE FILE:     bv2207_b6xrdr_race_1.yaml
+TABULATED FILE:  bv2207_b6xrdr_race_1_tabulated.txt
+======================================================================
+
+election_title: "BV2207 · Race 1 · STAR"
+bv_test_id: BV2207
+bv_election_id: b6xrdr
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Aster,Bluebell,Clover
+  5,0,0
+  5,0,0
+  5,0,0
+  5,0,0
+  5,0,0
+  5,0,0
+  4,5,0
+  4,5,0
+  4,5,0
+  4,5,0
+  4,5,0
+  4,5,0
+  4,5,0
+  4,5,0
+  4,5,0
+  0,1,0
+  0,1,0
+  0,1,0
+  0,1,0
+  0,1,0
+  0,1,0
+  0,1,0
+  0,1,0
+  0,1,0
+  0,1,0
+  0,1,0
+  0,1,0
+  0,1,0
+  0,1,0
+  0,1,0
+  0,1,0
+  0,1,0
+  0,1,0
+  0,1,0
+  0,1,0
+  0,1,0
+  0,1,0
+  0,1,0
+  0,1,0
+  0,0,4
+  0,0,4
+  0,0,4
+  0,0,4
+  0,0,4
+  0,0,4
+  0,0,4
+  0,0,4
+  0,0,4
+  0,0,4
+  0,0,4
+  0,0,4
+  0,0,4
+  0,0,4
+  0,0,4
+  0,0,4
+  0,0,4
+  0,0,4
+expected_winners: ["Bluebell"]
+
+# file: bv2207_b6xrdr_race_1.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== BV2207 · Race 1 · STAR ===
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+                 |     Aster    | * Bluebell  |  * Clover   |
+-------------------------------------------------------------
+         Aster > |     ---      | 6 - 18 - 33 |15 - 24 - 18 |
+    * Bluebell > | 33 - 18 -  6 |    ---      |33 -  6 - 18 |
+      * Clover > | 18 - 24 - 15 |18 -  6 - 33 |    ---      |
+
+[Condorcet Winner]
+  Condorcet Winner: Bluebell — matches the STAR winner
+
+[Condorcet Loser]
+  Condorcet Loser: Aster — loses every head-to-head matchup
+
+[Divergence from STAR]
+  STAR     = Bluebell
+  Approval = Clover   (differs from STAR)
+
+[Runoff Reversal]
+ - Score Round Winner(s) = (Clover)
+ - Runoff Round Winner   = (Bluebell)
+  Candidate Clover earned the highest total score, but
+  Candidate Bluebell won the automatic runoff — not a malfunction,
+  STAR working as designed: the runoff elects the finalist preferred
+  by the majority (of voters with a preference).
+
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 57 ballots.
+Count × Aster,Bluebell,Clover
+   24 ×     0,       1,     0
+   18 ×     0,       0,     4
+    9 ×     4,       5,     0
+    6 ×     5,       0,     0
+
+[Score Distribution] (how many ballots gave each star rating)
+                   Score
+Candidate   5   4   3   2   1   0  | Total   Avg
+Aster       6   9   0   0   0  42  |    66   1.2
+Bluebell    9   0   0   0  24  24  |    69   1.2
+Clover      0  18   0   0   0  39  |    72   1.3
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Clover        -- 72 -- First place
+   Bluebell      -- 69 -- Second place
+   Aster         -- 66
+ Clover and Bluebell advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Bluebell      -- 33 -- First place
+   Clover        -- 18
+   Equal Support --  6
+ Bluebell wins.
+   Runoff math:
+     57  ballots cast
+   −  6  Equal Support (no preference between the two finalists)
+     ──
+     51  voters with a preference  (majority = 26)
+           Bluebell 33 (65%)  ·  Clover 18 (35%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Bluebell

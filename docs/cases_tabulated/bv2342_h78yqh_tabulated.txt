@@ -1,0 +1,108 @@
+======================================================================
+BV2342 · Three ice cream flavors — Approval and Choose-One
+======================================================================
+https://bettervoting.com/h78yqh/results
+3 synthetic ballots per race · One winner per race
+
+Race  Method            Winner
+1     Approval          Vanilla
+2     Plurality         Chocolate
+
+“Winner” means BetterVoting and the STAR Voting Library agree.
+
+Race 1 · The report preserves the initial three practice ballots. New
+submissions in the live draft can change the totals.
+
+Library revision f6e6993bc7d3c22493e06c96930e737b0253a97a
+
+======================================================================
+RACE 1 · Approval
+======================================================================
+Winner                   Vanilla
+
+======================================================================
+SOURCE FILE:     bv2342_h78yqh_race_1.yaml
+TABULATED FILE:  bv2342_h78yqh_race_1_tabulated.txt
+======================================================================
+
+election_title: "BV2342 · Race 1 · Approval"
+bv_test_id: BV2342
+bv_election_id: h78yqh
+voting_method: Approval
+num_winners: 1
+ballots: |-
+  Chocolate,Vanilla,Strawberry
+  1,1,0
+  1,1,0
+  0,1,1
+expected_winners: ["Vanilla"]
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+--- Approval Voting (single winner) ---
+ Tabulating 3 ballots (any non-zero score = approval).
+
+Ballots:
+   columns = Chocolate, Vanilla, Strawberry      (1 = approve; 0 = not approved)
+     2 × 1,1,0
+     1 × 0,1,1
+
+   Vanilla    -- 3 (100%) -- Elected
+   Chocolate  -- 2 (67%)
+   Strawberry -- 1 (33%)
+
+[Approval Distribution] (how many candidates each ballot approved)
+   6 approvals across 3 ballots — average 2.0 of 3 (range 2–2).
+     approved 2: 3 ballots
+
+[Co-Approval Matrix]
+ Of the voters who approved the ROW candidate, the % who ALSO approved the COLUMN candidate.
+               |  Vanilla   | Chocolate  | Strawberry |
+   ----------------------------------------------------
+   Vanilla     |     --     |    67%     |    33%     |
+   Chocolate   |    100%    |     --     |     0%     |
+   Strawberry  |    100%    |     0%     |     --     |
+
+Winner — Approval Voting (single winner)
+  Vanilla
+
+======================================================================
+RACE 2 · Plurality
+======================================================================
+Winner                   Chocolate
+
+======================================================================
+SOURCE FILE:     bv2342_h78yqh_race_2.yaml
+TABULATED FILE:  bv2342_h78yqh_race_2_tabulated.txt
+======================================================================
+
+election_title: "BV2342 · Race 2 · Plurality"
+bv_test_id: BV2342
+bv_election_id: h78yqh
+voting_method: Plurality
+num_winners: 1
+ballots: |-
+  Chocolate,Vanilla,Strawberry
+  1,0,0
+  1,0,0
+  0,1,0
+expected_winners: ["Chocolate"]
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+--- Choose-One / Plurality Voting Method (single winner) ---
+ Tabulating 3 ballots.
+
+                   Chocolate  Vanilla  Strawberry
+                       X         -         -
+                       X         -         -
+                       -         X         -
+
+  Count the marks:  Chocolate 2 · Vanilla 1 · Strawberry 0
+
+Winner — Choose-One / Plurality Voting Method (single winner)
+ Chocolate   (2 of 3 marks)
