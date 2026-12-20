@@ -2,7 +2,7 @@
 
 **“A won 3–2” leaves a question. Why did A face C when B had just as many stars as C?** A useful [STAR Voting](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html) report lets you check both decisions. Add the stars to pick two finalists. Then count which finalist each voter scored higher.
 
-[Compare three formats](#finder) · [Read a count by hand](#why-did-c-advance) · [Review the proposals](#which-report-would-you-publish) · [Copy a reporting request](#a-reusable-request-for-a-person-or-an-ai)
+[Compare three formats](#finder) · [Read a count by hand](#why-did-c-advance) · [26 candidates](#large-fields) · [Review the proposals](#which-report-would-you-publish) · [Copy a reporting request](#a-reusable-request-for-a-person-or-an-ai)
 
 ## One election, three reports
 
@@ -76,6 +76,30 @@ Suppose 100 valid ballots reach the runoff. On 46 of them A scores higher, on 34
 A wins. Write **“46 preferred A, 34 preferred B and 20 scored them equally.”** The statement “57.5% of voters preferred A” needs the denominator. If nobody expresses a preference, show the tied count and applicable tiebreak. Leave the share of expressed preferences undefined.
 
 Equal scores for just the finalists can appear on a ballot that strongly favors a third candidate. A flat ballot gives every candidate the same score. A blank contest contains no marks. When comparing software, check which of these the report includes in its ballot total. The [Library’s BetterVoting comparison](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/reporting/reporting_diff_BV_LH.html) shows why totals can differ even when the runoff margin agrees.
+
+## Large fields
+
+**With 26 candidates, start with the two finalists.** There are 26 × 25 ÷ 2 = 325 distinct head-to-head comparisons. STAR uses the runoff between the two finalists to decide the winner once they qualify. A reader can check that decision without scanning all 325 pairs.
+
+In this five-voter example T earns 21 stars and A earns 20. **T wins the runoff 2–1 with two equal-support ballots.** Switch from **Original stars** to **RCV-IRV rankings** below. The [left-to-right rule](TIED_SCORES.md) puts A ahead of T on both tied ballots. Now the comparison reads T 2, A 3. A also has three first choices and wins RCV-IRV immediately. The extra two preferences come from the rule that filled in the rankings.
+
+[26-candidate trial 127](#large-fields) · [Full tabulation](docs/comparisons/left-to-right-26-5-127_tabulated.txt)
+
+<div class="pairwise" id="large-pairs"></div>
+
+Choose a name to see its record against 25 rivals. Expand the table for individual margins. The CSV contains each pair once with counts from both sources. The full text report groups the score matrix into blocks of four columns. This worked example uses the command-line field size. The [interactive finder](STAR_IRV.md) keeps its ten-candidate limit.
+
+## RCV-IRV rounds and transfers
+
+Open **RCV-IRV rounds** in the [generator](#finder) to see the active count, each candidate’s share, eliminations and where the votes went. The **Download RCVis JSON** button saves these results for [RCVis](https://rcvis.com/), the independent chart tool used in [FairVote’s examples](https://fairvote.org/how-to-display-rcv-election-results/). The export contains the Rust round totals and transfers. A chart displays that count. To check the count independently, start with the rankings in the full report.
+
+**Follow ballot 7.** It ranks C > B > A > D. In the nine-voter example B goes out first. The ballot stays with C. When C goes out, the count skips B and reaches A. The other C ballot also transfers to A. The final is **A 5, D 4**, with all nine ballots still active. Exhausting ballot 7 just because B was out would incorrectly turn the result into a 4–4 tie.
+
+[Nine-voter trial 8](STAR_IRV.md?candidates=4&voters=9&trial=8#irv-rounds) · [Full tabulation](docs/comparisons/strict-stars-4-9-8_tabulated.txt)
+
+**Which winner has the stronger case?** A beats D head-to-head. D has more first choices and more stars. D and B lead the score round with 23 stars each and D wins their runoff 5–4. The two methods compare different finalists.
+
+The generator ranks every candidate, so zero ballots exhaust. For an example with short ballots, see the [Library’s five-round reporting guide](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV_IRV_reporting.html). It explains how a winner can have 61% of the final vote with 47 votes out of 100.
 
 ## Stress tests for a reporting proposal
 

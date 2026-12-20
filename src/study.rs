@@ -13,8 +13,17 @@ pub enum Model {
     StrictStars,
     /// Independent 0–5 star scores; equal scores allowed.
     Stars,
+    /// Keep the same scores as stars. Order tied candidates by ballot column.
+    LeftToRight,
+    /// The same draws as stars, with a seeded order inside each voter's tied groups.
+    SeededStars,
     /// Voters and candidates on a line. 0–5 stars and a ranking by distance, up to 26 candidates.
     Spatial,
+}
+impl Model {
+    fn completes_ties(self) -> bool {
+        matches!(self, Self::LeftToRight | Self::SeededStars)
+    }
 }
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, clap::ValueEnum)]
 #[serde(rename_all = "kebab-case")]
@@ -196,9 +205,9 @@ fn generated(p: &Plan, id: usize) -> Profile {
     if p.model == Model::Spatial {
         return spatial(&mut rng, n, p.voters);
     }
-    let rows = (0..p.voters)
+    let rows: Vec<Vec<usize>> = (0..p.voters)
         .map(|_| {
-            if p.model == Model::Stars {
+            if p.model == Model::Stars || p.model.completes_ties() {
                 return (0..n).map(|_| rng.below(6)).collect();
             }
             let pool = if p.model == Model::Rankings { n } else { 6 };
@@ -210,6 +219,22 @@ fn generated(p: &Plan, id: usize) -> Profile {
             row
         })
         .collect();
+    // Draw all scores first, so changing the completion policy never changes a
+    // STAR mark. Stable sorting retains column or shuffled order within ties.
+    let rankings = p.model.completes_ties().then(|| {
+        rows.iter()
+            .map(|row| {
+                let mut order: Vec<_> = (0..n).collect();
+                if p.model == Model::SeededStars {
+                    for i in 0..n - 1 {
+                        order.swap(i, i + rng.below(n - i));
+                    }
+                }
+                order.sort_by_key(|&i| std::cmp::Reverse(row[i]));
+                order
+            })
+            .collect()
+    });
     Profile {
         candidates: n,
         kind: if p.model == Model::Rankings {
@@ -218,7 +243,7 @@ fn generated(p: &Plan, id: usize) -> Profile {
             Kind::Scores
         },
         rows,
-        rankings: None,
+        rankings,
     }
 }
 
@@ -365,6 +390,64 @@ pub fn sample(p: &Plan, id: usize) -> Result<Profile, String> {
         return Err("trial ID outside plan".into());
     }
     Ok(generated(p, id))
+}
+
+/// Sensitivity check on generated ballots. Each voter independently orders
+/// every equal-score group. Report no partial counts when the product is large.
+pub const COMPLETION_LIMIT: usize = 4096;
+
+#[derive(Debug, Serialize, PartialEq, Eq)]
+pub struct Completions {
+    pub winners: Vec<usize>,
+    pub unresolved: usize,
+}
+
+pub fn completions(p: &Plan, trial: usize) -> Result<Option<Completions>, String> {
+    let profile = sample(p, trial)?;
+    if !p.model.completes_ties() {
+        return Err("choose a ranking rule for equal scores".into());
+    }
+    let mut orders = profile.rankings.ok_or("expected rankings")?;
+    // Store a Fisher–Yates swap for every non-trivial choice, then enumerate
+    // all mixed-radix digits. Repeated ballots still represent different people.
+    let mut swaps = Vec::new();
+    let mut total = 1;
+    for (voter, (row, order)) in profile.rows.iter().zip(&orders).enumerate() {
+        let mut first = 0;
+        for i in 1..order.len() {
+            if row[order[i]] != row[order[i - 1]] {
+                first = i;
+            } else {
+                let width = i - first + 1;
+                total *= width;
+                if total > COMPLETION_LIMIT {
+                    return Ok(None);
+                }
+                swaps.push((voter, i, width));
+            }
+        }
+    }
+    let mut counts = Completions {
+        winners: vec![0; p.candidates],
+        unresolved: 0,
+    };
+    for mut code in 0..total {
+        let mut undo = Vec::with_capacity(swaps.len());
+        for &(voter, i, width) in &swaps {
+            let j = i - code % width;
+            orders[voter].swap(i, j);
+            undo.push((voter, i, j));
+            code /= width;
+        }
+        match super::runoff(&orders, p.candidates).0.winner {
+            Some(id) => counts.winners[id] += 1,
+            None => counts.unresolved += 1,
+        }
+        for (voter, i, j) in undo.into_iter().rev() {
+            orders[voter].swap(i, j);
+        }
+    }
+    Ok(Some(counts))
 }
 
 /// What one trial adds to the selected rate.
@@ -520,7 +603,11 @@ fn tally(
                 t.selected.add(m.yes);
                 if m.yes && p.examples > 0 {
                     let rows = profile.rows.iter().collect::<BTreeSet<_>>().len();
-                    let kinds = if p.model == Model::StrictStars {
+                    let kinds = if let Some(orders) = &profile.rankings
+                        && p.model.completes_ties()
+                    {
+                        orders.iter().collect::<BTreeSet<_>>().len()
+                    } else if p.model == Model::StrictStars {
                         profile
                             .rows
                             .iter()

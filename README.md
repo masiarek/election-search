@@ -10,10 +10,10 @@ The same voters can elect different winners under different counting rules. Elec
 | | [In the browser](SIMULATE.md) | With Rust, from this repository |
 | --- | --- | --- |
 | Good for | Learning and quick questions | Long runs, large fields, exact counts and saved evidence |
-| Limits | 3, 4, 5, 6, 8 or 10 candidates (6 at most with distinct stars), 1,001 voters, 10,000 elections | 26 candidates (6 with distinct stars), 100,000 voters, 10,000,000 elections |
+| Limits | 3 to 10 candidates (6 at most with distinct stars), 1,001 voters, 10,000 elections | 26 candidates (6 with distinct stars), 100,000 voters, 10,000,000 elections |
 | Same answers? | Yes. An automated check compares the two on every change. | |
 
-[Generate a disagreement and open its full count](https://masiarek.github.io/election-search/find.html) · [Review STAR reporting proposals](https://masiarek.github.io/election-search/reporting.html)
+[Compare STAR and RCV-IRV](https://masiarek.github.io/election-search/star-irv.html) · [Generate a three-method disagreement](https://masiarek.github.io/election-search/find.html) · [Review STAR reporting proposals](https://masiarek.github.io/election-search/reporting.html)
 
 ## Start with one command
 
@@ -44,6 +44,9 @@ cargo run --release -- simulate --model spatial --candidates 10 --voters 101 --e
 
 # STAR versus instant runoff. Strict stars give an unambiguous order.
 cargo run --release -- simulate --method star --against rcv-irv --candidates 4
+
+# Optional sensitivity model. Repeat the stars model and order tied groups.
+cargo run --release -- simulate --model seeded-stars --method star --against rcv-irv --voters 5 --trial 116
 
 # Three distinct winners. The second run excludes decision tiebreaks.
 cargo run --release -- simulate --event three-winners --candidates 3 --voters 5
@@ -93,6 +96,8 @@ A scores profile may also hold `rankings`: one strict ranking per row, best ID f
 | [Rebuild and verify](CONTRIBUTING.md) | How do I run the tests and rebuild the website? |
 
 ## Scope
+
+The [two-method finder](STAR_IRV.md) defaults to distinct scores. With seven to ten candidates it switches from distinct scores to [left-to-right order within ties](TIED_SCORES.md). The `left-to-right` model preserves the original column order inside each equal-score group. The opt-in `seeded-stars` model draws exactly the same scores as `stars`. After all rows are drawn, it makes a separate Fisher–Yates shuffle per voter and stable-sorts candidates by descending score. This preserves each strict comparison and supplies a repeatable order within ties. The [sensitivity check](STAR_IRV.md#equal-stars) keeps STAR scores fixed and tests all compatible rankings for small profiles. The separate [exact count](STAR_IRV.md#how-many-cases-exist) covers three candidates and five voters with distinct stars.
 
 The default is to stop on unresolved ties. Numerical tiebreaks are recorded. `--no-tiebreaks` filters decided event counts. If any scores tie, RCV-IRV needs an explicit ranking for each voter. Independent whole-star draws in `stars` permit ties. The `strict-stars` model samples without replacement within each ballot and allows up to six names. Uniform complete `rankings` support up to 26. The `spatial` model places voters and candidates on a line and gives each voter 0–5 stars and a strict ranking by distance, for up to 26 names. [Voters on a line](SPATIAL.md) states its exact rules. Exact enumeration and the two monotonicity searches cover three complete ranks. Generated simulation runs use one fixed field size at a time. A run shares its trials among all processor cores, and `--threads` sets how many; the report never depends on it. The browser simulator accepts smaller plans than the command line. Version 1 derives each stream from the seed plus the trial number. For independent batches of the same size, separate seeds by at least the trial count to avoid overlapping streams. Preference profiles are synthetic. No personal voter data or operational use.
 

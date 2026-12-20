@@ -32,6 +32,7 @@ jobs:
       - run: tools/build_wasm.sh target/simulator.wasm
       - run: node tools/check_wasm.mjs target/simulator.wasm target/release/election-search
       - run: node tools/check_wasm.mjs docs/simulator.wasm target/release/election-search
+      - run: node tools/pair_reports.mjs
       - run: cargo run --release --locked --example splitting > reference/splitting.json
       - run: python3 -B tools/check_splitting.py
       - run: python3 -B tools/build.py

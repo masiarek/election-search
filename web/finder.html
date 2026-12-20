@@ -1,34 +1,21 @@
 <section class="lab finder" id="finder" aria-label="Election example generator">
   <p role="status" class="key" id="find-status">Finding examples requires JavaScript and WebAssembly. A worked example follows below.</p>
   <form id="find-form" hidden>
-    <label>Find a disagreement
-      <select id="find-mode">
-        <option value="three">Three different winners</option>
-        <option value="star-rr">STAR vs Ranked Robin</option>
-        <option value="star-irv">STAR vs RCV-IRV</option>
-        <option value="rr-irv">Ranked Robin vs RCV-IRV</option>
-      </select>
-    </label>
-    <label>Election size
-      <select id="find-size">
-        <option value="3-5">3 candidates · 5 voters</option>
-        <option value="3-9">3 candidates · 9 voters</option>
-        <option value="3-17">3 candidates · 17 voters</option>
-        <option value="4-11">4 candidates · 11 voters</option>
-        <option value="4-17">4 candidates · 17 voters</option>
-      </select>
-    </label>
+    <!-- finder-options -->
     <button class="primary" type="submit" id="find-next">Next example →</button>
   </form>
+  <p class="key" id="field-limit" hidden>Above six candidates, every ballot has equal scores. <a href="tied-scores.html">How the ordering works</a></p>
   <div id="found" hidden>
     <div class="find-line">
       <strong id="trial-label"></strong>
       <button type="button" id="share-trial">Copy link</button>
       <a href="#tabulation" id="open-full">Full tabulation</a>
+      <a href="#irv-rounds">RCV-IRV rounds</a>
       <a id="frequency" href="simulate.html#simulator">How often?</a>
     </div>
     <div id="winners"></div>
     <p class="key" id="find-filter"></p>
+    <p class="key" id="find-ties" hidden></p>
     <details id="ballot-view" open>
       <summary>Ballots and rankings</summary>
       <div class="scroll" tabindex="0">
@@ -36,6 +23,8 @@
       </div>
       <p class="key" id="find-stars"></p>
     </details>
+    <div class="pairwise" id="find-pairs"></div>
+    <section id="irv-rounds" aria-label="RCV-IRV rounds"></section>
     <section id="tabulation" aria-label="Report for this election">
       <div class="find-line">
         <h3>Tabulation</h3>
@@ -58,7 +47,7 @@
         <span id="report-length" class="key" hidden><span id="line-count"></span> · <a href="#report-end">Jump to end ↓</a></span>
       </div>
       <pre aria-label="Tabulation text" id="find-report"></pre>
-      <p class="key" id="report-end" hidden>End of report · <a href="#tabulation">Back to report controls ↑</a></p>
+      <p class="key" id="report-end" hidden>End of report · <a href="#tabulation">Report controls ↑</a> · <a href="#finder">Example finder ↑</a></p>
     </section>
   </div>
 </section>

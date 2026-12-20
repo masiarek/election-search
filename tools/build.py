@@ -15,7 +15,8 @@ WEB = ROOT / "web"
 SITE = "https://masiarek.github.io/election-search/"
 GH = "https://github.com/masiarek/election-search"
 GROUPS = {
-    "Start": {"LEARN": "Start here", "SIMULATE": "Run a simulation", "FIND": "Find an example"},
+    "Start": {"LEARN": "Start here", "SIMULATE": "Run a simulation", "FIND": "Find an example",
+              "STAR_IRV": "STAR vs RCV-IRV", "TIED_SCORES": "Equal stars to ranks"},
     "Explore": {"PILOT": "Compare five methods", "EXAMPLES": "Worked examples",
                 "REPORTING": "STAR reporting", "RANKED": "Two ranked methods", "SCORES": "Stars and rankings",
                 "MONOTONICITY": "Monotonicity", "CRITERIA": "Voting criteria",
@@ -26,7 +27,8 @@ GROUPS = {
                 "DECISIONS": "Open decisions", "CASES": "Reference cases",
                 "TESTS": "Tests and evidence", "CONTRIBUTING": "Rebuild and verify"},
 }
-PAGES = {k: "guide.html" if k == "README" else k.lower() + ".html" for group in GROUPS.values() for k in group}
+PAGES = {k: "guide.html" if k == "README" else k.lower().replace("_", "-") + ".html" for group in GROUPS.values() for k in group}
+FINDERS = ("FIND", "REPORTING", "STAR_IRV")
 TERMS = "https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html"
 COUNTS = json.loads((ROOT / "reference/counts.json").read_text())
 INDEX = []
@@ -83,7 +85,7 @@ def relink(m):
         return f'aria-label="Full tabulation for {bv}" href="{GH}/blob/main/{path}'
     if path.endswith(".md"):
         path = PAGES[path[:-3]]
-    elif path.startswith("reference/") or path.startswith("docs/counts/"):
+    elif path.startswith(("reference/", "docs/counts/", "docs/comparisons/")):
         path = path.split("/", 1)[1]
     else:
         path = GH + "/blob/main/" + path
@@ -229,8 +231,10 @@ def page(name, title, content, group="Overview"):
     if not home:
         content = content.replace("<!-- pilot -->", (WEB / "pilot.html").read_text())
         content = content.replace("<!-- simulator -->", (WEB / "simulator.html").read_text())
-        if name in ("FIND", "REPORTING"):
-            content = content.replace("<!-- finder -->", (WEB / "finder.html").read_text())
+        if name in FINDERS:
+            options = "pair-options.html" if name == "STAR_IRV" else "finder-options.html"
+            finder = (WEB / "finder.html").read_text().replace("    <!-- finder-options -->", (WEB / options).read_text().rstrip())
+            content = content.replace("<!-- finder -->", finder)
         if name == "PILLARS":
             content = content.replace("<!-- balance -->", (WEB / "balance.html").read_text())
         if name == "SPLIT":
@@ -254,7 +258,7 @@ def page(name, title, content, group="Overview"):
     extra = {"PILOT": '<script defer src="pilot.js"></script>',
              "SPLIT": '<script defer src="split.js"></script>',
              "SIMULATE": '<script type="module" src="simulator.js"></script>'}.get(name, "")
-    if name in ("FIND", "REPORTING"):
+    if name in FINDERS:
         extra = '<script type="module" src="finder.js"></script>'
     html = f"""<!doctype html>
 <html lang="en">
@@ -298,10 +302,10 @@ page("HOME", "Five voting methods, one electorate", (WEB / "home.html").read_tex
 for group, entries in GROUPS.items():
     for name, label in entries.items():
         html = markdown.markdown((ROOT / (name + ".md")).read_text(), extensions=["tables","toc","fenced_code","sane_lists"])
-        html = re.sub(r'href="([A-Z_]+\.md|(?:src|examples|reference|tests|tools|web|wasm|docs/counts|docs/cases_tabulated)/[a-z0-9_./-]+)', relink, html)
+        html = re.sub(r'href="([A-Z_]+\.md|(?:src|examples|reference|tests|tools|web|wasm|docs/counts|docs/comparisons|docs/cases_tabulated)/[a-z0-9_./-]+)', relink, html)
         page(name, label, html, group)
 for asset in ["styles.css", "symbol.svg", "app.js", "star-ballot.png", "star-ballot.webp", "engine.mjs", "simulator.js",
-              "worker.js", "finder.js", "reports.mjs", "hastings.js"]:
+              "worker.js", "finder.js", "reports.mjs", "pairwise.mjs", "irv.mjs", "hastings.js"]:
     copyfile(WEB / asset, DOCS / asset)
 for item in (ROOT / "reference").iterdir():
     if item.suffix in (".csv", ".json", ".tsv") and item.name != "counts.json":

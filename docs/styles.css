@@ -338,7 +338,14 @@ a{color:black}
 #find-form{display:grid;grid-template-columns:1.14fr 1fr auto;gap:12px;align-items:end}
 #find-form label{font-size:14px;font-weight:650;color:var(--green);min-width:0}
 #find-form select{margin:5px 0 0;width:100%;font-weight:500;color:var(--ink);height:45px;padding:6px}
-#find-next{height:45px;padding:8px 13px;white-space:nowrap}
+#find-next,#find-prev{height:45px;padding:8px 13px;white-space:nowrap}
+.pair #find-form{grid-template-columns:1fr 1fr 1.8fr auto auto}
+.pair #winners{grid-template-columns:1fr 1fr}
+.pair #find-prev:disabled{opacity:.52;cursor:default}
+.pair #find-filter,.pair #find-ties{margin:12px 0;font-size:16px;line-height:1.5}
+.pair #find-ties{padding:10px 14px;border-left:3px solid var(--rust);background:#fff7ec}
+.pair mark{background:#ffe4b5;padding:1px 5px;border-radius:4px}
+.pair #find-rows a{font-size:13px;margin-left:4px}
 .find-line,.report-choices{display:flex;gap:10px 15px;align-items:center;flex-wrap:wrap}
 .find-line{font-size:15px;margin:18px 0 12px;color:var(--green)}
 .find-line>strong,.find-line>h3{margin:0 auto 0 0}
@@ -365,11 +372,18 @@ a{color:black}
 #find-report{margin:12px 0 0;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible}
 #report-end{text-align:right;margin-bottom:0;scroll-margin-top:1rem}
 .finder button:disabled{opacity:.75;cursor:wait}
+@media(max-width:1140px){
+.pair #find-form{grid-template-columns:1fr 1fr 1.9fr}
+.pair #find-prev{grid-column:span 2}
+}
 @media(max-width:720px){
 #find-form{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #find-form select,.report-choices button,.find-line button{font-size:13px}
 #find-next{grid-column:1/-1}
-#winners{grid-template-columns:1fr;padding:2px 14px}
+#winners,.pair #winners{grid-template-columns:1fr;padding:2px 14px}
+.pair #find-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pair #find-form label:nth-child(3){grid-column:1/-1}
+.pair #find-prev,.pair #find-next{grid-column:auto;padding:6px 4px;font-size:14px}
 #winners>div{display:grid;grid-template-columns:1fr auto;align-items:center;padding:8px 0}
 #winners>div+div{border:0;border-top:1px solid var(--line)}
 #winners strong{font-size:22px}
@@ -391,3 +405,27 @@ a{color:black}
 #find-report{font-size:8pt;padding:0}
 .finder{border:none;padding:0}
 }
+
+.pairwise:not(:empty),#irv-rounds{padding-bottom:10px;border-bottom:1px solid var(--line)}
+.pair-controls{display:flex;flex-wrap:wrap;gap:8px 18px}
+.follow{background:var(--pale);border-radius:8px;padding:12px 14px;margin:12px 0}
+.follow p.key{color:var(--ink);margin-bottom:0}
+.pair-controls label,.follow label{font-size:14px;font-weight:650;color:var(--green)}
+.pair-controls select,.follow select{font-weight:500;font-size:16px;padding:6px;color:var(--ink);max-width:100%}
+.match-summary p,#irv-rounds p.key{margin:8px 0}
+:is(.pairwise,#irv-rounds) summary{cursor:pointer;font-size:16px;color:var(--green);font-weight:650;padding:6px 0}
+:is(.pairwise,#irv-rounds) :is(td,th){min-width:0;padding:6px 9px;text-align:right;font-variant-numeric:tabular-nums}
+:is(.pairwise,#irv-rounds) :is(td,th):first-child{text-align:left}
+:is(.pairwise,#irv-rounds) .scroll{margin:6px 0 14px}
+.round{break-inside:avoid}
+.round h4{margin:12px 0 4px;font-size:16px}
+.round .removed{color:var(--rust);font-weight:700}
+.round .elected{color:var(--green);font-weight:700}
+.round .share{width:110px;margin-right:12px;background:var(--pale);display:inline-block;border-radius:4px;text-align:left}
+.round .share span{display:block;background:var(--teal);border-radius:4px;height:8px}
+@media(max-width:600px){
+.round .share{display:none}
+:is(.pairwise,#irv-rounds) :is(td,th){padding:6px 4px;font-size:13px}
+.pair-controls label{display:flex;align-items:center;justify-content:space-between;width:100%}
+}
+@media print{.pair-controls,.pairwise button,#irv-rounds button{display:none}}

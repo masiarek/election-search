@@ -5,6 +5,8 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { cliArgs, engine, simulate, simulateParallel, wilson } from "../web/engine.mjs";
+import { rcvis, traceBallot } from "../web/irv.mjs";
+import { pairCsv, letter } from "../web/reports.mjs";
 import assert from "node:assert/strict";
 
 const [wasmPath, binary] = process.argv.slice(2);
@@ -18,6 +20,8 @@ const plans = [
   { event: "three-winners", voters: 9, trials: 2000 },
   { event: "three-winners", candidates: 4, no_tiebreaks: true },
   { event: "three-winners", model: "stars", voters: 5 },
+  { event: "different", model: "seeded-stars", voters: 5 },
+  { event: "different", model: "left-to-right", candidates: 7, voters: 5 },
   { event: "different", pair: [0, 1], candidates: 4 },
   { event: "different", pair: [0, 3], cutoff: 4, no_tiebreaks: true },
   { event: "condorcet-miss", pair: [0, 0], candidates: 5 },
@@ -106,7 +110,8 @@ console.log(`Browser simulator matched the command-line client on ${plans.length
 
 // Every finder preset must have a next hit, independent of how many pair
 // hits have to be skipped for an unresolved third method.
-const { comparisons, sizes, searchPlan, findNext, replay, report: printReport, yaml, grouped, checkHastings } =
+const { comparisons, sizes, searchPlan, findNext, replay, report: printReport, yaml, grouped, checkHastings,
+  pairModels, pairVoters, finderLink } =
   await import("../web/reports.mjs");
 for (const [mode, methods] of Object.entries(comparisons)) {
   for (const size of sizes) {
@@ -151,3 +156,108 @@ const fixture = call({ op: "election", plan: { ...base, trials: 10000 }, trial: 
 assert.ok(checkHastings(stored, fixture.result));
 assert.ok(!checkHastings(stored, fixed.result));
 console.log("Verified two successive matches for all 20 finder presets, reports and replay inputs.");
+
+// Independently trace each ballot through the exported rounds. No aggregate
+// differences are used here, so a transfer to the wrong candidate will fail.
+function verifyRounds(x) {
+  const data = rcvis(x);
+  const rankings = x.profile.rankings ?? x.profile.rows.map(row =>
+    row.map((_, i) => i).sort((a, b) => row[b] - row[a]));
+  const live = new Set(rankings[0]);
+  assert.equal(data.results.length, x.result.rounds.length);
+  for (const [k, entry] of data.results.entries()) {
+    const tally = Object.fromEntries([...live].map(i => [letter(i), 0]));
+    const allocations = rankings.map(order => order.find(i => live.has(i)));
+    for (const i of allocations) tally[letter(i)]++;
+    assert.deepEqual(entry.tally, Object.fromEntries(Object.entries(tally).map(([l,v]) => [l, String(v)])));
+    assert.equal(entry.round, k + 1);
+    if (k + 1 === data.results.length) {
+      const elected = letter(x.result.decisions[1].winner);
+      assert(tally[elected] * 2 > rankings.length);
+      assert.deepEqual(entry.tallyResults, [{ elected, transfers: {} }]);
+    } else {
+      const last = [...live].filter(i => tally[letter(i)] === Math.min(...Object.values(tally)));
+      assert.equal(last.length, 1);
+      live.delete(last[0]);
+      const transfers = {};
+      for (const [j, i] of allocations.entries()) {
+        if (i !== last[0]) continue;
+        const name = letter(rankings[j].find(c => live.has(c)));
+        transfers[name] = String(Number(transfers[name] ?? 0) + 1);
+      }
+      assert.deepEqual(entry.tallyResults, [{ eliminated: letter(last[0]), transfers }]);
+    }
+  }
+}
+verifyRounds(fixed);
+const skipping = replay(call, searchPlan("star-irv", "4-9"), 8, true);
+verifyRounds(skipping);
+assert.deepEqual(traceBallot(skipping, 6), {order: [2, 1, 0, 3],
+  steps: [{to: 2, skipped: []}, {to: 2, skipped: []}, {to: 0, skipped: [1]}]});
+function match(plan, start, back = false, limit = 100000) {
+  for (const {found} of findNext(call, plan, start, { pairOnly: true, back, limit })) {
+    if (found) return found;
+  }
+  return null;
+}
+let matched = 0, paused = 0;
+for (const model of pairModels) {
+  for (let candidates = 3; candidates <= (model === "strict-stars" ? 6 : 10); candidates++) {
+    for (const voters of pairVoters) {
+      const plan = searchPlan("star-irv", candidates + "-" + voters, model);
+      if (model === "seeded-stars" && voters === 17 && candidates >= 8) {
+        // Many tied last-place counts. Exercise a bounded unsuccessful search.
+        assert.equal(match(plan, 1, false, 256), null);
+        paused++;
+        continue;
+      }
+      matched++;
+      const x = match(plan, 1);
+      assert.ok(x, [model, candidates, voters, "first"]);
+      const y = match(plan, x.trial + 1);
+      assert.ok(y, [model, candidates, voters, "second"]);
+      assert.deepEqual(match(plan, y.trial - 1, true), x);
+      for (const example of [x, y]) {
+        const { result: r, profile, trial } = example;
+        verifyRounds(example);
+        const url = finderLink(plan, trial, r);
+        assert.ok(url.startsWith("star-irv.html?"));
+        assert.notEqual(r.decisions[0].winner, r.decisions[1].winner);
+        assert.deepEqual(example, replay(call, plan, trial, true));
+        assert.deepEqual(grouped(profile.rows, profile.rankings).reduce((a,b) => a+b.count,0), voters);
+        if (example.check?.counts) assert.ok(example.check.counts.winners[r.decisions[1].winner] > 0);
+        for (const format of ["full", "brief", "rounds"]) {
+          const text = printReport(example, format, url);
+          assert.ok(text.includes("STAR") && text.includes("RCV-IRV"));
+          assert.doesNotMatch(text, /Ranked Robin|undefined|NaN|Infinity/);
+          if (format !== "brief") assert.equal(text.split("Eliminate ").length, r.rounds.length);
+        }
+      }
+    }
+  }
+}
+const focused = searchPlan("star-irv", "3-5");
+assert.equal(match(focused, 1).trial, 3);
+assert.equal(match(focused, 4).trial, 5);
+assert.equal(match(focused, 2, true), null);
+assert.equal(replay(call, focused, 5), null);
+assert.equal(match(focused, 181, true).trial, [...Array(181).keys()].map(i => i + 1)
+  .filter(i => replay(call, focused, i, true)).at(-1));
+const seeded = searchPlan("star-irv", "3-5", "seeded-stars");
+const equal = replay(call, seeded, 16, true);
+assert.match(printReport(equal, "full", "test"), /A beats B 2–1 in the runoff. Equal support on 2 of 5 ballots/);
+assert.deepEqual(equal.check.counts, { winners: [3, 1, 0], unresolved: 0 });
+assert.equal(grouped([[5,5,1], [5,5,1]], [[1,0,2],[0,1,2]]).length, 2);
+const large = replay(call, searchPlan("star-irv", "26-5", "left-to-right"), 127, true);
+const pairs = pairCsv(large).trim().split("\n").slice(1);
+assert.equal(new Set(pairs.map(l => l.slice(0, 3))).size, 325);
+assert.equal(pairs.length, 325);
+assert.ok(pairs.includes("A,T,1,2,2,3,2"));
+for (const line of pairs) {
+  const [a,b,forA,same,forB,rankA,rankB] = line.split(",");
+  assert.ok(a < b);
+  assert.equal(+forA + +same + +forB, 5);
+  assert.equal(+rankA + +rankB, 5);
+}
+assert.equal(printReport(large, "full", "test").split("—").length - 1, 26);
+console.log(`Verified ${matched} STAR vs RCV-IRV settings, ${paused} bounded searches, round exports and 325 pair comparisons.`);

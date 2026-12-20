@@ -28,6 +28,8 @@ enum Request {
     },
     /// Generate and count one trial for display.
     Election { plan: Plan, trial: usize },
+    /// Count every compatible ranking assignment for a small tied-score example.
+    Completions { plan: Plan, trial: usize },
     /// Exact RCV-IRV and Ranked Robin totals for three candidates and uniform rankings.
     Exact { voters: usize },
 }
@@ -41,10 +43,12 @@ fn answer(input: &[u8]) -> Result<Value, String> {
             }
             let (mut hits, mut eligible) = (0, 0);
             let mut examples = Vec::new();
+            let mut last_hit = None;
             let mut reasons = BTreeMap::new();
             for id in start..=end {
                 match study::verdict(&plan, id)? {
                     Verdict::Hit => {
+                        last_hit = Some(id);
                         hits += 1;
                         eligible += 1;
                         if examples.len() < EXAMPLE_IDS {
@@ -56,9 +60,12 @@ fn answer(input: &[u8]) -> Result<Value, String> {
                 }
             }
             Ok(
-                json!({"plan": plan, "hits": hits, "eligible": eligible, "reasons": reasons, "examples": examples}),
+                json!({"plan": plan, "hits": hits, "eligible": eligible, "reasons": reasons, "examples": examples, "last_hit": last_hit}),
             )
         }
+        Request::Completions { plan, trial } => Ok(
+            json!({"limit": study::COMPLETION_LIMIT, "counts": study::completions(&plan, trial)?}),
+        ),
         Request::Election { plan, trial } => {
             let (outcome, example) = study::inspect(&plan, trial)?;
             let after = example

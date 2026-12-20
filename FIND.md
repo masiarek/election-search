@@ -2,6 +2,8 @@
 
 Can [STAR](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html), [Ranked Robin](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html) and [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html) all disagree? **Yes, even with five voters.** Choose a comparison, then use **Next example** to find another election. Each row shows stars and the ranking those stars imply.
 
+For just two counts, [compare STAR and RCV-IRV](STAR_IRV.md). Choose the number of candidates and voters, try equal stars or go back to a previous example.
+
 <!-- finder -->
 
 ## How can five voters elect three winners?

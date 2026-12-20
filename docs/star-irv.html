@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STAR vs RCV-IRV · Election Search</title>
+<meta name="description" content="When STAR and RCV-IRV disagree STAR uses scores to choose two finalists. RCV-IRV (instant runoff) eliminates the candidate with the fewest first choices and transfers those…">
+<meta name="theme-color" content="#073e39">
+<meta property="og:title" content="STAR vs RCV-IRV · Election Search">
+<meta property="og:description" content="When STAR and RCV-IRV disagree STAR uses scores to choose two finalists. RCV-IRV (instant runoff) eliminates the candidate with the fewest first choices and transfers those…">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://masiarek.github.io/election-search/star-irv.html">
+<link rel="canonical" href="https://masiarek.github.io/election-search/star-irv.html">
+<link rel="icon" href="symbol.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="finder.js"></script><script defer src="app.js"></script>
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame bar">
+<a class="brand" href="index.html"><img width="35" height="35" alt="" src="symbol.svg">Election Search</a>
+<nav class="major" aria-label="Main"><a href="learn.html">Start here</a><a href="simulate.html">Simulate</a>
+<a href="pilot.html">Compare</a><a href="fsd.html">Requirements</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></nav>
+<button class="search" hidden id="search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg>Search <kbd>/</kbd></button>
+<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><a href="find.html">Find an example</a><a href="star-irv.html" aria-current="page">STAR vs RCV-IRV</a><a href="tied-scores.html">Equal stars to ranks</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="reporting.html">STAR reporting</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html">Five goals for voting</a><a href="split.html">Vote splitting</a><h2>Research</h2><a href="spatial.html">Voters on a line</a><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
+</div></header>
+<main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><a href="find.html">Find an example</a><a href="star-irv.html" aria-current="page">STAR vs RCV-IRV</a><a href="tied-scores.html">Equal stars to ranks</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="reporting.html">STAR reporting</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html">Five goals for voting</a><a href="split.html">Vote splitting</a><h2>Research</h2><a href="spatial.html">Voters on a line</a><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
+        <div class="meta"><span class="kicker">Start &nbsp; / &nbsp; Election Search</span>
+        <button type="button" data-print hidden>Print page</button></div><h1 id="when-star-and-rcv-irv-disagree">When STAR and RCV-IRV disagree</h1>
+<p><a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html">STAR</a> uses scores to choose two finalists. <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a> (instant runoff) eliminates the candidate with the fewest first choices and transfers those ballots. <strong>Next example</strong> finds a new election where they choose different winners.</p>
+<p><a href="#standard-examples">Seven worked examples</a> · <a href="tied-scores.html">Equal stars</a> · <a href="reporting.html#rcv-irv-rounds-and-transfers">Follow one ballot</a> · <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV_IRV_reporting.html">Round reports</a> · <a href="#how-many-cases-exist">How many cases exist?</a> · <a href="#do-more-candidates-make-it-easier">More candidates</a></p>
+<p>Choose <strong>3 to 10 candidates</strong>. Above six, some scores must tie. The finder then uses <a href="tied-scores.html">left-to-right order inside ties</a> unless you select the seeded rule. With many candidates, try five voters for a quick example or 101 for more transfers.</p>
+<section class="lab finder" id="finder" aria-label="Election example generator">
+  <p role="status" class="key" id="find-status">Finding examples requires JavaScript and WebAssembly. A worked example follows below.</p>
+  <form id="find-form" hidden>
+    <label>Candidates
+      <select id="find-candidates"><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select>
+    </label>
+    <label>Voters
+      <select id="find-voters"></select>
+    </label>
+    <label>Scores to ranks
+      <select id="find-model">
+        <option value="strict-stars">Distinct stars</option>
+        <option value="left-to-right">Ties · left to right</option>
+        <option value="seeded-stars">Ties · seeded order</option>
+      </select>
+    </label>
+    <button type="button" id="find-prev" disabled>← Previous</button>
+    <button class="primary" type="submit" id="find-next">Next example →</button>
+  </form>
+  <p class="key" id="field-limit" hidden>Above six candidates, every ballot has equal scores. <a href="tied-scores.html">How the ordering works</a></p>
+  <div id="found" hidden>
+    <div class="find-line">
+      <strong id="trial-label"></strong>
+      <button type="button" id="share-trial">Copy link</button>
+      <a href="#tabulation" id="open-full">Full tabulation</a>
+      <a href="#irv-rounds">RCV-IRV rounds</a>
+      <a id="frequency" href="simulate.html#simulator">How often?</a>
+    </div>
+    <div id="winners"></div>
+    <p class="key" id="find-filter"></p>
+    <p class="key" id="find-ties" hidden></p>
+    <details id="ballot-view" open>
+      <summary>Ballots and rankings</summary>
+      <div class="scroll" tabindex="0">
+        <table aria-label="Grouped ballots in stars, with rankings derived from highest to lowest score" id="find-rows"></table>
+      </div>
+      <p class="key" id="find-stars"></p>
+    </details>
+    <div class="pairwise" id="find-pairs"></div>
+    <section id="irv-rounds" aria-label="RCV-IRV rounds"></section>
+    <section id="tabulation" aria-label="Report for this election">
+      <div class="find-line">
+        <h3>Tabulation</h3>
+        <a id="review-link" href="reporting.html">Compare report formats</a>
+      </div>
+      <div class="report-choices" role="group" aria-label="Report format">
+        <button data-format="brief" aria-pressed="false">Brief result</button>
+        <button data-format="rounds" aria-pressed="false">Both rounds</button>
+        <button data-format="full" aria-pressed="true">Full tabulation</button>
+      </div>
+      <p class="key" id="format-help"></p>
+      <div id="recount">
+        <button type="button" id="run-lh">Include Larry Hastings’s STAR report</button>
+        <p class="key" role="status" id="lh-status"></p>
+      </div>
+      <div class="find-line report-tools">
+        <button type="button" id="copy-report">Copy report</button>
+        <button type="button" id="save-report">Download .txt</button>
+        <button type="button" id="save-input">STAR input .yaml</button>
+        <span id="report-length" class="key" hidden><span id="line-count"></span> · <a href="#report-end">Jump to end ↓</a></span>
+      </div>
+      <pre aria-label="Tabulation text" id="find-report"></pre>
+      <p class="key" id="report-end" hidden>End of report · <a href="#tabulation">Report controls ↑</a> · <a href="#finder">Example finder ↑</a></p>
+    </section>
+  </div>
+</section>
+
+
+<h2 id="standard-examples">Standard examples</h2>
+<p><strong>Which winner looks better?</strong> Try three tests. Who has more first choices? Who has more total stars? Which candidate would beat every rival in a separate one-on-one vote? The last is the <a href="learn.html#words-used-on-this-site">Condorcet winner</a>. These tests can favor different candidates. Total stars measure support on the stated scale. A 5–4 preference counts just as much as a 5–0 preference in a head-to-head vote.</p>
+<p>Each example uses five synthetic voters. Open a trial to try the controls. Each saved report includes the ballots, Larry Hastings’s STAR count, the one-on-one comparisons and the Rust RCV-IRV count.</p>
+<h3 id="1-the-highest-score-or-the-head-to-head-winner">1. The highest score or the head-to-head winner?</h3>
+<p><strong>STAR elects A. RCV-IRV elects B.</strong> A leads with 14 stars. C has 13 and B has 11. That keeps B out of the STAR runoff, where A beats C 3–2. Only one voter puts A first. When RCV-IRV eliminates A, that voter transfers to B. <strong>B has the stronger head-to-head case</strong>, beating both A and C 3–2. <strong>A has the stronger score case</strong>, with three more stars than B.</p>
+<p><a href="star-irv.html?candidates=3&amp;voters=5&amp;trial=3#finder">Trial 3</a> · <a href="comparisons/strict-stars-3-5-3_tabulated.txt">Full tabulation</a></p>
+<h3 id="2-a-compromise-with-one-first-choice">2. A compromise with one first choice</h3>
+<p><strong>STAR elects C. RCV-IRV elects A.</strong> C has 15 stars, A has 13 and B has 12. C beats each rival 3–2. <strong>Both total support and head-to-head wins favor C.</strong> The first choices tell a different story. A and B each have two. C has one, so RCV-IRV eliminates C and the ballot moves to A. That gives A a majority against B. <a href="spatial.html#a-small-example-of-center-squeeze">See how center squeeze works</a>.</p>
+<p><a href="star-irv.html?candidates=3&amp;voters=5&amp;trial=8#finder">Trial 8</a> · <a href="comparisons/strict-stars-3-5-8_tabulated.txt">Full tabulation</a></p>
+<h3 id="3-a-majority-misses-the-star-runoff">3. A majority misses the STAR runoff</h3>
+<p><strong>RCV-IRV elects A immediately.</strong> Three voters put A first. All three give A just three stars and the other two give A zero. With nine stars, A finishes behind B (11) and C (10). <strong>STAR elects B</strong> over C, 3–2. A wins the first-choice and head-to-head tests. B leads in total stars. <a href="criteria.html">What does the majority criterion test?</a></p>
+<p><a href="star-irv.html?candidates=3&amp;voters=5&amp;trial=182#finder">Trial 182</a> · <a href="comparisons/strict-stars-3-5-182_tabulated.txt">Full tabulation</a></p>
+<h3 id="4-every-candidate-loses-a-matchup">4. Every candidate loses a matchup</h3>
+<p><strong>STAR elects B. RCV-IRV elects C.</strong> B leads with 14 stars and beats A 3–2. C beats B 3–2, but A beats C 3–2. This is a cycle. B and C each start with two first choices. If you compare just the two winners, C has the edge. A different opponent reverses that advantage.</p>
+<p><a href="star-irv.html?candidates=3&amp;voters=5&amp;trial=5#finder">Trial 5</a> · <a href="comparisons/strict-stars-3-5-5_tabulated.txt">Full tabulation</a></p>
+<h2 id="equal-stars">Equal stars</h2>
+<p>A voter gives <strong>A 5, B 4, C 5</strong>. That tells us <strong>A = C &gt; B</strong>. <a href="https://www.starvoting.org/faq">STAR keeps both fives</a>. If A and C meet in the runoff, this ballot counts as equal support. Neither gets a preference vote. If A and B meet, it counts for A.</p>
+<p>RCV-IRV here requires one complete ranking per voter. Both <strong>A &gt; C &gt; B</strong> and <strong>C &gt; A &gt; B</strong> fit the scores. The ballot alone cannot tell us which one to use.</p>
+<ul>
+<li><strong>Distinct stars</strong> is the default. Draw scores from 0 through 5 without replacement on each ballot. Sort from highest to lowest, including zero. No ordering is added.</li>
+<li><strong>Ties · left to right</strong> draws each score independently. It puts the earlier column first within each equal-score group, including zeroes. This can favor earlier names. <a href="tied-scores.html">Try three, seven or ten candidates</a> and see what the order changes.</li>
+<li><strong>Ties · seeded order</strong> uses the same scores as left to right. After drawing all the scores, Rust shuffles the candidate list separately for each voter using the same seeded generator. It then sorts by descending score, keeping the shuffled order only within ties, including tied zeroes. The seed (42), trial number, field size and voter count reproduce every step. The table marks each assumed ranking. Choosing A first on every tie would systematically favor A.</li>
+<li><strong>Check the assumption.</strong> When there are at most 4,096 combinations, the report runs RCV-IRV for every way to order the tied groups, independently on each ballot. It counts wins and unresolved outcomes. Above that limit it compares just the two named rules on the same ballots. These counts describe possible orders. They cannot tell us how voters would actually rank the candidates.</li>
+</ul>
+<p>The <a href="simulate.html">general simulator</a> also offers scores with ties and <strong>no</strong> added ranking. It excludes an ambiguous election from a strict RCV-IRV comparison. The <a href="spatial.html">spatial model</a> has separate information about voter distances and uses that order before rounding scores. A tie between two scores on one ballot is different from a tie for last place in an election. The latter still stops the RCV-IRV count here.</p>
+<h3 id="5-one-tied-ballot-changes-the-winner">5. One tied ballot changes the winner</h3>
+<p><strong>STAR elects A over B, 3–2.</strong> The voter with 5, 4, 5 favors A over B either way. The seeded ranking puts C first, so RCV-IRV starts A 1, B 2, C 2. A drops out and C wins 3–2. Put A above C instead and C drops out. A wins 3–2. <strong>The disagreement depends entirely on that one assumption.</strong></p>
+<p><a href="star-irv.html?candidates=3&amp;voters=5&amp;model=seeded-stars&amp;trial=116#finder">Trial 116</a> · <a href="comparisons/seeded-stars-3-5-116_tabulated.txt">Full tabulation</a></p>
+<h3 id="6-one-tied-ballot-leaves-the-winner-unchanged">6. One tied ballot leaves the winner unchanged</h3>
+<p><strong>STAR elects C. RCV-IRV elects A under both possible orders.</strong> The voter with 5, 3, 3 puts A first. A stays in the race, so the order between B and C never affects that ballot’s transfer. C and A tie at 15 stars. C wins their runoff 3–2 and beats B too. A wins the final against B 3–2.</p>
+<p><a href="star-irv.html?candidates=3&amp;voters=5&amp;model=seeded-stars&amp;trial=99#finder">Trial 99</a> · <a href="comparisons/seeded-stars-3-5-99_tabulated.txt">Full tabulation</a></p>
+<h3 id="7-two-tied-ballots-create-a-first-choice-majority">7. Two tied ballots create a first-choice majority</h3>
+<p>B leads A by 18 stars to 15. <strong>STAR elects A</strong> by two preferences to one, with two equal-support ballots. Both of those voters gave A and B the same top score. The seeded rankings put B first on both, giving <strong>B three first choices and the RCV-IRV win</strong>. Of the four ways to order those two ties, only that one elects B. The other three elect A. The apparent majority for B depends on preferences the scores do not express.</p>
+<p><a href="star-irv.html?candidates=3&amp;voters=5&amp;model=seeded-stars&amp;trial=16#finder">Trial 16</a> · <a href="comparisons/seeded-stars-3-5-16_tabulated.txt">Full tabulation</a></p>
+<h2 id="how-many-cases-exist">How many cases exist?</h2>
+<p><strong>Three candidates and five voters give exactly 14,149,812 disagreements</strong> under the distinct-stars rules. Keep candidate names fixed. One ballot has 6 × 5 × 4 = 120 possible score rows. Allow repeated rows and ignore voter order. Choosing five rows this way gives 124 choose 5, or 225,150,024 profiles. If we kept only rankings, there would be just six orders and 252 profiles. <a href="scores.html#what-if-only-the-rankings-survived">Why the stars matter</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th style="text-align: right;">Distinct profiles</th>
+<th style="text-align: right;">Ordered lists of five ballots</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Same winner</td>
+<td style="text-align: right;">210,762,912</td>
+<td style="text-align: right;">23,282,422,140</td>
+</tr>
+<tr>
+<td>Different winners</td>
+<td style="text-align: right;">14,149,812</td>
+<td style="text-align: right;">1,573,497,420</td>
+</tr>
+<tr>
+<td>Unresolved</td>
+<td style="text-align: right;">237,300</td>
+<td style="text-align: right;">27,280,440</td>
+</tr>
+<tr>
+<td>Total</td>
+<td style="text-align: right;">225,150,024</td>
+<td style="text-align: right;">24,883,200,000</td>
+</tr>
+</tbody>
+</table></div>
+<p>The simulation draws each voter independently. A profile with five different ballots can occur in 120 orders, while five identical ballots have only one order. Weighting by those orders gives a <strong>6.33%</strong> disagreement rate among elections both methods decide. Including unresolved trials in the search effort, expect about one example per 16 random draws. The <a href="https://github.com/masiarek/election-search/blob/main/examples/five_voters.rs">exact Rust count</a> uses candidate symmetry and restores all six labelings. Run <code>cargo run --release --locked --example five_voters</code> to reproduce the table.</p>
+<p><strong>Next example</strong> samples numbered trials and skips agreements and unresolved results. <strong>Previous</strong> searches back toward trial 1, including after you reopen a shared link. A search pauses after 100,000 trials without a match. The limit is ten million trials per setting. Profiles can repeat. Use <strong>Copy link</strong> to save a result and <strong>How often?</strong> to count hits and exclusions over the first 10,000 trials of the same sequence.</p>
+<h2 id="do-more-candidates-make-it-easier">Do more candidates make it easier?</h2>
+<p><strong>It depends on how many voters there are.</strong> Each setting below uses 10,000 synthetic elections with distinct scores and seed 42. “Found” counts disagreements. “Decided” counts all elections with two clear winners, including agreements.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Candidates</th>
+<th style="text-align: right;">5 voters · found</th>
+<th style="text-align: right;">Decided</th>
+<th style="text-align: right;">101 voters · found</th>
+<th style="text-align: right;">Decided</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">599</td>
+<td style="text-align: right;">9,987</td>
+<td style="text-align: right;">770</td>
+<td style="text-align: right;">9,334</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">668</td>
+<td style="text-align: right;">7,622</td>
+<td style="text-align: right;">1,208</td>
+<td style="text-align: right;">8,151</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">2,788</td>
+<td style="text-align: right;">1,311</td>
+<td style="text-align: right;">6,756</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2,108</td>
+<td style="text-align: right;">1,345</td>
+<td style="text-align: right;">5,415</td>
+</tr>
+</tbody>
+</table></div>
+<p>With 101 voters, larger fields produced more examples in this run. With five voters, <strong>four candidates</strong> produced the most. Several candidates can tie at zero first choices. If nobody has a majority, a tie for last place stops this version of RCV-IRV. With two candidates and distinct scores both methods use the same head-to-head vote. Six is the largest field where everyone can receive a different whole-star score. See <a href="reporting.html#large-fields">how to report all 325 pairs with 26 candidates</a>.</p>
+<p><a href="simulate.html?event=different&amp;a=0&amp;b=1&amp;model=strict-stars&amp;candidates=3&amp;voters=5&amp;trials=10000&amp;seed=42#simulator">Try five voters</a> · <a href="simulate.html?event=different&amp;a=0&amp;b=1&amp;model=strict-stars&amp;candidates=6&amp;voters=101&amp;trials=10000&amp;seed=42#simulator">Try 101 voters</a> · <a href="find.html?mode=star-irv&amp;size=3-5#finder">Include Ranked Robin</a> · <a href="#finder">Back to the generator</a></p>
+        <p class="end"><a href="https://github.com/masiarek/election-search/blob/main/STAR_IRV.md">Read source on GitHub ↗</a></p></article></div></main>
+<footer><div class="frame"><span>Election Search · Synthetic research examples</span><a href="learn.html">Start here</a><a href="guide.html">Rust guide</a><a href="decisions.html">Decisions</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></footer>
+<dialog aria-label="Search this library"><form method="dialog">
+<label for="query">Search Election Search</label><button aria-label="Close search">Close</button></form>
+<input type="search" id="query" placeholder="Try runoff, majority, C03 or FR-16" autocomplete="off">
+<div id="matches" aria-live="polite"></div></dialog>
+</body></html>

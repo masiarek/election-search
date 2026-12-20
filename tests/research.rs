@@ -1,7 +1,7 @@
 use election_search::{
     Kind, Profile, count,
     exact::enumerate,
-    study::{Event, Model, Plan, Verdict, run, run_on, sample, verdict},
+    study::{Event, Model, Plan, Verdict, completions, run, run_on, sample, verdict},
 };
 use serde::Deserialize;
 
@@ -294,6 +294,47 @@ fn never_infer_a_strict_order_from_ties() {
 }
 
 #[test]
+fn seeded_orders_preserve_stars_and_check_the_ambiguous_choices() {
+    let mut plan = Plan {
+        model: Model::SeededStars,
+        voters: 5,
+        pair: [0, 1],
+        ..Default::default()
+    };
+    for trial in 1..=120 {
+        let p = sample(&plan, trial).unwrap();
+        let raw = sample(
+            &Plan {
+                model: Model::Stars,
+                ..plan.clone()
+            },
+            trial,
+        )
+        .unwrap();
+        assert_eq!(p.rows, raw.rows);
+        let (a, b) = (count(&p, 3).unwrap(), count(&raw, 3).unwrap());
+        assert_eq!(a.decisions[0], b.decisions[0]);
+        assert_eq!((a.finalists, a.runoff), (b.finalists, b.runoff));
+        let t = completions(&plan, trial).unwrap().unwrap();
+        assert!(t.winners[a.decisions[1].winner.unwrap()] > 0);
+    }
+    let p = sample(&plan, 116).unwrap();
+    assert_eq!(p.rows[3], [5, 4, 5]);
+    assert_eq!(p.rankings.unwrap()[3], [2, 0, 1]);
+    for (trial, winners) in [(16, [3, 1, 0]), (99, [2, 0, 0]), (116, [1, 0, 1])] {
+        let t = completions(&plan, trial).unwrap().unwrap();
+        assert_eq!(t.winners, winners);
+        assert_eq!(t.unresolved, 0);
+    }
+    plan.candidates = 4;
+    let t = completions(&plan, 1).unwrap().unwrap();
+    assert_eq!(t.winners, [0, 4, 0, 0]);
+    assert_eq!(t.unresolved, 4);
+    plan.voters = 101;
+    assert!(completions(&plan, 1).unwrap().is_none());
+}
+
+#[test]
 fn three_winners_need_three_distinct_decisions() {
     let mut p = Plan {
         event: Event::ThreeWinners,
@@ -535,6 +576,7 @@ fn threads_never_change_a_report() {
     let plans = [
         (Model::StrictStars, Event::Reversal, 3, 17, [0, 2]),
         (Model::Stars, Event::Tie, 4, 18, [0, 0]),
+        (Model::SeededStars, Event::Different, 5, 11, [0, 1]),
         (Model::Rankings, Event::Upward, 3, 17, [1, 0]),
         (Model::Spatial, Event::CondorcetMiss, 6, 101, [0, 0]),
         (Model::StrictStars, Event::Different, 5, 9, [1, 2]),
@@ -565,4 +607,41 @@ fn threads_never_change_a_report() {
         ..Plan::default()
     };
     assert!(run_on(bad, 4).is_err());
+}
+
+#[test]
+fn column_order_applies_only_to_equal_stars() {
+    let mut plan = Plan {
+        model: Model::LeftToRight,
+        candidates: 7,
+        voters: 5,
+        pair: [0, 1],
+        ..Default::default()
+    };
+    let p = sample(&plan, 9).unwrap();
+    assert_eq!(p.rows[3], [2, 4, 5, 5, 4, 5, 1]);
+    assert_eq!(p.rankings.as_ref().unwrap()[3], [2, 3, 5, 1, 4, 0, 6]);
+    let seeded = sample(
+        &Plan {
+            model: Model::SeededStars,
+            ..plan.clone()
+        },
+        9,
+    )
+    .unwrap();
+    assert_eq!(p.rows, seeded.rows);
+    let r = count(&p, 3).unwrap();
+    assert_eq!(r.decisions[0], count(&seeded, 3).unwrap().decisions[0]);
+    assert_eq!(r.decisions[0].winner, Some(5));
+    assert_eq!(r.decisions[1].winner, Some(2));
+    assert!(completions(&plan, 9).unwrap().is_none());
+
+    plan.candidates = 3;
+    let p = sample(&plan, 6).unwrap();
+    let r = count(&p, 3).unwrap();
+    assert_eq!(r.decisions[0].winner, Some(2));
+    assert_eq!(r.decisions[1].winner, Some(0));
+    let t = completions(&plan, 6).unwrap().unwrap();
+    assert_eq!(t.winners, [1, 0, 7]);
+    assert_eq!(t.unresolved, 0);
 }

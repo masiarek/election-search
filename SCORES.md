@@ -6,7 +6,7 @@
 
 [See four ways to fill out a STAR ballot](#how-to-read-a-star-ballot) · [Try changing Brook’s stars](#what-if-only-the-rankings-survived)
 
-[Generate another STAR vs RCV-IRV example](FIND.md?mode=star-irv#finder) · [Read a full STAR count](REPORTING.md)
+[Generate another STAR vs RCV-IRV example](STAR_IRV.md#finder) · [Seven comparisons with reports](STAR_IRV.md#standard-examples) · [Read a full STAR count](REPORTING.md)
 
 ## One election with two winners
 
@@ -64,7 +64,7 @@ Look at the bottom two small ballots. In “ranked,” Andre gets 5 stars and Bl
 
 ## When sorting fails
 
-**Equal scores.** If Avi and Brook both get 5 stars and Cole gets 1, the ballot says Avi = Brook > Cole. Both Avi > Brook > Cole and Brook > Avi > Cole respect the strict comparisons. Choosing the first name in a file would inject a preference. A strict comparison excludes this election and reports why. A future sensitivity study could examine both orders.
+**Equal scores.** If Avi and Brook both get 5 stars and Cole gets 1, the ballot says Avi = Brook > Cole. Both Avi > Brook > Cole and Brook > Avi > Cole fit the scores. A strict comparison excludes this election unless a separate ranking is available. [Try both orders](STAR_IRV.md#equal-stars). The optional simulation uses a reproducible order within ties and checks every combination when there are at most 4,096. STAR keeps both fives.
 
 **More candidates than scores.** There are six whole-star levels from 0 through 5. With seven candidates every complete score row must have an equal pair. A strict projection of such a field is impossible without more information. Conversely, a strict three-candidate ranking fits **20** different score rows, one per choice of three distinct levels from six.
 

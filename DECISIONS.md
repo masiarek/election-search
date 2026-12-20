@@ -16,6 +16,8 @@ Show [a frequency table](PILOT.md) beside the cases. Start with three names and 
 
 **Recommendation — keep the source and every conversion visible.** For the two ranked methods, compare identical rankings. For STAR versus [Approval](https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html), score once and show several approval cutoffs. Use direct approval marks when available.
 
+**Comparison update · 20 December 2026.** FR-02 and FR-15 preserve the original scores. A named [ordering rule](TIED_SCORES.md) supplies only missing comparisons for a separate sensitivity study. The finder switches from distinct stars to left-to-right order above six candidates. Earlier columns can benefit, so report both the assumption and what changes under an alternative. FR-16 includes [separate pairwise views](REPORTING.md#large-fields) for stars and assigned rankings.
+
 The alternative is to start with an underlying model of voter preferences and generate separate ballots per method. It enables behavioral research but adds assumptions about how voters use stars and what they approve. Rankings by themselves cannot tell us those answers.
 
 <a id="d3"></a>

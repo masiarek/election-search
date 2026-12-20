@@ -22,13 +22,13 @@
 <nav class="major" aria-label="Main"><a href="learn.html">Start here</a><a href="simulate.html">Simulate</a>
 <a href="pilot.html">Compare</a><a href="fsd.html">Requirements</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></nav>
 <button class="search" hidden id="search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg>Search <kbd>/</kbd></button>
-<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><a href="find.html">Find an example</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="reporting.html" aria-current="page">STAR reporting</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html">Five goals for voting</a><a href="split.html">Vote splitting</a><h2>Research</h2><a href="spatial.html">Voters on a line</a><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
+<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><a href="find.html">Find an example</a><a href="star-irv.html">STAR vs RCV-IRV</a><a href="tied-scores.html">Equal stars to ranks</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="reporting.html" aria-current="page">STAR reporting</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html">Five goals for voting</a><a href="split.html">Vote splitting</a><h2>Research</h2><a href="spatial.html">Voters on a line</a><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
 </div></header>
-<main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><a href="find.html">Find an example</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="reporting.html" aria-current="page">STAR reporting</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html">Five goals for voting</a><a href="split.html">Vote splitting</a><h2>Research</h2><a href="spatial.html">Voters on a line</a><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
+<main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><a href="find.html">Find an example</a><a href="star-irv.html">STAR vs RCV-IRV</a><a href="tied-scores.html">Equal stars to ranks</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="reporting.html" aria-current="page">STAR reporting</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html">Five goals for voting</a><a href="split.html">Vote splitting</a><h2>Research</h2><a href="spatial.html">Voters on a line</a><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
         <div class="meta"><span class="kicker">Explore &nbsp; / &nbsp; Election Search</span>
         <button type="button" data-print hidden>Print page</button></div><h1 id="how-should-we-report-a-star-election">How should we report a STAR election?</h1>
 <p><strong>“A won 3–2” leaves a question. Why did A face C when B had just as many stars as C?</strong> A useful <a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html">STAR Voting</a> report lets you check both decisions. Add the stars to pick two finalists. Then count which finalist each voter scored higher.</p>
-<p><a href="#finder">Compare three formats</a> · <a href="#why-did-c-advance">Read a count by hand</a> · <a href="#which-report-would-you-publish">Review the proposals</a> · <a href="#a-reusable-request-for-a-person-or-an-ai">Copy a reporting request</a></p>
+<p><a href="#finder">Compare three formats</a> · <a href="#why-did-c-advance">Read a count by hand</a> · <a href="#large-fields">26 candidates</a> · <a href="#which-report-would-you-publish">Review the proposals</a> · <a href="#a-reusable-request-for-a-person-or-an-ai">Copy a reporting request</a></p>
 <h2 id="one-election-three-reports">One election, three reports</h2>
 <p>Try <strong>Brief result</strong>, <strong>Both rounds</strong> and <strong>Full tabulation</strong> without changing the election. The full version also shows how <a href="https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html">Ranked Robin</a> compares every pair and how <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a> transfers votes in instant runoff. Choose <strong>Include Larry Hastings’s STAR report</strong> to check the count with a second engine.</p>
 <section class="lab finder" id="finder" aria-label="Election example generator">
@@ -53,15 +53,18 @@
     </label>
     <button class="primary" type="submit" id="find-next">Next example →</button>
   </form>
+  <p class="key" id="field-limit" hidden>Above six candidates, every ballot has equal scores. <a href="tied-scores.html">How the ordering works</a></p>
   <div id="found" hidden>
     <div class="find-line">
       <strong id="trial-label"></strong>
       <button type="button" id="share-trial">Copy link</button>
       <a href="#tabulation" id="open-full">Full tabulation</a>
+      <a href="#irv-rounds">RCV-IRV rounds</a>
       <a id="frequency" href="simulate.html#simulator">How often?</a>
     </div>
     <div id="winners"></div>
     <p class="key" id="find-filter"></p>
+    <p class="key" id="find-ties" hidden></p>
     <details id="ballot-view" open>
       <summary>Ballots and rankings</summary>
       <div class="scroll" tabindex="0">
@@ -69,6 +72,8 @@
       </div>
       <p class="key" id="find-stars"></p>
     </details>
+    <div class="pairwise" id="find-pairs"></div>
+    <section id="irv-rounds" aria-label="RCV-IRV rounds"></section>
     <section id="tabulation" aria-label="Report for this election">
       <div class="find-line">
         <h3>Tabulation</h3>
@@ -91,7 +96,7 @@
         <span id="report-length" class="key" hidden><span id="line-count"></span> · <a href="#report-end">Jump to end ↓</a></span>
       </div>
       <pre aria-label="Tabulation text" id="find-report"></pre>
-      <p class="key" id="report-end" hidden>End of report · <a href="#tabulation">Back to report controls ↑</a></p>
+      <p class="key" id="report-end" hidden>End of report · <a href="#tabulation">Report controls ↑</a> · <a href="#finder">Example finder ↑</a></p>
     </section>
   </div>
 </section>
@@ -270,6 +275,19 @@
 </table></div>
 <p>A wins. Write <strong>“46 preferred A, 34 preferred B and 20 scored them equally.”</strong> The statement “57.5% of voters preferred A” needs the denominator. If nobody expresses a preference, show the tied count and applicable tiebreak. Leave the share of expressed preferences undefined.</p>
 <p>Equal scores for just the finalists can appear on a ballot that strongly favors a third candidate. A flat ballot gives every candidate the same score. A blank contest contains no marks. When comparing software, check which of these the report includes in its ballot total. The <a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/reporting/reporting_diff_BV_LH.html">Library’s BetterVoting comparison</a> shows why totals can differ even when the runoff margin agrees.</p>
+<h2 id="large-fields">Large fields</h2>
+<p><strong>With 26 candidates, start with the two finalists.</strong> There are 26 × 25 ÷ 2 = 325 distinct head-to-head comparisons. STAR uses the runoff between the two finalists to decide the winner once they qualify. A reader can check that decision without scanning all 325 pairs.</p>
+<p>In this five-voter example T earns 21 stars and A earns 20. <strong>T wins the runoff 2–1 with two equal-support ballots.</strong> Switch from <strong>Original stars</strong> to <strong>RCV-IRV rankings</strong> below. The <a href="tied-scores.html">left-to-right rule</a> puts A ahead of T on both tied ballots. Now the comparison reads T 2, A 3. A also has three first choices and wins RCV-IRV immediately. The extra two preferences come from the rule that filled in the rankings.</p>
+<p><a href="#large-fields">26-candidate trial 127</a> · <a href="comparisons/left-to-right-26-5-127_tabulated.txt">Full tabulation</a></p>
+<div class="pairwise" id="large-pairs"></div>
+
+<p>Choose a name to see its record against 25 rivals. Expand the table for individual margins. The CSV contains each pair once with counts from both sources. The full text report groups the score matrix into blocks of four columns. This worked example uses the command-line field size. The <a href="star-irv.html">interactive finder</a> keeps its ten-candidate limit.</p>
+<h2 id="rcv-irv-rounds-and-transfers">RCV-IRV rounds and transfers</h2>
+<p>Open <strong>RCV-IRV rounds</strong> in the <a href="#finder">generator</a> to see the active count, each candidate’s share, eliminations and where the votes went. The <strong>Download RCVis JSON</strong> button saves these results for <a href="https://rcvis.com/">RCVis</a>, the independent chart tool used in <a href="https://fairvote.org/how-to-display-rcv-election-results/">FairVote’s examples</a>. The export contains the Rust round totals and transfers. A chart displays that count. To check the count independently, start with the rankings in the full report.</p>
+<p><strong>Follow ballot 7.</strong> It ranks C &gt; B &gt; A &gt; D. In the nine-voter example B goes out first. The ballot stays with C. When C goes out, the count skips B and reaches A. The other C ballot also transfers to A. The final is <strong>A 5, D 4</strong>, with all nine ballots still active. Exhausting ballot 7 just because B was out would incorrectly turn the result into a 4–4 tie.</p>
+<p><a href="star-irv.html?candidates=4&amp;voters=9&amp;trial=8#irv-rounds">Nine-voter trial 8</a> · <a href="comparisons/strict-stars-4-9-8_tabulated.txt">Full tabulation</a></p>
+<p><strong>Which winner has the stronger case?</strong> A beats D head-to-head. D has more first choices and more stars. D and B lead the score round with 23 stars each and D wins their runoff 5–4. The two methods compare different finalists.</p>
+<p>The generator ranks every candidate, so zero ballots exhaust. For an example with short ballots, see the <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV_IRV_reporting.html">Library’s five-round reporting guide</a>. It explains how a winner can have 61% of the final vote with 47 votes out of 100.</p>
 <h2 id="stress-tests-for-a-reporting-proposal">Stress tests for a reporting proposal</h2>
 <div class="scroll" tabindex="0"><table>
 <thead>

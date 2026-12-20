@@ -173,7 +173,7 @@ In [10,000 trials with 17 voters, three candidates and distinct stars](CRITERIA.
 | | [In your browser](SIMULATE.md) | [With the Rust library](README.md) |
 | --- | --- | --- |
 | Setup | None | Install Rust, then `cargo run` |
-| Size | 3, 4, 5, 6, 8 or 10 candidates (6 at most with distinct scores), up to 1,001 voters and 10,000 elections | Up to 26 candidates (6 with distinct scores), 100,000 voters and 10,000,000 elections |
+| Size | 3 to 10 candidates (6 at most with distinct scores), up to 1,001 voters and 10,000 elections | Up to 26 candidates (6 with distinct scores), 100,000 voters and 10,000,000 elections |
 | Exact answers | Reference line for RCV-IRV vs. Ranked Robin | Full `exact` report with printed examples |
 | Saving | A shareable link | A JSON report you can `replay` and check |
 

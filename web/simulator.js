@@ -68,7 +68,10 @@ function sync() {
   el("sim-a-label").hidden = needsStars || monotonicity;
   el("sim-b-label").hidden = event !== "different";
   // Six distinct scores fit at most six candidates.
-  const most = monotonicity ? 3 : input.model.value === "strict-stars" ? 6 : 10;
+  if (!monotonicity && input.model.value === "strict-stars" && Number(input.candidates.value) > 6)
+    input.model.value = "left-to-right";
+  input.model.querySelector('[value="strict-stars"]').disabled = Number(input.candidates.value) > 6;
+  const most = monotonicity ? 3 : 10;
   for (const o of input.candidates.options) o.disabled = Number(o.value) > most;
   if (Number(input.candidates.value) > most) input.candidates.value = String(most);
 }
@@ -105,7 +108,11 @@ function answer(total, exact, timing = "") {
     ` with ${p.candidates} candidates and ${num(p.voters)} voters, seed ${p.seed}.</p>` +
     (left ? `<p>Excluded from this rate · ${left}.</p>` : "") +
     (p.model === "stars" && methodsUsed(p).some(i => i === 1 || i === 4) ?
-      "<p>RCV-IRV needs distinct scores on every ballot. Plurality needs one clear favorite per ballot. Try distinct scores to keep more elections.</p>" : "") +
+      "<p>Without separate rankings, RCV-IRV needs distinct scores and Plurality needs one clear favorite per ballot. Try a <a href='star-irv.html#equal-stars'>seeded ranking</a> to model the missing order.</p>" : "") +
+    (p.model === "left-to-right" ?
+      "<p>STAR keeps equal scores. The ranked counts and first choices use <a href='tied-scores.html'>left-to-right order inside ties</a>. This favors earlier columns. Distinct scores require six or fewer candidates.</p>" : "") +
+    (p.model === "seeded-stars" ?
+      "<p>STAR keeps equal scores. The ranked counts and first choices use a <a href='star-irv.html#equal-stars'>reproducible simulated order</a> inside each voter’s ties. This assumption can change the result.</p>" : "") +
     (exact === null ? "" : `<p>The exact rate for this model is <b>${pct(exact)}</b>. ` +
       (!ci ? "" : exact >= ci[0] && exact <= ci[1] ? "It lies inside the interval." : "It lies outside the interval.") + "</p>") +
     (timing ? `<p class="key">${timing}</p>` : "");
@@ -183,7 +190,7 @@ function election(plan, trial) {
   const example = call({ op: "election", plan, trial });
   const { profile: p, result: r } = example;
   const n = p.candidates, names = [...Array(n).keys()].map(letter);
-  // Spatial voters also carry their own ranking, which orders any equal stars.
+  // Spatial and tied-score models carry a separate ranking.
   const order = i => p.rankings ? p.rankings[i] : null;
   const groups = new Map();
   p.rows.forEach((row, i) => {
@@ -208,7 +215,7 @@ function election(plan, trial) {
   const unique = leader >= 0 && r.stars.filter(s => s === r.stars[leader]).length === 1;
   el("sim-election").innerHTML = `<h3>Trial ${num(trial)}</h3>${explainChange(plan, example)}<div class="scroll"><table class="ballots"><caption>Original ballots</caption><thead><tr><th>Voters</th>${head}</tr></thead><tbody>${ballots}</tbody></table></div>` +
     `<div class="scroll"><table><thead><tr><th>Method</th><th>Winner</th><th>How to check</th></tr></thead><tbody>${rows}</tbody></table></div>` +
-    `<p class="key">Condorcet winner: ${r.condorcet === null ? "none" : letter(r.condorcet)}.` +
+    `<p class="key">Condorcet winner${p.rankings ? " using the supplied rankings" : ""} · ${r.condorcet === null ? "none" : letter(r.condorcet)}.` +
     (r.stars.length ? ` Highest star total (Score voting): ${unique ? letter(leader) : "tied"}.` : "") +
     ` Recount the original ballots with <code>cargo run --release -- ${esc(cliArgs(plan).join(" "))} --trial ${trial}</code></p>` +
     (full ? `<p><a href="${esc(full)}">Full tabulation and next example →</a></p>` : "");

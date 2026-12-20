@@ -10,6 +10,8 @@ You can also test [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Ot
 
 Try [three different winners](SIMULATE.md?event=three-winners&model=strict-stars&candidates=3&voters=5&trials=10000&seed=42#simulator) or [four candidates with decision tiebreaks excluded](SIMULATE.md?event=three-winners&model=strict-stars&candidates=4&voters=11&trials=10000&seed=42&plain=1#simulator). For ballots, transfers and Larry Hastings’s STAR report, [open the generator](FIND.md#finder).
 
+[Compare just STAR and RCV-IRV](STAR_IRV.md) with three to ten candidates. [How equal scores become rankings](TIED_SCORES.md) explains why the finder switches to left-to-right order above six candidates and how to try a seeded order instead. The [worked examples](STAR_IRV.md#equal-stars) show when that changes the winner.
+
 <!-- simulator -->
 
 Try [moving a winner up](SIMULATE.md?event=upward&model=rankings&voters=17&seed=42&trials=1000#simulator) or [moving a loser down](SIMULATE.md?event=downward&model=rankings&voters=17&seed=42&trials=1000#simulator). Open a trial to compare the original and changed rankings. [Why can the result reverse?](MONOTONICITY.md)
@@ -50,7 +52,7 @@ Then [try ties](SIMULATE.md?event=tie&a=0&model=stars&candidates=3&voters=17&tri
 
 ## Scale it up in Rust
 
-The browser supports 3, 4, 5, 6, 8 or 10 candidates, up to 1,001 voters and 10,000 elections. The command-line client accepts up to 26 candidates, 100,000 voters and 10,000,000 elections. Distinct scores allow six candidates at most. The two ranking-change tests use three candidates. The client can save a JSON report. Run `replay` to check the counts, exclusions and any examples.
+The browser supports 3 to 10 candidates, up to 1,001 voters and 10,000 elections. The command-line client accepts up to 26 candidates, 100,000 voters and 10,000,000 elections. Distinct scores allow six candidates at most. The two ranking-change tests use three candidates. The client can save a JSON report. Run `replay` to check the counts, exclusions and any examples.
 
 Your browser also shares a run among up to eight background threads (Web Workers), one per processor core, and the page says how long the count took. If workers are unavailable or a worker fails, the browser repeats the count on one thread. In [one Chrome test](https://github.com/masiarek/election-search/pull/5), 10,000 removal trials with 10 candidates and 1,001 voters took about 8 seconds on six threads and 41 seconds on one. Times vary by device. The client shares the elections among all processor cores. On a six-core laptop the million elections below take about 3.5 seconds instead of 21.5. Each election still gets its own random stream, so the report is byte for byte the same on any number of cores. Add `--threads 1` to leave the other cores free.
 
