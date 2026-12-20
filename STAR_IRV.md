@@ -15,7 +15,7 @@ Choose **3 to 10 candidates**. Above six, some scores must tie. The finder then 
 | Test | What the winner must do | What it leaves open |
 | --- | --- | --- |
 | [Beats every rival](STAR_IRV.md?favor=irv&test=all#finder) | Win a separate one-on-one comparison against each other candidate. This is the [Condorcet winner](LEARN.md#words-used-on-this-site). | The winner can have fewer total stars. Sometimes nobody wins every matchup. |
-| [Sole Schulze winner](STAR_IRV.md?favor=star&test=schulze#finder) | Win the [strongest-path comparison](BEST.md#when-no-one-beats-every-rival) on the original scores. | Multiple winners do not qualify. |
+| [Sole Schulze winner](STAR_IRV.md?favor=star&test=schulze#finder) | If someone beats every rival, Schulze picks that candidate. If not, it follows chains of head-to-head wins (A beats B, B beats C) and picks the candidate whose chains are strongest. Each full tabulation shows the calculation. [How Schulze works](BEST.md#when-no-one-beats-every-rival). | It counts only which candidate each voter scored higher, not by how many stars. It can still tie, as in the example below, where every matchup is 3–2. A tie does not qualify. |
 | [Beats the other winner](STAR_IRV.md?favor=irv&test=pair#finder) | Get more preference votes than the other method’s winner when comparing just those two. | A third candidate may beat both. A cycle is possible too. |
 | [More stars than the other winner](STAR_IRV.md?favor=irv&test=stars#finder) | Earn a larger sum of stars across all voters than the other winner. | A larger sum can come from a minority with strong preferences. Another candidate may have even more stars. |
 
