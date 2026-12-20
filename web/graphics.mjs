@@ -66,7 +66,11 @@ function scoreChart(x, h) {
     body += step(2, text(326, y + 24, "Tiebreak used", 13, "#924218", 600, "end"));
   if (small) {
     const slot = 308 / n;
-    rows.forEach((row, j) => {
+    // A named card sorts the tiles (first finalist, equal, second finalist) so each
+    // count sits under its own tiles. The simulator keeps voter order for its replay.
+    const side = row => row[a] === row[b] ? 1 : row[a] > row[b] ? 0 : 2;
+    const tiles = x.names ? [...rows].sort((p, q) => side(p) - side(q)) : rows;
+    tiles.forEach((row, j) => {
       const vote = row[a] === row[b] ? null : row[a] > row[b] ? a : b;
       const start = 18 + slot * j;
       body += step(2, rect(start + 1, y + 35, slot - 2, 30, vote === null ? "#d9e2e3" : color(vote), 5) +
