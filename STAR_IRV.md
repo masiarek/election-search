@@ -22,13 +22,18 @@ Choose **3 to 10 candidates**. Above six, some scores must tie. The finder then 
 
 [Find an RCV-IRV winner who beats everyone](STAR_IRV.md?favor=irv&test=all#finder) · [Try the same test for STAR](STAR_IRV.md?favor=star&test=all#finder) · [Compare three meanings of “winner”](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/properties_and_limits/STAR_three_winner_notions.html)
 
-**Can the RCV-IRV winner even have more stars?** Yes. A leads with 13 stars, C earns 12 and B earns 11. STAR sends A and C to the runoff, where C wins 3–2. In RCV-IRV, C has just one first choice. That voter ranks A next, so A beats B 3–2. **A leads on total stars. C beats A directly.** B beats C, so nobody wins every matchup.
+**Can the RCV-IRV winner have more stars than the STAR winner?** Yes. In this election A has the most stars, but STAR elects C.
+
+- **STAR:** A (13 stars) and C (12) reach the runoff. B (11) is out. In the runoff, 3 of 5 voters prefer C, so **C wins 3–2**.
+- **RCV-IRV:** First choices are A 2, B 2 and C 1, so C is eliminated. That one ballot ranks A next and moves to A. **A beats B 3–2.**
+
+**How can both happen?** The voters go in a circle. C beats A, A beats B and B beats C, each 3–2. Nobody beats every rival, so each method has a reason for its winner: A has the most stars, and C beats A head-to-head.
 
 [![Play both counts. A leads in stars but loses the runoff to C. C transfers one vote to A in RCV-IRV.](docs/comparisons/strict-stars-3-5-45.svg)](STAR_IRV.md?candidates=3&voters=5&trial=45&favor=irv&test=stars#replay)
 
 [Trial 45](STAR_IRV.md?candidates=3&voters=5&trial=45&favor=irv&test=stars#finder) · [Full tabulation](docs/comparisons/strict-stars-3-5-45_tabulated.txt)
 
-The finder deliberately selects cases that fit the question. **Rate of all disagreements** counts the broader set of disagreements in the simulator. It does not measure how often a winner passes the selected test.
+**The finder picks these cases on purpose**, so they are not typical. The **Rate of all disagreements** link runs 10,000 simulated elections and counts how often STAR and RCV-IRV choose different winners. It does not count how often the winner passes the test you selected.
 
 ## Standard examples
 
