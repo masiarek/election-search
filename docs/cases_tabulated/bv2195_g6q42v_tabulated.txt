@@ -4,12 +4,11 @@ BV2195 · Four voters give Bess zero stars
 https://bettervoting.com/g6q42v/results
 9 synthetic ballots per race · One winner per race
 
-Race  Method            BetterVoting        Library recount
-1     STAR              Amir                Amir
-2     RCV-IRV           Amir                Amir
+Race  Method            Winner
+1     STAR              Amir
+2     RCV-IRV           Amir
 
-The first column of winners comes from the recorded BetterVoting results.
-The STAR Voting Library recounted each race using the ballots below.
+“Winner” means BetterVoting and the STAR Voting Library agree.
 Larry Hastings’s STAR engine counts the scores and the automatic runoff.
 Any comparisons derived from stars use the Library’s conversion rules.
 For other races, read the separate count using that race’s own ballots.
@@ -19,8 +18,7 @@ Library revision f6e6993bc7d3c22493e06c96930e737b0253a97a
 ======================================================================
 RACE 1 · STAR
 ======================================================================
-BetterVoting winner    Amir
-Library winner         Amir
+Winner                   Amir
 
 ======================================================================
 SOURCE FILE:     bv2195_g6q42v_race_1.yaml
@@ -107,8 +105,7 @@ Cato       3  0  0  0  0  6  |    15   1.7
 ======================================================================
 RACE 2 · RCV-IRV
 ======================================================================
-BetterVoting winner    Amir
-Library winner         Amir
+Winner                   Amir
 BetterVoting eliminated  Bess
 
 ======================================================================

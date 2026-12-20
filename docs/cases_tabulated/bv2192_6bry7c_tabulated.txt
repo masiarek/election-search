@@ -4,13 +4,12 @@ BV2192 · Brook beats both opponents but has the fewest first choices
 https://bettervoting.com/6bry7c/results
 9 synthetic ballots per race · One winner per race
 
-Race  Method            BetterVoting        Library recount
-1     STAR              Brook               Brook
-2     RCV-IRV           Avi                 Avi
-3     Ranked Robin      Brook               Brook
+Race  Method            Winner
+1     STAR              Brook
+2     RCV-IRV           Avi
+3     Ranked Robin      Brook
 
-The first column of winners comes from the recorded BetterVoting results.
-The STAR Voting Library recounted each race using the ballots below.
+“Winner” means BetterVoting and the STAR Voting Library agree.
 Larry Hastings’s STAR engine counts the scores and the automatic runoff.
 Any comparisons derived from stars use the Library’s conversion rules.
 For other races, read the separate count using that race’s own ballots.
@@ -20,8 +19,7 @@ Library revision f6e6993bc7d3c22493e06c96930e737b0253a97a
 ======================================================================
 RACE 1 · STAR
 ======================================================================
-BetterVoting winner    Brook
-Library winner         Brook
+Winner                   Brook
 
 ======================================================================
 SOURCE FILE:     bv2192_6bry7c_race_1.yaml
@@ -121,8 +119,7 @@ Cole       3  0  1  0  0  5  |    18   2.0
 ======================================================================
 RACE 2 · RCV-IRV
 ======================================================================
-BetterVoting winner    Avi
-Library winner         Avi
+Winner                   Avi
 BetterVoting eliminated  Brook
 
 ======================================================================
@@ -204,8 +201,7 @@ the honest answer to "who is even in contention?".
 ======================================================================
 RACE 3 · Ranked Robin
 ======================================================================
-BetterVoting winner    Brook
-Library winner         Brook
+Winner                   Brook
 
 ======================================================================
 SOURCE FILE:     bv2192_6bry7c_race_3.yaml

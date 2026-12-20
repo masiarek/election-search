@@ -103,11 +103,40 @@ for item in catalog["cases"]:
         if bv["id"] == "BV2192":
             for page in ("index.html", "examples.html", "scores.html"):
                 assert link in pages[page].refs
+
+
+def check_winner_layout(bv, races, report):
+    """Read the printed columns independently, including reports with mixed results."""
+    top, *details = report.split("\n\n" + bv_reports.RULE + "\nRACE ")
+    rows = []
+    columns = []
+    for line in top.splitlines():
+        if line.startswith("Race  "):
+            columns = re.split("  +", line)[2:]
+        elif re.match(r"^\d+  ", line):
+            rows.append((columns, re.split("  +", line)))
+    for i, (race, (columns, row), block) in enumerate(zip(races, rows, details, strict=True), 1):
+        recorded = race["winner"]
+        library = race.get("library_winner", recorded)
+        same = recorded == library
+        assert columns == (["Winner"] if same else ["BetterVoting", "Library recount"]), (bv, i)
+        winners = [recorded] if same else [recorded, library]
+        assert row == [str(i), bv_reports.METHODS[race["method"]], *winners], (bv, i)
+        lines = block.split("\n\n", 1)[0].splitlines()[2:]
+        fields = [re.fullmatch(r"(.*?)  +(\S.*)", line) for line in lines]
+        assert all(fields) and len({field.start(2) for field in fields}) == 1, (bv, i)
+        labels = ["Winner"] if same else ["BetterVoting winner", "Library winner"]
+        actual = [field.groups() for field in fields if field[1].lower().endswith("winner")]
+        assert actual == list(zip(labels, winners)), (bv, i)
+
+
 # Pair every BetterVoting results link with that election's verified report.
 expected = {}
 for bv, profile in bv_reports.PROFILES.items():
     name = bv_reports.filename(bv)
-    bv_reports.check_report(bv, (bv_reports.REPORTS / name).read_text())
+    report = (bv_reports.REPORTS / name).read_text()
+    bv_reports.check_report(bv, report)
+    check_winner_layout(bv, profile["races"], report)
     result = f'https://bettervoting.com/{profile["election"]}/results'
     assert result not in expected, result
     expected[result] = f'https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/{name}'

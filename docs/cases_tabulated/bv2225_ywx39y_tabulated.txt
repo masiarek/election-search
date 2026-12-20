@@ -4,13 +4,12 @@ BV2225 · Blair gets one star when ranked second
 https://bettervoting.com/ywx39y/results
 36 synthetic ballots per race · One winner per race
 
-Race  Method            BetterVoting        Library recount
-1     STAR              Alex                Alex
-2     RCV-IRV           Alex                Alex
-3     Ranked Robin      Blair               Blair
+Race  Method            Winner
+1     STAR              Alex
+2     RCV-IRV           Alex
+3     Ranked Robin      Blair
 
-The first column of winners comes from the recorded BetterVoting results.
-The STAR Voting Library recounted each race using the ballots below.
+“Winner” means BetterVoting and the STAR Voting Library agree.
 Larry Hastings’s STAR engine counts the scores and the automatic runoff.
 Any comparisons derived from stars use the Library’s conversion rules.
 For other races, read the separate count using that race’s own ballots.
@@ -20,8 +19,7 @@ Library revision f6e6993bc7d3c22493e06c96930e737b0253a97a
 ======================================================================
 RACE 1 · STAR
 ======================================================================
-BetterVoting winner    Alex
-Library winner         Alex
+Winner                   Alex
 
 ======================================================================
 SOURCE FILE:     bv2225_ywx39y_race_1.yaml
@@ -142,8 +140,7 @@ Cole       15   0   0   0   0  21  |    75   2.1
 ======================================================================
 RACE 2 · RCV-IRV
 ======================================================================
-BetterVoting winner    Alex
-Library winner         Alex
+Winner                   Alex
 BetterVoting eliminated  Blair
 
 ======================================================================
@@ -223,8 +220,7 @@ the honest answer to "who is even in contention?".
 ======================================================================
 RACE 3 · Ranked Robin
 ======================================================================
-BetterVoting winner    Blair
-Library winner         Blair
+Winner                   Blair
 
 ======================================================================
 SOURCE FILE:     bv2225_ywx39y_race_3.yaml

@@ -4,11 +4,10 @@ BV2180 · Six flavors and a tie in both STAR rounds
 https://bettervoting.com/fp62p2/results
 2 synthetic ballots per race · One winner per race
 
-Race  Method            BetterVoting        Library recount
-1     STAR              Strawberry          Strawberry
+Race  Method            Winner
+1     STAR              Strawberry
 
-The first column of winners comes from the recorded BetterVoting results.
-The STAR Voting Library recounted each race using the ballots below.
+“Winner” means BetterVoting and the STAR Voting Library agree.
 Larry Hastings’s STAR engine counts the scores and the automatic runoff.
 Any comparisons derived from stars use the Library’s conversion rules.
 For other races, read the separate count using that race’s own ballots.
@@ -18,9 +17,8 @@ Library revision f6e6993bc7d3c22493e06c96930e737b0253a97a
 ======================================================================
 RACE 1 · STAR
 ======================================================================
-BetterVoting winner    Strawberry
-Library winner         Strawberry
-BetterVoting tiebreak  five-star count
+Winner                   Strawberry
+BetterVoting tiebreak    five-star count
 
 ======================================================================
 SOURCE FILE:     bv2180_fp62p2_race_1.yaml

@@ -78,7 +78,9 @@ cargo run --locked -- tests/data/cases/01a_c3_b3_more-stars-fewer-voters.json
 
 Give readers two links together. **BetterVoting · BV number** opens the election results. **Full tabulation** opens the matching `_tabulated.txt` file on GitHub. See the [before and after elections](MONOTONICITY.md#see-a-second-example-on-bettervoting) or [browse the reports](https://github.com/masiarek/election-search/tree/main/docs/cases_tabulated).
 
-Keep all races in one report, in BetterVoting order. Start with the recorded winners and Library winners side by side. Include the synthetic ballots, the full count and any tiebreaks for each race. For STAR, include Larry Hastings’s scoring and runoff report. Explain differences in winners or elimination order.
+Keep all races in one report, in BetterVoting order. When both counts elect the same candidate, show **Winner** once in the summary and once in the race details. Use separate **BetterVoting** and **Library recount** columns only for races where they disagree. Align the winner, tiebreak, priority and elimination values in the race details.
+
+Include the synthetic ballots, the full count and any tiebreaks for each race. For STAR, include Larry Hastings’s scoring and runoff report. Explain differences in winners or elimination order, even when different elimination orders lead to the same winner.
 
 Verify the BetterVoting ID, candidate order, ballots and recorded results. Add only synthetic inputs to [the report profiles](https://github.com/masiarek/election-search/blob/main/reference/bv/profiles.json). Each ranked row gives the number of ballots followed by the preference order. Each score or mark row follows the candidate names in the first row.
 

@@ -4,17 +4,16 @@ BV2293 · Seven apples and a banana
 https://bettervoting.com/vq78wk/results
 9 synthetic ballots per race · One winner per race
 
-Race  Method            BetterVoting        Library recount
-1     Plurality         Gala                Gala
-2     Plurality         Gala                Gala
-3     Plurality         Banana              Banana
-4     STAR              Gala                Gala
-5     Approval          Gala                Gala
-6     RCV-IRV           Gala                Gala
-7     Ranked Robin      Gala                Gala
+Race  Method            Winner
+1     Plurality         Gala
+2     Plurality         Gala
+3     Plurality         Banana
+4     STAR              Gala
+5     Approval          Gala
+6     RCV-IRV           Gala
+7     Ranked Robin      Gala
 
-The first column of winners comes from the recorded BetterVoting results.
-The STAR Voting Library recounted each race using the ballots below.
+“Winner” means BetterVoting and the STAR Voting Library agree.
 Larry Hastings’s STAR engine counts the scores and the automatic runoff.
 Any comparisons derived from stars use the Library’s conversion rules.
 For other races, read the separate count using that race’s own ballots.
@@ -28,8 +27,7 @@ Library revision f6e6993bc7d3c22493e06c96930e737b0253a97a
 ======================================================================
 RACE 1 · Plurality · 2 choices
 ======================================================================
-BetterVoting winner    Gala
-Library winner         Gala
+Winner                   Gala
 
 ======================================================================
 SOURCE FILE:     bv2293_vq78wk_race_1.yaml
@@ -80,8 +78,7 @@ Winner — Choose-One / Plurality Voting Method (single winner)
 ======================================================================
 RACE 2 · Plurality · 6 choices
 ======================================================================
-BetterVoting winner    Gala
-Library winner         Gala
+Winner                   Gala
 
 ======================================================================
 SOURCE FILE:     bv2293_vq78wk_race_2.yaml
@@ -132,8 +129,7 @@ Winner — Choose-One / Plurality Voting Method (single winner)
 ======================================================================
 RACE 3 · Plurality · 8 choices
 ======================================================================
-BetterVoting winner    Banana
-Library winner         Banana
+Winner                   Banana
 
 ======================================================================
 SOURCE FILE:     bv2293_vq78wk_race_3.yaml
@@ -184,8 +180,7 @@ Winner — Choose-One / Plurality Voting Method (single winner)
 ======================================================================
 RACE 4 · STAR
 ======================================================================
-BetterVoting winner    Gala
-Library winner         Gala
+Winner                   Gala
 
 ======================================================================
 SOURCE FILE:     bv2293_vq78wk_race_4.yaml
@@ -300,8 +295,7 @@ Banana         2  0  0  0  1  6  |    11   1.2
 ======================================================================
 RACE 5 · Approval
 ======================================================================
-BetterVoting winner    Gala
-Library winner         Gala
+Winner                   Gala
 
 ======================================================================
 SOURCE FILE:     bv2293_vq78wk_race_5.yaml
@@ -377,10 +371,9 @@ Winner — Approval Voting (single winner)
 ======================================================================
 RACE 6 · RCV-IRV
 ======================================================================
-BetterVoting winner    Gala
-Library winner         Gala
-BetterVoting priority  Honeycrisp > Banana > Pink Lady > Granny Smith > Gala >
-                       Red Delicious > McIntosh > Fuji
+Winner                   Gala
+BetterVoting priority    Honeycrisp > Banana > Pink Lady > Granny Smith > Gala
+                         > Red Delicious > McIntosh > Fuji
 BetterVoting eliminated  Fuji → McIntosh → Red Delicious → Granny Smith
 
 ======================================================================
@@ -527,8 +520,7 @@ the honest answer to "who is even in contention?".
 ======================================================================
 RACE 7 · Ranked Robin
 ======================================================================
-BetterVoting winner    Gala
-Library winner         Gala
+Winner                   Gala
 
 ======================================================================
 SOURCE FILE:     bv2293_vq78wk_race_7.yaml

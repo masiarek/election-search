@@ -4,11 +4,10 @@ BV2276 · A tie for the second finalist
 https://bettervoting.com/qhjyr2/results
 5 synthetic ballots per race · One winner per race
 
-Race  Method            BetterVoting        Library recount
-1     STAR              Ana                 Ana
+Race  Method            Winner
+1     STAR              Ana
 
-The first column of winners comes from the recorded BetterVoting results.
-The STAR Voting Library recounted each race using the ballots below.
+“Winner” means BetterVoting and the STAR Voting Library agree.
 Larry Hastings’s STAR engine counts the scores and the automatic runoff.
 Any comparisons derived from stars use the Library’s conversion rules.
 For other races, read the separate count using that race’s own ballots.
@@ -18,9 +17,8 @@ Library revision f6e6993bc7d3c22493e06c96930e737b0253a97a
 ======================================================================
 RACE 1 · STAR
 ======================================================================
-BetterVoting winner    Ana
-Library winner         Ana
-BetterVoting tiebreak  head-to-head comparison
+Winner                   Ana
+BetterVoting tiebreak    head-to-head comparison
 
 ======================================================================
 SOURCE FILE:     bv2276_qhjyr2_race_1.yaml

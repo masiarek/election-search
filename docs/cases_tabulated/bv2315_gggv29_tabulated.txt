@@ -7,8 +7,7 @@ https://bettervoting.com/gggv29/results
 Race  Method            BetterVoting        Library recount
 1     STAR              Cara                Ada
 
-The first column of winners comes from the recorded BetterVoting results.
-The STAR Voting Library recounted each race using the ballots below.
+The STAR Voting Library recounted the ballots shown below.
 Larry Hastings’s STAR engine counts the scores and the automatic runoff.
 Any comparisons derived from stars use the Library’s conversion rules.
 For other races, read the separate count using that race’s own ballots.
@@ -24,11 +23,11 @@ Library revision f6e6993bc7d3c22493e06c96930e737b0253a97a
 ======================================================================
 RACE 1 · STAR
 ======================================================================
-BetterVoting winner    Cara
-Library winner         Ada
-BetterVoting tiebreak  draw
-BetterVoting priority  Cara > Ben > Ada > Doug
-Library priority       Ada > Ben > Cara > Doug
+BetterVoting winner      Cara
+Library winner           Ada
+BetterVoting tiebreak    draw
+BetterVoting priority    Cara > Ben > Ada > Doug
+Library priority         Ada > Ben > Cara > Doug
 
 ======================================================================
 SOURCE FILE:     bv2315_gggv29_race_1.yaml

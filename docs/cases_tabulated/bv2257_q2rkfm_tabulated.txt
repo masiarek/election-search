@@ -4,21 +4,19 @@ BV2257 · A tie for lunch
 https://bettervoting.com/q2rkfm/results
 5 synthetic ballots per race · One winner per race
 
-Race  Method            BetterVoting        Library recount
-1     Plurality         Sushi               Sushi
+Race  Method            Winner
+1     Plurality         Sushi
 
-The first column of winners comes from the recorded BetterVoting results.
-The STAR Voting Library recounted each race using the ballots below.
+“Winner” means BetterVoting and the STAR Voting Library agree.
 
 Library revision f6e6993bc7d3c22493e06c96930e737b0253a97a
 
 ======================================================================
 RACE 1 · Plurality
 ======================================================================
-BetterVoting winner    Sushi
-Library winner         Sushi
-BetterVoting tiebreak  draw
-BetterVoting priority  Sushi > Pizza > Tacos
+Winner                   Sushi
+BetterVoting tiebreak    draw
+BetterVoting priority    Sushi > Pizza > Tacos
 
 ======================================================================
 SOURCE FILE:     bv2257_q2rkfm_race_1.yaml

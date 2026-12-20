@@ -4,14 +4,13 @@ BV2314 · Four STAR tiebreaks with two voters
 https://bettervoting.com/dvwbfd/results
 2 synthetic ballots per race · One winner per race
 
-Race  Method            BetterVoting        Library recount
-1     STAR              Alice               Alice
-2     STAR              Alice               Alice
-3     STAR              Alice               Alice
-4     STAR              Alice               Alice
+Race  Method            Winner
+1     STAR              Alice
+2     STAR              Alice
+3     STAR              Alice
+4     STAR              Alice
 
-The first column of winners comes from the recorded BetterVoting results.
-The STAR Voting Library recounted each race using the ballots below.
+“Winner” means BetterVoting and the STAR Voting Library agree.
 Larry Hastings’s STAR engine counts the scores and the automatic runoff.
 Any comparisons derived from stars use the Library’s conversion rules.
 For other races, read the separate count using that race’s own ballots.
@@ -26,9 +25,8 @@ Library revision f6e6993bc7d3c22493e06c96930e737b0253a97a
 ======================================================================
 RACE 1 · STAR · C07 Second place, five-star count
 ======================================================================
-BetterVoting winner    Alice
-Library winner         Alice
-BetterVoting tiebreak  five-star count
+Winner                   Alice
+BetterVoting tiebreak    five-star count
 
 ======================================================================
 SOURCE FILE:     bv2314_dvwbfd_race_1.yaml
@@ -127,10 +125,9 @@ Cara       0  0  2  0  0  0  |     6   3.0
 ======================================================================
 RACE 2 · STAR · C08 Second place, draw
 ======================================================================
-BetterVoting winner    Alice
-Library winner         Alice
-BetterVoting tiebreak  draw
-BetterVoting priority  Alice > Ben > Cara
+Winner                   Alice
+BetterVoting tiebreak    draw
+BetterVoting priority    Alice > Ben > Cara
 
 ======================================================================
 SOURCE FILE:     bv2314_dvwbfd_race_2.yaml
@@ -245,10 +242,9 @@ Cara       0  0  0  2  0  0  |     4   2.0
 ======================================================================
 RACE 3 · STAR · C09 Runoff, draw
 ======================================================================
-BetterVoting winner    Alice
-Library winner         Alice
-BetterVoting tiebreak  draw
-BetterVoting priority  Alice > Ben
+Winner                   Alice
+BetterVoting tiebreak    draw
+BetterVoting priority    Alice > Ben
 
 ======================================================================
 SOURCE FILE:     bv2314_dvwbfd_race_3.yaml
@@ -346,9 +342,8 @@ Ben        0  1  0  0  0  1  |     4   2.0
 ======================================================================
 RACE 4 · STAR · C10 Runoff, five-star count
 ======================================================================
-BetterVoting winner    Alice
-Library winner         Alice
-BetterVoting tiebreak  five-star count
+Winner                   Alice
+BetterVoting tiebreak    five-star count
 
 ======================================================================
 SOURCE FILE:     bv2314_dvwbfd_race_4.yaml

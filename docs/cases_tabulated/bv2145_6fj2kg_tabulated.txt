@@ -4,13 +4,12 @@ BV2145 · Before two voters raise Ben
 https://bettervoting.com/6fj2kg/results
 17 synthetic ballots per race · One winner per race
 
-Race  Method            BetterVoting        Library recount
-1     RCV-IRV           Ben                 Ben
-2     Ranked Robin      Ada                 Ada
-3     STAR              Ada                 Ada
+Race  Method            Winner
+1     RCV-IRV           Ben
+2     Ranked Robin      Ada
+3     STAR              Ada
 
-The first column of winners comes from the recorded BetterVoting results.
-The STAR Voting Library recounted each race using the ballots below.
+“Winner” means BetterVoting and the STAR Voting Library agree.
 Larry Hastings’s STAR engine counts the scores and the automatic runoff.
 Any comparisons derived from stars use the Library’s conversion rules.
 For other races, read the separate count using that race’s own ballots.
@@ -23,8 +22,7 @@ Library revision f6e6993bc7d3c22493e06c96930e737b0253a97a
 ======================================================================
 RACE 1 · RCV-IRV
 ======================================================================
-BetterVoting winner    Ben
-Library winner         Ben
+Winner                   Ben
 BetterVoting eliminated  Ada
 
 ======================================================================
@@ -108,8 +106,7 @@ the honest answer to "who is even in contention?".
 ======================================================================
 RACE 2 · Ranked Robin
 ======================================================================
-BetterVoting winner    Ada
-Library winner         Ada
+Winner                   Ada
 
 ======================================================================
 SOURCE FILE:     bv2145_6fj2kg_race_2.yaml
@@ -183,8 +180,7 @@ the honest answer to "who is even in contention?".
 ======================================================================
 RACE 3 · STAR
 ======================================================================
-BetterVoting winner    Ada
-Library winner         Ada
+Winner                   Ada
 
 ======================================================================
 SOURCE FILE:     bv2145_6fj2kg_race_3.yaml

@@ -4,13 +4,12 @@ BV2311 · Brook in second place — same rankings, different scores
 https://bettervoting.com/tmxyhh/results
 9 synthetic ballots per race · One winner per race
 
-Race  Method            BetterVoting        Library recount
-1     STAR              Avi                 Avi
-2     STAR              Brook               Brook
-3     STAR              Brook               Brook
+Race  Method            Winner
+1     STAR              Avi
+2     STAR              Brook
+3     STAR              Brook
 
-The first column of winners comes from the recorded BetterVoting results.
-The STAR Voting Library recounted each race using the ballots below.
+“Winner” means BetterVoting and the STAR Voting Library agree.
 Larry Hastings’s STAR engine counts the scores and the automatic runoff.
 Any comparisons derived from stars use the Library’s conversion rules.
 For other races, read the separate count using that race’s own ballots.
@@ -20,8 +19,7 @@ Library revision f6e6993bc7d3c22493e06c96930e737b0253a97a
 ======================================================================
 RACE 1 · STAR · 1 star for Brook
 ======================================================================
-BetterVoting winner    Avi
-Library winner         Avi
+Winner                   Avi
 
 ======================================================================
 SOURCE FILE:     bv2311_tmxyhh_race_1.yaml
@@ -116,8 +114,7 @@ Cole       3  0  1  0  0  5  |    18   2.0
 ======================================================================
 RACE 2 · STAR · 2 stars for Brook
 ======================================================================
-BetterVoting winner    Brook
-Library winner         Brook
+Winner                   Brook
 
 ======================================================================
 SOURCE FILE:     bv2311_tmxyhh_race_2.yaml
@@ -218,8 +215,7 @@ Cole       3  0  1  0  0  5  |    18   2.0
 ======================================================================
 RACE 3 · STAR · 4 stars for Brook
 ======================================================================
-BetterVoting winner    Brook
-Library winner         Brook
+Winner                   Brook
 
 ======================================================================
 SOURCE FILE:     bv2311_tmxyhh_race_3.yaml

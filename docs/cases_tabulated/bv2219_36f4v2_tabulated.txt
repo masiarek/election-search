@@ -4,11 +4,10 @@ BV2219 · Comet and the original three ballots
 https://bettervoting.com/36f4v2/results
 3 synthetic ballots per race · One winner per race
 
-Race  Method            BetterVoting        Library recount
-1     STAR              Comet               Comet
+Race  Method            Winner
+1     STAR              Comet
 
-The first column of winners comes from the recorded BetterVoting results.
-The STAR Voting Library recounted each race using the ballots below.
+“Winner” means BetterVoting and the STAR Voting Library agree.
 Larry Hastings’s STAR engine counts the scores and the automatic runoff.
 Any comparisons derived from stars use the Library’s conversion rules.
 For other races, read the separate count using that race’s own ballots.
@@ -18,8 +17,7 @@ Library revision f6e6993bc7d3c22493e06c96930e737b0253a97a
 ======================================================================
 RACE 1 · STAR
 ======================================================================
-BetterVoting winner    Comet
-Library winner         Comet
+Winner                   Comet
 
 ======================================================================
 SOURCE FILE:     bv2219_36f4v2_race_1.yaml

@@ -4,11 +4,10 @@ BV2316 · Four ways to mark a STAR ballot
 https://bettervoting.com/37t9y8/results
 4 synthetic ballots per race · One winner per race
 
-Race  Method            BetterVoting        Library recount
-1     STAR              Andre               Andre
+Race  Method            Winner
+1     STAR              Andre
 
-The first column of winners comes from the recorded BetterVoting results.
-The STAR Voting Library recounted each race using the ballots below.
+“Winner” means BetterVoting and the STAR Voting Library agree.
 Larry Hastings’s STAR engine counts the scores and the automatic runoff.
 Any comparisons derived from stars use the Library’s conversion rules.
 For other races, read the separate count using that race’s own ballots.
@@ -18,8 +17,7 @@ Library revision f6e6993bc7d3c22493e06c96930e737b0253a97a
 ======================================================================
 RACE 1 · STAR
 ======================================================================
-BetterVoting winner    Andre
-Library winner         Andre
+Winner                   Andre
 
 ======================================================================
 SOURCE FILE:     bv2316_37t9y8_race_1.yaml

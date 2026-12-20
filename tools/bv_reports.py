@@ -1,4 +1,5 @@
 """Build one complete, readable tabulation for every linked BetterVoting example."""
+from itertools import groupby
 import json
 from pathlib import Path
 import re
@@ -23,6 +24,7 @@ WINNER = {
     "Plurality": r"^Winner — Choose-One .*\n +(.+?) +\(",
 }
 RULE = "=" * 70
+FIELD_WIDTH = len("BetterVoting eliminated") + 2
 
 
 def filename(bv):
@@ -34,10 +36,18 @@ def label(race):
     return f'{name} · {race["label"]}' if "label" in race else name
 
 
+def recount(race):
+    return race.get("library_winner", race["winner"])
+
+
+def winners_agree(race):
+    return race["winner"] == recount(race)
+
+
 def source(bv, n, race):
     """The embedded YAML is sufficient to repeat this individual Library count."""
     method = "RCV_IRV" if race["method"] == "IRV" else race["method"]
-    winner = race.get("library_winner", race["winner"])
+    winner = recount(race)
     order = race.get("library_order", race.get("order"))
     lines = [f'election_title: "{bv} · Race {n} · {label(race)}"',
              f'bv_test_id: {bv}', f'bv_election_id: {PROFILES[bv]["election"]}',
@@ -54,12 +64,19 @@ def introduction(bv):
     races = profile["races"]
     lines = [RULE, f'{bv} · {profile["title"]}', RULE,
              f'https://bettervoting.com/{profile["election"]}/results',
-             f'{profile["voters"]} synthetic ballots per race · One winner per race', '',
-             f'{"Race":<6}{"Method":<18}{"BetterVoting":<20}Library recount']
-    for i, r in enumerate(races, 1):
-        lines.append(f'{i:<6}{METHODS[r["method"]]:<18}{r["winner"]:<20}{r.get("library_winner", r["winner"])}')
-    lines += ['', 'The first column of winners comes from the recorded BetterVoting results.',
-              'The STAR Voting Library recounted each race using the ballots below.']
+             f'{profile["voters"]} synthetic ballots per race · One winner per race']
+    # Switch headers only when the counts change from agreement to disagreement or back.
+    for same, group in groupby(enumerate(races, 1), key=lambda item: winners_agree(item[1])):
+        columns = "Winner" if same else f'{"BetterVoting":<20}Library recount'
+        lines += ["", f'{"Race":<6}{"Method":<18}{columns}']
+        for i, race in group:
+            result = race["winner"] if same else f'{race["winner"]:<20}{recount(race)}'
+            lines.append(f'{i:<6}{METHODS[race["method"]]:<18}{result}')
+    lines.append("")
+    if any(map(winners_agree, races)):
+        lines.append('“Winner” means BetterVoting and the STAR Voting Library agree.')
+    else:
+        lines.append('The STAR Voting Library recounted the ballots shown below.')
     if any(r["method"] == "STAR" for r in races):
         lines += ['Larry Hastings’s STAR engine counts the scores and the automatic runoff.',
                   'Any comparisons derived from stars use the Library’s conversion rules.',
@@ -72,20 +89,25 @@ def introduction(bv):
 
 
 def heading(n, race):
-    lines = [RULE, f'RACE {n} · {label(race)}', RULE,
-             f'BetterVoting winner    {race["winner"]}',
-             f'Library winner         {race.get("library_winner", race["winner"])}']
+    lines = [RULE, f'RACE {n} · {label(race)}', RULE]
+    fields = []
+    if winners_agree(race):
+        fields.append(("Winner", race["winner"]))
+    else:
+        fields.extend([("BetterVoting winner", race["winner"]), ("Library winner", recount(race))])
     if tie := race.get("tiebreak"):
         desc = {"random": "draw", "head_to_head": "head-to-head comparison",
                 "five_star": "five-star count"}[tie]
-        lines.append(f'BetterVoting tiebreak  {desc}')
+        fields.append(("BetterVoting tiebreak", desc))
     if "order" in race:
-        lines.append(fill('BetterVoting priority  ' + ' > '.join(race["order"]),
-                          width=78, subsequent_indent=' ' * 23))
+        fields.append(("BetterVoting priority", " > ".join(race["order"])))
     if "library_order" in race:
-        lines.append('Library priority       ' + ' > '.join(race["library_order"]))
+        fields.append(("Library priority", " > ".join(race["library_order"])))
     if "eliminated" in race:
-        lines.append('BetterVoting eliminated  ' + (' → '.join(race["eliminated"]) or 'Nobody'))
+        fields.append(("BetterVoting eliminated", " → ".join(race["eliminated"]) or "Nobody"))
+    for key, value in fields:
+        lines.append(fill(value, width=78, initial_indent=key.ljust(FIELD_WIDTH),
+                          subsequent_indent=" " * FIELD_WIDTH))
     return "\n".join(lines)
 
 
@@ -101,7 +123,7 @@ def check_report(bv, report):
         assert source(bv, n, r) in before, key
         assert f'Tabulating {profile["voters"]} ballots' in count, key
         winners = re.findall(WINNER[r["method"]], count, re.M)
-        assert winners == [r.get("library_winner", r["winner"])], (key, winners)
+        assert winners == [recount(r)], (key, winners)
         if r["method"] == "IRV":
             dropped = re.findall(r'^   (.+?) eliminated with', count, re.M)
             assert dropped == r.get("library_eliminated", r["eliminated"]), (key, dropped)

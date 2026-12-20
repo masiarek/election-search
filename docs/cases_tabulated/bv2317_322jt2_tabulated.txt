@@ -4,14 +4,13 @@ BV2317 · Center squeeze — B beats both rivals but RCV-IRV eliminates B first
 https://bettervoting.com/322jt2/results
 9 synthetic ballots per race · One winner per race
 
-Race  Method            BetterVoting        Library recount
-1     STAR              B                   B
-2     RCV-IRV           A                   A
-3     Ranked Robin      B                   B
-4     Plurality         A                   A
+Race  Method            Winner
+1     STAR              B
+2     RCV-IRV           A
+3     Ranked Robin      B
+4     Plurality         A
 
-The first column of winners comes from the recorded BetterVoting results.
-The STAR Voting Library recounted each race using the ballots below.
+“Winner” means BetterVoting and the STAR Voting Library agree.
 Larry Hastings’s STAR engine counts the scores and the automatic runoff.
 Any comparisons derived from stars use the Library’s conversion rules.
 For other races, read the separate count using that race’s own ballots.
@@ -27,8 +26,7 @@ Library revision f6e6993bc7d3c22493e06c96930e737b0253a97a
 ======================================================================
 RACE 1 · STAR
 ======================================================================
-BetterVoting winner    B
-Library winner         B
+Winner                   B
 
 ======================================================================
 SOURCE FILE:     bv2317_322jt2_race_1.yaml
@@ -128,8 +126,7 @@ C          3  0  0  0  0  6  |    15   1.7
 ======================================================================
 RACE 2 · RCV-IRV
 ======================================================================
-BetterVoting winner    A
-Library winner         A
+Winner                   A
 BetterVoting eliminated  B
 
 ======================================================================
@@ -209,8 +206,7 @@ the honest answer to "who is even in contention?".
 ======================================================================
 RACE 3 · Ranked Robin
 ======================================================================
-BetterVoting winner    B
-Library winner         B
+Winner                   B
 
 ======================================================================
 SOURCE FILE:     bv2317_322jt2_race_3.yaml
@@ -278,8 +274,7 @@ the honest answer to "who is even in contention?".
 ======================================================================
 RACE 4 · Plurality
 ======================================================================
-BetterVoting winner    A
-Library winner         A
+Winner                   A
 
 ======================================================================
 SOURCE FILE:     bv2317_322jt2_race_4.yaml

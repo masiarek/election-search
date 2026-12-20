@@ -4,15 +4,18 @@ BV2309 · Trial 3-03885 — two ways to resolve a Ranked Robin cycle
 https://bettervoting.com/wbg9jm/results
 17 synthetic ballots per race · One winner per race
 
-Race  Method            BetterVoting        Library recount
-1     STAR              B                   B
-2     RCV-IRV           B                   B
-3     Ranked Robin      C                   A
-4     Approval          A                   A
-5     Plurality         A                   A
+Race  Method            Winner
+1     STAR              B
+2     RCV-IRV           B
 
-The first column of winners comes from the recorded BetterVoting results.
-The STAR Voting Library recounted each race using the ballots below.
+Race  Method            BetterVoting        Library recount
+3     Ranked Robin      C                   A
+
+Race  Method            Winner
+4     Approval          A
+5     Plurality         A
+
+“Winner” means BetterVoting and the STAR Voting Library agree.
 Larry Hastings’s STAR engine counts the scores and the automatic runoff.
 Any comparisons derived from stars use the Library’s conversion rules.
 For other races, read the separate count using that race’s own ballots.
@@ -27,8 +30,7 @@ Library revision f6e6993bc7d3c22493e06c96930e737b0253a97a
 ======================================================================
 RACE 1 · STAR
 ======================================================================
-BetterVoting winner    B
-Library winner         B
+Winner                   B
 
 ======================================================================
 SOURCE FILE:     bv2309_wbg9jm_race_1.yaml
@@ -148,8 +150,7 @@ C          0  3  3  4  3  4  |    32   1.9
 ======================================================================
 RACE 2 · RCV-IRV
 ======================================================================
-BetterVoting winner    B
-Library winner         B
+Winner                   B
 BetterVoting eliminated  C
 
 ======================================================================
@@ -231,10 +232,10 @@ the honest answer to "who is even in contention?".
 ======================================================================
 RACE 3 · Ranked Robin
 ======================================================================
-BetterVoting winner    C
-Library winner         A
-BetterVoting tiebreak  draw
-BetterVoting priority  C > B > A
+BetterVoting winner      C
+Library winner           A
+BetterVoting tiebreak    draw
+BetterVoting priority    C > B > A
 
 ======================================================================
 SOURCE FILE:     bv2309_wbg9jm_race_3.yaml
@@ -308,8 +309,7 @@ the honest answer to "who is even in contention?".
 ======================================================================
 RACE 4 · Approval · 3 or more stars
 ======================================================================
-BetterVoting winner    A
-Library winner         A
+Winner                   A
 
 ======================================================================
 SOURCE FILE:     bv2309_wbg9jm_race_4.yaml
@@ -385,8 +385,7 @@ Winner — Approval Voting (single winner)
 ======================================================================
 RACE 5 · Plurality
 ======================================================================
-BetterVoting winner    A
-Library winner         A
+Winner                   A
 
 ======================================================================
 SOURCE FILE:     bv2309_wbg9jm_race_5.yaml

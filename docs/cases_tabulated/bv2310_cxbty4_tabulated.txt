@@ -4,15 +4,14 @@ BV2310 · Trial 3-03189 — five methods, three winners
 https://bettervoting.com/cxbty4/results
 17 synthetic ballots per race · One winner per race
 
-Race  Method            BetterVoting        Library recount
-1     STAR              A                   A
-2     RCV-IRV           B                   B
-3     Ranked Robin      A                   A
-4     Approval          A                   A
-5     Plurality         C                   C
+Race  Method            Winner
+1     STAR              A
+2     RCV-IRV           B
+3     Ranked Robin      A
+4     Approval          A
+5     Plurality         C
 
-The first column of winners comes from the recorded BetterVoting results.
-The STAR Voting Library recounted each race using the ballots below.
+“Winner” means BetterVoting and the STAR Voting Library agree.
 Larry Hastings’s STAR engine counts the scores and the automatic runoff.
 Any comparisons derived from stars use the Library’s conversion rules.
 For other races, read the separate count using that race’s own ballots.
@@ -22,8 +21,7 @@ Library revision f6e6993bc7d3c22493e06c96930e737b0253a97a
 ======================================================================
 RACE 1 · STAR
 ======================================================================
-BetterVoting winner    A
-Library winner         A
+Winner                   A
 
 ======================================================================
 SOURCE FILE:     bv2310_cxbty4_race_1.yaml
@@ -151,8 +149,7 @@ C          7  1  2  3  2  2  |    53   3.1
 ======================================================================
 RACE 2 · RCV-IRV
 ======================================================================
-BetterVoting winner    B
-Library winner         B
+Winner                   B
 BetterVoting eliminated  A
 
 ======================================================================
@@ -236,8 +233,7 @@ the honest answer to "who is even in contention?".
 ======================================================================
 RACE 3 · Ranked Robin
 ======================================================================
-BetterVoting winner    A
-Library winner         A
+Winner                   A
 
 ======================================================================
 SOURCE FILE:     bv2310_cxbty4_race_3.yaml
@@ -311,8 +307,7 @@ the honest answer to "who is even in contention?".
 ======================================================================
 RACE 4 · Approval · 3 or more stars
 ======================================================================
-BetterVoting winner    A
-Library winner         A
+Winner                   A
 
 ======================================================================
 SOURCE FILE:     bv2310_cxbty4_race_4.yaml
@@ -386,8 +381,7 @@ Winner — Approval Voting (single winner)
 ======================================================================
 RACE 5 · Plurality
 ======================================================================
-BetterVoting winner    C
-Library winner         C
+Winner                   C
 
 ======================================================================
 SOURCE FILE:     bv2310_cxbty4_race_5.yaml
