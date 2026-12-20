@@ -14,52 +14,67 @@ const rect = (x, y, width, height, fill, radius = 0, opacity = 1) =>
   `<rect x="${num(x)}" y="${num(y)}" width="${num(width)}" height="${num(height)}" rx="${radius}" fill="${fill}" opacity="${opacity}"/>`;
 const step = (i, contents, effect = "appear", delay = 0) =>
   `<g data-step="${i}" class="${effect}" style="animation-delay:${delay}ms">${contents}</g>`;
+// Rough Arial bold width, enough to keep labels and badges from overlapping.
+const wide = (str, size) => String(str).length * size * .6;
+// Letters by default. A Library case passes names, so the card reads "Vanilla wins".
+const nameOf = x => i => x.names ? x.names[i] : letter(i);
 const star = '<path fill="#f6c452" d="M29 14l3.7 7.6 8.4 1.2-6.1 5.9 1.5 8.3-7.5-4-7.5 4 1.5-8.3-6.1-5.9 8.4-1.2Z"/>';
 const flow = '<path fill="none" stroke="#99e6d5" stroke-width="4" d="M18 19C30 19 29 33 41 33M18 29C30 29 29 19 41 19"/>';
-function card(width, h, method, winner, last) {
+function card(width, h, method, winner, last, name = letter(winner)) {
+  const badge = Math.max(92, Math.ceil(wide(name + " wins", 16)) + 26);
   return rect(0, 0, width, h, "#f7faf8", 13) +
     rect(0, 0, width, 52, ink, 13) + rect(0, 32, width, 20, ink) +
     (method === "STAR" ? star : flow) + text(52, 33, method, 20, "#fff", 700) +
-    step(last, rect(width - 109, 11, 92, 30, "#fff", 15) +
-      text(width - 63, 31, letter(winner) + " wins", 16, color(winner), 700, "middle"));
+    step(last, rect(width - 17 - badge, 11, badge, 30, "#fff", 15) +
+      text(width - 17 - badge / 2, 31, name + " wins", 16, color(winner), 700, "middle"));
 }
 
 function scoreChart(x, h) {
   const { result: r, profile: {rows} } = x;
   const [a, b] = r.finalists, [left, right, equal] = r.runoff;
-  const n = rows.length, small = n <= 17, scale = 218 / Math.max(1, ...r.stars);
-  let body = card(w, h, "STAR", r.decisions[0].winner, 2);
+  const name = nameOf(x), names = r.stars.map((_, i) => name(i));
+  // Tiles show initials when names are given and every initial is different.
+  const initials = names.map(s => s[0]), tag = x.names && new Set(initials).size === names.length ?
+    i => initials[i] : letter;
+  const left0 = x.names ? 19 + Math.ceil(Math.max(...names.map(s => wide(s, 16)))) + 10 : 43;
+  const bar = 261 - left0, extra = x.names ? 22 : 0;
+  const n = rows.length, small = n <= 17, scale = bar / Math.max(1, ...r.stars);
+  let body = card(w, h, "STAR", r.decisions[0].winner, 2, name(r.decisions[0].winner));
   body += text(18, 78, "Total stars", 15) +
-    step(1, text(325, 78, `${letter(a)} and ${letter(b)} advance`, 13, muted, 600, "end"));
+    step(1, text(325, 78, `${name(a)} and ${name(b)} advance`, 13, muted, 600, "end"));
   // Bar length is total stars. Each portion comes from one voter in input order.
   const sorted = r.stars.map((_, i) => i).sort((i, j) => r.stars[j] - r.stars[i]);
   sorted.forEach((i, k) => {
     const y = 92 + k * 31;
-    body += text(19, y + 14, letter(i), 16, color(i), 700);
-    body += rect(43, y, 218, 17, "#e5edeb", 3);
-    let start = 43;
+    body += text(19, y + 14, name(i), 16, color(i), 700);
+    body += rect(left0, y, bar, 17, "#e5edeb", 3);
+    let start = left0;
     if (small) rows.forEach((row, j) => {
       const length = row[i] * scale;
       if (!length) return;
       body += step(0, rect(start, y, length - 1, 17, color(i), 2, .96), "grow", j * 48);
       start += length;
     });
-    else body += step(0, rect(43, y, r.stars[i] * scale, 17, color(i), 3), "grow", k * 38);
+    else body += step(0, rect(left0, y, r.stars[i] * scale, 17, color(i), 3), "grow", k * 38);
     body += step(0, text(298, y + 14, r.stars[i], 16, ink, 700, "end"));
     if (i === a || i === b) body += step(1,
       `<path d="M309 ${y + 9}l5 5 10-12" fill="none" stroke="#086857" stroke-width="2.5"/>`);
   });
-  const y = h - 105;
+  const y = h - 105 - extra;
   body += rect(18, y, 308, 1, line) + text(18, y + 24, "Automatic runoff", 15);
   if (r.decisions[0].tiebreaks.length)
     body += step(2, text(326, y + 24, "Tiebreak used", 13, "#924218", 600, "end"));
   if (small) {
     const slot = 308 / n;
-    rows.forEach((row, j) => {
+    // A named card sorts the tiles (first finalist, equal, second finalist) so each
+    // count sits under its own tiles. The simulator keeps voter order for its replay.
+    const side = row => row[a] === row[b] ? 1 : row[a] > row[b] ? 0 : 2;
+    const tiles = x.names ? [...rows].sort((p, q) => side(p) - side(q)) : rows;
+    tiles.forEach((row, j) => {
       const vote = row[a] === row[b] ? null : row[a] > row[b] ? a : b;
       const start = 18 + slot * j;
       body += step(2, rect(start + 1, y + 35, slot - 2, 30, vote === null ? "#d9e2e3" : color(vote), 5) +
-        text(start + slot / 2, y + 55, vote === null ? "=" : letter(vote), n > 11 ? 12 : 15,
+        text(start + slot / 2, y + 55, vote === null ? "=" : tag(vote), n > 11 ? 12 : 15,
           vote === null ? ink : "white", 700, "middle"), "appear", j * 62);
     });
   } else {
@@ -68,6 +83,13 @@ function scoreChart(x, h) {
       body += step(2, rect(start, y + 35, 308 * count / n, 30, fill), "grow");
       start += 308 * count / n;
     }
+  }
+  if (x.names) {
+    // Print the counts and the share of voters with a preference: nothing hides behind a hover.
+    const pref = left + right, pct = v => pref ? +(100 * v / pref).toFixed(1) + "%" : "–";
+    return body + step(2, text(18, y + 88, `${name(a)}  ${left} · ${pct(left)}`, 15, color(a), 700) +
+      text(326, y + 88, `${name(b)}  ${right} · ${pct(right)}`, 15, color(b), 700, "end") +
+      text(18, y + 110, `Equal support  ${equal}  ·  ${pref} with a preference`, 14, muted, 500));
   }
   return body + step(2, text(18, y + 88, `${letter(a)}  ${left}`, 16, color(a), 700) +
     text(105, y + 88, `${letter(b)}  ${right}`, 16, color(b), 700) +
@@ -175,5 +197,22 @@ ${text(19, 33, caption, 15, ink, 600)}
 ${text(total - 20, 33, "Election Search  /  Synthetic", 13, muted, 600, "end")}
 <g transform="translate(18 52)">${star}</g>
 <g transform="translate(${w + 34} 52)">${irv}</g>
+</svg>\n`;
+}
+
+// The STAR half of the card on its own, for a fixed election such as a Library case.
+// x needs profile.rows, result (stars, finalists, runoff, decisions) and optional names.
+export function starCard(x, caption = "", source = "") {
+  const r = x.result, name = nameOf(x), [a, b] = r.finalists, [left, right, equal] = r.runoff;
+  const h = 297 + (r.stars.length - 3) * 31 + (x.names ? 22 : 0), total = w + 36;
+  const winner = name(r.decisions[0].winner);
+  const title = `STAR. Total stars ${r.stars.map((v, i) => name(i) + " " + v).join(", ")}. ` +
+    `${name(a)} and ${name(b)} advance. Runoff ${name(a)} ${left}, ${name(b)} ${right}, equal support ${equal}. ${winner} wins.`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${h + 72}" width="${total}" height="${h + 72}" font-family="Arial, sans-serif" role="img" aria-label="${title}">
+<title>${title}</title>
+${rect(0, 0, total, h + 72, "#e8f0ee", 15)}
+${text(19, 33, caption, 15, ink, 600)}
+${text(total - 20, 33, source, 13, muted, 600, "end")}
+<g transform="translate(18 52)">${scoreChart(x, h)}</g>
 </svg>\n`;
 }
