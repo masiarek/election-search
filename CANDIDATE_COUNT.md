@@ -4,6 +4,8 @@
 
 ## Change the number of candidates
 
+[Illustrated examples for 3–5 candidates](FIELD_EXAMPLES.md) · [Why six is special](SIX_CANDIDATES.md) · **[Explore 7–10 candidates](ABOVE_SIX.md#chart)**
+
 Select a row to inspect a field size. The orange bar measures disagreement. The green bar shows how many trials could answer the question. Choose **Equal stars** or **Voters on a line** to go beyond six candidates.
 
 <div data-study id="chart">Loading the saved counts. The table below also works without JavaScript.</div>

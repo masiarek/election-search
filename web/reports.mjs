@@ -7,7 +7,7 @@ export const comparisons = {
   three: [0, 1, 2], "star-rr": [0, 2], "star-irv": [0, 1], "rr-irv": [2, 1],
 };
 export const sizes = ["3-5", "3-9", "3-17", "4-11", "4-17"];
-export const pairModels = ["strict-stars", "left-to-right", "seeded-stars"];
+export const pairModels = ["strict-stars", "left-to-right", "seeded-stars", "spatial"];
 export const pairVoters = [3, 5, 7, 9, 11, 17, 101];
 export function searchPlan(mode, size, model = "strict-stars") {
   const [candidates, voters] = size.split("-").map(Number);
@@ -69,7 +69,8 @@ export function replay(call, plan, trial, pairOnly = false, filter) {
   if (x.verdict !== "hit" || (!pairOnly && x.result.decisions.slice(0, 3).some(d => d.winner === null))) return null;
   if (!qualifies(x, filter)) return null;
   let check = null;
-  if (x.profile.rankings) {
+  if (plan.model === "spatial") check = { spatial: true };
+  else if (x.profile.rankings) {
     check = call({ op: "completions", plan, trial });
     // Keep the scores and trial fixed even if changing the order makes
     // the two methods agree or makes the elimination undecidable.
@@ -187,7 +188,7 @@ export function schulzeCheck(x, full = false) {
     return lines.join("\n");
   }
   const counts = [explain(scorePairs(x), "original scores")];
-  if (x.profile.rankings) counts.push(explain(x.result.pairs, "completed rankings"));
+  if (x.profile.rankings) counts.push(explain(x.result.pairs, x.check?.spatial ? "distance rankings" : "completed rankings"));
   return counts.join(full ? "\n\n" : " ");
 }
 
@@ -206,6 +207,7 @@ export function comparison(x) {
 
 export function sensitivity(x) {
   if (!x.check) return "";
+  if (x.check.spatial) return "Voters on a line. RCV-IRV ranks by distance before rounding. STAR uses rounded scores. Equal stars can hide a real difference in distance.";
   const { counts, limit } = x.check;
   const n = x.profile.rows.filter(row => new Set(row).size < row.length).length;
   if (!n) return "All scores on each ballot are distinct. No order had to be added.";
@@ -356,7 +358,7 @@ export function report(x, format, url, hastings = "") {
   sections.push(["[Grouped ballots]", heading,
     ...grouped(rows, rankings).map(g => String(g.count).padStart(5) + " × " + g.row.join(",") +
       (wide ? "\n        " + g.order.replaceAll(" > ", ">") : "    " + g.order) +
-      (g.tied ? "  (assumed order within ties)" : ""))].join("\n"));
+      (g.tied ? (plan.model === "spatial" ? "  (ranked by distance)" : "  (assumed order within ties)") : ""))].join("\n"));
   sections.push(hastings || "[STAR · Election Search Rust count]\n" + starText(x, false), matrixText(x));
   if (x.pairOnly) sections.push("[Schulze cross-check · winning votes]\n" + schulzeCheck(x, true));
   else sections.push(robinText(r));

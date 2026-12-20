@@ -2,6 +2,7 @@
 // subset. No frequencies are estimated from the examples it selects.
 const root = document.querySelector("[data-study]");
 const sizes = root.id === "chart";
+const large = root.dataset.study === "large";
 const models = new Map([
   ["strict-stars", "Distinct stars"], ["seeded-stars", "Equal stars · seeded order"],
   ["left-to-right", "Equal stars · left to right"], ["spatial", "Voters on a line"]
@@ -41,17 +42,18 @@ function install({ cells, seed, trials }) {
   root.innerHTML = '<div class="study-settings"></div><div class="study-result" aria-live="polite"></div>';
   const q = new URLSearchParams(location.search);
   const choices = k => [...new Set(cells.map(c => c[k]))].map(n => [n, n]);
-  const voters = select("voters", "Voters", choices("voters"), 17, q);
-  const candidates = select("candidates", "Candidates", choices("candidates"), 3, q);
-  const model = select("model", "Ballots", models, "strict-stars", q);
+  const voters = select("voters", "Voters", choices("voters"), large ? 101 : 17, q);
+  const candidates = select("candidates", "Candidates", choices("candidates").filter(([n]) => !large || n > 6), large ? 7 : 3, q);
+  const model = select("model", "Ballots", [...models].filter(([k]) => !large || k !== "strict-stars"),
+    large || +candidates.value > 6 ? "seeded-stars" : "strict-stars", q);
   const subset = !sizes && select("subset", "Compare", [["all", "Both decided"], ["different", "Different winners"]], "all", q);
   function draw(update) {
     // Never invent an order when the reader asked for distinct scores.
     const strict = model.value === "strict-stars";
     if (strict && +candidates.value > 6) candidates.value = 6;
-    for (const opt of candidates.options) opt.disabled = strict && +opt.value > 6;
+    for (const opt of candidates.options) opt.hidden = opt.disabled = strict && +opt.value > 6;
     const v = +voters.value, n = +candidates.value, m = model.value;
-    const rows = cells.filter(c => c.voters === v);
+    const rows = cells.filter(c => c.voters === v && (!large || c.candidates > 6));
     const cell = rows.find(c => c.candidates === n);
     const s = cell.models[m];
     const query = new URLSearchParams({ candidates: n, voters: v, model: m });
@@ -64,6 +66,12 @@ function install({ cells, seed, trials }) {
       history.replaceState(null, "", "?" + params + "#" + root.id);
     }
     const output = [];
+    const gallery = n < 6 ? "field-examples" : n === 6 ? "six-candidates" : "above-six";
+    const see = gallery + ".html#" + n + "-candidates";
+    const switchPage = large ? "candidate-count.html?" + query + "#chart" :
+      "above-six.html?" + new URLSearchParams({ candidates: Math.max(7,n), voters:v,
+        model:strict ? "seeded-stars" : m }) + "#chart";
+    output.push(`<p class="study-links"><a href="${see}">${n} candidates · illustrated example</a><a href="${switchPage}">${large ? "Compare 3–10" : "Explore 7–10 candidates"}</a></p>`);
     const title = `${n} candidates · ${v} voters · ${models.get(m)}`;
     output.push(`<p class="study-label">${title}</p><p class="study-headline">${s.both ?
       pct(s.different,s.both) + " different winners" : "No paired decisions"}</p>
@@ -114,7 +122,7 @@ function install({ cells, seed, trials }) {
         Only left to right decides in ${num(z.left_only)}. Only the seeded order decides in ${num(z.seeded_only)}. This check includes trials where STAR was unresolved.</p>`);
     }
     output.push(`<p class="study-links"><a href="${sizes ? 'best.html?'+query+'#benchmark' : 'candidate-count.html?'+query+'#chart'}">${sizes ? "Compare winner tests" : "Vary candidate count"}</a>
-      <a href="${sim(n)}">Run ${num(trials)} trials</a>${m!=="spatial" && s.different ? `<a href="star-irv.html?${query}#finder">Find a disagreement</a>` : ""}</p>`);
+      <a href="${sim(n)}">Run ${num(trials)} trials</a>${s.different ? `<a href="star-irv.html?${query}#finder">Find a disagreement</a>` : ""}</p>`);
     const result = root.querySelector(".study-result");
     result.innerHTML = output.join("");
     for (const row of result.querySelectorAll("[data-field]")) row.onclick = () => {

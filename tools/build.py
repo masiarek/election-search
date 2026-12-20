@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 from shutil import copyfile
 import markdown
-from bv_reports import filename as bv_filename
+from bv_reports import PROFILES, filename as bv_filename
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
@@ -17,7 +17,8 @@ GH = "https://github.com/masiarek/election-search"
 GROUPS = {
     "Start": {"LEARN": "Start here", "SIMULATE": "Run a simulation", "FIND": "Find an example",
               "STAR_IRV": "STAR vs RCV-IRV", "CANDIDATE_COUNT": "Disagreement by field size",
-              "BEST": "Which winner?", "WALKTHROUGH": "Video walkthrough", "TIED_SCORES": "Equal stars to ranks"},
+              "FIELD_EXAMPLES": "3–5 candidates", "SIX_CANDIDATES": "Six candidates",
+              "ABOVE_SIX": "7–10 candidates", "BEST": "Which winner?", "WALKTHROUGH": "Video walkthrough", "TIED_SCORES": "Equal stars to ranks"},
     "Explore": {"PILOT": "Compare five methods", "EXAMPLES": "Worked examples",
                 "REPORTING": "STAR reporting", "RANKED": "Two ranked methods", "SCORES": "Stars and rankings",
                 "MONOTONICITY": "Monotonicity", "CRITERIA": "Voting criteria",
@@ -77,6 +78,16 @@ def cases():
 
 def plain(html):
     return " ".join(unescape(re.sub("<[^>]*>", " ", html)).split())
+
+
+def trial_references():
+    """Use the complete trial key. Trial numbers alone recur across models and sizes."""
+    return "\n".join(
+        f'<p class="find-line" data-reference="{escape(p["trial"])}" hidden>'
+        f'<a href="https://bettervoting.com/{p["election"]}/results">BetterVoting · {bv}</a> · '
+        f'<a href="{GH}/blob/main/docs/cases_tabulated/{bv_filename(bv)}" '
+        f'aria-label="Full tabulation for {bv}">Full tabulation</a></p>'
+        for bv, p in PROFILES.items() if "trial" in p and not p["trial"].startswith("left-to-right-26-"))
 
 
 def relink(m):
@@ -235,6 +246,7 @@ def page(name, title, content, group="Overview"):
         if name in FINDERS:
             options = "pair-options.html" if name == "STAR_IRV" else "finder-options.html"
             finder = (WEB / "finder.html").read_text().replace("    <!-- finder-options -->", (WEB / options).read_text().rstrip())
+            finder = finder.replace("    <!-- saved-trials -->", trial_references() if name == "STAR_IRV" else "")
             content = content.replace("<!-- finder -->", finder)
         if name == "PILLARS":
             content = content.replace("<!-- balance -->", (WEB / "balance.html").read_text())
@@ -261,7 +273,7 @@ def page(name, title, content, group="Overview"):
              "SIMULATE": '<script type="module" src="simulator.js"></script>'}.get(name, "")
     if name in FINDERS:
         extra = '<link rel="stylesheet" href="replay.css"><script type="module" src="finder.js"></script>'
-    if name in ("BEST", "CANDIDATE_COUNT"):
+    if name in ("BEST", "CANDIDATE_COUNT", "ABOVE_SIX"):
         extra = '<link rel="stylesheet" href="benchmarks.css"><script type="module" src="benchmarks.js"></script>'
     html = f"""<!doctype html>
 <html lang="en">

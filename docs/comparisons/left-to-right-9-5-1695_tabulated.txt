@@ -1,0 +1,138 @@
+Election Search · 9 candidates · 5 voters · trial 1695
+Synthetic ballots · https://masiarek.github.io/election-search/star-irv.html?candidates=9&voters=5&model=left-to-right&trial=1695
+
+5 ballots have equal stars. Left to right puts earlier columns first within each tie. STAR keeps equal scores. With the seeded order on these same ballots, RCV-IRV elects F. More than 4,096 combinations, so only these two rules were tested.
+
+STAR          F   F beats A 2–1 in the runoff. Equal support on 2 of 5 ballots.
+RCV-IRV       A   3 of 5 votes in round 1.
+
+F (STAR) beats A (RCV-IRV) 2–1 head-to-head with 2 equal-support ballots. F beats every rival. Both winners have 17 stars. These tests use the original scores.
+
+[Grouped ballots]
+Count × A,B,C,D,E,F,G,H,I
+        RCV-IRV ranking below each row
+    1 × 5,2,0,1,3,5,3,0,4
+        A>F>I>E>G>B>D>C>H  (assumed order within ties)
+    1 × 5,3,5,2,4,0,4,2,0
+        A>C>E>G>B>D>H>F>I  (assumed order within ties)
+    1 × 2,4,2,1,4,5,3,3,2
+        F>B>E>G>H>A>C>I>D  (assumed order within ties)
+    1 × 5,3,4,5,1,5,1,2,5
+        A>D>F>I>C>B>H>E>G  (assumed order within ties)
+    1 × 0,4,1,0,0,2,3,3,0
+        B>G>H>F>C>A>D>E>I  (assumed order within ties)
+
+[Larry Hastings’s STAR engine · STAR Voting Library f6e6993]
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 5 ballots.
+A,B,C,D,E,F,G,H,I
+5,2,0,1,3,5,3,0,4
+5,3,5,2,4,0,4,2,0
+2,4,2,1,4,5,3,3,2
+5,3,4,5,1,5,1,2,5
+0,4,1,0,0,2,3,3,0
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+A          3  0  0  1  0  1  |    17   3.4
+B          0  2  2  1  0  0  |    16   3.2
+C          1  1  0  1  1  1  |    12   2.4
+D          1  0  0  1  2  1  |     9   1.8
+E          0  2  1  0  1  1  |    12   2.4
+F          3  0  0  1  0  1  |    17   3.4
+G          0  1  3  0  1  0  |    14   2.8
+H          0  0  2  2  0  1  |    10   2.0
+I          1  1  0  1  0  2  |    11   2.2
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   A             -- 17 -- First place
+   F             -- 17 -- Second place
+   B             -- 16
+   G             -- 14
+   C             -- 12
+   E             -- 12
+   I             -- 11
+   H             -- 10
+   D             --  9
+ A and F advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   F             -- 2 -- First place
+   A             -- 1
+   Equal Support -- 2
+ F wins.
+   Runoff math:
+     5  ballots cast
+   − 2  Equal Support (no preference between the two finalists)
+     ─
+     3  voters with a preference  (majority = 2)
+           F 2 (67%)  ·  A 1 (33%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ F
+
+[Pairwise matrix · original scores, row against column]
+For / Equal Support / Against     * STAR finalist
+          *A        B        C        D
+*A         —    3/0/2    2/2/1    3/2/0
+ B     2/0/3        —    3/0/2    4/0/1
+ C     1/2/2    2/0/3        —    3/0/2
+ D     0/2/3    1/0/4    2/0/3        —
+ E     1/1/3    2/1/2    2/0/3    3/1/1
+*F     2/2/1    3/0/2    4/0/1    3/1/1
+ G     2/0/3    2/0/3    3/0/2    4/0/1
+ H     2/0/3    0/0/5    2/1/2    2/1/2
+ I     0/3/2    2/0/3    2/1/2    2/2/1
+
+           E       *F        G        H
+*A     3/1/1    1/2/2    3/0/2    3/0/2
+ B     2/1/2    2/0/3    3/0/2    5/0/0
+ C     3/0/2    1/0/4    2/0/3    2/1/2
+ D     1/1/3    1/1/3    1/0/4    2/1/2
+ E         —    1/0/4    1/3/1    3/0/2
+*F     4/0/1        —    3/0/2    3/0/2
+ G     1/3/1    2/0/3        —    2/2/1
+ H     2/0/3    2/0/3    1/2/2        —
+ I     2/1/2    0/2/3    2/0/3    2/0/3
+
+           I
+*A     2/3/0
+ B     3/0/2
+ C     2/1/2
+ D     1/2/2
+ E     2/1/2
+*F     3/2/0
+ G     3/0/2
+ H     3/0/2
+ I         —
+
+[Schulze cross-check · winning votes]
+Schulze on original scores elects F.
+F beats every rival directly.
+
+Schulze on completed rankings elects A.
+A beats every rival directly.
+
+[RCV-IRV · instant runoff · Election Search Rust count]
+  All 5 rankings are complete. Majority 3. Exhausted 0.
+  Round 1   A 3   B 1   C 0   D 0   E 0   F 1   G 0   H 0   I 0
+  A wins.
+
+[STAR input · YAML]
+election_title: "Election Search · 9 candidates · 5 voters · trial 1695"
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  A,B,C,D,E,F,G,H,I
+  5,2,0,1,3,5,3,0,4
+  5,3,5,2,4,0,4,2,0
+  2,4,2,1,4,5,3,3,2
+  5,3,4,5,1,5,1,2,5
+  0,4,1,0,0,2,3,3,0
+
+[Replay · left-to-right, splitmix64-v1]
+cargo run --release -- simulate --model left-to-right --candidates 9 --voters 5 --trials 10000000 --seed 42 --event different --method star --against rcv-irv --trial 1695 --json

@@ -1,0 +1,180 @@
+======================================================================
+BV2332 · Six candidates — D wins a majority but misses the STAR runoff
+======================================================================
+https://bettervoting.com/g6hjr9/results
+5 synthetic ballots per race · One winner per race
+
+Race  Method            Winner
+1     STAR              B
+2     RCV-IRV           D
+
+“Winner” means BetterVoting and the STAR Voting Library agree.
+Larry Hastings’s STAR engine counts the scores and the automatic runoff.
+Any comparisons derived from stars use the Library’s conversion rules.
+For other races, read the separate count using that race’s own ballots.
+
+Library revision f6e6993bc7d3c22493e06c96930e737b0253a97a
+
+======================================================================
+RACE 1 · STAR
+======================================================================
+Winner                   B
+
+======================================================================
+SOURCE FILE:     bv2332_g6hjr9_race_1.yaml
+TABULATED FILE:  bv2332_g6hjr9_race_1_tabulated.txt
+======================================================================
+
+election_title: "BV2332 · Race 1 · STAR"
+bv_test_id: BV2332
+bv_election_id: g6hjr9
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  A,B,C,D,E,F
+  0,2,5,1,4,3
+  0,4,1,5,3,2
+  1,5,2,0,3,4
+  1,3,2,5,4,0
+  2,4,1,5,3,0
+expected_winners: ["B"]
+
+# file: bv2332_g6hjr9_race_1.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== BV2332 · Race 1 · STAR ===
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+               |      A     |   * B     |     C     |     D     |   * E     |     F     |
+-----------------------------------------------------------------------------------------
+           A > |    ---     |0 - 0 - 5  |1 - 0 - 4  |1 - 0 - 4  |0 - 0 - 5  |2 - 0 - 3  |
+         * B > | 5 - 0 - 0  |   ---     |4 - 0 - 1  |2 - 0 - 3  |3 - 0 - 2  |4 - 0 - 1  |
+           C > | 4 - 0 - 1  |1 - 0 - 4  |   ---     |2 - 0 - 3  |1 - 0 - 4  |3 - 0 - 2  |
+           D > | 4 - 0 - 1  |3 - 0 - 2  |3 - 0 - 2  |   ---     |3 - 0 - 2  |3 - 0 - 2  |
+         * E > | 5 - 0 - 0  |2 - 0 - 3  |4 - 0 - 1  |2 - 0 - 3  |   ---     |4 - 0 - 1  |
+           F > | 3 - 0 - 2  |1 - 0 - 4  |2 - 0 - 3  |2 - 0 - 3  |1 - 0 - 4  |   ---     |
+
+[Condorcet Winner]
+  Condorcet Winner: D — STAR elected B instead (D was eliminated in the scoring round)
+
+[Condorcet Loser]
+  Condorcet Loser: A — loses every head-to-head matchup
+
+[Divergence from STAR]
+  STAR                   = B
+  Choose-One (Plurality) = D   (differs from STAR)
+  RCV-IRV                = D   (differs from STAR)
+  Approval               = E   (differs from STAR)
+  RCV-RR (Condorcet)     = D   (differs from STAR)
+  Note: no ballots had tied scores, so RCV-IRV vs STAR here is a genuine
+        method difference, not a tie-breaking artifact.
+  Note: Ranked Robin (RCV-RR) sides with RCV-IRV, so STAR is the outlier
+        here — STAR need not elect the Condorcet candidate.
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 5 ballots.
+A,B,C,D,E,F
+0,2,5,1,4,3
+0,4,1,5,3,2
+1,5,2,0,3,4
+1,3,2,5,4,0
+2,4,1,5,3,0
+
+[Score Distribution] (how many ballots gave each star rating)
+                Score
+Candidate  5  4  3  2  1  0  | Total   Avg
+A          0  0  0  1  2  2  |     4   0.8
+B          1  2  1  1  0  0  |    18   3.6
+C          1  0  0  2  2  0  |    11   2.2
+D          3  0  0  0  1  1  |    16   3.2
+E          0  2  3  0  0  0  |    17   3.4
+F          0  1  1  1  0  2  |     9   1.8
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   B             -- 18 -- First place
+   E             -- 17 -- Second place
+   D             -- 16
+   C             -- 11
+   F             --  9
+   A             --  4
+ B and E advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   B             -- 3 -- First place
+   E             -- 2
+   Equal Support -- 0
+ B wins.
+   Runoff math:
+     5  ballots cast
+   − 0  Equal Support (no preference between the two finalists)
+     ─
+     5  voters with a preference  (majority = 3)
+           B 3 (60%)  ·  E 2 (40%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ B
+
+======================================================================
+RACE 2 · RCV-IRV
+======================================================================
+Winner                   D
+BetterVoting eliminated  Nobody
+
+======================================================================
+SOURCE FILE:     bv2332_g6hjr9_race_2.yaml
+TABULATED FILE:  bv2332_g6hjr9_race_2_tabulated.txt
+======================================================================
+
+election_title: "BV2332 · Race 2 · RCV-IRV"
+bv_test_id: BV2332
+bv_election_id: g6hjr9
+voting_method: RCV_IRV
+num_winners: 1
+ballots: |-
+  1:C>E>F>B>D>A
+  1:D>B>E>F>C>A
+  1:B>F>E>C>A>D
+  1:D>E>B>C>A>F
+  1:D>B>E>A>C>F
+expected_winners: ["D"]
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+--- RCV / Instant-Runoff Voting (single winner) ---
+  BV2332 · Race 2 · RCV-IRV
+ Tabulating 5 ballots (ranked ballots).
+
+FINAL RESULT
+Candidate      Votes  Status
+-----------  -------  --------
+D                  3  Elected
+B                  1  Rejected
+C                  1  Rejected
+E                  0  Rejected
+F                  0  Rejected
+A                  0  Rejected
+
+
+Winner(s) — RCV / Instant-Runoff Voting (single winner)
+  D
+
+--- Smith Set (the generalized Condorcet winner) ---
+The smallest group whose every member beats every candidate outside it —
+the honest answer to "who is even in contention?".
+   Smith set (1 of 6): D
+   Outside (5):        C, E, F, B, A
+   One member ⇒ D is the Condorcet winner, beating every rival head-to-head.
+   RCV-IRV winner D is INSIDE the Smith set. ✓
+      Not guaranteed — RCV-IRV is not Smith-efficient — but it holds here.
+   More: 07_Concepts/topics/smith_set.md

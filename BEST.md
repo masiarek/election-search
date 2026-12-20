@@ -41,6 +41,8 @@ In the 17-voter comparison above, 624 paired decisions lacked a Condorcet winner
 
 ## Are we comparing the same preferences?
 
+[Three to five candidates](FIELD_EXAMPLES.md) · [Exactly six](SIX_CANDIDATES.md) · [Seven to ten](ABOVE_SIX.md)
+
 - **Distinct scores.** Each voter draws from 0 through 5 uniformly without replacement. Sorting gives an unambiguous ranking. This removes equal support from the experiment. It works for up to six candidates.
 - **Equal stars.** Draw every score independently. STAR keeps equal scores. In a runoff, a voter who scores the finalists equally gives neither a preference vote. Our RCV-IRV simulation needs a complete order. Left to right puts the earlier column first within each tie. Seeded order shuffles separately for each voter and keeps that order within ties. Both include zero-star candidates. Neither discovers what a voter really meant.
 - **A line.** The [spatial model](SPATIAL.md#the-voter-model) ranks by distance before rounding to stars. It supplies an underlying preference even where two candidates receive equal scores. The table reports checks on both sets of information.

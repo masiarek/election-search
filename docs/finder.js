@@ -148,6 +148,9 @@ function show(x, navigation) {
     const q = new URLSearchParams({ candidates: p.candidates, voters: p.voters, model: p.model });
     el("candidate-rates").href = "candidate-count.html?" + q + "#chart";
     el("winner-tests").href = "best.html?" + q + "#benchmark";
+    const key = [p.model, p.candidates, p.voters, x.trial].join("-");
+    for (const link of document.querySelectorAll("[data-reference]"))
+      link.hidden = link.dataset.reference !== key;
   }
   const notes = winnerNotes(r);
   el("trial-label").textContent = "Trial " + x.trial.toLocaleString("en-US") + " · Seed " + p.seed;
@@ -163,7 +166,7 @@ function show(x, navigation) {
   el("find-rows").innerHTML = `<thead><tr><th scope="col">Voters</th>${names.map(name =>
     `<th scope="col">${name}</th>`).join("")}<th scope="col">${x.check ? "RCV-IRV ranking" : "Ranking"}</th></tr></thead><tbody>` +
     grouped(profile.rows, profile.rankings).map(g => `<tr><td>${g.count}</td>${g.row.map(v =>
-      g.row.indexOf(v) !== g.row.lastIndexOf(v) ? `<td><mark>${v}</mark></td>` : `<td>${v}</td>`).join("")}<td>${g.order}${g.tied ? ' <a href="tied-scores.html">assumed</a>' : ''}</td></tr>`).join("") +
+      g.row.indexOf(v) !== g.row.lastIndexOf(v) ? `<td><mark>${v}</mark></td>` : `<td>${v}</td>`).join("")}<td>${g.order}${g.tied ? (x.check?.spatial ? ' <a href="spatial.html#the-voter-model">distance</a>' : ' <a href="tied-scores.html">assumed</a>') : ''}</td></tr>`).join("") +
     "</tbody>";
   el("find-stars").textContent = "Total stars    " + names.map((name, i) => name + " " + r.stars[i]).join("  ·  ");
   if (pairOnly) pairwise(el("find-pairs"), x, download);

@@ -6,6 +6,8 @@ The five methods are [STAR](https://masiarek.github.io/star-voting-library/01_ST
 
 ## The answer in one table
 
+**Select a candidate count** for an illustration, a BetterVoting election and a full report. The small worked examples use fewer voters. Each section also links to a 101-voter example from this spatial model.
+
 **Among elections each method could decide**, RCV-IRV missed the Condorcet winner 34% of the time with three candidates and 69% with ten. STAR’s rate rose from 4% to 32%. Ranked Robin elected the Condorcet winner in every trial.
 
 At each field size, all five methods count the same 100,000 simulated elections with 101 voters and seed 42. The first number in parentheses counts misses. The second counts elections the method could decide. **Those totals can differ sharply.** With ten candidates, RCV-IRV decided 18,318 of 100,000 elections and STAR decided 91,913. [See what happens with more voters](#does-the-number-of-voters-matter).
@@ -13,12 +15,12 @@ At each field size, all five methods count the same 100,000 simulated elections 
 <!-- spatial:headline -->
 | Candidates | STAR | RCV-IRV | Ranked Robin | Approval | Plurality |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| 3 | 4.02% (3,986 of 99,196) | 33.90% (33,463 of 98,703) | 0.00% (0 of 100,000) | 19.62% (18,886 of 96,260) | 44.90% (44,190 of 98,427) |
-| 4 | 9.28% (9,034 of 97,323) | 51.31% (48,545 of 94,619) | 0.00% (0 of 100,000) | 23.96% (22,204 of 92,688) | 66.22% (64,726 of 97,741) |
-| 5 | 13.67% (13,180 of 96,400) | 60.35% (52,791 of 87,476) | 0.00% (0 of 100,000) | 26.22% (23,972 of 91,441) | 78.33% (76,028 of 97,064) |
-| 6 | 17.97% (17,151 of 95,466) | 64.42% (48,996 of 76,057) | 0.00% (0 of 100,000) | 28.55% (25,817 of 90,428) | 85.44% (82,502 of 96,559) |
-| 8 | 25.34% (23,727 of 93,634) | 67.56% (31,119 of 46,058) | 0.00% (0 of 100,000) | 33.77% (29,802 of 88,243) | 92.23% (88,384 of 95,828) |
-| 10 | 32.30% (29,687 of 91,913) | 69.40% (12,713 of 18,318) | 0.00% (0 of 100,000) | 38.34% (33,006 of 86,077) | 95.50% (90,937 of 95,222) |
+| [3](FIELD_EXAMPLES.md#3-candidates) | 4.02% (3,986 of 99,196) | 33.90% (33,463 of 98,703) | 0.00% (0 of 100,000) | 19.62% (18,886 of 96,260) | 44.90% (44,190 of 98,427) |
+| [4](FIELD_EXAMPLES.md#4-candidates) | 9.28% (9,034 of 97,323) | 51.31% (48,545 of 94,619) | 0.00% (0 of 100,000) | 23.96% (22,204 of 92,688) | 66.22% (64,726 of 97,741) |
+| [5](FIELD_EXAMPLES.md#5-candidates) | 13.67% (13,180 of 96,400) | 60.35% (52,791 of 87,476) | 0.00% (0 of 100,000) | 26.22% (23,972 of 91,441) | 78.33% (76,028 of 97,064) |
+| [6](SIX_CANDIDATES.md#6-candidates) | 17.97% (17,151 of 95,466) | 64.42% (48,996 of 76,057) | 0.00% (0 of 100,000) | 28.55% (25,817 of 90,428) | 85.44% (82,502 of 96,559) |
+| [8](ABOVE_SIX.md#8-candidates) | 25.34% (23,727 of 93,634) | 67.56% (31,119 of 46,058) | 0.00% (0 of 100,000) | 33.77% (29,802 of 88,243) | 92.23% (88,384 of 95,828) |
+| [10](ABOVE_SIX.md#10-candidates) | 32.30% (29,687 of 91,913) | 69.40% (12,713 of 18,318) | 0.00% (0 of 100,000) | 38.34% (33,006 of 86,077) | 95.50% (90,937 of 95,222) |
 <!-- /spatial:headline -->
 
 - **RCV-IRV** can eliminate a candidate who would win every one-on-one contest. [Follow nine ballots through both rounds and see the full count](#a-small-example-of-center-squeeze).
@@ -166,41 +168,43 @@ The ranking tells us something that the rounded scores alone cannot reveal. On a
 
 ## Full counts
 
+The links in the first column open examples with that many candidates. [Compare STAR and RCV-IRV on the same decided elections](BEST.md?candidates=3&voters=101&model=spatial#benchmark). Here each method has its own denominator.
+
 Every rate with its numerator, denominator, 95% [Wilson interval](LEARN.md#more-elections-smaller-error) and the elections left out. “Tie unresolved” means the method’s own tiebreak steps could not settle a tie. Election Search reports these and never draws lots.
 
 <!-- spatial:full -->
 | Candidates | Method | Missed | Eligible | Rate | 95% interval | Left out |
 | ---: | --- | ---: | ---: | ---: | --- | --- |
-| 3 | STAR | 3,986 | 99,196 | 4.02% | 3.90% to 4.14% | 804 tie unresolved |
-| 3 | RCV-IRV | 33,463 | 98,703 | 33.90% | 33.61% to 34.20% | 1,297 tie unresolved |
-| 3 | Ranked Robin | 0 | 100,000 | 0.00% | 0.00% to 0.004% | none |
-| 3 | Approval | 18,886 | 96,260 | 19.62% | 19.37% to 19.87% | 3,740 tie unresolved |
-| 3 | Plurality | 44,190 | 98,427 | 44.90% | 44.59% to 45.21% | 1,573 tie unresolved |
-| 4 | STAR | 9,034 | 97,323 | 9.28% | 9.10% to 9.47% | 2,677 tie unresolved |
-| 4 | RCV-IRV | 48,545 | 94,619 | 51.31% | 50.99% to 51.62% | 5,381 tie unresolved |
-| 4 | Ranked Robin | 0 | 100,000 | 0.00% | 0.00% to 0.004% | none |
-| 4 | Approval | 22,204 | 92,688 | 23.96% | 23.68% to 24.23% | 7,312 tie unresolved |
-| 4 | Plurality | 64,726 | 97,741 | 66.22% | 65.92% to 66.52% | 2,259 tie unresolved |
-| 5 | STAR | 13,180 | 96,400 | 13.67% | 13.46% to 13.89% | 3,600 tie unresolved |
-| 5 | RCV-IRV | 52,791 | 87,476 | 60.35% | 60.02% to 60.67% | 12,524 tie unresolved |
-| 5 | Ranked Robin | 0 | 100,000 | 0.00% | 0.00% to 0.004% | none |
-| 5 | Approval | 23,972 | 91,441 | 26.22% | 25.93% to 26.50% | 8,559 tie unresolved |
-| 5 | Plurality | 76,028 | 97,064 | 78.33% | 78.07% to 78.59% | 2,936 tie unresolved |
-| 6 | STAR | 17,151 | 95,466 | 17.97% | 17.72% to 18.21% | 4,534 tie unresolved |
-| 6 | RCV-IRV | 48,996 | 76,057 | 64.42% | 64.08% to 64.76% | 23,943 tie unresolved |
-| 6 | Ranked Robin | 0 | 100,000 | 0.00% | 0.00% to 0.004% | none |
-| 6 | Approval | 25,817 | 90,428 | 28.55% | 28.26% to 28.85% | 9,572 tie unresolved |
-| 6 | Plurality | 82,502 | 96,559 | 85.44% | 85.22% to 85.66% | 3,441 tie unresolved |
-| 8 | STAR | 23,727 | 93,634 | 25.34% | 25.06% to 25.62% | 6,366 tie unresolved |
-| 8 | RCV-IRV | 31,119 | 46,058 | 67.56% | 67.14% to 67.99% | 53,942 tie unresolved |
-| 8 | Ranked Robin | 0 | 100,000 | 0.00% | 0.00% to 0.004% | none |
-| 8 | Approval | 29,802 | 88,243 | 33.77% | 33.46% to 34.09% | 11,757 tie unresolved |
-| 8 | Plurality | 88,384 | 95,828 | 92.23% | 92.06% to 92.40% | 4,172 tie unresolved |
-| 10 | STAR | 29,687 | 91,913 | 32.30% | 32.00% to 32.60% | 8,087 tie unresolved |
-| 10 | RCV-IRV | 12,713 | 18,318 | 69.40% | 68.73% to 70.06% | 81,682 tie unresolved |
-| 10 | Ranked Robin | 0 | 100,000 | 0.00% | 0.00% to 0.004% | none |
-| 10 | Approval | 33,006 | 86,077 | 38.34% | 38.02% to 38.67% | 13,923 tie unresolved |
-| 10 | Plurality | 90,937 | 95,222 | 95.50% | 95.37% to 95.63% | 4,778 tie unresolved |
+| [3](FIELD_EXAMPLES.md#3-candidates) | STAR | 3,986 | 99,196 | 4.02% | 3.90% to 4.14% | 804 tie unresolved |
+| [3](FIELD_EXAMPLES.md#3-candidates) | RCV-IRV | 33,463 | 98,703 | 33.90% | 33.61% to 34.20% | 1,297 tie unresolved |
+| [3](FIELD_EXAMPLES.md#3-candidates) | Ranked Robin | 0 | 100,000 | 0.00% | 0.00% to 0.004% | none |
+| [3](FIELD_EXAMPLES.md#3-candidates) | Approval | 18,886 | 96,260 | 19.62% | 19.37% to 19.87% | 3,740 tie unresolved |
+| [3](FIELD_EXAMPLES.md#3-candidates) | Plurality | 44,190 | 98,427 | 44.90% | 44.59% to 45.21% | 1,573 tie unresolved |
+| [4](FIELD_EXAMPLES.md#4-candidates) | STAR | 9,034 | 97,323 | 9.28% | 9.10% to 9.47% | 2,677 tie unresolved |
+| [4](FIELD_EXAMPLES.md#4-candidates) | RCV-IRV | 48,545 | 94,619 | 51.31% | 50.99% to 51.62% | 5,381 tie unresolved |
+| [4](FIELD_EXAMPLES.md#4-candidates) | Ranked Robin | 0 | 100,000 | 0.00% | 0.00% to 0.004% | none |
+| [4](FIELD_EXAMPLES.md#4-candidates) | Approval | 22,204 | 92,688 | 23.96% | 23.68% to 24.23% | 7,312 tie unresolved |
+| [4](FIELD_EXAMPLES.md#4-candidates) | Plurality | 64,726 | 97,741 | 66.22% | 65.92% to 66.52% | 2,259 tie unresolved |
+| [5](FIELD_EXAMPLES.md#5-candidates) | STAR | 13,180 | 96,400 | 13.67% | 13.46% to 13.89% | 3,600 tie unresolved |
+| [5](FIELD_EXAMPLES.md#5-candidates) | RCV-IRV | 52,791 | 87,476 | 60.35% | 60.02% to 60.67% | 12,524 tie unresolved |
+| [5](FIELD_EXAMPLES.md#5-candidates) | Ranked Robin | 0 | 100,000 | 0.00% | 0.00% to 0.004% | none |
+| [5](FIELD_EXAMPLES.md#5-candidates) | Approval | 23,972 | 91,441 | 26.22% | 25.93% to 26.50% | 8,559 tie unresolved |
+| [5](FIELD_EXAMPLES.md#5-candidates) | Plurality | 76,028 | 97,064 | 78.33% | 78.07% to 78.59% | 2,936 tie unresolved |
+| [6](SIX_CANDIDATES.md#6-candidates) | STAR | 17,151 | 95,466 | 17.97% | 17.72% to 18.21% | 4,534 tie unresolved |
+| [6](SIX_CANDIDATES.md#6-candidates) | RCV-IRV | 48,996 | 76,057 | 64.42% | 64.08% to 64.76% | 23,943 tie unresolved |
+| [6](SIX_CANDIDATES.md#6-candidates) | Ranked Robin | 0 | 100,000 | 0.00% | 0.00% to 0.004% | none |
+| [6](SIX_CANDIDATES.md#6-candidates) | Approval | 25,817 | 90,428 | 28.55% | 28.26% to 28.85% | 9,572 tie unresolved |
+| [6](SIX_CANDIDATES.md#6-candidates) | Plurality | 82,502 | 96,559 | 85.44% | 85.22% to 85.66% | 3,441 tie unresolved |
+| [8](ABOVE_SIX.md#8-candidates) | STAR | 23,727 | 93,634 | 25.34% | 25.06% to 25.62% | 6,366 tie unresolved |
+| [8](ABOVE_SIX.md#8-candidates) | RCV-IRV | 31,119 | 46,058 | 67.56% | 67.14% to 67.99% | 53,942 tie unresolved |
+| [8](ABOVE_SIX.md#8-candidates) | Ranked Robin | 0 | 100,000 | 0.00% | 0.00% to 0.004% | none |
+| [8](ABOVE_SIX.md#8-candidates) | Approval | 29,802 | 88,243 | 33.77% | 33.46% to 34.09% | 11,757 tie unresolved |
+| [8](ABOVE_SIX.md#8-candidates) | Plurality | 88,384 | 95,828 | 92.23% | 92.06% to 92.40% | 4,172 tie unresolved |
+| [10](ABOVE_SIX.md#10-candidates) | STAR | 29,687 | 91,913 | 32.30% | 32.00% to 32.60% | 8,087 tie unresolved |
+| [10](ABOVE_SIX.md#10-candidates) | RCV-IRV | 12,713 | 18,318 | 69.40% | 68.73% to 70.06% | 81,682 tie unresolved |
+| [10](ABOVE_SIX.md#10-candidates) | Ranked Robin | 0 | 100,000 | 0.00% | 0.00% to 0.004% | none |
+| [10](ABOVE_SIX.md#10-candidates) | Approval | 33,006 | 86,077 | 38.34% | 38.02% to 38.67% | 13,923 tie unresolved |
+| [10](ABOVE_SIX.md#10-candidates) | Plurality | 90,937 | 95,222 | 95.50% | 95.37% to 95.63% | 4,778 tie unresolved |
 <!-- /spatial:full -->
 
 ## Does the number of voters matter?
@@ -237,12 +241,12 @@ With 1,001 voters and 100,000 elections at each size, the methods keep the same 
 <!-- spatial:voters-1001 -->
 | Candidates | STAR | RCV-IRV | Ranked Robin | Approval | Plurality |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| 3 | 3.07% (3,066 of 99,900) | 37.41% (37,350 of 99,842) | 0.00% (0 of 100,000) | 19.24% (19,163 of 99,601) | 48.96% (48,900 of 99,883) |
-| 4 | 7.65% (7,628 of 99,669) | 56.10% (55,743 of 99,366) | 0.00% (0 of 100,000) | 22.19% (22,015 of 99,190) | 70.46% (70,292 of 99,767) |
-| 5 | 11.47% (11,416 of 99,555) | 64.89% (63,918 of 98,496) | 0.00% (0 of 100,000) | 22.96% (22,745 of 99,066) | 82.06% (81,799 of 99,676) |
-| 6 | 14.89% (14,808 of 99,442) | 68.48% (66,391 of 96,944) | 0.00% (0 of 100,000) | 23.47% (23,216 of 98,938) | 88.42% (88,091 of 99,629) |
-| 8 | 21.13% (20,944 of 99,099) | 70.20% (64,526 of 91,911) | 0.00% (0 of 100,000) | 25.43% (25,067 of 98,558) | 94.62% (94,151 of 99,505) |
-| 10 | 26.56% (26,249 of 98,847) | 70.66% (59,321 of 83,952) | 0.00% (0 of 100,000) | 26.85% (26,348 of 98,136) | 97.33% (96,754 of 99,411) |
+| [3](FIELD_EXAMPLES.md#3-candidates) | 3.07% (3,066 of 99,900) | 37.41% (37,350 of 99,842) | 0.00% (0 of 100,000) | 19.24% (19,163 of 99,601) | 48.96% (48,900 of 99,883) |
+| [4](FIELD_EXAMPLES.md#4-candidates) | 7.65% (7,628 of 99,669) | 56.10% (55,743 of 99,366) | 0.00% (0 of 100,000) | 22.19% (22,015 of 99,190) | 70.46% (70,292 of 99,767) |
+| [5](FIELD_EXAMPLES.md#5-candidates) | 11.47% (11,416 of 99,555) | 64.89% (63,918 of 98,496) | 0.00% (0 of 100,000) | 22.96% (22,745 of 99,066) | 82.06% (81,799 of 99,676) |
+| [6](SIX_CANDIDATES.md#6-candidates) | 14.89% (14,808 of 99,442) | 68.48% (66,391 of 96,944) | 0.00% (0 of 100,000) | 23.47% (23,216 of 98,938) | 88.42% (88,091 of 99,629) |
+| [8](ABOVE_SIX.md#8-candidates) | 21.13% (20,944 of 99,099) | 70.20% (64,526 of 91,911) | 0.00% (0 of 100,000) | 25.43% (25,067 of 98,558) | 94.62% (94,151 of 99,505) |
+| [10](ABOVE_SIX.md#10-candidates) | 26.56% (26,249 of 98,847) | 70.66% (59,321 of 83,952) | 0.00% (0 of 100,000) | 26.85% (26,348 of 98,136) | 97.33% (96,754 of 99,411) |
 <!-- /spatial:voters-1001 -->
 
 ## Compared with uniform voters
@@ -258,10 +262,10 @@ The two models give different estimates for the same rules. Deciding which model
 <!-- spatial:uniform -->
 | Candidates | STAR | RCV-IRV | Ranked Robin | Approval | Plurality |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| 3 | 1.39% (1,270 of 91,267) | 3.31% (2,825 of 85,324) | 0.00% (0 of 91,267) | 25.71% (21,788 of 84,748) | 20.20% (17,140 of 84,835) |
-| 4 | 1.56% (1,286 of 82,641) | 6.43% (4,395 of 68,316) | 0.00% (0 of 82,643) | 27.59% (20,908 of 75,774) | 30.74% (23,170 of 75,363) |
-| 5 | 1.29% (972 of 75,150) | 9.17% (4,725 of 51,526) | 0.00% (0 of 75,151) | 28.18% (19,263 of 68,359) | 38.91% (26,042 of 66,935) |
-| 6 | 1.09% (754 of 68,891) | 11.55% (4,310 of 37,325) | 0.00% (0 of 68,897) | 28.82% (17,986 of 62,416) | 44.55% (26,840 of 60,242) |
+| [3](FIELD_EXAMPLES.md#3-candidates) | 1.39% (1,270 of 91,267) | 3.31% (2,825 of 85,324) | 0.00% (0 of 91,267) | 25.71% (21,788 of 84,748) | 20.20% (17,140 of 84,835) |
+| [4](FIELD_EXAMPLES.md#4-candidates) | 1.56% (1,286 of 82,641) | 6.43% (4,395 of 68,316) | 0.00% (0 of 82,643) | 27.59% (20,908 of 75,774) | 30.74% (23,170 of 75,363) |
+| [5](FIELD_EXAMPLES.md#5-candidates) | 1.29% (972 of 75,150) | 9.17% (4,725 of 51,526) | 0.00% (0 of 75,151) | 28.18% (19,263 of 68,359) | 38.91% (26,042 of 66,935) |
+| [6](SIX_CANDIDATES.md#6-candidates) | 1.09% (754 of 68,891) | 11.55% (4,310 of 37,325) | 0.00% (0 of 68,897) | 28.82% (17,986 of 62,416) | 44.55% (26,840 of 60,242) |
 <!-- /spatial:uniform -->
 
 The next table counts elections without a Condorcet winner among the 100,000 trials at each size.

@@ -8,6 +8,8 @@ Choose **3 to 10 candidates**. Above six, some scores must tie. The finder then 
 
 <!-- finder -->
 
+[3–5 candidates](FIELD_EXAMPLES.md) · [6 candidates](SIX_CANDIDATES.md) · [7–10 candidates](ABOVE_SIX.md) · [All 19 illustrated references](https://masiarek.github.io/star-voting-library/method_comparisons/winner_tests/index.html)
+
 ## What does “better” mean?
 
 **Choose the question first.** The finder compares the two winners on the same original ballots. Choose **RCV-IRV** or **STAR**, then select a test. **Either** shows any disagreement. Try a different test and the search restarts from the same seed.
@@ -79,6 +81,8 @@ The pictures use Election Search’s Rust counts. Each **Full tabulation** inclu
 [Trial 5](STAR_IRV.md?candidates=3&voters=5&trial=5#finder) · [BetterVoting · BV2321](https://bettervoting.com/8w38g2/results) · [Full tabulation](docs/cases_tabulated/bv2321_8w38g2_tabulated.txt) · [Simulation report](docs/comparisons/strict-stars-3-5-5_tabulated.txt)
 
 ## Equal stars
+
+Choose **Voters on a line** in the finder to [replay a spatial election](STAR_IRV.md?candidates=7&voters=101&model=spatial#replay). A voter ranks by distance before rounding to stars. The head-to-head and Schulze filters use the original stars. The report also checks the distance ranking.
 
 A voter gives **A 5, B 4, C 5**. That tells us **A = C > B**. [STAR keeps both fives](https://www.starvoting.org/faq). If A and C meet in the runoff, this ballot counts as equal support. Neither gets a preference vote. If A and B meet, it counts for A.
 

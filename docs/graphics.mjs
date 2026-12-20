@@ -166,7 +166,7 @@ export function diagrams(x) {
 export function illustration(x) {
   const {star, irv, width, height} = diagrams(x);
   const total = w + width + 52;
-  const rule = { "left-to-right": "Ties left to right", "seeded-stars": "Seeded ties", "strict-stars": "Distinct stars" }[x.plan.model];
+  const rule = { "left-to-right": "Ties left to right", "seeded-stars": "Seeded ties", "strict-stars": "Distinct stars", spatial: "Voters on a line" }[x.plan.model];
   const caption = `Trial ${x.trial}  ·  ${x.profile.rows.length} voters  ·  ${rule}  ·  Seed ${x.plan.seed}`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${height + 72}" width="${total}" height="${height + 72}" font-family="Arial, sans-serif" role="img">
 <title>${caption} · STAR and RCV-IRV</title>

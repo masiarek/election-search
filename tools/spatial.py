@@ -107,11 +107,16 @@ def left_out(c):
     return ", ".join(f"{num(n)} {reasons.get(why, why)}" for why, n in sorted(c["reasons"].items())) or "none"
 
 
+def field_link(n):
+    page = "FIELD_EXAMPLES" if n < 6 else "SIX_CANDIDATES" if n == 6 else "ABOVE_SIX"
+    return f"[{n}]({page}.md#{n}-candidates)"
+
+
 def grid(study, fields):
     cells = {(c["candidates"], c["method"]): c for c in study["cells"]}
     rows = ["| Candidates | " + " | ".join(METHODS) + " |", "| ---: |" + " ---: |" * len(METHODS)]
     for n in fields:
-        rows.append(f"| {n} | " + " | ".join(cell(cells[n, m]) for m in METHODS) + " |")
+        rows.append(f"| {field_link(n)} | " + " | ".join(cell(cells[n, m]) for m in METHODS) + " |")
     return rows
 
 
@@ -121,7 +126,7 @@ def tables(data):
     full = ["| Candidates | Method | Missed | Eligible | Rate | 95% interval | Left out |",
             "| ---: | --- | ---: | ---: | ---: | --- | --- |"]
     for c in s["spatial"]["cells"]:
-        full.append(f'| {c["candidates"]} | {c["method"]} | {num(c["hits"])} | {num(c["eligible"])} | '
+        full.append(f'| {field_link(c["candidates"])} | {c["method"]} | {num(c["hits"])} | {num(c["eligible"])} | '
                     f'{pct(c["percent"])} | {interval(c)} | {left_out(c)} |')
     out["full"] = full
     out["uniform"] = grid(s["uniform"], [3, 4, 5, 6])

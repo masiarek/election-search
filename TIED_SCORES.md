@@ -6,6 +6,8 @@
 
 ## Left to right
 
+[Follow six distinct scores](SIX_CANDIDATES.md) · [Compare 7–10 candidates under both ordering rules](ABOVE_SIX.md#chart)
+
 Keep the original ballot columns fixed. Read all the fives from left to right, then all the fours, and continue down to zero. Every candidate appears once. The fourth ballot in the seven-candidate example shows two separate ties.
 
 | Candidate | A | B | C | D | E | F | G |

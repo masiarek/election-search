@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Six candidates · Election Search</title>
+<meta name="description" content="Six candidates, six scores Give six candidates different whole-star scores from 0 to 5 and every ballot adds up to 15 stars . Each voter uses every score exactly once. Under…">
+<meta name="theme-color" content="#073e39">
+<meta property="og:title" content="Six candidates · Election Search">
+<meta property="og:description" content="Six candidates, six scores Give six candidates different whole-star scores from 0 to 5 and every ballot adds up to 15 stars . Each voter uses every score exactly once. Under…">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://masiarek.github.io/election-search/six-candidates.html">
+<link rel="canonical" href="https://masiarek.github.io/election-search/six-candidates.html">
+<link rel="icon" href="symbol.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script defer src="app.js"></script>
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame bar">
+<a class="brand" href="index.html"><img width="35" height="35" alt="" src="symbol.svg">Election Search</a>
+<nav class="major" aria-label="Main"><a href="learn.html">Start here</a><a href="simulate.html">Simulate</a>
+<a href="pilot.html">Compare</a><a href="fsd.html">Requirements</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></nav>
+<button class="search" hidden id="search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg>Search <kbd>/</kbd></button>
+<details class="small"><summary>Menu</summary><div><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><a href="find.html">Find an example</a><a href="star-irv.html">STAR vs RCV-IRV</a><a href="candidate-count.html">Disagreement by field size</a><a href="field-examples.html">3–5 candidates</a><a href="six-candidates.html" aria-current="page">Six candidates</a><a href="above-six.html">7–10 candidates</a><a href="best.html">Which winner?</a><a href="walkthrough.html">Video walkthrough</a><a href="tied-scores.html">Equal stars to ranks</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="reporting.html">STAR reporting</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html">Five goals for voting</a><a href="split.html">Vote splitting</a><h2>Research</h2><a href="spatial.html">Voters on a line</a><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></details>
+</div></header>
+<main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><a href="find.html">Find an example</a><a href="star-irv.html">STAR vs RCV-IRV</a><a href="candidate-count.html">Disagreement by field size</a><a href="field-examples.html">3–5 candidates</a><a href="six-candidates.html" aria-current="page">Six candidates</a><a href="above-six.html">7–10 candidates</a><a href="best.html">Which winner?</a><a href="walkthrough.html">Video walkthrough</a><a href="tied-scores.html">Equal stars to ranks</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="reporting.html">STAR reporting</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html">Five goals for voting</a><a href="split.html">Vote splitting</a><h2>Research</h2><a href="spatial.html">Voters on a line</a><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
+        <div class="meta"><span class="kicker">Start &nbsp; / &nbsp; Election Search</span>
+        <button type="button" data-print hidden>Print page</button></div><h1 id="six-candidates-six-scores">Six candidates, six scores</h1>
+<p>Give six candidates different whole-star scores from 0 to 5 and every ballot adds up to <strong>15 stars</strong>. Each voter uses every score exactly once. Under this one assumption, a strict ranking tells us how to reconstruct the scores.</p>
+<p>Choose a field size · <a href="field-examples.html#3-candidates">3</a> · <a href="field-examples.html#4-candidates">4</a> · <a href="field-examples.html#5-candidates">5</a> · <a href="six-candidates.html#6-candidates">6</a> · <a href="above-six.html#7-candidates">7</a> · <a href="above-six.html#8-candidates">8</a> · <a href="above-six.html#9-candidates">9</a> · <a href="above-six.html#10-candidates">10</a></p>
+<h2 id="6-candidates">6 candidates</h2>
+<p><a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html">STAR</a> normally allows equal scores. The examples below deliberately exclude them. <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a> gets the exact order from the same ballots. No extra rule decides which candidate comes first within a tie.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Position</th>
+<th style="text-align: right;">First</th>
+<th style="text-align: right;">Second</th>
+<th style="text-align: right;">Third</th>
+<th style="text-align: right;">Fourth</th>
+<th style="text-align: right;">Fifth</th>
+<th style="text-align: right;">Sixth</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stars in this model</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What did we assume?</strong> A voter who sees a huge gap between first and second has no way to show it here. All gaps between neighbors are one star. With five candidates there are six ways to leave one score unused for a given order. With six candidates there is only one assignment. <a href="above-six.html">At seven, at least two scores must be equal</a>.</p>
+<h2 id="a-majority-misses-the-runoff">A majority misses the runoff</h2>
+<p><strong>BV2332 · Five voters.</strong> D gets three first choices, so RCV-IRV elects D immediately. Those voters give D 15 stars between them. The remaining two give D just one star in total. B earns 18, E earns 17 and D earns 16. STAR sends B and E to the runoff. B wins 3–2.</p>
+<p>D would beat B and every other rival head-to-head. If your rule is that a first-choice majority should win, this is a strong case for D. B has the higher total score.</p>
+<p><a href="star-irv.html?candidates=6&amp;voters=5&amp;trial=2202#replay"><img alt="D has a majority of first choices. B and E advance on total stars and B wins the runoff." loading="lazy" src="comparisons/strict-stars-6-5-2202.svg" /></a></p>
+<p><a href="star-irv.html?candidates=6&amp;voters=5&amp;trial=2202#replay">Play the count</a> · <a href="https://bettervoting.com/g6hjr9/results">BetterVoting · BV2332</a> · <a aria-label="Full tabulation for BV2332" href="https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2332_g6hjr9_tabulated.txt">Full tabulation</a> · <a href="comparisons/strict-stars-6-5-2202_tabulated.txt">Simulation report</a></p>
+<p>Trial 2,202 · 5 voters · distinct scores · seed 42</p>
+<h2 id="one-first-choice-and-five-head-to-head-wins">One first choice and five head-to-head wins</h2>
+<p><strong>BV2333 · Seventeen voters.</strong> Only one voter puts B first. RCV-IRV eliminates B immediately. Four transfers later, F beats A 9–8. B leads in total stars, 49 to F’s 48. STAR elects B over F 9–8.</p>
+<p>Who would win each direct vote? B beats A 9–8, C 10–7, D 11–6, E 10–7 and F 9–8. Here both the score and head-to-head tests favor B.</p>
+<p><a href="star-irv.html?candidates=6&amp;voters=17&amp;trial=1517#replay"><img alt="B leads by one star and wins the runoff by one vote. F wins the fifth RCV-IRV round after B leaves first." loading="lazy" src="comparisons/strict-stars-6-17-1517.svg" /></a></p>
+<p><a href="star-irv.html?candidates=6&amp;voters=17&amp;trial=1517#replay">Play the count</a> · <a href="https://bettervoting.com/9pbccx/results">BetterVoting · BV2333</a> · <a aria-label="Full tabulation for BV2333" href="https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2333_9pbccx_tabulated.txt">Full tabulation</a> · <a href="comparisons/strict-stars-6-17-1517_tabulated.txt">Simulation report</a></p>
+<p>Trial 1,517 · 17 voters · distinct scores · seed 42</p>
+<p><strong>Compare at the same field size.</strong> <a href="star-irv.html?candidates=6&amp;voters=101&amp;model=spatial#replay">Find a 101-voter example on a line</a> · <a href="candidate-count.html?candidates=6&amp;voters=101&amp;model=spatial#chart">See disagreement rates</a> · <a href="best.html?candidates=6&amp;voters=101&amp;model=spatial#benchmark">Check the winner tests</a></p>
+<h2 id="how-often-did-they-disagree">How often did they disagree?</h2>
+<p>These are separate runs with six candidates, distinct stars, seed 42 and 10,000 trials each. The last column excludes unresolved counts.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Voters</th>
+<th style="text-align: right;">Both decided</th>
+<th style="text-align: right;">Different winners</th>
+<th style="text-align: right;">Share of decisions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><a href="candidate-count.html?candidates=6&amp;voters=3&amp;model=strict-stars#chart">3</a></td>
+<td style="text-align: right;">4,431</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">0.27%</td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="candidate-count.html?candidates=6&amp;voters=5&amp;model=strict-stars#chart">5</a></td>
+<td style="text-align: right;">2,108</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0.38%</td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="candidate-count.html?candidates=6&amp;voters=7&amp;model=strict-stars#chart">7</a></td>
+<td style="text-align: right;">1,030</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.19%</td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="candidate-count.html?candidates=6&amp;voters=9&amp;model=strict-stars#chart">9</a></td>
+<td style="text-align: right;">503</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.00%</td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="candidate-count.html?candidates=6&amp;voters=11&amp;model=strict-stars#chart">11</a></td>
+<td style="text-align: right;">774</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">25.84%</td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="candidate-count.html?candidates=6&amp;voters=17&amp;model=strict-stars#chart">17</a></td>
+<td style="text-align: right;">1,698</td>
+<td style="text-align: right;">442</td>
+<td style="text-align: right;">26.03%</td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="candidate-count.html?candidates=6&amp;voters=101&amp;model=strict-stars#chart">101</a></td>
+<td style="text-align: right;">5,415</td>
+<td style="text-align: right;">1,345</td>
+<td style="text-align: right;">24.84%</td>
+</tr>
+</tbody>
+</table></div>
+<p>With five voters, candidates frequently tie for last. In nine-voter trials the rules agreed in all 503 paired decisions, with 9,497 trials excluded. That gives little information about what would happen with a different tiebreak policy. With 17 voters we found 442 disagreements and 1,698 paired decisions.</p>
+<p><a href="star-irv.html?candidates=6&amp;voters=17&amp;model=strict-stars#finder">Find another six-candidate election</a> · <a href="candidate-count.html?candidates=6&amp;voters=17&amp;model=seeded-stars#chart">Allow equal stars with six</a> · <a href="above-six.html">Go beyond six</a></p>
+        <p class="end"><a href="https://github.com/masiarek/election-search/blob/main/SIX_CANDIDATES.md">Read source on GitHub ↗</a></p></article></div></main>
+<footer><div class="frame"><span>Election Search · Synthetic research examples</span><a href="learn.html">Start here</a><a href="guide.html">Rust guide</a><a href="decisions.html">Decisions</a><a href="https://github.com/masiarek/election-search">GitHub ↗</a></div></footer>
+<dialog aria-label="Search this library"><form method="dialog">
+<label for="query">Search Election Search</label><button aria-label="Close search">Close</button></form>
+<input type="search" id="query" placeholder="Try runoff, majority, C03 or FR-16" autocomplete="off">
+<div id="matches" aria-live="polite"></div></dialog>
+</body></html>
