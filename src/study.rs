@@ -19,6 +19,10 @@ pub enum Model {
     SeededStars,
     /// Voters and candidates on a line. 0–5 stars and a ranking by distance, up to 26 candidates.
     Spatial,
+    /// Voters in groups on a two-issue map. 0–5 stars and a ranking by distance, up to 26 candidates.
+    Clustered,
+    /// The same map with every voter in one group: a single bell-shaped cloud.
+    Map,
 }
 impl Model {
     fn completes_ties(self) -> bool {
@@ -199,11 +203,111 @@ fn spatial(rng: &mut Stream, n: usize, voters: usize) -> Profile {
     }
 }
 
+/// A standard normal draw, approximately: twelve uniform draws from [0, 1), minus 6,
+/// counted in steps of 2⁻³².
+fn bell(rng: &mut Stream) -> i64 {
+    (0..12).map(|_| (rng.next() >> 32) as i64).sum::<i64>() - 6 * (1 << 32)
+}
+
+/// Voters on a two-issue map, in exact whole-number arithmetic like [`spatial`].
+/// With `grouped` false (the `map` model) every voter is in one group and step 1 draws
+/// only that group's centres.
+///
+/// 1. Voters first, in order. On each issue, voter i (counting from 0) draws a whole
+///    number r from 0 to i. If r < i they join the group voter r belongs to on that issue.
+///    If r = i they start a new group, whose centre is a bell-curve draw (mean 0, standard
+///    deviation 1). A voter's groups on the two issues are chosen separately.
+/// 2. Each voter then stands at their group's centre plus their own bell-curve offset of
+///    half that size, on each issue.
+/// 3. Then candidates, in ID order. On each issue a candidate joins the group of a voter
+///    drawn uniformly and stands at its centre plus an offset drawn the same way.
+/// 4. Issue 2 counts half as much as issue 1: its positions are halved before distances
+///    are measured.
+/// 5. Voters rank candidates by straight-line distance, nearest first. An exact tie keeps
+///    ID order. Stars fall in a straight line with distance, as in [`spatial`].
+fn clustered(rng: &mut Stream, n: usize, voters: usize, grouped: bool) -> Profile {
+    // Positions in steps of 2⁻³⁴: issue 1 is 4 × (centre + offset ÷ 2), issue 2 half that.
+    let mut centres: [Vec<i64>; 2] = [Vec::new(), Vec::new()];
+    let mut groups: [Vec<usize>; 2] = [Vec::with_capacity(voters), Vec::with_capacity(voters)];
+    let place = |rng: &mut Stream, centre: i64, issue: usize| {
+        let at = 4 * centre + 2 * bell(rng);
+        if issue == 0 { at } else { at / 2 }
+    };
+    let mut people = Vec::with_capacity(voters);
+    for i in 0..voters {
+        let mut at = [0i64; 2];
+        for issue in 0..2 {
+            // Whose group this voter joins, or None for a new group.
+            let joins = if grouped {
+                Some(rng.below(i + 1)).filter(|&r| r < i)
+            } else {
+                (i > 0).then_some(0)
+            };
+            let g = if let Some(r) = joins {
+                groups[issue][r]
+            } else {
+                centres[issue].push(bell(rng));
+                centres[issue].len() - 1
+            };
+            groups[issue].push(g);
+            at[issue] = place(rng, centres[issue][g], issue);
+        }
+        people.push(at);
+    }
+    let seats: Vec<[i64; 2]> = (0..n)
+        .map(|_| {
+            let mut at = [0i64; 2];
+            for issue in 0..2 {
+                let g = groups[issue][rng.below(voters)];
+                at[issue] = place(rng, centres[issue][g], issue);
+            }
+            at
+        })
+        .collect();
+    let mut rows = Vec::with_capacity(voters);
+    let mut rankings = Vec::with_capacity(voters);
+    for at in &people {
+        let squared: Vec<u128> = seats
+            .iter()
+            .map(|c| {
+                let (x, y) = (at[0].abs_diff(c[0]) as u128, at[1].abs_diff(c[1]) as u128);
+                x * x + y * y
+            })
+            .collect();
+        let d: Vec<u64> = squared.iter().map(|&s| s.isqrt() as u64).collect();
+        let (near, far) = (*d.iter().min().unwrap(), *d.iter().max().unwrap());
+        let span = far - near;
+        rows.push(
+            d.iter()
+                .map(|&x| {
+                    if span == 0 {
+                        0
+                    } else {
+                        ((10 * (far - x) + span) / (2 * span)) as usize
+                    }
+                })
+                .collect(),
+        );
+        let mut order: Vec<_> = (0..n).collect();
+        order.sort_by_key(|&c| squared[c]);
+        rankings.push(order);
+    }
+    Profile {
+        candidates: n,
+        kind: Kind::Scores,
+        rows,
+        rankings: Some(rankings),
+    }
+}
+
 fn generated(p: &Plan, id: usize) -> Profile {
     let mut rng = Stream(Stream(p.seed.wrapping_add(id as u64)).next());
     let n = p.candidates;
     if p.model == Model::Spatial {
         return spatial(&mut rng, n, p.voters);
+    }
+    if matches!(p.model, Model::Clustered | Model::Map) {
+        return clustered(&mut rng, n, p.voters, p.model == Model::Clustered);
     }
     let rows: Vec<Vec<usize>> = (0..p.voters)
         .map(|_| {

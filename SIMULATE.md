@@ -1,6 +1,6 @@
 # Run a simulation in your browser
 
-Start with [STAR Voting](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html). How often does the runoff elect someone other than the candidate with the most stars? The first run uses 1,000 synthetic elections with 17 voters each. Change a setting to recalculate, then open an example to check the ballots.
+Start with [STAR Voting](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html). How often does the runoff elect someone other than the candidate with the most stars? The first run uses 1,000 synthetic elections with 17 voters each. The voters form groups on a two-issue map, our [model for realistic electorates](MODELS.md). Change a setting to recalculate, then open an example to check the ballots.
 
 [Find the next disagreement](FIND.md) · [How the simulation works](LEARN.md#the-science-behind-the-numbers) · [Seven experiments](#seven-experiments-to-try) · [Compare voting criteria](PILLARS.md)
 
@@ -26,11 +26,11 @@ Each link sets up the simulator and runs it. Predict the answer before you look.
 
 ### 2. Small samples are noisy
 
-[Set up experiment 2](SIMULATE.md?event=reversal&trials=100&seed=42#simulator). With 100 elections the 95% interval runs from about 10% to 25%. Change **Elections** to 10,000. The interval shrinks to about 16.5% to 18%. Here a hundred times as many elections makes the interval about ten times narrower.
+[Set up experiment 2](SIMULATE.md?event=reversal&model=strict-stars&trials=100&seed=42#simulator). With 100 elections the 95% interval runs from about 10% to 25%. Change **Elections** to 10,000. The interval shrinks to about 16.5% to 18%. Here a hundred times as many elections makes the interval about ten times narrower.
 
 ### 3. New voters, new answer
 
-[Set up experiment 3](SIMULATE.md?event=reversal&trials=1000&seed=42#simulator). Press **Run again with a new seed** five times. Watch the intervals in **Your runs of this question**. The estimates vary. If you type seeds yourself, [space them at least one run length apart](LEARN.md#a-seed-makes-a-run-repeatable) to avoid repeating voters.
+[Set up experiment 3](SIMULATE.md?event=reversal&model=strict-stars&trials=1000&seed=42#simulator). Press **Run again with a new seed** five times. Watch the intervals in **Your runs of this question**. The estimates vary. If you type seeds yourself, [space them at least one run length apart](LEARN.md#a-seed-makes-a-run-repeatable) to avoid repeating voters.
 
 ### 4. Check the simulator against exact mathematics
 
@@ -49,6 +49,8 @@ Then [try ties](SIMULATE.md?event=tie&a=0&model=stars&candidates=3&voters=17&tri
 ### 7. Voters on a line
 
 [Set up experiment 7](SIMULATE.md?event=condorcet-miss&a=1&model=spatial&candidates=3&voters=101&trials=1000&seed=42#simulator). Now voters and candidates stand on a left–right line, and each voter prefers nearer candidates. With an odd number of voters a Condorcet winner always exists. RCV-IRV misses it in **371 of 989** elections (37.5%). Change **Candidates** to 10. The rate rises to 66.5% (113 of 170). A tie for last place stopped the other 830 counts. Switch **Method** to STAR (3.0% with three candidates, 31.1% with ten) and to Ranked Robin, which never misses. Open an example to see each voter’s stars beside their ranking. [Read the full study](SPATIAL.md).
+
+Now switch **Ballots** to **Voters in groups on a map** and **Candidates** back to 3. [Set it up directly](SIMULATE.md?event=condorcet-miss&a=1&model=clustered&candidates=3&voters=101&trials=1000&seed=42#simulator). Voters now share positions on two issues, and center squeeze becomes much rarer: RCV-IRV misses the Condorcet winner in **75 of 988** elections (7.6%), and STAR in 29 of 998 (2.9%). One election in this run has no Condorcet winner at all. On the line that never happens. [Compare the voter models](MODELS.md).
 
 ## Scale it up in Rust
 

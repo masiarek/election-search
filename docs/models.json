@@ -1,0 +1,1801 @@
+{
+ "question": "How often does an election have no Condorcet winner, and who misses one?",
+ "event": "condorcet-miss",
+ "generator": "splitmix64-v1",
+ "studies": {
+  "cycles": {
+   "voters": 101,
+   "trials": 100000,
+   "seed": 42,
+   "command": "election-search simulate --model MODEL --candidates N --voters 101 --trials 100000 --seed 42 --event condorcet-miss --method rr --examples 0",
+   "cells": [
+    {
+     "model": "rankings",
+     "candidates": 3,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 91216,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.004211209709708027
+     ],
+     "reasons": {
+      "first method unresolved": 953,
+      "no Condorcet winner": 7831
+     }
+    },
+    {
+     "model": "rankings",
+     "candidates": 4,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 82568,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      3.3881317890172014e-19,
+      0.0046522625059898836
+     ],
+     "reasons": {
+      "first method unresolved": 108,
+      "no Condorcet winner": 17324
+     }
+    },
+    {
+     "model": "rankings",
+     "candidates": 5,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 74992,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.005122229107601151
+     ],
+     "reasons": {
+      "first method unresolved": 84,
+      "no Condorcet winner": 24924
+     }
+    },
+    {
+     "model": "rankings",
+     "candidates": 6,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 68667,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.005594017401108595
+     ],
+     "reasons": {
+      "first method unresolved": 41,
+      "no Condorcet winner": 31292
+     }
+    },
+    {
+     "model": "rankings",
+     "candidates": 7,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 63448,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0060541329177769805
+     ],
+     "reasons": {
+      "first method unresolved": 33,
+      "no Condorcet winner": 36519
+     }
+    },
+    {
+     "model": "rankings",
+     "candidates": 8,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 58889,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.006522794155517469
+     ],
+     "reasons": {
+      "first method unresolved": 32,
+      "no Condorcet winner": 41079
+     }
+    },
+    {
+     "model": "rankings",
+     "candidates": 9,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 54999,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.006984109763802173
+     ],
+     "reasons": {
+      "first method unresolved": 27,
+      "no Condorcet winner": 44974
+     }
+    },
+    {
+     "model": "rankings",
+     "candidates": 10,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 51794,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.007416252709580739
+     ],
+     "reasons": {
+      "first method unresolved": 28,
+      "no Condorcet winner": 48178
+     }
+    },
+    {
+     "model": "strict-stars",
+     "candidates": 3,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 91267,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.004208856584747608
+     ],
+     "reasons": {
+      "first method unresolved": 959,
+      "no Condorcet winner": 7774
+     }
+    },
+    {
+     "model": "strict-stars",
+     "candidates": 4,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 82643,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.004648040690832881
+     ],
+     "reasons": {
+      "first method unresolved": 117,
+      "no Condorcet winner": 17240
+     }
+    },
+    {
+     "model": "strict-stars",
+     "candidates": 5,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 75151,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.005111392354940913
+     ],
+     "reasons": {
+      "first method unresolved": 74,
+      "no Condorcet winner": 24775
+     }
+    },
+    {
+     "model": "strict-stars",
+     "candidates": 6,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 68897,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      3.3881317890172014e-19,
+      0.005575343841032788
+     ],
+     "reasons": {
+      "first method unresolved": 39,
+      "no Condorcet winner": 31064
+     }
+    },
+    {
+     "model": "spatial",
+     "candidates": 3,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 100000,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0038413112583039633
+     ],
+     "reasons": {}
+    },
+    {
+     "model": "spatial",
+     "candidates": 4,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 100000,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0038413112583039633
+     ],
+     "reasons": {}
+    },
+    {
+     "model": "spatial",
+     "candidates": 5,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 100000,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0038413112583039633
+     ],
+     "reasons": {}
+    },
+    {
+     "model": "spatial",
+     "candidates": 6,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 100000,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0038413112583039633
+     ],
+     "reasons": {}
+    },
+    {
+     "model": "spatial",
+     "candidates": 7,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 100000,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0038413112583039633
+     ],
+     "reasons": {}
+    },
+    {
+     "model": "spatial",
+     "candidates": 8,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 100000,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0038413112583039633
+     ],
+     "reasons": {}
+    },
+    {
+     "model": "spatial",
+     "candidates": 9,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 100000,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0038413112583039633
+     ],
+     "reasons": {}
+    },
+    {
+     "model": "spatial",
+     "candidates": 10,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 100000,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0038413112583039633
+     ],
+     "reasons": {}
+    },
+    {
+     "model": "map",
+     "candidates": 3,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 99852,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0038470046064138317
+     ],
+     "reasons": {
+      "first method unresolved": 14,
+      "no Condorcet winner": 134
+     }
+    },
+    {
+     "model": "map",
+     "candidates": 4,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 99659,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0038544544430647843
+     ],
+     "reasons": {
+      "first method unresolved": 4,
+      "no Condorcet winner": 337
+     }
+    },
+    {
+     "model": "map",
+     "candidates": 5,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 99441,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.00386290406253485
+     ],
+     "reasons": {
+      "no Condorcet winner": 559
+     }
+    },
+    {
+     "model": "map",
+     "candidates": 6,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 99153,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0038741238266342543
+     ],
+     "reasons": {
+      "first method unresolved": 1,
+      "no Condorcet winner": 846
+     }
+    },
+    {
+     "model": "map",
+     "candidates": 7,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 98870,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.003885212472799521
+     ],
+     "reasons": {
+      "first method unresolved": 4,
+      "no Condorcet winner": 1126
+     }
+    },
+    {
+     "model": "map",
+     "candidates": 8,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 98600,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      3.3881317890172014e-19,
+      0.0038958510782750896
+     ],
+     "reasons": {
+      "first method unresolved": 3,
+      "no Condorcet winner": 1397
+     }
+    },
+    {
+     "model": "map",
+     "candidates": 9,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 98353,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      3.3881317890172014e-19,
+      0.0039056345890310425
+     ],
+     "reasons": {
+      "first method unresolved": 3,
+      "no Condorcet winner": 1644
+     }
+    },
+    {
+     "model": "map",
+     "candidates": 10,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 98134,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.003914350227792638
+     ],
+     "reasons": {
+      "first method unresolved": 4,
+      "no Condorcet winner": 1862
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 3,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 99784,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0038496261313352236
+     ],
+     "reasons": {
+      "first method unresolved": 7,
+      "no Condorcet winner": 209
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 4,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 99511,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.003860186846887279
+     ],
+     "reasons": {
+      "no Condorcet winner": 489
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 5,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 99180,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.003873069205823237
+     ],
+     "reasons": {
+      "first method unresolved": 4,
+      "no Condorcet winner": 816
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 6,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 98798,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.003888043748957042
+     ],
+     "reasons": {
+      "first method unresolved": 4,
+      "no Condorcet winner": 1198
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 7,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 98462,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.003901311118435583
+     ],
+     "reasons": {
+      "first method unresolved": 3,
+      "no Condorcet winner": 1535
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 8,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 98097,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0039158265755616746
+     ],
+     "reasons": {
+      "first method unresolved": 1,
+      "no Condorcet winner": 1902
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 9,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 97729,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.003930571099084137
+     ],
+     "reasons": {
+      "first method unresolved": 1,
+      "no Condorcet winner": 2270
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 10,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 97333,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      3.3881317890172014e-19,
+      0.0039465620243279535
+     ],
+     "reasons": {
+      "first method unresolved": 3,
+      "no Condorcet winner": 2664
+     }
+    }
+   ]
+  },
+  "cycles-1001": {
+   "voters": 1001,
+   "trials": 100000,
+   "seed": 42,
+   "command": "election-search simulate --model MODEL --candidates N --voters 1001 --trials 100000 --seed 42 --event condorcet-miss --method rr --examples 0",
+   "cells": [
+    {
+     "model": "rankings",
+     "candidates": 3,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 91085,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.004217266087889335
+     ],
+     "reasons": {
+      "first method unresolved": 358,
+      "no Condorcet winner": 8557
+     }
+    },
+    {
+     "model": "rankings",
+     "candidates": 4,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 82431,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      3.3881317890172014e-19,
+      0.004659994187789005
+     ],
+     "reasons": {
+      "first method unresolved": 12,
+      "no Condorcet winner": 17557
+     }
+    },
+    {
+     "model": "rankings",
+     "candidates": 5,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 74835,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.005132974730518576
+     ],
+     "reasons": {
+      "first method unresolved": 14,
+      "no Condorcet winner": 25151
+     }
+    },
+    {
+     "model": "rankings",
+     "candidates": 6,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 68261,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.005627287398025239
+     ],
+     "reasons": {
+      "first method unresolved": 4,
+      "no Condorcet winner": 31735
+     }
+    },
+    {
+     "model": "rankings",
+     "candidates": 7,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 63293,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      3.3881317890172014e-19,
+      0.006068958153612263
+     ],
+     "reasons": {
+      "first method unresolved": 4,
+      "no Condorcet winner": 36703
+     }
+    },
+    {
+     "model": "rankings",
+     "candidates": 8,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 58337,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.006584510481230515
+     ],
+     "reasons": {
+      "first method unresolved": 2,
+      "no Condorcet winner": 41661
+     }
+    },
+    {
+     "model": "rankings",
+     "candidates": 9,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 54722,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      6.776263578034403e-19,
+      0.007019460493055534
+     ],
+     "reasons": {
+      "first method unresolved": 1,
+      "no Condorcet winner": 45277
+     }
+    },
+    {
+     "model": "rankings",
+     "candidates": 10,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 51102,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.007516672675841643
+     ],
+     "reasons": {
+      "first method unresolved": 1,
+      "no Condorcet winner": 48897
+     }
+    },
+    {
+     "model": "spatial",
+     "candidates": 3,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 100000,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0038413112583039633
+     ],
+     "reasons": {}
+    },
+    {
+     "model": "spatial",
+     "candidates": 4,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 100000,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0038413112583039633
+     ],
+     "reasons": {}
+    },
+    {
+     "model": "spatial",
+     "candidates": 5,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 100000,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0038413112583039633
+     ],
+     "reasons": {}
+    },
+    {
+     "model": "spatial",
+     "candidates": 6,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 100000,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0038413112583039633
+     ],
+     "reasons": {}
+    },
+    {
+     "model": "spatial",
+     "candidates": 7,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 100000,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0038413112583039633
+     ],
+     "reasons": {}
+    },
+    {
+     "model": "spatial",
+     "candidates": 8,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 100000,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0038413112583039633
+     ],
+     "reasons": {}
+    },
+    {
+     "model": "spatial",
+     "candidates": 9,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 100000,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0038413112583039633
+     ],
+     "reasons": {}
+    },
+    {
+     "model": "spatial",
+     "candidates": 10,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 100000,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0038413112583039633
+     ],
+     "reasons": {}
+    },
+    {
+     "model": "map",
+     "candidates": 3,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 99984,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      3.3881317890172014e-19,
+      0.0038419259428419637
+     ],
+     "reasons": {
+      "no Condorcet winner": 16
+     }
+    },
+    {
+     "model": "map",
+     "candidates": 4,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 99952,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0038431559022758166
+     ],
+     "reasons": {
+      "no Condorcet winner": 48
+     }
+    },
+    {
+     "model": "map",
+     "candidates": 5,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 99943,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0038435019702717193
+     ],
+     "reasons": {
+      "no Condorcet winner": 57
+     }
+    },
+    {
+     "model": "map",
+     "candidates": 6,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 99914,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.003844617502347978
+     ],
+     "reasons": {
+      "no Condorcet winner": 86
+     }
+    },
+    {
+     "model": "map",
+     "candidates": 7,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 99898,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0038452332455529018
+     ],
+     "reasons": {
+      "no Condorcet winner": 102
+     }
+    },
+    {
+     "model": "map",
+     "candidates": 8,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 99883,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.003845810683960613
+     ],
+     "reasons": {
+      "no Condorcet winner": 117
+     }
+    },
+    {
+     "model": "map",
+     "candidates": 9,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 99830,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0038478523560356473
+     ],
+     "reasons": {
+      "no Condorcet winner": 170
+     }
+    },
+    {
+     "model": "map",
+     "candidates": 10,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 99809,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.003848661920198893
+     ],
+     "reasons": {
+      "no Condorcet winner": 191
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 3,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 99928,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0038440788887865044
+     ],
+     "reasons": {
+      "first method unresolved": 2,
+      "no Condorcet winner": 70
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 4,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 99802,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      3.3881317890172014e-19,
+      0.003848931850626287
+     ],
+     "reasons": {
+      "no Condorcet winner": 198
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 5,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 99665,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0038542224073922515
+     ],
+     "reasons": {
+      "no Condorcet winner": 335
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 6,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 99524,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0038596826419505102
+     ],
+     "reasons": {
+      "no Condorcet winner": 476
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 7,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 99343,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0038667145973497424
+     ],
+     "reasons": {
+      "no Condorcet winner": 657
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 8,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 99172,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      3.3881317890172014e-19,
+      0.0038733816261989134
+     ],
+     "reasons": {
+      "no Condorcet winner": 828
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 9,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 98999,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0038801500685128757
+     ],
+     "reasons": {
+      "no Condorcet winner": 1001
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 10,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 98867,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.003885330360310605
+     ],
+     "reasons": {
+      "no Condorcet winner": 1133
+     }
+    }
+   ]
+  },
+  "clustered": {
+   "voters": 101,
+   "trials": 100000,
+   "seed": 42,
+   "command": "election-search simulate --model MODEL --candidates N --voters 101 --trials 100000 --seed 42 --event condorcet-miss --method star --examples 0",
+   "cells": [
+    {
+     "model": "clustered",
+     "candidates": 3,
+     "method": "STAR",
+     "hits": 3051,
+     "eligible": 99741,
+     "trials": 100000,
+     "percent": 3.058922609558757,
+     "wilson95": [
+      2.9538487899474477,
+      3.1676120991767966
+     ],
+     "reasons": {
+      "first method unresolved": 43,
+      "no Condorcet winner": 216
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 3,
+     "method": "RCV-IRV",
+     "hits": 7534,
+     "eligible": 98839,
+     "trials": 100000,
+     "percent": 7.6224971924038085,
+     "wilson95": [
+      7.458708649651475,
+      7.789579679958954
+     ],
+     "reasons": {
+      "first method unresolved": 949,
+      "no Condorcet winner": 212
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 3,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 99784,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0038496261313352236
+     ],
+     "reasons": {
+      "first method unresolved": 7,
+      "no Condorcet winner": 209
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 3,
+     "method": "Approval",
+     "hits": 15601,
+     "eligible": 97702,
+     "trials": 100000,
+     "percent": 15.967943337905059,
+     "wilson95": [
+      15.739591311258645,
+      16.198971412212472
+     ],
+     "reasons": {
+      "first method unresolved": 2109,
+      "no Condorcet winner": 189
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 3,
+     "method": "Plurality",
+     "hits": 20329,
+     "eligible": 98362,
+     "trials": 100000,
+     "percent": 20.667534210365794,
+     "wilson95": [
+      20.415633306234803,
+      20.92172614271896
+     ],
+     "reasons": {
+      "first method unresolved": 1428,
+      "no Condorcet winner": 210
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 4,
+     "method": "STAR",
+     "hits": 6994,
+     "eligible": 99350,
+     "trials": 100000,
+     "percent": 7.039758429793659,
+     "wilson95": [
+      6.8823426297588,
+      7.200496295618744
+     ],
+     "reasons": {
+      "first method unresolved": 162,
+      "no Condorcet winner": 488
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 4,
+     "method": "RCV-IRV",
+     "hits": 15488,
+     "eligible": 95131,
+     "trials": 100000,
+     "percent": 16.2807076557589,
+     "wilson95": [
+      16.047465422829777,
+      16.516672997719727
+     ],
+     "reasons": {
+      "first method unresolved": 4413,
+      "no Condorcet winner": 456
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 4,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 99511,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.003860186846887279
+     ],
+     "reasons": {
+      "no Condorcet winner": 489
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 4,
+     "method": "Approval",
+     "hits": 23777,
+     "eligible": 95044,
+     "trials": 100000,
+     "percent": 25.016834308320355,
+     "wilson95": [
+      24.742498554207668,
+      25.293189504447554
+     ],
+     "reasons": {
+      "first method unresolved": 4505,
+      "no Condorcet winner": 451
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 4,
+     "method": "Plurality",
+     "hits": 33440,
+     "eligible": 97258,
+     "trials": 100000,
+     "percent": 34.382775709967305,
+     "wilson95": [
+      34.08488370782565,
+      34.68190134953766
+     ],
+     "reasons": {
+      "first method unresolved": 2265,
+      "no Condorcet winner": 477
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 5,
+     "method": "STAR",
+     "hits": 10364,
+     "eligible": 98974,
+     "trials": 100000,
+     "percent": 10.471436943035545,
+     "wilson95": [
+      10.282215586099147,
+      10.663726609908522
+     ],
+     "reasons": {
+      "first method unresolved": 209,
+      "no Condorcet winner": 817
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 5,
+     "method": "RCV-IRV",
+     "hits": 21000,
+     "eligible": 87219,
+     "trials": 100000,
+     "percent": 24.07732260172669,
+     "wilson95": [
+      23.794720508961674,
+      24.36220806192349
+     ],
+     "reasons": {
+      "first method unresolved": 12082,
+      "no Condorcet winner": 699
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 5,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 99180,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.003873069205823237
+     ],
+     "reasons": {
+      "first method unresolved": 4,
+      "no Condorcet winner": 816
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 5,
+     "method": "Approval",
+     "hits": 29555,
+     "eligible": 93157,
+     "trials": 100000,
+     "percent": 31.726010927788572,
+     "wilson95": [
+      31.42790420796033,
+      32.02562469232383
+     ],
+     "reasons": {
+      "first method unresolved": 6098,
+      "no Condorcet winner": 745
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 5,
+     "method": "Plurality",
+     "hits": 43096,
+     "eligible": 96205,
+     "trials": 100000,
+     "percent": 44.79600852346552,
+     "wilson95": [
+      44.48198779526697,
+      45.11044482509073
+     ],
+     "reasons": {
+      "first method unresolved": 3001,
+      "no Condorcet winner": 794
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 6,
+     "method": "STAR",
+     "hits": 13130,
+     "eligible": 98536,
+     "trials": 100000,
+     "percent": 13.32507915888609,
+     "wilson95": [
+      13.114314620481112,
+      13.538703153853568
+     ],
+     "reasons": {
+      "first method unresolved": 264,
+      "no Condorcet winner": 1200
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 6,
+     "method": "RCV-IRV",
+     "hits": 23585,
+     "eligible": 75492,
+     "trials": 100000,
+     "percent": 31.24172097705717,
+     "wilson95": [
+      30.912063648315996,
+      31.573287262769252
+     ],
+     "reasons": {
+      "first method unresolved": 23605,
+      "no Condorcet winner": 903
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 6,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 98798,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.003888043748957042
+     ],
+     "reasons": {
+      "first method unresolved": 4,
+      "no Condorcet winner": 1198
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 6,
+     "method": "Approval",
+     "hits": 33916,
+     "eligible": 91539,
+     "trials": 100000,
+     "percent": 37.05087449065426,
+     "wilson95": [
+      36.73857186170718,
+      37.36426390108233
+     ],
+     "reasons": {
+      "first method unresolved": 7354,
+      "no Condorcet winner": 1107
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 6,
+     "method": "Plurality",
+     "hits": 50271,
+     "eligible": 95058,
+     "trials": 100000,
+     "percent": 52.884554692924326,
+     "wilson95": [
+      52.567122775244854,
+      53.20175348029833
+     ],
+     "reasons": {
+      "first method unresolved": 3796,
+      "no Condorcet winner": 1146
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 7,
+     "method": "STAR",
+     "hits": 15794,
+     "eligible": 98138,
+     "trials": 100000,
+     "percent": 16.093664024129286,
+     "wilson95": [
+      15.865083719557513,
+      16.32489864599276
+     ],
+     "reasons": {
+      "first method unresolved": 327,
+      "no Condorcet winner": 1535
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 7,
+     "method": "RCV-IRV",
+     "hits": 23344,
+     "eligible": 61844,
+     "trials": 100000,
+     "percent": 37.746588189638445,
+     "wilson95": [
+      37.3653107855636,
+      38.129387747947696
+     ],
+     "reasons": {
+      "first method unresolved": 37221,
+      "no Condorcet winner": 935
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 7,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 98462,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.003901311118435583
+     ],
+     "reasons": {
+      "first method unresolved": 3,
+      "no Condorcet winner": 1535
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 7,
+     "method": "Approval",
+     "hits": 37417,
+     "eligible": 90076,
+     "trials": 100000,
+     "percent": 41.53936675696079,
+     "wilson95": [
+      41.21791999477966,
+      41.861535127299156
+     ],
+     "reasons": {
+      "first method unresolved": 8546,
+      "no Condorcet winner": 1378
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 7,
+     "method": "Plurality",
+     "hits": 55818,
+     "eligible": 93998,
+     "trials": 100000,
+     "percent": 59.38211451307475,
+     "wilson95": [
+      59.0677766009969,
+      59.695685610247814
+     ],
+     "reasons": {
+      "first method unresolved": 4539,
+      "no Condorcet winner": 1463
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 8,
+     "method": "STAR",
+     "hits": 18192,
+     "eligible": 97702,
+     "trials": 100000,
+     "percent": 18.619884956295675,
+     "wilson95": [
+      18.377033754385263,
+      18.865203675356113
+     ],
+     "reasons": {
+      "first method unresolved": 402,
+      "no Condorcet winner": 1896
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 8,
+     "method": "RCV-IRV",
+     "hits": 20560,
+     "eligible": 46887,
+     "trials": 100000,
+     "percent": 43.850107705760664,
+     "wilson95": [
+      43.40148971440594,
+      44.299733337723445
+     ],
+     "reasons": {
+      "first method unresolved": 52252,
+      "no Condorcet winner": 861
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 8,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 98097,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.0039158265755616746
+     ],
+     "reasons": {
+      "first method unresolved": 1,
+      "no Condorcet winner": 1902
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 8,
+     "method": "Approval",
+     "hits": 40094,
+     "eligible": 88534,
+     "trials": 100000,
+     "percent": 45.286556577134206,
+     "wilson95": [
+      44.95888073695421,
+      45.61464142884001
+     ],
+     "reasons": {
+      "first method unresolved": 9771,
+      "no Condorcet winner": 1695
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 8,
+     "method": "Plurality",
+     "hits": 59771,
+     "eligible": 92780,
+     "trials": 100000,
+     "percent": 64.42228928648416,
+     "wilson95": [
+      64.11364316748579,
+      64.72974117533376
+     ],
+     "reasons": {
+      "first method unresolved": 5422,
+      "no Condorcet winner": 1798
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 9,
+     "method": "STAR",
+     "hits": 20296,
+     "eligible": 97237,
+     "trials": 100000,
+     "percent": 20.872713061900306,
+     "wilson95": [
+      20.61842853036786,
+      21.129298916038614
+     ],
+     "reasons": {
+      "first method unresolved": 502,
+      "no Condorcet winner": 2261
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 9,
+     "method": "RCV-IRV",
+     "hits": 15941,
+     "eligible": 32505,
+     "trials": 100000,
+     "percent": 49.04168589447777,
+     "wilson95": [
+      48.49837668581433,
+      49.585221584554176
+     ],
+     "reasons": {
+      "first method unresolved": 66731,
+      "no Condorcet winner": 764
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 9,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 97729,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      0.0,
+      0.003930571099084137
+     ],
+     "reasons": {
+      "first method unresolved": 1,
+      "no Condorcet winner": 2270
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 9,
+     "method": "Approval",
+     "hits": 42203,
+     "eligible": 87097,
+     "trials": 100000,
+     "percent": 48.45517067177974,
+     "wilson95": [
+      48.12334469701814,
+      48.78713291154522
+     ],
+     "reasons": {
+      "first method unresolved": 10902,
+      "no Condorcet winner": 2001
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 9,
+     "method": "Plurality",
+     "hits": 62883,
+     "eligible": 91591,
+     "trials": 100000,
+     "percent": 68.656309025996,
+     "wilson95": [
+      68.35510623417103,
+      68.95594693836426
+     ],
+     "reasons": {
+      "first method unresolved": 6268,
+      "no Condorcet winner": 2141
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 10,
+     "method": "STAR",
+     "hits": 22083,
+     "eligible": 96738,
+     "trials": 100000,
+     "percent": 22.827637536438626,
+     "wilson95": [
+      22.564228543192897,
+      23.093204468997712
+     ],
+     "reasons": {
+      "first method unresolved": 611,
+      "no Condorcet winner": 2651
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 10,
+     "method": "RCV-IRV",
+     "hits": 11011,
+     "eligible": 20662,
+     "trials": 100000,
+     "percent": 53.29106572451844,
+     "wilson95": [
+      52.61023474198956,
+      53.97067319108431
+     ],
+     "reasons": {
+      "first method unresolved": 78766,
+      "no Condorcet winner": 572
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 10,
+     "method": "Ranked Robin",
+     "hits": 0,
+     "eligible": 97333,
+     "trials": 100000,
+     "percent": 0.0,
+     "wilson95": [
+      3.3881317890172014e-19,
+      0.0039465620243279535
+     ],
+     "reasons": {
+      "first method unresolved": 3,
+      "no Condorcet winner": 2664
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 10,
+     "method": "Approval",
+     "hits": 43924,
+     "eligible": 85390,
+     "trials": 100000,
+     "percent": 51.439278604052,
+     "wilson95": [
+      51.103997793170706,
+      51.77442992246885
+     ],
+     "reasons": {
+      "first method unresolved": 12248,
+      "no Condorcet winner": 2362
+     }
+    },
+    {
+     "model": "clustered",
+     "candidates": 10,
+     "method": "Plurality",
+     "hits": 64988,
+     "eligible": 90479,
+     "trials": 100000,
+     "percent": 71.82661169995248,
+     "wilson95": [
+      71.53257589844071,
+      72.11879419914331
+     ],
+     "reasons": {
+      "first method unresolved": 7038,
+      "no Condorcet winner": 2483
+     }
+    }
+   ]
+  }
+ }
+}

@@ -61,7 +61,7 @@ class Audit(HTMLParser):
 pages = {p.name: Audit(p) for p in DOCS.glob("*.html")}
 search = json.loads((DOCS / "search-index.js").read_text().split("=", 1)[1].strip()[:-1])
 pages["index.html"].refs.extend(s["link"] for s in search)
-assert len(pages) == 33 and len(search) >= 100
+assert len(pages) == 34 and len(search) >= 100
 for page in ("candidate-count.html", "above-six.html", "best.html"):
     assert any(link.startswith("benchmarks.js?v=") for link in pages[page].refs), page
     assert any(link.startswith("benchmarks.css?v=") for link in pages[page].refs), page

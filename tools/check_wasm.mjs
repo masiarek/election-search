@@ -58,6 +58,9 @@ const plans = [
   { event: "condorcet-miss", model: "spatial", pair: [1, 0], candidates: 8, voters: 101 },
   { event: "different", model: "spatial", pair: [0, 4], candidates: 10, voters: 17, seed: 9 },
   { event: "removal", model: "spatial", pair: [0, 0], candidates: 5, voters: 9 },
+  { event: "condorcet-miss", model: "clustered", pair: [2, 0], candidates: 10, voters: 101 },
+  { event: "different", model: "clustered", pair: [0, 1], candidates: 6, voters: 17, seed: 9 },
+  { event: "reversal", model: "map", candidates: 4, voters: 21 },
 ];
 for (const change of plans) {
   const plan = { ...base, ...change };

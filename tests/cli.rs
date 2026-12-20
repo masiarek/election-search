@@ -101,11 +101,16 @@ fn replay_confirms_a_study_and_catches_edits() {
 #[test]
 fn replay_handles_spatial_studies_without_examples() {
     // A study can request totals only, or have no matches to save.
-    for (method, examples) in [("rcv-irv", "0"), ("rr", "3")] {
+    for (model, method, examples) in [
+        ("spatial", "rcv-irv", "0"),
+        ("spatial", "rr", "3"),
+        ("clustered", "rcv-irv", "0"),
+        ("map", "rr", "3"),
+    ] {
         let mut r = json(&[
             "simulate",
             "--model",
-            "spatial",
+            model,
             "--trials",
             "100",
             "--event",

@@ -386,6 +386,8 @@ fn trial_verdicts_add_up_to_the_report() {
         (Model::StrictStars, Event::Removal, 4, 9),
         (Model::Spatial, Event::CondorcetMiss, 8, 17),
         (Model::Spatial, Event::Removal, 4, 9),
+        (Model::Clustered, Event::CondorcetMiss, 8, 17),
+        (Model::Map, Event::Removal, 4, 9),
     ] {
         let plan = Plan {
             model,
@@ -454,6 +456,95 @@ fn spatial_ballots_follow_distance() {
             count(&p, 3).unwrap();
         }
     }
+}
+
+#[test]
+fn map_ballots_follow_distance() {
+    // Pinned so that a change to either generator cannot pass unnoticed.
+    let first = |model| {
+        let plan = Plan {
+            model,
+            ..spatial(3, 5, Event::Different, 1)
+        };
+        let p = sample(&plan, 1).unwrap();
+        (p.rows, p.rankings.unwrap())
+    };
+    assert_eq!(
+        first(Model::Clustered),
+        (
+            vec![
+                vec![5, 3, 0],
+                vec![4, 5, 0],
+                vec![1, 5, 0],
+                vec![0, 5, 1],
+                vec![5, 3, 0]
+            ],
+            vec![
+                vec![0, 1, 2],
+                vec![1, 0, 2],
+                vec![1, 0, 2],
+                vec![1, 2, 0],
+                vec![0, 1, 2]
+            ]
+        )
+    );
+    assert_eq!(
+        first(Model::Map),
+        (
+            vec![
+                vec![3, 5, 0],
+                vec![2, 0, 5],
+                vec![3, 5, 0],
+                vec![2, 5, 0],
+                vec![1, 0, 5]
+            ],
+            vec![
+                vec![1, 0, 2],
+                vec![2, 0, 1],
+                vec![1, 0, 2],
+                vec![1, 0, 2],
+                vec![2, 0, 1]
+            ]
+        )
+    );
+    for model in [Model::Clustered, Model::Map] {
+        for candidates in [2, 3, 6, 10, 26] {
+            let plan = Plan {
+                model,
+                ..spatial(candidates, 31, Event::Different, 1)
+            };
+            for trial in 1..=50 {
+                let p = sample(&plan, trial).unwrap();
+                let orders = p.rankings.as_ref().unwrap();
+                assert_eq!((p.kind, orders.len()), (Kind::Scores, 31));
+                for (row, order) in p.rows.iter().zip(orders) {
+                    // Nearest 5 stars, farthest 0, never more stars for a farther candidate.
+                    assert_eq!((row[order[0]], row[order[candidates - 1]]), (5, 0));
+                    assert!(order.windows(2).all(|w| row[w[0]] >= row[w[1]]));
+                }
+                count(&p, 3).unwrap();
+            }
+        }
+    }
+}
+
+#[test]
+fn groups_on_a_map_produce_cycles_between_the_line_and_uniform_rankings() {
+    // Ranked Robin elects any Condorcet winner, so its exclusions count the cycles.
+    let cycles = |model| {
+        let plan = Plan {
+            model,
+            ..spatial(10, 101, Event::CondorcetMiss, 2)
+        };
+        let r = run(plan).unwrap();
+        assert_eq!(r.selected.hits, 0);
+        r.plan.trials - r.selected.eligible
+    };
+    let line = cycles(Model::Spatial);
+    let groups = cycles(Model::Clustered);
+    let uniform = cycles(Model::Rankings);
+    assert_eq!(line, 0);
+    assert!(groups > 0 && 10 * groups < uniform, "{groups} vs {uniform}");
 }
 
 #[test]
@@ -579,6 +670,8 @@ fn threads_never_change_a_report() {
         (Model::SeededStars, Event::Different, 5, 11, [0, 1]),
         (Model::Rankings, Event::Upward, 3, 17, [1, 0]),
         (Model::Spatial, Event::CondorcetMiss, 6, 101, [0, 0]),
+        (Model::Clustered, Event::CondorcetMiss, 6, 101, [0, 0]),
+        (Model::Map, Event::Different, 5, 21, [0, 1]),
         (Model::StrictStars, Event::Different, 5, 9, [1, 2]),
     ];
     for (model, event, candidates, voters, pair) in plans {

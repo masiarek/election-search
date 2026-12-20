@@ -42,7 +42,7 @@ export function pairwise(root, x, download) {
     root.querySelector(".match-summary").innerHTML =
       `<p><strong>${name} vs ${letter(other)} · ${top.v}–${top.against}</strong>${!ranks ? " · " + top.equal + " equal" : ""}</p>` +
       `<p class="key">${name} against all rivals · ${wins} wins · ${losses} losses · ${n - 1 - wins - losses} ties. ` +
-      (ranks ? (plan.model === "spatial" ? "Rankings follow distance before rounding." : "This comparison uses the assumed order inside ties.") : "Equal stars give neither side a vote.") + "</p>";
+      (ranks ? (["spatial", "clustered", "map"].includes(plan.model) ? "Rankings follow distance before rounding." : "This comparison uses the assumed order inside ties.") : "Equal stars give neither side a vote.") + "</p>";
     root.querySelector("table").innerHTML = `<thead><tr><th>Rival</th><th>For ${name}</th>${ranks ? "" : "<th>Equal</th>"}<th>Against</th><th>Margin</th></tr></thead>` +
       "<tbody>" + rivals.map(t => `<tr><th scope="row">${letter(t.j)}</th><td>${t.v}</td>` +
         (ranks ? "" : `<td>${t.equal}</td>`) + `<td>${t.against}</td><td>${t.margin > 0 ? "+" : ""}${t.margin}</td></tr>`).join("") + "</tbody>";
