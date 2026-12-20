@@ -115,6 +115,13 @@ In an actual report, first check whether the ballot had a vote in the deciding r
 
 [Change one ballot and watch the final tally move from 9–8 to 10–8](https://masiarek.github.io/rcv-irv-library/exhaustion.html#change-one-ballot) · [Compare active ballots, exhausted ballots and equal scores](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/exhausted_ballots_301.html) · [See how 47 votes out of 100 become 61% of the final vote](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV_IRV_reporting.html)
 
+### Did the voter have room for another choice?
+
+In the [original Post-it video](https://www.youtube.com/watch?v=Vte4nly_Neg), three ballots have space left. In the [five-color follow-up](https://masiarek.github.io/rcv-irv-library/post-it-follow-up.html#watch), the voter fills all three spaces and wants a fourth. Report the same final status in both cases. Explain what the marks can establish about the cause.
+
+- [Keep Blue, Pink and Gold, then add Purple fourth](https://masiarek.github.io/rcv-irv-library/post-it-follow-up.html#change-one-ballot) · [BetterVoting · BV2340](https://bettervoting.com/373gyv/results) · [Full tabulation](docs/cases_tabulated/bv2340_373gyv_tabulated.txt)
+- [Fill all three spaces for all 20 voters in two hypothetical replays](https://masiarek.github.io/rcv-irv-library/post-its.html#fill-every-space) · [BetterVoting · BV2341](https://bettervoting.com/vbqj9g/results) · [Full tabulation](docs/cases_tabulated/bv2341_vbqj9g_tabulated.txt)
+
 ## Stress tests for a reporting proposal
 
 | Try this example | What a reader should be able to explain |

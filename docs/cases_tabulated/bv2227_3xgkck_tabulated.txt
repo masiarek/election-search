@@ -1,0 +1,294 @@
+======================================================================
+BV2227 · The compromise leaves first
+======================================================================
+https://bettervoting.com/3xgkck/results
+34 synthetic ballots per race · One winner per race
+
+Race  Method            Winner
+1     STAR              Center
+2     RCV-IRV           Right
+3     Ranked Robin      Center
+
+“Winner” means BetterVoting and the STAR Voting Library agree.
+Larry Hastings’s STAR engine counts the scores and the automatic runoff.
+Any comparisons derived from stars use the Library’s conversion rules.
+For other races, read the separate count using that race’s own ballots.
+
+Library revision f6e6993bc7d3c22493e06c96930e737b0253a97a
+
+======================================================================
+RACE 1 · STAR
+======================================================================
+Winner                   Center
+
+======================================================================
+SOURCE FILE:     bv2227_3xgkck_race_1.yaml
+TABULATED FILE:  bv2227_3xgkck_race_1_tabulated.txt
+======================================================================
+
+election_title: "BV2227 · Race 1 · STAR"
+bv_test_id: BV2227
+bv_election_id: 3xgkck
+voting_method: STAR
+num_winners: 1
+ballots: |-
+  Left,Center,Right
+  5,3,0
+  5,3,0
+  5,3,0
+  5,3,0
+  5,3,0
+  5,3,0
+  5,3,0
+  5,3,0
+  5,3,0
+  5,3,0
+  5,3,0
+  5,3,0
+  3,5,0
+  3,5,0
+  3,5,0
+  3,5,0
+  0,5,3
+  0,5,3
+  0,5,3
+  0,5,3
+  0,5,3
+  0,3,5
+  0,3,5
+  0,3,5
+  0,3,5
+  0,3,5
+  0,3,5
+  0,3,5
+  0,3,5
+  0,3,5
+  0,3,5
+  0,3,5
+  0,3,5
+  0,3,5
+expected_winners: ["Center"]
+
+# file: bv2227_3xgkck_race_1.yaml
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+=== BV2227 · Race 1 · STAR ===
+
+--- Runoff (Preference) Matrix ---
+Head-to-head / pairwise comparison
+Legend: For - Equal Support - Against
+        * indicates Top 2 Finalist
+                 |      Left    |  * Center   |  * Right    |
+-------------------------------------------------------------
+          Left > |     ---      |12 -  0 - 22 |16 -  0 - 18 |
+      * Center > | 22 -  0 - 12 |    ---      |21 -  0 - 13 |
+       * Right > | 18 -  0 - 16 |13 -  0 - 21 |    ---      |
+
+[Condorcet Winner]
+  Condorcet Winner: Center — matches the STAR winner
+
+[Condorcet Loser]
+  Condorcet Loser: Left — loses every head-to-head matchup
+
+[Divergence from STAR]
+  STAR                   = Center
+  Choose-One (Plurality) = Right   (differs from STAR)
+  RCV-IRV                = Right   (differs from STAR)
+  Note: no ballots had tied scores, so RCV-IRV vs STAR here is a genuine
+        method difference, not a tie-breaking artifact.
+  Note: Ranked Robin (RCV-RR) agrees with STAR, so RCV-IRV is the lone
+        outlier — the classic center-squeeze signature.
+
+--- STAR Voting Method (single winner) ---
+[STAR Voting]
+ Tabulating 34 ballots.
+Count × Left,Center,Right
+   13 ×    0,     3,    5
+   12 ×    5,     3,    0
+    5 ×    0,     5,    3
+    4 ×    3,     5,    0
+
+[Score Distribution] (how many ballots gave each star rating)
+                   Score
+Candidate   5   4   3   2   1   0  | Total   Avg
+Left       12   0   4   0   0  18  |    72   2.1
+Center      9   0  25   0   0   0  |   120   3.5
+Right      13   0   5   0   0  16  |    80   2.4
+
+[STAR Voting: Scoring Round]
+ The two highest-scoring candidates advance to the next round.
+   Center        -- 120 -- First place
+   Right         --  80 -- Second place
+   Left          --  72
+ Center and Right advance.
+
+[STAR Voting: Automatic Runoff Round]
+ The candidate preferred in the most head-to-head matchups wins.
+   Center        -- 21 -- First place
+   Right         -- 13
+   Equal Support --  0
+ Center wins.
+   Runoff math:
+     34  ballots cast
+   −  0  Equal Support (no preference between the two finalists)
+     ──
+     34  voters with a preference  (majority = 18)
+           Center 21 (62%)  ·  Right 13 (38%)
+
+[STAR Voting: Winner — STAR Voting Method (single winner)]
+ Center
+
+======================================================================
+RACE 2 · RCV-IRV
+======================================================================
+Winner                   Right
+BetterVoting eliminated  Center
+
+======================================================================
+SOURCE FILE:     bv2227_3xgkck_race_2.yaml
+TABULATED FILE:  bv2227_3xgkck_race_2_tabulated.txt
+======================================================================
+
+election_title: "BV2227 · Race 2 · RCV-IRV"
+bv_test_id: BV2227
+bv_election_id: 3xgkck
+voting_method: RCV_IRV
+num_winners: 1
+ballots: |-
+  13:Right>Center>Left
+  12:Left>Center>Right
+  5:Center>Right>Left
+  4:Center>Left>Right
+expected_winners: ["Right"]
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+--- RCV / Instant-Runoff Voting (single winner) ---
+  BV2227 · Race 2 · RCV-IRV
+ Tabulating 34 ballots (ranked ballots).
+
+ROUND 1
+Candidate      Votes  Status
+-----------  -------  --------
+Right             13  Hopeful
+Left              12  Hopeful
+Center             9  Rejected
+
+FINAL RESULT
+Candidate      Votes  Status
+-----------  -------  --------
+Right             18  Elected
+Left              16  Rejected
+Center             0  Rejected
+
+
+Winner(s) — RCV / Instant-Runoff Voting (single winner)
+  Right
+
+--- Transfers and inactive ballots (what the round tables leave out) ---
+The tables above give each candidate's round total but not where a
+transferred vote came FROM, nor how many ballots stopped counting.
+Both are recomputed from the ballots, using the eliminations the
+count above actually made.
+
+ROUND 1 — 34 of 34 ballots still active; majority = 18
+   Center eliminated with 9:
+      → Right                     5
+      → Left                      4
+
+FINAL ROUND — 34 of 34 ballots still active; majority = 18
+   Right                    18  (52.9% of the still-active)  ← elected
+   Left                     16  (47.1% of the still-active)
+   Never exhausted, never transferred:
+      16 ballots held by Left carried a lower ranking that was never read
+      (the count stopped here, so those preferences did nothing).
+
+Inactive ballots at the final round: 0 of 34 (0.0%).
+   Right's 18 is a majority of the 34 still active AND of all 34 cast (52.9%).
+
+--- Smith Set (the generalized Condorcet winner) ---
+The smallest group whose every member beats every candidate outside it —
+the honest answer to "who is even in contention?".
+   Smith set (1 of 3): Center
+   Outside (2):        Right, Left
+   One member ⇒ Center is the Condorcet winner, beating every rival head-to-head.
+   RCV-IRV winner Right is OUTSIDE the Smith set. ✗
+      Every member of the set (Center) beats Right head-to-head, yet
+      RCV-IRV elected Right anyway. RCV-IRV is not Smith-efficient (nor
+      Condorcet-efficient) — this is the shape a center squeeze leaves behind.
+   More: 07_Concepts/topics/smith_set.md
+
+======================================================================
+RACE 3 · Ranked Robin
+======================================================================
+Winner                   Center
+
+======================================================================
+SOURCE FILE:     bv2227_3xgkck_race_3.yaml
+TABULATED FILE:  bv2227_3xgkck_race_3_tabulated.txt
+======================================================================
+
+election_title: "BV2227 · Race 3 · Ranked Robin"
+bv_test_id: BV2227
+bv_election_id: 3xgkck
+voting_method: RankedRobin
+num_winners: 1
+ballots: |-
+  13:Right>Center>Left
+  12:Left>Center>Right
+  5:Center>Right>Left
+  4:Center>Left>Right
+expected_winners: ["Center"]
+
+======================================================================
+TABULATION RESULTS
+======================================================================
+
+--- Ranked Robin (RCV-RR / Copeland) Method (single winner) ---
+ Tabulating 34 ballots (ranked ballots).
+
+Ballots:
+    13 × Right > Center > Left
+    12 × Left > Center > Right
+     5 × Center > Right > Left
+     4 × Center > Left > Right
+
+Round-Robin — every pair, head-to-head (For – Against):
+   Center  beats Right    21 – 13
+   Right   beats Left     18 – 16
+   Center  beats Left     22 – 12
+
+--- Pairwise (Round-Robin) Matrix ---
+Head-to-head / pairwise comparison — the Ranked Robin tally
+Legend: For - Equal Support - Against   (row vs column)
+           |    Right     |   Center    |    Left     |
+-------------------------------------------------------
+   Right > |     ---      |13 -  0 - 21 |18 -  0 - 16 |
+  Center > | 21 -  0 - 13 |    ---      |22 -  0 - 12 |
+    Left > | 16 -  0 - 18 |12 -  0 - 22 |    ---      |
+
+Win–loss record — Copeland score = wins + ½·ties (highest score wins; ties broken by the Ranked Robin degrees, then lot order):
+    #  Candidate  W–L–T  Copeland  Margin  Beats
+    1  Center     2–0–0         2     +18  Right, Left
+    2  Right      1–1–0         1      -6  Left
+    3  Left       0–2–0         0     -12  —
+
+Winner — Ranked Robin (RCV-RR): Center
+   beats every opponent head-to-head — the Condorcet winner.
+
+--- Smith Set (the generalized Condorcet winner) ---
+The smallest group whose every member beats every candidate outside it —
+the honest answer to "who is even in contention?".
+   Smith set (1 of 3): Center
+   Outside (2):        Right, Left
+   One member ⇒ Center is the Condorcet winner, beating every rival head-to-head.
+   Ranked Robin (RCV-RR) winner Center is INSIDE the Smith set. ✓
+      Guaranteed: Ranked Robin (Copeland) is Smith-efficient — every member of
+      the set outscores every outsider, so the top of the win–loss table is
+      always inside the set, however the tie among them is then broken.
+   More: 07_Concepts/topics/smith_set.md

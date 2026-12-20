@@ -73,6 +73,24 @@ Four voters give Amir 5 stars each. When they give Bess zero, Amir beats Cato 6�
 - **Bess gets zero stars** · [BetterVoting · BV2195](https://bettervoting.com/g6q42v/results) · [Full tabulation](docs/cases_tabulated/bv2195_g6q42v_tabulated.txt)
 - **Bess gets three stars** · [BetterVoting · BV2196](https://bettervoting.com/yyhj9x/results) · [Full tabulation](docs/cases_tabulated/bv2196_yyhj9x_tabulated.txt)
 
+**A single voter is enough.** Start with Bess at 13. Just one Amir voter adds three stars for Bess. That puts Bess at 16, ahead of Cato’s 15. The voter still supports Amir in the runoff. Bess wins because the other five voters prefer Bess to Amir.
+
+### Must I put my favorite second?
+
+[Try both questions with the same nine voters](https://masiarek.github.io/star-voting-library/07_Concepts/topics/favorite_betrayal_and_later_no_harm.html). This time you prefer Cato to Bess to Amir. In RCV-IRV every Cato-first ballot leaves Bess last in first choices. Amir wins 6–3. Add Bess second and nothing changes. Put Bess **first** and Cato leaves instead. Bess wins 5–4. **Favorite Betrayal** asks whether you can get your best available result while still giving your favorite top support. **Later-No-Harm** asks what happens when you keep the top mark fixed and add a backup.
+
+- **Change one ballot** · [BetterVoting · BV2338](https://bettervoting.com/vch6mr/results) · [Full tabulation](docs/cases_tabulated/bv2338_vch6mr_tabulated.txt)
+- **Can STAR also reward moving a favorite down?** [Check all 36 ways to keep Aster at five](https://masiarek.github.io/star-voting-library/07_Concepts/topics/favorite_betrayal_and_later_no_harm.html#can-star-also-create-an-incentive-to-betray-a-favorite) · [BetterVoting · BV2339](https://bettervoting.com/6q238g/results) · [Full tabulation](docs/cases_tabulated/bv2339_6q238g_tabulated.txt)
+
+For comparison, these earlier exercises change several voters at once.
+
+| Change | Starting ballots | Changed ballots |
+| --- | --- | --- |
+| Nine people lower Aster’s score. | [BetterVoting · BV2206](https://bettervoting.com/7mckyg/results) · [Full tabulation](docs/cases_tabulated/bv2206_7mckyg_tabulated.txt) | [BetterVoting · BV2207](https://bettervoting.com/b6xrdr/results) · [Full tabulation](docs/cases_tabulated/bv2207_b6xrdr_tabulated.txt) |
+| Two people rank Center above Left. | [BetterVoting · BV2227](https://bettervoting.com/3xgkck/results) · [Full tabulation](docs/cases_tabulated/bv2227_3xgkck_tabulated.txt) | [BetterVoting · BV2228](https://bettervoting.com/bgcmxx/results) · [Full tabulation](docs/cases_tabulated/bv2228_bgcmxx_tabulated.txt) |
+
+[Wolk, Quinn and Ogren, section 3](https://link.springer.com/article/10.1007/s10602-022-09389-3#Sec3) discuss both guarantees. One counterexample answers whether a failure is possible. [Testing how often a tactic pays](STRATEGY.md) requires a model and a defined starting ballot.
+
 ### Is a runoff reversal a criterion failure?
 
 A [STAR runoff reversal](EXAMPLES.md#runoff-reversal) means the candidate with the most stars lost the final head-to-head vote. The reversal alone tells us nothing about whether a majority or Condorcet winner existed.

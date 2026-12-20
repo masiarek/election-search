@@ -2,6 +2,8 @@
 
 **Sometimes.** In the [five-method pilot](PILOT.md), we held 16 people’s ballots fixed and let the first voter try a different ballot. For [STAR Voting](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html), a better outcome was possible in 512 of 9,997 decided elections. A tactic based on a five-person poll actually helped in 114 cases and backfired in 285. The answers depend on the specific tactic, tie policy and starting ballots.
 
+[Can you get a better result only by lowering your favorite?](https://masiarek.github.io/star-voting-library/07_Concepts/topics/favorite_betrayal_and_later_no_harm.html) That is a narrower question. Our pilot counts any beneficial change, including changes that keep the favorite at five stars. [Wolk, Quinn and Ogren’s strategy study](https://link.springer.com/article/10.1007/s10602-022-09389-3#Sec9) measures the size and direction of changes in simulated voter satisfaction. The percentages here count elections.
+
 ## Two questions with different answers
 
 We used the same 10,000 three-candidate elections with 17 voters and seed 42. Each simulated voter has three distinct whole-star values from 0 to 5. A voter benefits if the new winner has a higher **original** value for that voter. The submitted ballot can change. The values used to judge the outcome stay fixed.
