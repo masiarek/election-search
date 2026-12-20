@@ -4,9 +4,9 @@
 
 ## Change the number of candidates
 
-[Illustrated examples for 3–5 candidates](FIELD_EXAMPLES.md) · [Why six is special](SIX_CANDIDATES.md) · **[Explore 7–10 candidates](ABOVE_SIX.md#chart)**
+[Illustrated examples for 3–5 candidates](FIELD_EXAMPLES.md) · [Why six is special](SIX_CANDIDATES.md) · **[Explore 7–10 candidates](ABOVE_SIX.md?candidates=7&voters=101&model=seeded-stars#chart)**
 
-Select a row to inspect a field size. The orange bar measures disagreement. The green bar shows how many trials could answer the question. Choose **Equal stars** or **Voters on a line** to go beyond six candidates.
+Select a row to inspect a field size. The orange bar measures disagreement. The green bar shows how many trials could answer the question. The 0–5 scale has six scores. If you start with distinct stars and choose seven or more candidates, the chart switches to **Equal stars · seeded order**. You can also choose **Voters on a line**.
 
 <div data-study id="chart">Loading the saved counts. The table below also works without JavaScript.</div>
 

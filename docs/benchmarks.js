@@ -1,10 +1,10 @@
-// Both chapters read the same paired counts. The finder samples a conditional
+// All charts read the same paired counts. The finder samples a conditional
 // subset. No frequencies are estimated from the examples it selects.
 const root = document.querySelector("[data-study]");
 const sizes = root.id === "chart";
 const large = root.dataset.study === "large";
 const models = new Map([
-  ["strict-stars", "Distinct stars"], ["seeded-stars", "Equal stars · seeded order"],
+  ["strict-stars", "Distinct stars · up to 6"], ["seeded-stars", "Equal stars · seeded order"],
   ["left-to-right", "Equal stars · left to right"], ["spatial", "Voters on a line"]
 ]);
 const metrics = [
@@ -47,11 +47,15 @@ function install({ cells, seed, trials }) {
   const model = select("model", "Ballots", [...models].filter(([k]) => !large || k !== "strict-stars"),
     large || +candidates.value > 6 ? "seeded-stars" : "strict-stars", q);
   const subset = !sizes && select("subset", "Compare", [["all", "Both decided"], ["different", "Different winners"]], "all", q);
-  function draw(update) {
-    // Never invent an order when the reader asked for distinct scores.
+  function draw(update, changed) {
+    // Keep all sizes selectable. A seventh distinct score does not exist.
+    if (model.value === "strict-stars" && +candidates.value > 6) {
+      if (changed === model) candidates.value = 6;
+      else model.value = "seeded-stars";
+    }
     const strict = model.value === "strict-stars";
-    if (strict && +candidates.value > 6) candidates.value = 6;
-    for (const opt of candidates.options) opt.hidden = opt.disabled = strict && +opt.value > 6;
+    for (const opt of candidates.options)
+      opt.textContent = strict && +opt.value > 6 ? opt.value + " · equal stars" : opt.value;
     const v = +voters.value, n = +candidates.value, m = model.value;
     const rows = cells.filter(c => c.voters === v && (!large || c.candidates > 6));
     const cell = rows.find(c => c.candidates === n);
@@ -71,7 +75,16 @@ function install({ cells, seed, trials }) {
     const switchPage = large ? "candidate-count.html?" + query + "#chart" :
       "above-six.html?" + new URLSearchParams({ candidates: Math.max(7,n), voters:v,
         model:strict ? "seeded-stars" : m }) + "#chart";
-    output.push(`<p class="study-links"><a href="${see}">${n} candidates · illustrated example</a><a href="${switchPage}">${large ? "Compare 3–10" : "Explore 7–10 candidates"}</a></p>`);
+    output.push(`<p class="study-links"><a href="${see}">${n} candidates · illustrated example</a><a href="${switchPage}">${large ? "Compare 3–10" : "Explore 7–10 candidates →"}</a></p>`);
+    if (large) {
+      const links = rows.map(({candidates:k}) => {
+        const params = new URLSearchParams({candidates:k, voters:v, model:m});
+        return `<a href="above-six.html?${params}#chart" aria-label="${k} candidates"${k === n ? ' aria-current="true"' : ''}>${k}</a>`;
+      });
+      output.push(`<nav class="field-links" aria-label="Chart by candidate count">Candidates ${links.join("")}</nav>`);
+    }
+    if (n > 6 && m === "seeded-stars")
+      output.push(`<p class="key">With ${n} candidates and six scores (0–5), some scores must repeat. STAR keeps them equal. For RCV-IRV we <a href="tied-scores.html">shuffle only the tied candidates using a fixed seed</a>.</p>`);
     const title = `${n} candidates · ${v} voters · ${models.get(m)}`;
     output.push(`<p class="study-label">${title}</p><p class="study-headline">${s.both ?
       pct(s.different,s.both) + " different winners" : "No paired decisions"}</p>
@@ -92,7 +105,7 @@ function install({ cells, seed, trials }) {
         details.push(`<tr><th scope="row"><a href="${sim(k)}">${k}</a></th><td>${num(a.both-a.different)}</td><td>${num(a.different)}</td><td>${num(a.star_decided-a.both)}</td><td>${num(a.irv_decided-a.both)}</td><td>${num(trials-a.star_decided-a.irv_decided+a.both)}</td><td>${interval(a.different,a.both)}</td></tr>`);
       }
       output.push(`</div><p class="key">Select a row for its counts and links. Both scales run from 0 to 100%. ${strict ?
-        "For 7–10 candidates, switch ballots to equal stars or voters on a line." :
+        `<a href="${switchPage}">See 7–10 candidates with equal stars</a>. Distinct scores run out at six.` :
         "A dash means no eligible elections. A small denominator makes the estimate imprecise."}</p>
         <details><summary>All outcomes and 95% intervals</summary><div class="scroll" tabindex="0"><table><thead><tr>
         <th>Field</th><th>Agree</th><th>Differ</th><th>Only STAR decides</th><th>Only RCV-IRV decides</th><th>Neither</th><th>Disagreement interval</th>
@@ -131,10 +144,10 @@ function install({ cells, seed, trials }) {
       result.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
     };
   }
-  root.addEventListener("change", () => draw(true));
+  root.addEventListener("change", event => draw(true, event.target));
   draw(false);
 }
-fetch("benchmarks.json").then(r => {
+fetch("benchmarks.json" + new URL(import.meta.url).search).then(r => {
   if (!r.ok) throw Error(r.statusText);
   return r.json();
 }).then(install).catch(() => {

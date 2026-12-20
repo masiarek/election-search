@@ -1,5 +1,6 @@
 """Build a standalone, searchable GitHub Pages reader from the review documents."""
 import csv
+from hashlib import sha256
 from html import escape, unescape
 import json
 from math import comb
@@ -274,7 +275,11 @@ def page(name, title, content, group="Overview"):
     if name in FINDERS:
         extra = '<link rel="stylesheet" href="replay.css"><script type="module" src="finder.js"></script>'
     if name in ("BEST", "CANDIDATE_COUNT", "ABOVE_SIX"):
-        extra = '<link rel="stylesheet" href="benchmarks.css"><script type="module" src="benchmarks.js"></script>'
+        # A newly published page can otherwise reuse the previous chart in a browser cache.
+        assets = [WEB / "benchmarks.js", WEB / "benchmarks.css", ROOT / "reference/benchmarks.json"]
+        version = sha256(b"".join(asset.read_bytes() for asset in assets)).hexdigest()[:12]
+        extra = (f'<link rel="stylesheet" href="benchmarks.css?v={version}">'
+                 f'<script type="module" src="benchmarks.js?v={version}"></script>')
     html = f"""<!doctype html>
 <html lang="en">
 <head>

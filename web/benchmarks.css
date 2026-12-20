@@ -23,6 +23,9 @@
 .study-result details{margin:1em 0}
 .study-note{border-left:4px solid var(--rust);padding:.8em;background:#fff7eb}
 .study-links{font-size:.93em;font-weight:600}
+.field-links{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 14px;color:var(--muted);font-weight:600}
+.field-links a{display:grid;place-items:center;min-width:2.45em;min-height:2.45em;border:1px solid var(--line);border-radius:8px;background:var(--pale);text-decoration:none}
+.field-links a:hover,.field-links a[aria-current]{background:var(--green);color:white}
 @media(max-width:550px){
  .bar-head,.bar-row,.metric-row{font-size:14px;padding:9px 6px;gap:9px}
  .bar-head{font-size:12px}
