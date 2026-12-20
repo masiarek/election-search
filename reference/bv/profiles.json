@@ -1422,5 +1422,23 @@
         "ballots": ["7:Purple>Green>Blue", "5:Green>Blue>Pink", "2:Pink>Green>Purple", "2:Blue>Green>Purple", "2:Blue>Pink>Green", "1:Blue>Purple>Green", "1:Pink>Purple>Green"]
       }
     ]
+  },
+  "BV2342": {
+    "election": "h78yqh",
+    "title": "Three ice cream flavors — Approval and Choose-One",
+    "voters": 3,
+    "races": [
+      {
+        "method": "Approval",
+        "winner": "Vanilla",
+        "ballots": ["Chocolate,Vanilla,Strawberry", "1,1,0", "1,1,0", "0,1,1"],
+        "note": "The report preserves the initial three practice ballots. New submissions in the live draft can change the totals."
+      },
+      {
+        "method": "Plurality",
+        "winner": "Chocolate",
+        "ballots": ["Chocolate,Vanilla,Strawberry", "1,0,0", "1,0,0", "0,1,0"]
+      }
+    ]
   }
 }

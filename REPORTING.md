@@ -122,6 +122,14 @@ In the [original Post-it video](https://www.youtube.com/watch?v=Vte4nly_Neg), th
 - [Keep Blue, Pink and Gold, then add Purple fourth](https://masiarek.github.io/rcv-irv-library/post-it-follow-up.html#change-one-ballot) · [BetterVoting · BV2340](https://bettervoting.com/373gyv/results) · [Full tabulation](docs/cases_tabulated/bv2340_373gyv_tabulated.txt)
 - [Fill all three spaces for all 20 voters in two hypothetical replays](https://masiarek.github.io/rcv-irv-library/post-its.html#fill-every-space) · [BetterVoting · BV2341](https://bettervoting.com/vbqj9g/results) · [Full tabulation](docs/cases_tabulated/bv2341_vbqj9g_tabulated.txt)
 
+### How can three voters make six marks?
+
+Three friends each approve of two ice cream flavors. Two choose Chocolate and Vanilla. One chooses Vanilla and Strawberry. **Vanilla gets three approvals out of three voters**. Dividing by six marks would make unanimous approval look like 50%. In a separate Choose-One race, two friends pick Chocolate and one picks Vanilla.
+
+[Compare the marks on the two ballots](https://masiarek.github.io/star-voting-library/04_Approval/02_Examples/index.html#one-flavor-or-several) · [BetterVoting · BV2342](https://bettervoting.com/h78yqh/results) · [Full tabulation](docs/cases_tabulated/bv2342_h78yqh_tabulated.txt)
+
+The report preserves the three starting ballots. The live practice election accepts further submissions.
+
 ## Stress tests for a reporting proposal
 
 | Try this example | What a reader should be able to explain |

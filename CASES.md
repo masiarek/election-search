@@ -2,7 +2,7 @@
 
 Synthetic inputs from the [STAR Voting Library](https://github.com/masiarek/star-voting-library). The [tests](TESTS.md#evidence) distinguish published lot orders from the prototype’s decision to stop. Compare [STAR](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html), [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html) (instant runoff voting), [Ranked Robin](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html), [Approval](https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html) and [Plurality](https://masiarek.github.io/star-voting-library/06_Other/Plurality/index.html).
 
-[Download 38 BetterVoting demonstrations · BV2195–BV2341](reference/bv-catalog.tsv) as tab-separated catalog rows. Each includes a results link and a full tabulation. [Browse all election reports](https://github.com/masiarek/election-search/tree/main/docs/cases_tabulated).
+[Download 39 BetterVoting demonstrations · BV2195–BV2342](reference/bv-catalog.tsv) as tab-separated catalog rows. Each includes a results link and a full tabulation. [Browse all election reports](https://github.com/masiarek/election-search/tree/main/docs/cases_tabulated).
 
 <a id="c01"></a>
 
