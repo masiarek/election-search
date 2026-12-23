@@ -14,6 +14,8 @@ Choose a field size · [3](FIELD_EXAMPLES.md#3-candidates) · [4](FIELD_EXAMPLES
 
 **What did we assume?** A voter who sees a huge gap between first and second has no way to show it here. All gaps between neighbors are one star. With five candidates there are six ways to leave one score unused for a given order. With six candidates there is only one assignment. [At seven, at least two scores must be equal](ABOVE_SIX.md).
 
+**These stars are Borda points.** The [Borda count](https://en.wikipedia.org/wiki/Borda_count) gives five points for first of six, four for second, and so on down to zero. So with six candidates and distinct stars, STAR is a Borda count followed by a runoff between the top two. The ballots say nothing more than a ranking would. Keep that in mind when you compare six candidates with three, where voters still choose how far apart to put their scores.
+
 ## A majority misses the runoff
 
 **BV2332 · Five voters.** D gets three first choices, so RCV-IRV elects D immediately. Those voters give D 15 stars between them. The remaining two give D just one star in total. B earns 18, E earns 17 and D earns 16. STAR sends B and E to the runoff. B wins 3–2.

@@ -27,7 +27,7 @@
 <main id="main"><div class="frame layout"><aside><nav aria-label="Sections"><h2>Start</h2><a href="learn.html">Start here</a><a href="simulate.html">Run a simulation</a><a href="find.html">Find an example</a><a href="star-irv.html">STAR vs RCV-IRV</a><a href="candidate-count.html" aria-current="page">Disagreement by field size</a><a href="field-examples.html">3–5 candidates</a><a href="six-candidates.html">Six candidates</a><a href="above-six.html">7–10 candidates</a><a href="best.html">Which winner?</a><a href="walkthrough.html">Video walkthrough</a><a href="tied-scores.html">Equal stars to ranks</a><h2>Explore</h2><a href="pilot.html">Compare five methods</a><a href="examples.html">Worked examples</a><a href="reporting.html">STAR reporting</a><a href="ranked.html">Two ranked methods</a><a href="scores.html">Stars and rankings</a><a href="monotonicity.html">Monotonicity</a><a href="criteria.html">Voting criteria</a><a href="pillars.html">Five goals for voting</a><a href="split.html">Vote splitting</a><h2>Research</h2><a href="models.html">Voter models</a><a href="spatial.html">Voters on a line</a><a href="strategy.html">Does strategy work?</a><a href="vse.html">Checking VSE Sim</a><a href="research.html">Study ideas</a><a href="studies.html">Frequency and ties</a><h2>Project</h2><a href="guide.html">Run the Rust library</a><a href="fsd.html">Functional specification</a><a href="decisions.html">Open decisions</a><a href="cases.html">Reference cases</a><a href="tests.html">Tests and evidence</a><a href="contributing.html">Rebuild and verify</a></nav></aside><article>
         <div class="meta"><span class="kicker">Start &nbsp; / &nbsp; Election Search</span>
         <button type="button" data-print hidden>Print page</button></div><h1 id="do-more-candidates-mean-more-disagreement">Do more candidates mean more disagreement?</h1>
-<p><a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html">STAR</a> and <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a> chose different winners <strong>6.68%</strong> of the time with three candidates and <strong>26.03%</strong> with six, among elections both methods decided. That’s one simulation with 17 voters and distinct stars. Change the voter count and the pattern can reverse.</p>
+<p><a href="https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html">STAR</a> and <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a> chose different winners <strong>6.68%</strong> of the time with three candidates and <strong>26.03%</strong> with six, among elections both methods decided. That’s one simulation with 17 voters and distinct stars. With other voter counts the rate can seem to fall. <a href="#what-if-every-tie-is-settled">Settle every tie</a> and it rises each time.</p>
 <h2 id="change-the-number-of-candidates">Change the number of candidates</h2>
 <p><a href="field-examples.html">Illustrated examples for 3–5 candidates</a> · <a href="six-candidates.html">Why six is special</a> · <strong><a href="above-six.html?candidates=7&amp;voters=101&amp;model=seeded-stars#chart">Explore 7–10 candidates</a></strong></p>
 <p>Select a row to inspect a field size. The orange bar measures disagreement. The green bar shows how many trials could answer the question. The 0–5 scale has six scores. If you start with distinct stars and choose seven or more candidates, the chart switches to <strong>Equal stars · seeded order</strong>. You can also choose <strong>Voters on a line</strong>.</p>
@@ -78,10 +78,126 @@
 </table></div>
 <p><strong><a href="above-six.html?candidates=7&amp;voters=17&amp;model=seeded-stars#chart">Continue to 7–10 candidates with 17 voters</a></strong>. The larger fields allow equal stars. To compare every size under one rule, <a href="candidate-count.html?candidates=7&amp;voters=17&amp;model=seeded-stars#chart">allow equal stars for all eight sizes</a>.</p>
 <p><strong>Which field finds the next example fastest?</strong> Four candidates gave 805 examples in 10,000 attempts. Six gave only 442. The finder must skip unresolved trials. A higher percentage among decided elections can still mean more waiting. <a href="star-irv.html?candidates=4&amp;voters=17#finder">Find an example with four candidates</a>.</p>
-<p><strong>Try five voters.</strong> With distinct scores the number of disagreements drops from 668 in 10,000 trials at four candidates to seven at five. Several candidates can tie for last with no first choices. Our RCV-IRV counter stops if the next elimination is tied, even when another rule might remove everyone tied at zero. That leaves an unusually selective set of decisions. <a href="candidate-count.html?candidates=5&amp;voters=5&amp;model=strict-stars#chart">See the five-voter results</a>.</p>
+<p><strong>Try five voters.</strong> With distinct scores the number of disagreements drops from 668 in 10,000 trials at four candidates to seven at five. Several candidates can tie for last with no first choices. Our RCV-IRV counter stops if the next elimination is tied, even when another rule might remove everyone tied at zero. That leaves an unusually selective set of decisions. <a href="#what-if-every-tie-is-settled">Settle the ties</a> and the drop disappears. <a href="candidate-count.html?candidates=5&amp;voters=5&amp;model=strict-stars#chart">See the five-voter results</a>.</p>
 <h2 id="what-changes-after-six">What changes after six?</h2>
 <p>A voter has six whole-star choices from 0 to 5. At six candidates, requiring distinct scores forces every voter to use the full scale. At seven, every ballot must repeat at least one score. The tie may be far below first place. A comparison that switches ballot models at seven changes two things at once.</p>
 <p>To compare all eight field sizes, keep one model throughout. Try <a href="candidate-count.html?candidates=7&amp;voters=101&amp;model=seeded-stars#chart">101 voters with seeded ordering</a> and <a href="candidate-count.html?candidates=7&amp;voters=101&amp;model=left-to-right#chart">the same scores ordered left to right</a>. Or use <a href="candidate-count.html?candidates=7&amp;voters=101&amp;model=spatial#chart">distance on a line</a>, where the ranking comes from distance before rounding to stars.</p>
+<h2 id="what-if-every-tie-is-settled">What if every tie is settled?</h2>
+<p><strong>Then larger fields disagree more at every voter count we tried.</strong> The study above skips an election when a tie stops either count. Here we settle those ties by drawing lots and keep all 10,000 elections. The voters and scores are the same.</p>
+<h3 id="the-dip-at-five-voters-disappears">The dip at five voters disappears</h3>
+<p>Distinct stars. Each cell shows the rate above, then the rate with every tie settled.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Voters</th>
+<th style="text-align: right;">3 candidates</th>
+<th style="text-align: right;">4 candidates</th>
+<th style="text-align: right;">5 candidates</th>
+<th style="text-align: right;">6 candidates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">6.0% → 6.1%</td>
+<td style="text-align: right;">8.8% → 13.4%</td>
+<td style="text-align: right;">0.3% → 20.3%</td>
+<td style="text-align: right;">0.4% → 24.6%</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">5.0% → 8.5%</td>
+<td style="text-align: right;">8.9% → 15.0%</td>
+<td style="text-align: right;">10.8% → 22.7%</td>
+<td style="text-align: right;">0.0% → 26.8%</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">6.7% → 7.9%</td>
+<td style="text-align: right;">12.5% → 15.0%</td>
+<td style="text-align: right;">19.9% → 21.8%</td>
+<td style="text-align: right;">26.0% → 25.9%</td>
+</tr>
+<tr>
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">8.2% → 9.0%</td>
+<td style="text-align: right;">14.8% → 16.3%</td>
+<td style="text-align: right;">19.4% → 21.1%</td>
+<td style="text-align: right;">24.8% → 26.2%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The drop came from the elections we left out.</strong> With five voters and six candidates, 7,892 of 10,000 trials had no result from one method or both. The rest were a small and unusual group. With every tie settled, the rate rose at all 119 steps from one field size to the next, across seven voter counts and three ballot models.</p>
+<p>Drawing lots is an assumption too. Each trial draws one order of the candidates and uses it for both methods. A different tie rule could move these rates.</p>
+<h3 id="how-should-equal-stars-count">How should equal stars count?</h3>
+<p>A voter gives A and B five stars each. <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a> wants one first choice. We tried three answers with 101 voters. STAR sees the same stars each time.</p>
+<ul>
+<li><strong>Drawn order.</strong> Pick one of the two at random for each voter. This is the <a href="tied-scores.html">seeded order</a> used elsewhere on this site.</li>
+<li><strong>A vote for each.</strong> A and B both get a full vote, as they would on an <a href="https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html">Approval</a> ballot. <a href="https://arxiv.org/abs/2404.11407">Delemazure and Peters</a> call this Approval-IRV and show it keeps key properties of instant runoff.</li>
+<li><strong>A shared vote.</strong> A and B get half a vote each. The same paper calls this Split-IRV.</li>
+</ul>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Candidates</th>
+<th style="text-align: right;">Drawn order</th>
+<th style="text-align: right;">A vote for each</th>
+<th style="text-align: right;">A shared vote</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">22.5%</td>
+<td style="text-align: right;">8.9%</td>
+<td style="text-align: right;">9.5%</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">29.5%</td>
+<td style="text-align: right;">14.4%</td>
+<td style="text-align: right;">15.7%</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">34.3%</td>
+<td style="text-align: right;">18.3%</td>
+<td style="text-align: right;">20.2%</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">37.9%</td>
+<td style="text-align: right;">21.2%</td>
+<td style="text-align: right;">23.1%</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">42.2%</td>
+<td style="text-align: right;">24.3%</td>
+<td style="text-align: right;">26.5%</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">44.3%</td>
+<td style="text-align: right;">26.6%</td>
+<td style="text-align: right;">28.9%</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">46.4%</td>
+<td style="text-align: right;">28.4%</td>
+<td style="text-align: right;">31.3%</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">48.2%</td>
+<td style="text-align: right;">30.4%</td>
+<td style="text-align: right;">33.4%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>With three candidates, more than half of the disagreement goes away</strong> when a tied ballot counts for both names. The drawn order had added preferences those voters never gave. With ten candidates more than a third goes away. Every column still rises with the size of the field.</p>
+<p>These voters score each candidate at random, so equal scores are common and races are close. Other voters will give other rates. <a href="tie_rules.json">Download the counts</a> · <a href="https://github.com/masiarek/election-search/blob/main/examples/tie_rules.rs">Read the Rust calculation</a></p>
 <h2 id="how-the-study-works">How the study works</h2>
 <p>For comparison, <a href="https://link.springer.com/article/10.1007/s10602-022-09389-3#Sec8">Wolk, Quinn and Ogren (2023)</a> ask how much satisfaction the winning candidate delivers in a model of voters’ preferences. Here we ask whether two methods name the same winner. Two winners can be equally popular, and two methods can agree on a winner who scores poorly by another measure.</p>
 <p>Each setting runs trials 1 through 10,000 with seed 42. There are seven electorate sizes and 28 combinations of field size and ballot model per electorate, or 196 settings. Each trial gives the same voters to both methods. Different field sizes sample new elections. We do not insert one candidate into a fixed race. The two ordering rules share exactly the same scores for each trial.</p>
