@@ -37,6 +37,8 @@ jobs:
       - run: cargo run --release --locked --example splitting > reference/splitting.json
       - run: python3 -B tools/check_splitting.py
       - run: cargo run --release --locked --example benchmarks > reference/benchmarks.json
+      - run: cargo run --release --locked --example tie_rules > reference/tie_rules.json
+      - run: python3 -B tools/check_tie_rules.py
       - run: python3 -B tools/build.py
       - run: python3 -B tools/check_docs.py
       - run: git diff --exit-code -- reference docs CASES.md

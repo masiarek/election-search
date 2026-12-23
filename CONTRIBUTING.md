@@ -19,6 +19,8 @@ python3 -B tools/models.py --check
 cargo run --release --locked --example splitting > reference/splitting.json
 python3 -B tools/check_splitting.py
 cargo run --release --locked --example benchmarks > reference/benchmarks.json
+cargo run --release --locked --example tie_rules > reference/tie_rules.json
+python3 -B tools/check_tie_rules.py
 ```
 
 The [pilot](PILOT.md) checks Rust outcomes with a second implementation and updates the pilot data. [The spatial check](tools/spatial.py) reruns three cells of the [Voters on a line](SPATIAL.md) study and confirms that its tables show the [saved data](reference/spatial.json). It also reproduces the [nine-voter example](SPATIAL.md#a-small-example-of-center-squeeze), checks all four BV2317 races against trial 1,102 and repeats the 10,000-election simulation. Build the diagnostic example with `cargo build --release --locked --example spatial`, then run `python3 -B tools/spatial.py` without `--check` to remeasure every cell. It takes several minutes.
@@ -26,6 +28,8 @@ The [pilot](PILOT.md) checks Rust outcomes with a second implementation and upda
 [The voter-model check](tools/models.py) reruns three cells of [Voter models](MODELS.md) and confirms that its tables show the [saved data](reference/models.json). Run `python3 -B tools/models.py` without `--check` to remeasure every cell. It takes several minutes.
 
 The [benchmark example](examples/benchmarks.rs) counts 10,000 trials for each of 196 settings. [Disagreement by candidate count](CANDIDATE_COUNT.md), [seven to ten candidates](ABOVE_SIX.md) and [the winner tests](BEST.md) all use these counts. Rebuild the site after regenerating them. The site checks compare the printed examples with the saved results.
+
+The [settled-ties example](examples/tie_rules.rs) reuses the same trials and settles every tie. [Its check](tools/check_tie_rules.py) confirms that tie-free elections keep their published winners and that both tables on [Disagreement by candidate count](CANDIDATE_COUNT.md#what-if-every-tie-is-settled) show the saved counts.
 
 ## Rebuild the browser simulator
 
