@@ -3,6 +3,7 @@ name = "election-search-wasm"
 version = "0.1.0"
 edition = "2024"
 description = "Run small Election Search simulations in the browser with the same Rust counting code"
+license = "MIT"
 publish = false
 repository = "https://github.com/masiarek/election-search"
 

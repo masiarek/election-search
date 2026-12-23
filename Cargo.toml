@@ -3,6 +3,7 @@ name = "election-search"
 version = "0.1.0"
 edition = "2024"
 description = "Find, reproduce and compare synthetic single-winner elections"
+license = "MIT"
 publish = false
 repository = "https://github.com/masiarek/election-search"
 
