@@ -2,6 +2,8 @@
 
 Try the [single-voter strategy experiment](STRATEGY.md). Start with one question, such as “How often do [STAR](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html) and [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html) elect different candidates?” Keep the ballot model and the tie rules visible when changing the chart. Use the same voters across all methods. [Try the five-method comparison](PILOT.md).
 
+**Want to write a paper?** [Nine research topics on STAR Voting](https://github.com/masiarek/star-voting-research-topics) are free for anyone to take and publish. They come with advice on [approaching a journal without an institution](https://github.com/masiarek/star-voting-research-topics/blob/master/HOW_TO_APPROACH.md).
+
 ## Useful starting points
 
 | Project | Idea to borrow | Independent check |
